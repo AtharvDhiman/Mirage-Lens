@@ -1,0 +1,83 @@
+{
+  "sha256": "aa98ce29e8d02d3f8df6a7bb8c6ea1b554582213191a91ce9fc3f5b987d732de",
+  "started": "2026-12-23T14:59:00.160Z",
+  "first": false,
+  "cached": true,
+  "raw": "Lumen Loop FICTIONAL\nReturn decision\nOrder ID: NK-475\nRefund ID: DH-956\nDestination: Bank\nAmount: Rs. 2,200.00\nStatus: Approved",
+  "lines": [
+    {
+      "text": "Lumen Loop FICTIONAL",
+      "box": {
+        "x": 0.05768025078369906,
+        "y": 0.04950495049504951,
+        "width": 0.883385579937304,
+        "height": 0.04188880426504189
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Return decision",
+      "box": {
+        "x": 0.05893416927899686,
+        "y": 0.1766945925361767,
+        "width": 0.41003134796238244,
+        "height": 0.05483625285605484
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: NK-475",
+      "box": {
+        "x": 0.10031347962382445,
+        "y": 0.3518659558263519,
+        "width": 0.35548589341692793,
+        "height": 0.039603960396039584
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Refund ID: DH-956",
+      "box": {
+        "x": 0.10156739811912226,
+        "y": 0.44782939832444785,
+        "width": 0.38746081504702196,
+        "height": 0.04036557501904037
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10156739811912226,
+        "y": 0.5453160700685453,
+        "width": 0.3498432601880878,
+        "height": 0.041127189642041095
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 2,200.00",
+      "box": {
+        "x": 0.10031347962382445,
+        "y": 0.6572734196496572,
+        "width": 0.5191222570532915,
+        "height": 0.05788271134805789
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.10094043887147336,
+        "y": 0.8225437928408226,
+        "width": 0.3467084639498433,
+        "height": 0.04950495049504944
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: NK-475  \nRefund ID: DH-956  \nDestination: Bank  \nAmount: Rs. 2,200.00  \nStatus: Approved",
+  "ocrMs": 1585,
+  "visionMs": 10663,
+  "readyMs": 11
+}

@@ -1,0 +1,53 @@
+{
+  "sha256": "dc9e5584a44fad0e417afc7dad161419d1122f811558466e7d05b4300701b770",
+  "started": "2026-12-23T14:57:38.208Z",
+  "first": false,
+  "cached": true,
+  "raw": "Return update\nOrder ID: NF-584 Refund ID: JG-429\nDestination: Bank Status: Approved\nAmount: INR 1,050.00",
+  "lines": [
+    {
+      "text": "Return update",
+      "box": {
+        "x": 0.04443359375,
+        "y": 0.266984505363528,
+        "width": 0.2685546875,
+        "height": 0.09296781883194277
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.5148986889153755,
+        "width": 0.72265625,
+        "height": 0.05244338498212153
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank Status: Approved",
+      "box": {
+        "x": 0.0439453125,
+        "y": 0.6543504171632897,
+        "width": 0.70068359375,
+        "height": 0.06436233611442188
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 1,050.00",
+      "box": {
+        "x": 0.04248046875,
+        "y": 0.8522050059594756,
+        "width": 0.3212890625,
+        "height": 0.06793802145411199
+      },
+      "confidence": 92
+    }
+  ],
+  "vision": "Order ID: NF-584  \nRefund ID: JG-429  \nDestination: Bank  \nStatus: Approved  \nAmount: INR 1,050.00",
+  "ocrMs": 1546,
+  "visionMs": 10671,
+  "readyMs": 11
+}

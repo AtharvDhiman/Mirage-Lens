@@ -1,0 +1,103 @@
+{
+  "sha256": "7677f29751b82bfa6f9e56b10c4d61b2880711a29d6a4cad174fd49621b5db60",
+  "started": "2026-12-23T15:02:31.939Z",
+  "first": false,
+  "cached": true,
+  "raw": "Flint Cloud FICTIONAL\nBank activity\nOrder ID: JT-788\nRefund ID: GP-326\nPosting ID: BK-927\nInstallment ID: LK-883\nDestination: Bank\nAmount: INR 789.29\nStatus: Processed",
+  "lines": [
+    {
+      "text": "Flint Cloud FICTIONAL",
+      "box": {
+        "x": 0.05432098765432099,
+        "y": 0.05454545454545454,
+        "width": 0.8880658436213992,
+        "height": 0.025874125874125874
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Bank activity",
+      "box": {
+        "x": 0.097119341563786,
+        "y": 0.18181818181818182,
+        "width": 0.36213991769547327,
+        "height": 0.05034965034965033
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: JT-788",
+      "box": {
+        "x": 0.1259259259259259,
+        "y": 0.3132867132867133,
+        "width": 0.37037037037037035,
+        "height": 0.027272727272727226
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: GP-326",
+      "box": {
+        "x": 0.12757201646090535,
+        "y": 0.3902097902097902,
+        "width": 0.4082304526748971,
+        "height": 0.029370629370629397
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-927",
+      "box": {
+        "x": 0.12757201646090535,
+        "y": 0.46783216783216786,
+        "width": 0.411522633744856,
+        "height": 0.03706293706293706
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Installment ID: LK-883",
+      "box": {
+        "x": 0.12757201646090535,
+        "y": 0.5475524475524476,
+        "width": 0.4814814814814815,
+        "height": 0.027272727272727226
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.097119341563786,
+        "y": 0.6237762237762238,
+        "width": 0.3720164609053498,
+        "height": 0.027972027972028024
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 789.29",
+      "box": {
+        "x": 0.09465020576131687,
+        "y": 0.7461538461538462,
+        "width": 0.49547325102880657,
+        "height": 0.03146853146853146
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Processed",
+      "box": {
+        "x": 0.12674897119341563,
+        "y": 0.8552447552447553,
+        "width": 0.3868312757201646,
+        "height": 0.027272727272727226
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: JT-788  \nRefund ID: GP-326  \nPosting ID: BK-927  \nInstallment ID:LK-883  \nDestination: Bank  \nAmount: INR 789.29  \nStatus: Processed",
+  "ocrMs": 1632,
+  "visionMs": 11572,
+  "readyMs": 14
+}

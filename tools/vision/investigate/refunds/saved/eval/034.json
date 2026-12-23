@@ -1,0 +1,83 @@
+{
+  "sha256": "2b6b408fa63c1cbfbc7755032041befbe5fef5e2537ad1206038eaceee528ed0",
+  "started": "2026-12-23T15:01:36.030Z",
+  "first": false,
+  "cached": true,
+  "raw": "Flint Cloud FICTIONAL\nReturn confirmation\nOrder ID: JT-788\nRefund ID: GP-326\nDestination: Bank\nAmount: INR 934.29\nStatus: Approved",
+  "lines": [
+    {
+      "text": "Flint Cloud FICTIONAL",
+      "box": {
+        "x": 0.05432098765432099,
+        "y": 0.06473029045643154,
+        "width": 0.8888888888888888,
+        "height": 0.030705394190871357
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Return confirmation",
+      "box": {
+        "x": 0.097119341563786,
+        "y": 0.2157676348547718,
+        "width": 0.5596707818930041,
+        "height": 0.04813278008298755
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: JT-788",
+      "box": {
+        "x": 0.1259259259259259,
+        "y": 0.37095435684647304,
+        "width": 0.37037037037037035,
+        "height": 0.034024896265560156
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Refund ID: GP-326",
+      "box": {
+        "x": 0.12757201646090535,
+        "y": 0.46307053941908716,
+        "width": 0.4082304526748971,
+        "height": 0.03485477178423235
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.0962962962962963,
+        "y": 0.5551867219917013,
+        "width": 0.37283950617283945,
+        "height": 0.034024896265560156
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 934.29",
+      "box": {
+        "x": 0.09465020576131687,
+        "y": 0.700414937759336,
+        "width": 0.49547325102880657,
+        "height": 0.03817427385892125
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.1259259259259259,
+        "y": 0.8298755186721992,
+        "width": 0.37037037037037035,
+        "height": 0.04232365145228212
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: JT-788  \nRefund ID: GP-326  \nDestination: Bank  \nAmount: INR 934.29  \nStatus: Approved",
+  "ocrMs": 1757,
+  "visionMs": 14218,
+  "readyMs": 15
+}

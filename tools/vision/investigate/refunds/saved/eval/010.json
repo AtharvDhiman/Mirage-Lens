@@ -1,0 +1,93 @@
+{
+  "sha256": "e25bfe018b133648cf2278f679f5dc12acd40f3bd3feabecae7f35e60f5c0b9e",
+  "started": "2026-12-23T14:56:20.140Z",
+  "first": false,
+  "cached": true,
+  "raw": "EE —\nWalnut Wares FICTIONAL\nPayment receipt\nOrder ID: JW-0286\nPayment ID: PY-738\nDestination: Bank\nAmount: INR 1,480.50\nStatus: Paid",
+  "lines": [
+    {
+      "text": "EE —",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.02147239263803681
+      },
+      "confidence": 0
+    },
+    {
+      "text": "Walnut Wares FICTIONAL",
+      "box": {
+        "x": 0.06100104275286757,
+        "y": 0.08205521472392638,
+        "width": 0.8759124087591241,
+        "height": 0.03297546012269939
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Payment receipt",
+      "box": {
+        "x": 0.06308654848800835,
+        "y": 0.21012269938650308,
+        "width": 0.4040667361835245,
+        "height": 0.07668711656441718
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: JW-0286",
+      "box": {
+        "x": 0.06204379562043796,
+        "y": 0.3918711656441718,
+        "width": 0.33055265901981234,
+        "height": 0.03911042944785276
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PY-738",
+      "box": {
+        "x": 0.06256517205422316,
+        "y": 0.4976993865030675,
+        "width": 0.34932221063607927,
+        "height": 0.0498466257668711
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.06256517205422316,
+        "y": 0.6019938650306749,
+        "width": 0.29614181438998954,
+        "height": 0.040644171779141036
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 1,480.50",
+      "box": {
+        "x": 0.06100104275286757,
+        "y": 0.7507668711656442,
+        "width": 0.8774765380604796,
+        "height": 0.05828220858895705
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Paid",
+      "box": {
+        "x": 0.06204379562043796,
+        "y": 0.8634969325153374,
+        "width": 0.1986444212721585,
+        "height": 0.039877300613496924
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: JW-0286  \nPayment ID: PY-738  \nDestination: Bank  \nAmount: INR 1,480.50  \nStatus: Paid",
+  "ocrMs": 1942,
+  "visionMs": 11543,
+  "readyMs": 20
+}

@@ -1,0 +1,63 @@
+{
+  "sha256": "988640c6f702c2b7ccd6dbd2e0fe735dbb97d5bf3d03a5a9776577575c7973bd",
+  "started": "2026-12-23T14:58:33.872Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-427 Destination: Bank\nStatus: Credited\nAmount: INR 58.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.04443359375,
+        "y": 0.23554153522607782,
+        "width": 0.29833984375,
+        "height": 0.064143007360673
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.45425867507886436,
+        "width": 0.72265625,
+        "height": 0.04731861198738169
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-427 Destination: Bank",
+      "box": {
+        "x": 0.0439453125,
+        "y": 0.5772870662460567,
+        "width": 0.70068359375,
+        "height": 0.05888538380651953
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.6982124079915878,
+        "width": 0.2158203125,
+        "height": 0.046267087276551044
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 58.00",
+      "box": {
+        "x": 0.04248046875,
+        "y": 0.8622502628811777,
+        "width": 0.2998046875,
+        "height": 0.07150368033648791
+      },
+      "confidence": 59
+    }
+  ],
+  "vision": "Order ID: NF-584  \nRefund ID: JG-429  \nPosting ID: BK-427  \nDestination: Bank  \nStatus: Credited  \nAmount: INR 55.00  \n0.00  \nCredited",
+  "ocrMs": 2876,
+  "visionMs": 10827,
+  "readyMs": 14
+}

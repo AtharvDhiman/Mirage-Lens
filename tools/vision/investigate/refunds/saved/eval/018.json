@@ -1,0 +1,83 @@
+{
+  "sha256": "7216681e9bb22f06fbf4a5cbf5b5cea35448d57684a0b38bd5b82042c10fa5fb",
+  "started": "2026-12-23T14:58:06.065Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-427 Destination: Bank\nStatus: Credited\nAmount: INR 560.00 Balance: INR 1,050.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.04443359375,
+        "y": 0.23554153522607782,
+        "width": 0.29833984375,
+        "height": 0.064143007360673
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.45425867507886436,
+        "width": 0.72265625,
+        "height": 0.04731861198738169
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-427 Destination: Bank",
+      "box": {
+        "x": 0.0439453125,
+        "y": 0.5772870662460567,
+        "width": 0.70068359375,
+        "height": 0.05888538380651953
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.6982124079915878,
+        "width": 0.2158203125,
+        "height": 0.046267087276551044
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 560.00 Balance: INR 1,050.00",
+      "box": {
+        "x": 0.04248046875,
+        "y": 0.8654048370136698,
+        "width": 0.74560546875,
+        "height": 0.051524710830704534
+      },
+      "confidence": 94,
+      "amounts": [
+        {
+          "text": "560.00",
+          "box": {
+            "x": 0.2333984375,
+            "y": 0.8675078864353313,
+            "width": 0.1025390625,
+            "height": 0.048370136698212406
+          }
+        },
+        {
+          "text": "1,050.00",
+          "box": {
+            "x": 0.67626953125,
+            "y": 0.8654048370136698,
+            "width": 0.11181640625,
+            "height": 0.05152471083070452
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Order ID: NF-584 ?\nPosting ID: BK-427 ?\nStatus: Credited ?\nRefund ID: JG-429 ?\nDestination: Bank ?\nAmount: INR 560.00 ?\nBalance: INR 1,050.00 ?\nStatus: Credited ?",
+  "ocrMs": 1607,
+  "visionMs": 12046,
+  "readyMs": 15
+}

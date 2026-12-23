@@ -1,0 +1,143 @@
+{
+  "sha256": "8691637c9f1ba4d24d8f5cb42e7a15a91c54733632d4ae38cbd18553d4321b8f",
+  "started": "2026-12-23T14:57:50.432Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-239 Destination: Bank\nStatus: Credited\nAmount: INR 490.00 Balance: INR 980.00\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-499 Destination: Bank\nStatus: Debited\nAmount: INR 490.00 Balance: INR 490.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.0443592552026287,
+        "y": 0.14536157779401024,
+        "width": 0.29846659364731654,
+        "height": 0.0401753104455807
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04326396495071194,
+        "y": 0.28122717311906503,
+        "width": 0.7228915662650602,
+        "height": 0.029218407596785956
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-239 Destination: Bank",
+      "box": {
+        "x": 0.04381161007667032,
+        "y": 0.35719503287070853,
+        "width": 0.7009857612267251,
+        "height": 0.03652300949598247
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.04326396495071194,
+        "y": 0.43243243243243246,
+        "width": 0.2163198247535597,
+        "height": 0.028487947406866276
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 490.00 Balance: INR 980.00",
+      "box": {
+        "x": 0.04271631982475356,
+        "y": 0.535427319211103,
+        "width": 0.7212486308871852,
+        "height": 0.03140978816654494
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "490.00",
+          "box": {
+            "x": 0.2322015334063527,
+            "y": 0.5368882395909423,
+            "width": 0.10350492880613363,
+            "height": 0.029948867786705625
+          }
+        },
+        {
+          "text": "980.00",
+          "box": {
+            "x": 0.6757940854326396,
+            "y": 0.535427319211103,
+            "width": 0.08817086527929902,
+            "height": 0.02556610664718773
+          }
+        }
+      ]
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04326396495071194,
+        "y": 0.662527392257122,
+        "width": 0.7228915662650602,
+        "height": 0.028487947406866332
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-499 Destination: Bank",
+      "box": {
+        "x": 0.04381161007667032,
+        "y": 0.7384952520087655,
+        "width": 0.7009857612267251,
+        "height": 0.03652300949598242
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Status: Debited",
+      "box": {
+        "x": 0.04326396495071194,
+        "y": 0.8115412710007305,
+        "width": 0.20481927710843373,
+        "height": 0.029218407596785956
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Amount: INR 490.00 Balance: INR 490.00",
+      "box": {
+        "x": 0.04271631982475356,
+        "y": 0.9159970781592404,
+        "width": 0.7212486308871852,
+        "height": 0.03214024835646456
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "490.00",
+          "box": {
+            "x": 0.2322015334063527,
+            "y": 0.9181884587289992,
+            "width": 0.10350492880613363,
+            "height": 0.029948867786705625
+          }
+        },
+        {
+          "text": "490.00",
+          "box": {
+            "x": 0.6752464403066812,
+            "y": 0.9159970781592404,
+            "width": 0.0887185104052574,
+            "height": 0.026296566837107377
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Order ID: NF-584 Refund: JG-429 Destination: Bank Amount: INR 490.00 Status: Credited Amount: INR 490.00 Balance: INR 980.00 Order ID: NF-584 Refund: JG-429 Destination: Bank Amount: INR 490.00 Status: Debited Balance: INR 490.00 Amount: INR 490.00",
+  "ocrMs": 1771,
+  "visionMs": 13852,
+  "readyMs": 21
+}

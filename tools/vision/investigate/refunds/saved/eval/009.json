@@ -1,0 +1,93 @@
+{
+  "sha256": "358665fed67529e633e110efa154525a150c3e7e1db0b2a4c46fc415c713ea45",
+  "started": "2026-12-23T14:56:02.537Z",
+  "first": false,
+  "cached": true,
+  "raw": "EE\nWalnut Wares FICTIONAL\nInvoice - Page 2 of 2\nOrder ID: JW-0286\nInvoice ID: VN-464\nReturns: Collection only\nAmount: INR 1,480.50\nStatus: Invoiced",
+  "lines": [
+    {
+      "text": "EE",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.02147239263803681
+      },
+      "confidence": 11
+    },
+    {
+      "text": "Walnut Wares FICTIONAL",
+      "box": {
+        "x": 0.06100104275286757,
+        "y": 0.08205521472392638,
+        "width": 0.8759124087591241,
+        "height": 0.03297546012269939
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Invoice - Page 2 of 2",
+      "box": {
+        "x": 0.06308654848800835,
+        "y": 0.21012269938650308,
+        "width": 0.4989572471324296,
+        "height": 0.07668711656441718
+      },
+      "confidence": 36
+    },
+    {
+      "text": "Order ID: JW-0286",
+      "box": {
+        "x": 0.06204379562043796,
+        "y": 0.3918711656441718,
+        "width": 0.33055265901981234,
+        "height": 0.03911042944785276
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Invoice ID: VN-464",
+      "box": {
+        "x": 0.06256517205422316,
+        "y": 0.49616564417177916,
+        "width": 0.33055265901981234,
+        "height": 0.04064417177914109
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Returns: Collection only",
+      "box": {
+        "x": 0.06256517205422316,
+        "y": 0.6019938650306749,
+        "width": 0.4087591240875912,
+        "height": 0.05138036809815949
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 1,480.50",
+      "box": {
+        "x": 0.06100104275286757,
+        "y": 0.7507668711656442,
+        "width": 0.8774765380604796,
+        "height": 0.05828220858895705
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Invoiced",
+      "box": {
+        "x": 0.06204379562043796,
+        "y": 0.8634969325153374,
+        "width": 0.2711157455683003,
+        "height": 0.039877300613496924
+      },
+      "confidence": 91
+    }
+  ],
+  "vision": "Invoice: Page 2 of 2  \nFICTIONAL  \nOrder ID: JW-0286  \nInvoice ID: VN-464  \nReturns: Collection only  \nAmount: INR 1,480.50  \nStatus: Invoiced",
+  "ocrMs": 3248,
+  "visionMs": 14345,
+  "readyMs": 14
+}

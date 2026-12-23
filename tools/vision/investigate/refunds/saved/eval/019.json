@@ -1,0 +1,83 @@
+{
+  "sha256": "a2e2ccbaad64dc1d45fecd9e33511682523329971c8a67d67ea6640f6d6f418c",
+  "started": "2026-12-23T14:58:19.725Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-427 Destination: Bank\nStatus: Pending\nAmount: INR 560.00 Balance: INR 490.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.04443359375,
+        "y": 0.23554153522607782,
+        "width": 0.29833984375,
+        "height": 0.064143007360673
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.45425867507886436,
+        "width": 0.72265625,
+        "height": 0.04731861198738169
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-427 Destination: Bank",
+      "box": {
+        "x": 0.0439453125,
+        "y": 0.5772870662460567,
+        "width": 0.70068359375,
+        "height": 0.05888538380651953
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Pending",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.6982124079915878,
+        "width": 0.21044921875,
+        "height": 0.05888538380651942
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 560.00 Balance: INR 490.00",
+      "box": {
+        "x": 0.04248046875,
+        "y": 0.8643533123028391,
+        "width": 0.7216796875,
+        "height": 0.051524710830704534
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "560.00",
+          "box": {
+            "x": 0.2333984375,
+            "y": 0.8675078864353313,
+            "width": 0.1025390625,
+            "height": 0.048370136698212406
+          }
+        },
+        {
+          "text": "490.00",
+          "box": {
+            "x": 0.67529296875,
+            "y": 0.8643533123028391,
+            "width": 0.0888671875,
+            "height": 0.04206098843322818
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Order ID: NF-584  \nRefund ID: JG-429  \nPosting ID: BK-427  \nDestination: Bank  \nStatus: Pending  \nAmount: INR 560.00  \nBalance: INR 490.00  \nAmount: INR 560.00  \nBalance: INR 490.00",
+  "ocrMs": 1561,
+  "visionMs": 12576,
+  "readyMs": 11
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "ab36fd0e709237c514e68170c382af7c42e7d72efc66f8b6a1b3205082e693a3",
+  "started": "2026-12-23T14:59:50.894Z",
+  "first": false,
+  "cached": true,
+  "raw": "Lumen Loop FICTIONAL\nActivity details\nOrder ID: NK-475\nRefund ID: DH-956\nPosting ID: BK-227\nDestination: Bank\nAmount: Rs. 2,200.00\nStatus: Failed",
+  "lines": [
+    {
+      "text": "Lumen Loop FICTIONAL",
+      "box": {
+        "x": 0.05768025078369906,
+        "y": 0.04504504504504504,
+        "width": 0.883385579937304,
+        "height": 0.03811503811503812
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Activity details",
+      "box": {
+        "x": 0.05642633228840126,
+        "y": 0.16077616077616078,
+        "width": 0.39122257053291537,
+        "height": 0.062370062370062374
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: NK-475",
+      "box": {
+        "x": 0.10031347962382445,
+        "y": 0.3201663201663202,
+        "width": 0.35548589341692793,
+        "height": 0.036036036036036
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Refund ID: DH-956",
+      "box": {
+        "x": 0.10156739811912226,
+        "y": 0.4074844074844075,
+        "width": 0.38746081504702196,
+        "height": 0.03672903672903671
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: BK-227",
+      "box": {
+        "x": 0.1360501567398119,
+        "y": 0.4961884961884962,
+        "width": 0.38620689655172413,
+        "height": 0.0464310464310464
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10156739811912226,
+        "y": 0.5841995841995842,
+        "width": 0.3498432601880878,
+        "height": 0.037422037422037424
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 2,200.00",
+      "box": {
+        "x": 0.10031347962382445,
+        "y": 0.6860706860706861,
+        "width": 0.5191222570532915,
+        "height": 0.052668052668052634
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Failed",
+      "box": {
+        "x": 0.10094043887147336,
+        "y": 0.8357588357588358,
+        "width": 0.2683385579937304,
+        "height": 0.037422037422037424
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: NK-475  \nRefund ID: DH-956  \nPosting ID: BK-227  \nDestination: Bank  \nAmount: Rs. 2,200.00  \nStatus: Failed",
+  "ocrMs": 1615,
+  "visionMs": 10588,
+  "readyMs": 13
+}

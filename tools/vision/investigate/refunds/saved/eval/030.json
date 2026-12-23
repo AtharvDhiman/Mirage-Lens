@@ -1,0 +1,93 @@
+{
+  "sha256": "dd4a3534948c807ff46a71bb0e85603db23240caac487c824e06cb191d6c10be",
+  "started": "2026-12-23T15:00:43.482Z",
+  "first": false,
+  "cached": true,
+  "raw": "Indigo Grove FICTIONAL\nStatement entry\nOrder ID: AW-592\nRefund ID: KH-446\nPosting ID: BK-558\nDestination: Bank\nAmount: USD 123,456.78\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Indigo Grove FICTIONAL",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.06791044776119402,
+        "width": 0.7883172561629153,
+        "height": 0.04328358208955224
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.17686567164179104,
+        "width": 0.35637727759914256,
+        "height": 0.06268656716417911
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AW-592",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.30671641791044774,
+        "width": 0.30493033226152194,
+        "height": 0.036567164179104494
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Refund ID: KH-446",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.41567164179104477,
+        "width": 0.322615219721329,
+        "height": 0.038059701492537346
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-558",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.5261194029850746,
+        "width": 0.32207931404072887,
+        "height": 0.047761194029850684
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.6365671641791045,
+        "width": 0.2915326902465166,
+        "height": 0.038059701492537235
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: USD 123,456.78",
+      "box": {
+        "x": 0.15969989281886388,
+        "y": 0.7485074626865672,
+        "width": 0.5091103965702036,
+        "height": 0.052985074626865636
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.8656716417910447,
+        "width": 0.2684887459807074,
+        "height": 0.038059701492537346
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: AW-592  \nRefund ID: KH-446  \nPosting ID: BK-558  \nDestination: Bank  \nAmount: USD 123,456.78  \nStatus: Credited",
+  "ocrMs": 1606,
+  "visionMs": 11001,
+  "readyMs": 13
+}

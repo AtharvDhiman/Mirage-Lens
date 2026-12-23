@@ -1,0 +1,113 @@
+{
+  "sha256": "07dfe529f3f28069100dd5cf182329d9bdc9da7d40bcddeb0cc90f2ad3102468",
+  "started": "2026-12-23T14:55:48.345Z",
+  "first": false,
+  "cached": true,
+  "raw": "_\nWalnut Wares FICTIONAL\nInvoice - Page 1 of 2\nOrder ID: JW-0286\nInvoice ID: VN-464\nGoods: INR 1,375.00\nTax: INR 85.50\nShipping fee: INR 20.00\nAmount: INR 1,480.50\nStatus: Invoiced",
+  "lines": [
+    {
+      "text": "_",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.017325017325017324
+      },
+      "confidence": 0
+    },
+    {
+      "text": "Walnut Wares FICTIONAL",
+      "box": {
+        "x": 0.060588574725908825,
+        "y": 0.06722106722106722,
+        "width": 0.8765147143681478,
+        "height": 0.026334026334026345
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Invoice - Page 1 of 2",
+      "box": {
+        "x": 0.06289671090594345,
+        "y": 0.17117117117117117,
+        "width": 0.499134448932487,
+        "height": 0.06306306306306306
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: JW-0286",
+      "box": {
+        "x": 0.06174264281592614,
+        "y": 0.3201663201663202,
+        "width": 0.33121754183496827,
+        "height": 0.03187803187803184
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Invoice ID: VN-464",
+      "box": {
+        "x": 0.06231967686093479,
+        "y": 0.40540540540540543,
+        "width": 0.33064050778995957,
+        "height": 0.033264033264033266
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Goods: INR 1,375.00",
+      "box": {
+        "x": 0.06174264281592614,
+        "y": 0.49064449064449067,
+        "width": 0.8770917484131564,
+        "height": 0.04573804573804574
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Tax: INR 85.50",
+      "box": {
+        "x": 0.061165608770917486,
+        "y": 0.5828135828135829,
+        "width": 0.877668782458165,
+        "height": 0.03465003465003458
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Shipping fee: INR 20.00",
+      "box": {
+        "x": 0.06174264281592614,
+        "y": 0.6708246708246708,
+        "width": 0.8770917484131564,
+        "height": 0.04573804573804574
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 1,480.50",
+      "box": {
+        "x": 0.060588574725908825,
+        "y": 0.7976437976437977,
+        "width": 0.8782458165031737,
+        "height": 0.04920304920304919
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Invoiced",
+      "box": {
+        "x": 0.06174264281592614,
+        "y": 0.8884268884268884,
+        "width": 0.27178303519907676,
+        "height": 0.032571032571032554
+      },
+      "confidence": 90
+    }
+  ],
+  "vision": "Order ID: JW-0286  \nInvoice ID: VN-464  \nGoods: INR 1,375.00  \nTax: INR 85.50  \nShipping fee: INR 20.00  \nAmount: INR 1,480.50  \nStatus: Invoiced",
+  "ocrMs": 1917,
+  "visionMs": 12261,
+  "readyMs": 19
+}

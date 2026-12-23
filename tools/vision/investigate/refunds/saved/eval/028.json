@@ -1,0 +1,83 @@
+{
+  "sha256": "27537d11f6506a9cc62d7e91c30bcc24c3a4fe2f9c911c949c070ebc46200cfc",
+  "started": "2026-12-23T15:00:15.420Z",
+  "first": false,
+  "cached": true,
+  "raw": "Indigo Grove FICTIONAL\nRefund advice\nOrder ID: AW-592\nRefund ID: KH-446\nDestination: Bank\nAmount: ¥1,23,456.78\nStatus: Approved",
+  "lines": [
+    {
+      "text": "Indigo Grove FICTIONAL",
+      "box": {
+        "x": 0.16076845298281092,
+        "y": 0.07674050632911393,
+        "width": 0.788169868554095,
+        "height": 0.04825949367088607
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund advice",
+      "box": {
+        "x": 0.16177957532861476,
+        "y": 0.19699367088607594,
+        "width": 0.3154701718907988,
+        "height": 0.05696202531645572
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AW-592",
+      "box": {
+        "x": 0.16076845298281092,
+        "y": 0.3449367088607595,
+        "width": 0.30485338725985844,
+        "height": 0.04113924050632911
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Refund ID: KH-446",
+      "box": {
+        "x": 0.16127401415571285,
+        "y": 0.4675632911392405,
+        "width": 0.32254802831142565,
+        "height": 0.04272151898734183
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.16127401415571285,
+        "y": 0.5917721518987342,
+        "width": 0.2917087967644085,
+        "height": 0.041930379746835444
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: ¥1,23,456.78",
+      "box": {
+        "x": 0.1597573306370071,
+        "y": 0.7191455696202531,
+        "width": 0.44489383215369055,
+        "height": 0.05933544303797478
+      },
+      "confidence": 87
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.16076845298281092,
+        "y": 0.8528481012658228,
+        "width": 0.2891809908998989,
+        "height": 0.051424050632911444
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: AW-592  \nRefund ID: KH-446  \nDestination: Bank  \nAmount: ₹1,23,456.78  \nStatus: Approved",
+  "ocrMs": 1804,
+  "visionMs": 13312,
+  "readyMs": 19
+}

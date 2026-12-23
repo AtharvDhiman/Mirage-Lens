@@ -1,0 +1,103 @@
+{
+  "sha256": "dae6e621a6c98894bb535d125ed357db87781f42668994505aa856667a18458b",
+  "started": "2026-12-23T14:57:11.786Z",
+  "first": false,
+  "cached": true,
+  "raw": "-_\nWalnut Wares FICTIONAL\nCredit advice\nOrder ID: JW-0286\nRefund ID: GH-568\nPosting ID: BK-525\nDestination: Bank\nAmount: INR 320.25\nStatus: Credited",
+  "lines": [
+    {
+      "text": "-_",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.019693654266958426
+      },
+      "confidence": 0
+    },
+    {
+      "text": "Walnut Wares FICTIONAL",
+      "box": {
+        "x": 0.060888645090510146,
+        "y": 0.07439824945295405,
+        "width": 0.8760285244103126,
+        "height": 0.02917578409919766
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Credit advice",
+      "box": {
+        "x": 0.06198573779484366,
+        "y": 0.18964259664478483,
+        "width": 0.3285792649478881,
+        "height": 0.05470459518599563
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Order ID: JW-0286",
+      "box": {
+        "x": 0.06198573779484366,
+        "y": 0.3544857768052516,
+        "width": 0.33077345035655514,
+        "height": 0.035010940919037226
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Refund ID: GH-568",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.4485776805251641,
+        "width": 0.3296763576522216,
+        "height": 0.03719912472647702
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Posting ID: BK-525",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.5448577680525164,
+        "width": 0.32693362589138786,
+        "height": 0.045951859956236296
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.6389496717724289,
+        "width": 0.2967635765222161,
+        "height": 0.036469730123997124
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 320.25",
+      "box": {
+        "x": 0.060888645090510146,
+        "y": 0.774617067833698,
+        "width": 0.8771256171146462,
+        "height": 0.05032822757111599
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.06198573779484366,
+        "y": 0.8745441283734501,
+        "width": 0.27317608337904553,
+        "height": 0.03646973012399701
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: JW-0286  \nRefund ID: GH-568  \nPosting ID: BK-525  \nDestination: Bank  \nAmount: INR 320.25  \nStatus: Credited",
+  "ocrMs": 1825,
+  "visionMs": 11311,
+  "readyMs": 14
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "ab80d3fd7775822a9eb10d53aa0b82f91eb6ccd6994f734a6f97294941a99bc9",
+  "started": "2026-12-23T14:55:36.367Z",
+  "first": false,
+  "cached": true,
+  "raw": "Plum Ferry FICTIONAL\nAccount activity\nOrder ID: KW-956\nRefund ID: RH-276\nPosting ID: BK-442\nDestination: Bank\nAmount: INR 510.00\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Plum Ferry FICTIONAL",
+      "box": {
+        "x": 0.056,
+        "y": 0.05650224215246637,
+        "width": 0.8872,
+        "height": 0.036771300448430494
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Account activity",
+      "box": {
+        "x": 0.0984,
+        "y": 0.19103139013452916,
+        "width": 0.432,
+        "height": 0.061883408071748885
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: KW-956",
+      "box": {
+        "x": 0.0992,
+        "y": 0.3345291479820628,
+        "width": 0.3568,
+        "height": 0.03318385650224215
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RH-276",
+      "box": {
+        "x": 0.1,
+        "y": 0.4179372197309417,
+        "width": 0.3728,
+        "height": 0.03497757847533628
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Posting ID: BK-442",
+      "box": {
+        "x": 0.1,
+        "y": 0.5040358744394619,
+        "width": 0.37439999999999996,
+        "height": 0.04304932735426015
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.1,
+        "y": 0.589237668161435,
+        "width": 0.33919999999999995,
+        "height": 0.03408071748878927
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 510.00",
+      "box": {
+        "x": 0.0984,
+        "y": 0.7246636771300449,
+        "width": 0.4512,
+        "height": 0.03766816143497753
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.1,
+        "y": 0.8349775784753363,
+        "width": 0.3328,
+        "height": 0.034977578475336335
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: KW-956 ? Refund ID: RH-276 ? Posting ID: BK-442 ? Destination: Bank ? Amount: INR 510.00 ? Status: Credited ?",
+  "ocrMs": 1512,
+  "visionMs": 10456,
+  "readyMs": 10
+}

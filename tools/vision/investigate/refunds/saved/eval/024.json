@@ -1,0 +1,103 @@
+{
+  "sha256": "d9cd7e53cdd04391329fc8c85d0b6a001d7d94d5e9137356372ffe1c88d9ce66",
+  "started": "2026-12-23T14:59:24.992Z",
+  "first": false,
+  "cached": true,
+  "raw": "Lumen Loop FICTIONAL\nActivity details\nOrder ID: NK-475\nRefund ID: DH-956\nPosting ID: BK-298\nReverses: BK-662\nDestination: Bank\nAmount: Rs. 2,200.00\nStatus: Reversed",
+  "lines": [
+    {
+      "text": "Lumen Loop FICTIONAL",
+      "box": {
+        "x": 0.05771643663739021,
+        "y": 0.041427660930529,
+        "width": 0.8833124215809285,
+        "height": 0.0344168260038241
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Activity details",
+      "box": {
+        "x": 0.056461731493099125,
+        "y": 0.1478648820905035,
+        "width": 0.39146800501882056,
+        "height": 0.05736137667304017
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: NK-475",
+      "box": {
+        "x": 0.10037641154328733,
+        "y": 0.2944550669216061,
+        "width": 0.35570890840652447,
+        "height": 0.03250478011472274
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: DH-956",
+      "box": {
+        "x": 0.10163111668757842,
+        "y": 0.3741236456341619,
+        "width": 0.3877038895859473,
+        "height": 0.034416826003824064
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: BK-298",
+      "box": {
+        "x": 0.13613550815558345,
+        "y": 0.455704270235819,
+        "width": 0.3870765370138018,
+        "height": 0.0427023581899299
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Reverses: BK-662",
+      "box": {
+        "x": 0.13613550815558345,
+        "y": 0.5379222434671765,
+        "width": 0.36637390213299875,
+        "height": 0.0325047801147228
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10163111668757842,
+        "y": 0.6182281708094327,
+        "width": 0.3500627352572146,
+        "height": 0.03441682600382412
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 2,200.00",
+      "box": {
+        "x": 0.09974905897114178,
+        "y": 0.7119184193753983,
+        "width": 0.519447929736512,
+        "height": 0.04843849585723392
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Reversed",
+      "box": {
+        "x": 0.10100376411543287,
+        "y": 0.8502230720203952,
+        "width": 0.33814303638644916,
+        "height": 0.03314212874442324
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: NK-475  \nRefund ID: DH-956  \nPosting ID: BK-298  \nReverses: BK-662  \nDestination: Bank  \nAmount: Rs. 2,200.00  \nStatus: Reversed",
+  "ocrMs": 1673,
+  "visionMs": 12208,
+  "readyMs": 14
+}

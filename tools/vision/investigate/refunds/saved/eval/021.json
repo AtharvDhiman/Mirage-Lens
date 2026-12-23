@@ -1,0 +1,63 @@
+{
+  "sha256": "579ba88f002d87f00c72e93036bb4e671fbfb48611728a97c5549f931e2cfc1b",
+  "started": "2026-12-23T14:58:47.590Z",
+  "first": false,
+  "cached": true,
+  "raw": "Reward account\nOrder ID: NF-584 Refund ID: JG-429\nPosting ID: BK-953 Destination: Voucher\nStatus: Credited\nAmount: INR 560.00",
+  "lines": [
+    {
+      "text": "Reward account",
+      "box": {
+        "x": 0.04443359375,
+        "y": 0.23554153522607782,
+        "width": 0.30859375,
+        "height": 0.064143007360673
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: NF-584 Refund ID: JG-429",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.45425867507886436,
+        "width": 0.72265625,
+        "height": 0.04731861198738169
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-953 Destination: Voucher",
+      "box": {
+        "x": 0.0439453125,
+        "y": 0.5772870662460567,
+        "width": 0.748046875,
+        "height": 0.05888538380651953
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.04345703125,
+        "y": 0.6982124079915878,
+        "width": 0.2158203125,
+        "height": 0.046267087276551044
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 560.00",
+      "box": {
+        "x": 0.04248046875,
+        "y": 0.8675078864353313,
+        "width": 0.29345703125,
+        "height": 0.04837013669821233
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: NF-584  \nRefund ID: JG-429  \nPosting ID: BK-953  \nDestination: Voucher  \nStatus: Credited  \nAmount: INR 560.00  \nAmount and Refund: None  \nStatus: Credited",
+  "ocrMs": 1557,
+  "visionMs": 11005,
+  "readyMs": 11
+}

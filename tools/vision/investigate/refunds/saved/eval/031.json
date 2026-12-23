@@ -1,0 +1,93 @@
+{
+  "sha256": "60062925db289560c582c18d382b8109ca402c28928ebfc6caf63e893da6d8de",
+  "started": "2026-12-23T15:00:56.098Z",
+  "first": false,
+  "cached": true,
+  "raw": "Indigo Grove FICTIONAL\nStatement entry\nOrder ID: AW-592\nRefund ID: KH-446\nPosting ID: BK-287\nDestination: Bank\nAmount: INR 10.00\nStatus: Cashback",
+  "lines": [
+    {
+      "text": "Indigo Grove FICTIONAL",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.06791044776119402,
+        "width": 0.7883172561629153,
+        "height": 0.04328358208955224
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.17686567164179104,
+        "width": 0.35637727759914256,
+        "height": 0.06268656716417911
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AW-592",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.30671641791044774,
+        "width": 0.30493033226152194,
+        "height": 0.036567164179104494
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Refund ID: KH-446",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.41567164179104477,
+        "width": 0.322615219721329,
+        "height": 0.038059701492537346
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: BK-287",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.5261194029850746,
+        "width": 0.3215434083601286,
+        "height": 0.047761194029850684
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.16130760986066453,
+        "y": 0.6365671641791045,
+        "width": 0.2915326902465166,
+        "height": 0.038059701492537235
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 10.00",
+      "box": {
+        "x": 0.15969989281886388,
+        "y": 0.7485074626865672,
+        "width": 0.37299035369774924,
+        "height": 0.043283582089552186
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Cashback",
+      "box": {
+        "x": 0.1607717041800643,
+        "y": 0.8671641791044776,
+        "width": 0.2942122186495177,
+        "height": 0.03656716417910444
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Indigo Grove FICTIONAL Statement entry  \nOrder ID: AW-592  \nRefund ID: KH-446  \nPosting ID: BK-287  \nDestination: Bank  \nAmount: INR 10.00  \nStatus: Cashback",
+  "ocrMs": 1666,
+  "visionMs": 11396,
+  "readyMs": 20
+}

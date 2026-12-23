@@ -1,0 +1,103 @@
+{
+  "sha256": "144e9de48b587158be7ecca439e5f731d1f082ee89a3bbf1a11d90310ce293ff",
+  "started": "2026-12-23T14:56:33.636Z",
+  "first": false,
+  "cached": true,
+  "raw": "EE ——\nWalnut Wares FICTIONAL\nRefund confirmation\nOrder ID: JW-0286\nPayment ID: PY-738\nRefund ID: GH-568\nDestination: Original payment method\nAmount: INR 640.50\nStatus: Approved",
+  "lines": [
+    {
+      "text": "EE ——",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.019693654266958426
+      },
+      "confidence": 0
+    },
+    {
+      "text": "Walnut Wares FICTIONAL",
+      "box": {
+        "x": 0.060888645090510146,
+        "y": 0.07439824945295405,
+        "width": 0.8760285244103126,
+        "height": 0.02917578409919766
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund confirmation",
+      "box": {
+        "x": 0.06308283049917718,
+        "y": 0.18964259664478483,
+        "width": 0.5068568294020844,
+        "height": 0.05470459518599563
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: JW-0286",
+      "box": {
+        "x": 0.06198573779484366,
+        "y": 0.3544857768052516,
+        "width": 0.33077345035655514,
+        "height": 0.035010940919037226
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PY-738",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.450036469730124,
+        "width": 0.34942402633022485,
+        "height": 0.04522246535375635
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Refund ID: GH-568",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.5448577680525164,
+        "width": 0.3296763576522216,
+        "height": 0.036469730123997124
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Original payment method",
+      "box": {
+        "x": 0.06253428414701043,
+        "y": 0.6382202771699489,
+        "width": 0.648381788261108,
+        "height": 0.0466812545587163
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 640.50",
+      "box": {
+        "x": 0.060888645090510146,
+        "y": 0.774617067833698,
+        "width": 0.8776741634668129,
+        "height": 0.054704595185995686
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.06198573779484366,
+        "y": 0.8760029175784099,
+        "width": 0.29347229840921557,
+        "height": 0.04449307075127651
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: JW-0286  \nPayment ID: PY-738  \nRefund ID: GH-568  \nDestination: Original payment method  \nAmount: INR 640.50  \nStatus: Approved",
+  "ocrMs": 1797,
+  "visionMs": 10896,
+  "readyMs": 14
+}

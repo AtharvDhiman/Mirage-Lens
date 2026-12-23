@@ -1,0 +1,83 @@
+{
+  "sha256": "10054f486db9f96c775241712571d54eae73e462c6cac80b83d7d26a441b28cc",
+  "started": "2026-12-23T14:54:13.676Z",
+  "first": true,
+  "cached": true,
+  "raw": "Plum Ferry FICTIONAL\nRefund decision\nOrder ID: KW-956\nRefund ID: RH-276\nDestination: Bank\nAmount: INR 780.00\nStatus: Approved",
+  "lines": [
+    {
+      "text": "Plum Ferry FICTIONAL",
+      "box": {
+        "x": 0.05542857142857143,
+        "y": 0.06088173547935619,
+        "width": 0.888,
+        "height": 0.03988803358992302
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund decision",
+      "box": {
+        "x": 0.10057142857142858,
+        "y": 0.20783764870538837,
+        "width": 0.4222857142857143,
+        "height": 0.05318404478656405
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: KW-956",
+      "box": {
+        "x": 0.09942857142857142,
+        "y": 0.36529041287613717,
+        "width": 0.35714285714285715,
+        "height": 0.0363890832750175
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RH-276",
+      "box": {
+        "x": 0.1,
+        "y": 0.4555633310006998,
+        "width": 0.3731428571428571,
+        "height": 0.03848845346396079
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.1,
+        "y": 0.5500349895031491,
+        "width": 0.3394285714285714,
+        "height": 0.03778866340097964
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 780.00",
+      "box": {
+        "x": 0.09828571428571428,
+        "y": 0.6990902729181245,
+        "width": 0.45199999999999996,
+        "height": 0.04198740377886634
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.09942857142857142,
+        "y": 0.8187543736878936,
+        "width": 0.3577142857142857,
+        "height": 0.04688593421973408
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: KW-956  \nRefund ID: RH-276  \nDestination: Bank  \nAmount: INR 780.00  \nStatus: Approved",
+  "ocrMs": 1916,
+  "visionMs": 14136,
+  "readyMs": 2015
+}
