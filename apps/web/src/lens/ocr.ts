@@ -1,6 +1,9 @@
 import { createWorker, OEM, PSM } from 'tesseract.js'
 
 const base = new URL('./reader/', document.baseURI).href
+export type Region = { x: number; y: number; width: number; height: number }
+export type TextLine = { text: string; box: Region; confidence: number }
+type TextScan = { text: string; lines: TextLine[] }
 type Progress = (message: string) => void
 
 // Work from the displayed pixels, flatten transparency against the preview and
@@ -8,6 +11,7 @@ type Progress = (message: string) => void
 function forText(image: HTMLImageElement) {
   const canvas = document.createElement('canvas')
   const { naturalWidth: w, naturalHeight: h } = image
+  if (!w || !h) throw Error('Invalid screenshot.')
   const scale = Math.min(2.5, 2048 / Math.max(w, h), Math.sqrt(2_500_000 / (w * h)))
   canvas.width = Math.max(1, Math.round(w * scale))
   canvas.height = Math.max(1, Math.round(h * scale))
@@ -33,22 +37,137 @@ function forText(image: HTMLImageElement) {
   return canvas
 }
 
-export function browserRead(
+const cancelled = 'Analysis cancelled.'
+const timedOut = 'Analysis timed out. Try a smaller crop or enter the figures manually.'
+
+function validSize(image: HTMLImageElement) {
+  const { naturalWidth: w, naturalHeight: h } = image
+  return w > 0 && h > 0 && w * h <= 8_000_000
+}
+
+// Crop at native resolution before downsampling. A small label on a large
+// screenshot should get its own image budget. Never send the source URL.
+function pixelBounds(image: HTMLImageElement, region: Region): [number, number, number, number] {
+  const { naturalWidth: w, naturalHeight: h } = image
+  const { x, y, width, height } = region
+  const left = Math.floor(Math.max(0, x) * w)
+  const top = Math.floor(Math.max(0, y) * h)
+  const right = Math.ceil(Math.min(1, x + width) * w)
+  const bottom = Math.ceil(Math.min(1, y + height) * h)
+  if (
+    ![x, y, width, height].every(Number.isFinite) ||
+    width <= 0 ||
+    height <= 0 ||
+    left >= right ||
+    top >= bottom
+  )
+    throw Error('Select a region inside the screenshot.')
+  return [left, top, right - left, bottom - top]
+}
+
+// Each investigator owns one lazy worker. It keeps only the model between
+// questions. A cancelled GPU operation must stop before a new one can start.
+export class VisionSession {
+  private worker?: Worker
+  private cancel?: () => void
+
+  dispose() {
+    this.cancel?.()
+    const worker = this.worker
+    if (!worker) return
+    this.worker = undefined
+    // When idle, let ONNX release the model before the worker exits.
+    const timer = window.setTimeout(shutdown, 2000)
+    function shutdown() {
+      window.clearTimeout(timer)
+      worker?.terminate()
+    }
+    worker.onmessage = worker.onerror = worker.onmessageerror = shutdown
+    try {
+      worker.postMessage({ type: 'dispose' })
+    } catch {
+      shutdown()
+    }
+  }
+
+  run(
+    image: HTMLImageElement,
+    prompt: string,
+    signal: AbortSignal,
+    progress: Progress,
+    region?: Region,
+  ): Promise<string> {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) return reject(Error(cancelled))
+      if (this.cancel) return reject(Error('Wait for the current reading to finish.'))
+      if (prompt.length > 2048) return reject(Error('Please shorten your question.'))
+      if (!validSize(image)) return reject(Error('Choose a readable image up to 8 megapixels.'))
+      const bounds = region && pixelBounds(image, region)
+
+      const worker = (this.worker ??= new Worker(base + 'vision-worker.mjs', { type: 'module' }))
+      const finish = (text?: string, error?: string) => {
+        if (this.cancel !== cancel) return
+        this.cancel = undefined
+        window.clearTimeout(timer)
+        signal.removeEventListener('abort', cancel)
+        worker.onmessage = worker.onerror = worker.onmessageerror = null
+        if (text !== undefined) resolve(text.trim().slice(0, 15999))
+        else {
+          // Hard termination interrupts downloads, unresponsive GPU work and
+          // discarded replies. A subsequent run gets a clean worker.
+          worker.terminate()
+          this.worker = undefined
+          reject(Error(error || 'VisionPsy2 could not read this screenshot. Try a closer crop.'))
+        }
+      }
+      const cancel = () => finish(undefined, cancelled)
+      this.cancel = cancel
+      const timer = window.setTimeout(() => finish(undefined, timedOut), 600000)
+      signal.addEventListener('abort', cancel, { once: true })
+      worker.onerror = worker.onmessageerror = () =>
+        finish(undefined, 'VisionPsy2 is unavailable in this browser.')
+      worker.onmessage = ({ data }) => {
+        if (this.cancel !== cancel) return
+        if (data?.type === 'progress' && typeof data.message === 'string') progress(data.message)
+        else if (data?.type === 'done' && typeof data.raw === 'string' && data.raw.trim())
+          finish(data.raw)
+        else finish(undefined, data?.type === 'error' ? data.message : undefined)
+      }
+      const start = async () => {
+        const bitmap = await (bounds
+          ? createImageBitmap(image, ...bounds)
+          : createImageBitmap(image))
+        if (this.cancel !== cancel) return bitmap.close()
+        try {
+          worker.postMessage({ bitmap, prompt: prompt.trim(), cropped: !!region }, [bitmap])
+        } catch {
+          bitmap.close()
+          finish()
+        }
+      }
+      start().catch(() =>
+        finish(undefined, 'Select a readable image or crop inside the screenshot.'),
+      )
+    })
+  }
+}
+
+function recognize(
   image: HTMLImageElement,
-  vision: boolean,
   signal: AbortSignal,
   progress: Progress,
-) {
-  return new Promise<string>((resolve, reject) => {
+  locations: boolean,
+): Promise<TextScan> {
+  return new Promise((resolve, reject) => {
     let stop = () => {}
     let ended = false
-    const finish = (text?: string, message?: string) => {
+    const finish = (result?: TextScan, message?: string) => {
       if (ended) return
       ended = true
       window.clearTimeout(timer)
       signal.removeEventListener('abort', cancel)
       stop()
-      if (typeof text === 'string') resolve(text.trim().slice(0, 15999))
+      if (result) resolve(result)
       else
         reject(
           Error(
@@ -56,29 +175,12 @@ export function browserRead(
           ),
         )
     }
-    const cancel = () => finish(undefined, 'Analysis cancelled.')
-    const timer = window.setTimeout(
-      () =>
-        finish(undefined, 'Analysis timed out. Try a smaller crop or enter the figures manually.'),
-      vision ? 600000 : 75000,
-    )
+    const cancel = () => finish(undefined, cancelled)
+    const timer = window.setTimeout(() => finish(undefined, timedOut), 75000)
     signal.addEventListener('abort', cancel, { once: true })
     if (signal.aborted) return cancel()
+    if (!validSize(image)) return finish(undefined, 'Choose a readable image up to 8 megapixels.')
     async function run() {
-      if (vision) {
-        const worker = new Worker(base + 'vision-worker.mjs', { type: 'module' })
-        stop = () => worker.terminate()
-        worker.onerror = () => finish(undefined, 'VisionPsy2 is unavailable in this browser.')
-        worker.onmessage = ({ data }) => {
-          if (data.type === 'progress') progress(data.message)
-          else if (data.type === 'done') finish(data.raw)
-          else finish(undefined, data.message)
-        }
-        const bitmap = await createImageBitmap(image)
-        if (ended) return bitmap.close()
-        worker.postMessage({ bitmap }, [bitmap])
-        return
-      }
       const folder = base.slice(0, -1)
       const worker = await createWorker('eng', OEM.LSTM_ONLY, {
         workerPath: base + 'worker.min.js',
@@ -98,9 +200,62 @@ export function browserRead(
       if (ended) return stop()
       await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK })
       if (ended) return
-      const { data } = await worker.recognize(forText(image))
-      finish(data.text)
+      const canvas = forText(image)
+      const { data } = await worker.recognize(canvas, {}, { text: true, blocks: locations })
+      if (ended) return
+      if (!locations) return finish({ text: data.text.trim().slice(0, 15999), lines: [] })
+      // Build the transcript from the same lines used for highlights, so
+      // paragraph separators and blank OCR rows can never shift their index.
+      const lines: TextLine[] = []
+      const unit = (n: number) => Math.max(0, Math.min(1, n))
+      for (const block of data.blocks ?? [])
+        for (const paragraph of block.paragraphs)
+          for (const line of paragraph.lines) {
+            const { x0, x1, y0, y1 } = line.bbox
+            const x = unit(x0 / canvas.width),
+              y = unit(y0 / canvas.height)
+            const width = unit(x1 / canvas.width) - x,
+              height = unit(y1 / canvas.height) - y
+            if (!(width > 0 && height > 0)) continue
+            const confidence = Math.max(0, Math.min(100, line.confidence || 0))
+            for (const value of line.text.split(/\r?\n/)) {
+              const text = value.trim()
+              if (text) lines.push({ text, box: { x, y, width, height }, confidence })
+            }
+          }
+      // If Tesseract has no valid layout, keep the transcript available for
+      // manual review without inventing any evidence coordinates.
+      finish({
+        text: lines.length
+          ? lines.map((line) => line.text).join('\n')
+          : data.text.trim().slice(0, 15999),
+        lines,
+      })
     }
     run().catch(() => finish())
   })
+}
+
+export async function scanText(
+  image: HTMLImageElement,
+  signal: AbortSignal,
+  progress: Progress,
+): Promise<TextScan> {
+  return recognize(image, signal, progress, true)
+}
+
+export async function browserRead(
+  image: HTMLImageElement,
+  vision: boolean,
+  signal: AbortSignal,
+  progress: Progress,
+) {
+  if (!vision) return (await recognize(image, signal, progress, false)).text
+  const session = new VisionSession()
+  try {
+    // No question selects the original scorecard JSON prompt.
+    return await session.run(image, '', signal, progress)
+  } finally {
+    session.dispose()
+  }
 }

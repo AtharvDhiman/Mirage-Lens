@@ -1,5 +1,7 @@
 # VisionPsy · Everyday Apps
 
-Start with [the project draft](DORAHACKS.md), [the pre-event walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) and [the readiness checklist](READINESS.md). The December 23 model run is in [the evaluation folder](../tools/vision/EVALUATION.md).
+[Project description](DORAHACKS.md) · [Readiness](READINESS.md) · [96-second prototype walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/)
 
-The older TAIKAI notes, general pitch, rehearsal video, QA, demo script and simulator screenshots in this directory came from the imported Mirage repository. They document prior work and are unrelated to the VisionPsy video or entry. Use the Lens [desktop](ASSETS/lens.png) and [mobile](ASSETS/lens-mobile.png) screenshots and [the short demo player](demo/index.html) for this prototype.
+Use the [desktop](ASSETS/investigator.png) and [mobile](ASSETS/investigator-mobile.png) screenshots of the investigation workspace. See the [main experiment](../tools/vision/investigate/README.md) and [comparison with OCR](../tools/vision/investigate/stress/README.md).
+
+The Lens scorecard screenshots, TAIKAI notes, general pitch, rehearsal video, older demo script, QA notes and simulator assets preserve historical work. They are separate from the VisionPsy entry.

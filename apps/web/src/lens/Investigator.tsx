@@ -1,0 +1,1097 @@
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Crop,
+  Download,
+  FileSearch,
+  Focus,
+  Github,
+  ImageUp,
+  LockKeyhole,
+  Maximize2,
+  MessageCircle,
+  Play,
+  RotateCcw,
+  ScanLine,
+  Send,
+  TriangleAlert,
+  X,
+  ZoomIn,
+} from 'lucide-react'
+import receipt from '../../../../tools/vision/investigate/receipt.png'
+import transfer from '../../../../tools/vision/investigate/transfer.png'
+import trade from '../../../../tools/vision/investigate/trade.png'
+import cropped from '../../../../tools/vision/investigate/cropped.png'
+import saved from '../../../../tools/vision/investigate/answers.json'
+import locations from './locations.json'
+import runData from '../../../../tools/vision/investigate/run.json'
+import { audit, answer, type Kind } from './audit'
+import {
+  comparison,
+  evidence,
+  expand,
+  exportReport,
+  regionStyle,
+  verdict,
+  sources,
+  kinds,
+  cropPrompt,
+  askPrompt,
+  fullPrompt,
+  type Scan,
+  type Note,
+  type Source,
+} from './investigation'
+import { VisionSession, scanText, type Region } from './ocr'
+import { checkPreview, qualityNotes } from './review'
+import { LayoutEvidence } from './LayoutEvidence'
+import { Optics } from './Optics'
+import './investigator.css'
+
+const gallery = { receipt, transfer, trade, cropped }
+type Id = keyof typeof gallery
+const names: Record<Id, string> = {
+  receipt: 'Receipt',
+  transfer: 'Transfer',
+  trade: 'Trade',
+  cropped: 'Cropped total',
+}
+const repo = 'https://github.com/AtharvDhiman/Mirage-Lens'
+const examples = repo + '/tree/codex/visionpsy/tools/vision/investigate'
+const offline = location.protocol === 'file:'
+const first = { x: 0.04, y: 0.72, width: 0.92, height: 0.18 }
+const eventPoint = (e: PointerEvent<HTMLElement>) => {
+  const b = e.currentTarget.getBoundingClientRect()
+  return {
+    x: Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)),
+    y: Math.max(0, Math.min(1, (e.clientY - b.top) / b.height)),
+  }
+}
+const lookup = (key: string) => (key === 'trade' ? 'return' : 'total')
+
+export function Investigator() {
+  const [id, setId] = useState<Id>('receipt')
+  const [file, setFile] = useState<File>()
+  const [error, setError] = useState('')
+  const [drag, setDrag] = useState(false)
+  const [serial, update] = useState(0)
+  const picker = useRef<HTMLInputElement>(null)
+  const request = useRef(0)
+  function show(value: Id) {
+    request.current++
+    setId(value)
+    setError('')
+    setFile(undefined)
+    update((n) => n + 1)
+  }
+  async function take(f: File) {
+    const current = ++request.current
+    setError('')
+    const png = f.type === 'image/png'
+    if ((!png && f.type !== 'image/jpeg') || !f.size || f.size > 4194304) {
+      setError('Use a PNG or JPEG up to 4 MiB and 8 megapixels. Your previous case is still open.')
+      return
+    }
+    try {
+      const bytes = new Uint8Array(await f.slice(0, 32).arrayBuffer())
+      const header = png ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255]
+      if (!header.every((v, i) => bytes[i] === v)) throw Error()
+      if (png && bytes.length >= 24) {
+        const data = new DataView(bytes.buffer)
+        if (data.getUint32(16) * data.getUint32(20) > 8_000_000) throw Error()
+      }
+      const image = new Image()
+      const url = URL.createObjectURL(f)
+      try {
+        image.src = url
+        await image.decode()
+        if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 8_000_000)
+          throw Error()
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+      if (current === request.current) {
+        setFile(f)
+        update((n) => n + 1)
+      }
+    } catch {
+      if (current === request.current)
+        setError(
+          'Could not open this image. Check the image format or crop to under 8 megapixels. Your previous case is still open.',
+        )
+    }
+  }
+  useEffect(() => {
+    const paste = (e: ClipboardEvent) => {
+      const f = e.clipboardData?.files[0]
+      if (f?.type.startsWith('image/')) {
+        e.preventDefault()
+        void take(f)
+      }
+    }
+    window.addEventListener('paste', paste)
+    return () => {
+      request.current++
+      window.removeEventListener('paste', paste)
+    }
+  }, [])
+  return (
+    <main
+      className={'mirage-lens ix' + (drag ? ' ix-hover' : '')}
+      data-experience=""
+      onDragOver={(e) => {
+        if (e.dataTransfer.types.includes('Files')) {
+          e.preventDefault()
+          setDrag(true)
+        }
+      }}
+      onDragLeave={(e) => {
+        if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false)
+      }}
+      onDrop={(e) => {
+        e.preventDefault()
+        setDrag(false)
+        if (e.dataTransfer.files[0]) void take(e.dataTransfer.files[0])
+      }}
+    >
+      <div className="ml-wrap">
+        <div className="ml-top">
+          <a className="ml-brand" href="#/investigate" aria-label="Mirage Lens home">
+            <img alt="" src="./mirage.svg" /> Mirage
+          </a>
+          <nav aria-label="Mirage">
+            <a href="#/investigate" aria-current="page">
+              Lens
+            </a>
+            <a href="#/lens">Scorecards</a>
+            <a href="#/mirage">Story</a>
+            <a href={repo} aria-label="GitHub source">
+              <Github />
+            </a>
+          </nav>
+        </div>
+        <div className="ml-intro">
+          <div>
+            <div className="ml-eyebrow">
+              <ScanLine />
+              Screenshot review <i /> QVAC VisionPsy2
+            </div>
+            <h1>
+              Mirage <em>Lens</em>
+            </h1>
+            <p>
+              Do the numbers add up? Check a receipt, transfer or trade. Trace each figure back to
+              the image and ask about anything that looks off.
+            </p>
+          </div>
+          <Optics />
+        </div>
+        <div className="ix-tray">
+          <div role="group" aria-label="Fictional examples" className="ix-samples">
+            {(Object.keys(gallery) as Id[]).map((k) => (
+              <button key={k} aria-pressed={!file && id === k} onClick={() => show(k)}>
+                {names[k]}
+              </button>
+            ))}
+          </div>
+          {!offline && (
+            <div className="ix-action">
+              <a className="ix-play" href="https://atharvdhiman.github.io/Mirage-Lens/demo/">
+                <Play /> Watch demo
+              </a>
+              <input
+                ref={picker}
+                type="file"
+                accept="image/png,image/jpeg"
+                hidden
+                aria-label="Screenshot file"
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  if (f) void take(f)
+                  e.target.value = ''
+                }}
+              />
+              <button className="ix-primary" onClick={() => picker.current?.click()}>
+                <ImageUp /> Upload screenshot
+              </button>
+            </div>
+          )}
+        </div>
+        {error && (
+          <p className="ix-warning" role="alert">
+            {error}
+          </p>
+        )}
+        <Investigation key={serial} file={file} id={id} clear={() => show('receipt')} />
+        <div className="ix-foot">
+          <span>
+            <LockKeyhole /> Your image stays on this device. Upload only images you have permission
+            to use.
+          </span>
+          <a href={examples}>
+            Examples &amp; model runs <ArrowUpRight />
+          </a>
+          <a href="#/lens">
+            Try scorecard replay <ArrowUpRight />
+          </a>
+        </div>
+        <details className="ix-guide">
+          <summary>
+            How Lens checks the numbers <ChevronDown />
+          </summary>
+          <p>
+            New images start with an English text scan from Tesseract. VisionPsy2 can read the whole
+            image, a selected area or a question. It may miss a sign, invent a digit or follow
+            misleading text. Verify its answer against the image before using it. The saved examples
+            are fictional and use recorded QVAC desktop outputs.
+          </p>
+          <p>
+            Colored boxes come from OCR line locations and guide your review. They cannot prove
+            tampering. The calculator works on the selected reading and your edits. It checks
+            labeled receipt totals, fees added to a transfer, and simple long trades. Confirm which
+            charges apply, use decimal points and keep incomplete fields blank.
+          </p>
+          <p>
+            Agreement cannot prove that a transfer happened, a trade was real or a screenshot is
+            authentic. No bank or trading account is connected. Clearing an upload discards the
+            in-page case. Closing this page releases the model. Browser caches may retain downloaded
+            model files.
+          </p>
+          <a href={repo}>Source code and setup ↗</a>
+        </details>
+      </div>
+    </main>
+  )
+}
+
+type Job = 'scan' | 'full' | 'crop' | 'ask'
+function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => void }) {
+  const [src, setSrc] = useState(file ? '' : gallery[id])
+  const [source, select] = useState<Source>(file ? 'ocr' : 'saved')
+  const [scan, setScan] = useState<Scan>(file ? { text: '', lines: [] } : locations[id])
+  const [model, setModel] = useState('')
+  const [busy, setBusy] = useState<Job | null>(null)
+  const [progress, tell] = useState('')
+  const [alert, warn] = useState('')
+  const [quality, flag] = useState<string[]>([])
+  const [active, pick] = useState(file ? '' : lookup(id))
+  const [manual, setManual] = useState<Region>()
+  const [custom, draw] = useState(false)
+  const [mode, choose] = useState<Kind>()
+  const [edits, edit] = useState<Record<string, string>>({})
+  const [query, write] = useState('')
+  const [notes, record] = useState<Note[]>([])
+  const [include, share] = useState(false)
+  const [warm, setWarm] = useState(false)
+  const [loaded, ready] = useState(false)
+  const [recheck, setRecheck] = useState<Note>()
+  const [consent, setConsent] = useState<Job>()
+  const [compare, showCompare] = useState(false)
+  const modelRef = useRef<VisionSession | null>(null)
+  const reader = useRef<AbortController | null>(null)
+  const image = useRef<HTMLImageElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const gate = useRef<HTMLDialogElement>(null)
+  const startPoint = useRef<{ x: number; y: number } | null>(null)
+  const oneScan = useRef(false)
+  const focusPanel = useRef<HTMLDivElement>(null)
+  const firstRead = source === 'saved' && !file ? saved[id] : source === 'model' ? model : scan.text
+  const original = audit(firstRead, {}, mode)
+  const result = audit(firstRead, edits, mode)
+  const scanResult = audit(scan.text, {}, result.kind)
+  const status = verdict(result)
+  const findKey = (name: string) => result.fields.find((f) => f.key === name)
+  const field = findKey(active) ?? findKey(lookup(result.kind)) ?? result.fields[0]
+  const chosen = field?.key ?? ''
+  const selectedLabel = field?.label ?? 'selected area'
+  const { line } = evidence(scanResult, scan.lines, chosen)
+  const rect = manual ?? (line ? expand(line.box) : undefined)
+  const zoomRatio =
+    image.current && rect && rect.height
+      ? (image.current.naturalWidth * rect.width) / (image.current.naturalHeight * rect.height)
+      : 6
+  const conflicts = result.checks.filter((c) => c.status === 'different')
+  const otherModel = source === 'ocr' ? model || (!file ? saved[id] : '') : scan.text
+  const otherAudit = audit(otherModel, {}, result.kind)
+  const compareRows = original.fields.map((f) => {
+    const second = otherAudit.fields.find((v) => v.key === f.key)?.value ?? ''
+    return { ...f, second, diff: comparison(f.value, second) }
+  })
+  const different = otherModel ? compareRows.filter((row) => row.diff === 'Check') : []
+  const warnings = [
+    ...quality,
+    ...(otherModel &&
+    compareRows.some((row) => row.diff === 'Unresolved' && !!row.value !== !!row.second)
+      ? ['One reader missed a field. Compare the original readings before using these figures.']
+      : []),
+    ...different.map(
+      (row) =>
+        row.label + ' differs between readers. Inspect the image before drawing a conclusion.',
+    ),
+  ]
+  const hasEdits = Object.keys(edits).length > 0
+  useEffect(() => {
+    const url = file ? URL.createObjectURL(file) : ''
+    if (url) setSrc(url)
+    return () => {
+      reader.current?.abort()
+      modelRef.current?.dispose()
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [file])
+  function selectField(key: string) {
+    pick(key)
+    setManual(undefined)
+    draw(false)
+    setRecheck(undefined)
+  }
+  function changeReader(s: Source) {
+    select(s)
+    selectField('')
+    edit({})
+    warn('')
+    showCompare(false)
+  }
+  function stop() {
+    reader.current?.abort()
+    reader.current = null
+    setBusy(null)
+    tell('')
+    setWarm(false)
+    modelRef.current?.dispose()
+    modelRef.current = null
+  }
+  function begin(job: Job) {
+    if (reader.current || !loaded || offline) return
+    if (job !== 'scan' && !warm) {
+      setConsent(job)
+      gate.current?.showModal()
+      return
+    }
+    void run(job)
+  }
+  async function run(job: Job) {
+    const img = image.current
+    if (!img || reader.current || offline) return
+    if (job === 'crop' && !rect) return
+    const control = new AbortController()
+    reader.current = control
+    setBusy(job)
+    warn('')
+    tell(job === 'scan' ? 'Reading text…' : 'Checking this device…')
+    const signal = control.signal
+    try {
+      if (job === 'scan') {
+        const text = await scanText(img, signal, tell)
+        if (signal.aborted) return
+        setScan(text)
+        if (!text.text.trim())
+          warn('No readable text found. Try VisionPsy2 or crop to a clearer area.')
+        return
+      }
+      const question = query.trim()
+      const prompt =
+        job === 'full'
+          ? fullPrompt
+          : job === 'crop'
+            ? cropPrompt(selectedLabel)
+            : askPrompt(question)
+      const session = (modelRef.current ??= new VisionSession())
+      const output = await session.run(img, prompt, signal, tell, job === 'crop' ? rect : undefined)
+      if (signal.aborted) return
+      setWarm(true)
+      if (job === 'full') {
+        setModel(output)
+        changeReader('model')
+        showCompare(true)
+      } else {
+        const note: Note =
+          job === 'crop'
+            ? {
+                title: 'Focused read · ' + selectedLabel,
+                text: output,
+                author: sources.model,
+                original: field?.value || 'Unknown',
+                region: rect,
+              }
+            : { title: question, text: output, author: sources.model }
+        record((n) => [note, ...n])
+        if (job === 'crop') setRecheck(note)
+        if (job === 'ask') write('')
+      }
+    } catch (e) {
+      if (signal.aborted) return
+      if (job !== 'scan') setWarm(false)
+      warn(
+        (e instanceof Error ? e.message : 'Reader unavailable.') +
+          ' You can still review the figures or ask using the extracted text.',
+      )
+    } finally {
+      if (reader.current === control) {
+        reader.current = null
+        setBusy(null)
+        tell('')
+      }
+    }
+  }
+  function quick(question: string) {
+    const response = answer(result, question)
+    record((n) => [
+      {
+        title: question,
+        author: 'Reviewed fields · Local lookup',
+        text:
+          response ??
+          'I could not find this in the reviewed fields. Check the original output or ask VisionPsy2 about the image.',
+      },
+      ...n,
+    ])
+    write('')
+  }
+  function move(e: PointerEvent<HTMLDivElement>) {
+    if (!startPoint.current || !custom) return
+    const { x, y } = eventPoint(e),
+      p = startPoint.current
+    setManual({
+      x: Math.min(x, p.x),
+      y: Math.min(y, p.y),
+      width: Math.abs(x - p.x),
+      height: Math.abs(y - p.y),
+    })
+  }
+  const validRect = rect && rect.width > 0.018 && rect.height > 0.012
+  const quickQuery = result.kind === 'trade' ? 'What return is shown?' : 'What is the total?'
+  const current = source === 'ocr' ? 'Text scan' : 'VisionPsy2'
+  const pending = busy === 'scan' && !firstRead
+  const issue = alert && (
+    <p role="alert" className="ix-warning">
+      {alert}
+    </p>
+  )
+  return (
+    <>
+      <button
+        className={'ix-summary ' + status.tone}
+        disabled={pending}
+        onClick={() => {
+          const target = document.getElementById('ix-findings')
+          target?.focus({ preventScroll: true })
+          target?.scrollIntoView({ block: 'start' })
+        }}
+      >
+        <span>{pending ? 'Scanning…' : sources[source]}</span>
+        {pending ? 'Please wait' : status.title} <ChevronDown />
+      </button>
+      <div className="ix-work">
+        <section className="ix-left" aria-label="Source image">
+          <div className="ix-bar">
+            <span className="ix-kicker">
+              <Focus /> {file ? 'Your screenshot' : 'Fictional example'}
+            </span>
+            {file && (
+              <button className="ix-link" onClick={clear}>
+                <X /> Clear image
+              </button>
+            )}
+            {!file && (
+              <a href={src} download={'lens-' + id + '.png'}>
+                Save image <Download />
+              </a>
+            )}
+          </div>
+          <div className="ix-mat">
+            {src && (
+              <div
+                className={'ix-image' + (custom ? ' marking' : '')}
+                onPointerDown={(e) => {
+                  if (!custom || busy) return
+                  startPoint.current = eventPoint(e)
+                  e.currentTarget.setPointerCapture(e.pointerId)
+                  setRecheck(undefined)
+                }}
+                onPointerMove={move}
+                onPointerUp={(e) => {
+                  move(e)
+                  startPoint.current = null
+                }}
+                onPointerCancel={() => {
+                  startPoint.current = null
+                }}
+              >
+                <img
+                  alt={file ? 'Your uploaded screenshot' : names[id] + ' example'}
+                  draggable={false}
+                  ref={image}
+                  src={src}
+                  onLoad={(e) => {
+                    ready(true)
+                    flag(checkPreview(e.currentTarget).map((v) => qualityNotes[v]))
+                    if (file && !oneScan.current && !offline) {
+                      oneScan.current = true
+                      void run('scan')
+                    }
+                  }}
+                  onError={() => warn('Unable to open this image.')}
+                />
+                {!custom &&
+                  scanResult.fields.map((f) => {
+                    const l = scan.lines[f.line]
+                    if (!l || !findKey(f.key)) return null
+                    const target = conflicts.some((c) => c.keys.at(-1) === f.key)
+                    return (
+                      <button
+                        key={f.key}
+                        className={
+                          'ix-hit' +
+                          (f.key === chosen ? ' selected' : '') +
+                          (target ? ' problem' : '')
+                        }
+                        aria-label={'Locate ' + f.label}
+                        aria-pressed={f.key === chosen}
+                        disabled={!!busy}
+                        onClick={() => selectField(f.key)}
+                        style={regionStyle(expand(l.box, 0.016, 0.014))}
+                      />
+                    )
+                  })}
+                {custom && rect && <span className="ix-drawn" style={regionStyle(rect)} />}
+                {busy && <i className="ix-beam" />}
+              </div>
+            )}
+          </div>
+          <div className="ix-tools">
+            <button
+              className="ix-link"
+              disabled={!loaded}
+              onClick={() => dialog.current?.showModal()}
+            >
+              <Maximize2 /> Enlarge
+            </button>
+            <button
+              className="ix-link"
+              aria-pressed={custom}
+              disabled={!!busy || !loaded}
+              onClick={() => {
+                setManual(custom ? undefined : (rect ?? first))
+                draw(!custom)
+                setRecheck(undefined)
+              }}
+            >
+              <Crop /> {custom ? 'Reset selection' : 'Select area'}
+            </button>
+          </div>
+          <div ref={focusPanel} className="ix-focus">
+            <div className="ix-bar">
+              <h3>Double-check a field</h3>
+              {result.fields.length > 0 && (
+                <select
+                  aria-label="Field to inspect"
+                  value={chosen}
+                  disabled={!!busy}
+                  onChange={(e) => selectField(e.target.value)}
+                >
+                  {result.fields.map((f) => (
+                    <option key={f.key} value={f.key}>
+                      {f.label}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+            {custom && (
+              <div className="ix-adjust">
+                <p>Drag on the image or adjust the selected area here.</p>
+                {(['x', 'y', 'width', 'height'] as const).map((k, i) => (
+                  <label key={k}>
+                    {['Left', 'Top', 'Width', 'Height'][i]}
+                    <input
+                      aria-label={'Crop ' + k}
+                      disabled={!!busy}
+                      type="range"
+                      min={i > 1 ? 2 : 0}
+                      max={i > 1 ? 100 : 98}
+                      value={Math.round((rect ?? first)[k] * 100)}
+                      onChange={(e) => {
+                        const next = { ...(rect ?? first), [k]: Number(e.target.value) / 100 }
+                        next.width = Math.min(next.width, 1 - next.x)
+                        next.height = Math.min(next.height, 1 - next.y)
+                        setManual(next)
+                        setRecheck(undefined)
+                      }}
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
+            {rect && validRect ? (
+              <>
+                <div
+                  className="ix-zoom"
+                  style={{
+                    aspectRatio: String(zoomRatio),
+                    width: 'min(100%, ' + 235 * zoomRatio + 'px)',
+                  }}
+                >
+                  <img
+                    alt={'Enlarged area for ' + selectedLabel}
+                    src={src}
+                    style={{
+                      width: 100 / rect.width + '%',
+                      left: (-100 * rect.x) / rect.width + '%',
+                      top: (-100 * rect.y) / rect.height + '%',
+                    }}
+                  />
+                </div>
+                <p className="ix-caption">
+                  {manual
+                    ? 'Custom selection'
+                    : line
+                      ? 'OCR row ' + (scan.lines.indexOf(line) + 1) + ' · ' + line.text
+                      : 'Selected area'}
+                </p>
+              </>
+            ) : (
+              <p className="ix-caption">
+                Choose a field with an OCR location, or select an area on the image.
+              </p>
+            )}
+            {!offline && (
+              <button
+                className="ix-outline"
+                disabled={!!busy || !validRect || !loaded}
+                onClick={() => begin('crop')}
+              >
+                <ZoomIn /> Recheck with VisionPsy2
+              </button>
+            )}
+            {recheck && (
+              <div className="ix-recheck" role="status">
+                <b>First read</b> {recheck.original}
+                <br />
+                <b>Focused read</b> {recheck.text}
+                <p>
+                  {comparison(recheck.original ?? '', recheck.text) === 'Same'
+                    ? 'Both readings agree.'
+                    : 'Review this difference in the original image.'}{' '}
+                  No fields were changed.
+                </p>
+              </div>
+            )}
+          </div>
+          <p className="ix-caption">
+            {offline
+              ? 'Offline examples · Saved readings only.'
+              : 'Drop or paste an English PNG or JPEG. Up to 4 MiB and 8 megapixels.'}
+          </p>
+        </section>
+        <section className="ix-right" id="ix-findings" tabIndex={-1} aria-label="Investigation">
+          <div className="ix-bar">
+            <span className="ix-kicker">
+              <FileSearch /> {pending ? 'Scanning' : sources[source]}
+            </span>
+            <select
+              aria-label="Document type"
+              value={mode ?? ''}
+              disabled={!!busy}
+              onChange={(e) => {
+                choose((e.target.value as Kind) || undefined)
+                selectField('')
+              }}
+            >
+              <option value="">Auto · {kinds[result.kind]}</option>
+              {(Object.keys(kinds) as Kind[]).map((k) => (
+                <option value={k} key={k}>
+                  {kinds[k]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className={'ix-verdict ' + status.tone} aria-live="polite">
+            <h2>
+              {status.tone === 'match' ? (
+                <Check />
+              ) : status.tone === 'different' ? (
+                <TriangleAlert />
+              ) : (
+                <Focus />
+              )}
+              {pending ? 'Reading your image…' : status.title}
+            </h2>
+            {hasEdits && <small>Includes your edits</small>}
+            {!pending &&
+              (result.checks.length ? (
+                result.checks.map((c) => (
+                  <div key={c.title} className="ix-check">
+                    <strong>
+                      {c.title} ·{' '}
+                      {c.status === 'match'
+                        ? 'Matches'
+                        : c.status === 'different'
+                          ? 'Check this'
+                          : 'Incomplete'}
+                    </strong>
+                    <p>{c.detail}</p>
+                  </div>
+                ))
+              ) : (
+                <p>
+                  Choose a document type to review the fields or ask about the image. For a Mirage
+                  scorecard, <a href="#/lens">open Scorecards</a>.
+                </p>
+              ))}
+            {!file && id === 'cropped' && (
+              <p className="ix-warning">
+                The right edge is missing. A second read can invent digits. Leave the total blank.
+              </p>
+            )}
+            {warnings.map((w, i) => (
+              <p className="ix-warning" key={i}>
+                {w}
+              </p>
+            ))}
+          </div>
+          <div className="ix-reading">
+            {!offline && (
+              <div className="ix-action">
+                <button
+                  className="ix-ai"
+                  disabled={!!busy || !loaded}
+                  onClick={() => begin('full')}
+                >
+                  <ScanLine />
+                  {model ? 'Read again with VisionPsy2' : 'Read with VisionPsy2'}
+                </button>
+                <LayoutEvidence />
+                {warm && (
+                  <button className="ix-link" onClick={stop} disabled={!!busy}>
+                    Release model
+                  </button>
+                )}
+                {file && !scan.text && (
+                  <button
+                    className="ix-link"
+                    onClick={() => begin('scan')}
+                    disabled={!!busy || !loaded}
+                  >
+                    Retry text scan
+                  </button>
+                )}
+              </div>
+            )}
+            <div className="ix-tabs">
+              {(Object.keys(sources) as Source[])
+                .filter((k) => (k === 'saved' ? !file : k === 'model' ? model : scan.text))
+                .map((k) => (
+                  <button
+                    key={k}
+                    aria-pressed={source === k}
+                    disabled={!!busy}
+                    onClick={() => {
+                      if (k !== source) changeReader(k)
+                    }}
+                  >
+                    {k === 'saved' ? 'Saved AI' : k === 'ocr' ? 'OCR' : 'Live AI'}
+                  </button>
+                ))}
+              {otherModel && (
+                <button
+                  className="ix-link"
+                  aria-expanded={compare}
+                  onClick={() => showCompare((v) => !v)}
+                >
+                  Compare readers <ChevronDown />
+                </button>
+              )}
+            </div>
+            {otherModel && compare && (
+              <div className="ix-compare">
+                <table aria-label="Unedited readings">
+                  <thead>
+                    <tr>
+                      <th>Field</th>
+                      <th>{current}</th>
+                      <th>{source === 'ocr' ? 'VisionPsy2' : 'OCR'}</th>
+                      <th>Check</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {compareRows.map((row) => (
+                      <tr key={row.key} data-u={row.diff !== 'Same'}>
+                        <th>{row.label}</th>
+                        <td>{row.value || '—'}</td>
+                        <td>{row.second || '—'}</td>
+                        <td>{row.diff}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>
+                  Original readings before edits. The OCR column uses line text{' '}
+                  {file ? 'from this upload.' : 'saved for the example.'}
+                </p>
+              </div>
+            )}
+            {hasEdits && (
+              <p className="ix-warning">
+                Switching readers or running a full read resets your edits.
+              </p>
+            )}
+            {issue}
+          </div>
+          {result.fields.length > 0 && (
+            <div className="ix-fields">
+              <div className="ix-bar">
+                <h3>Review the figures</h3>
+                {hasEdits && (
+                  <button disabled={!!busy} className="ix-link" onClick={() => edit({})}>
+                    <RotateCcw /> Undo edits
+                  </button>
+                )}
+              </div>
+              <p>Pick a label to locate it. Edit only what you can see.</p>
+              {result.fields.map((f) => {
+                const l = evidence(scanResult, scan.lines, f.key).line
+                const flagged =
+                  conflicts.some((c) => c.keys.at(-1) === f.key) ||
+                  different.some((d) => d.key === f.key)
+                return (
+                  <div
+                    key={f.key}
+                    className={
+                      'ix-row' + (f.key === chosen ? ' active' : '') + (flagged ? ' flagged' : '')
+                    }
+                  >
+                    <button
+                      type="button"
+                      disabled={!!busy}
+                      aria-label={'Inspect ' + f.label}
+                      aria-pressed={chosen === f.key}
+                      onClick={() => {
+                        selectField(f.key)
+                        if (innerWidth < 860)
+                          focusPanel.current?.scrollIntoView({ block: 'center' })
+                      }}
+                    >
+                      <Focus />
+                      {f.label}
+                    </button>
+                    <input
+                      aria-label={f.label}
+                      autoComplete="off"
+                      spellCheck={false}
+                      disabled={!!busy}
+                      maxLength={128}
+                      value={edits[f.key] ?? f.value}
+                      placeholder="Unknown"
+                      onFocus={() => {
+                        if (!custom) selectField(f.key)
+                      }}
+                      onChange={(e) => edit((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    />
+                    <small>
+                      {f.key in edits
+                        ? 'Edited'
+                        : !f.value
+                          ? 'Blank'
+                          : flagged
+                            ? 'Check'
+                            : l && l.confidence < 65
+                              ? 'Unclear'
+                              : l
+                                ? 'Row ' + (scan.lines.indexOf(l) + 1)
+                                : 'Unlocated'}
+                    </small>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+          {!!firstRead && (
+            <details className="ix-raw">
+              <summary>
+                Original reader output <ChevronDown />
+              </summary>
+              <pre>{firstRead}</pre>
+            </details>
+          )}
+          {!file && (id === 'receipt' || id === 'cropped') && (
+            <details className="ix-raw ix-probes" open={id === 'cropped'}>
+              <summary>
+                {id === 'cropped' ? 'Where the model went wrong' : 'See the saved second read'}{' '}
+                <ChevronDown />
+              </summary>
+              <p>Saved desktop run · What total is printed on this receipt?</p>
+              {runData.probes
+                .filter((p) => p.image === id)
+                .map((p) => (
+                  <div key={p.mode}>
+                    <b>{p.mode === 'ask' ? 'Full image' : 'Total row only'}</b>
+                    <pre>{p.raw}</pre>
+                  </div>
+                ))}
+              <p>
+                {id === 'cropped'
+                  ? 'Neither answer establishes the missing digits. Lens keeps the field unresolved.'
+                  : 'Both readings copied the printed total. Arithmetic exposes the discrepancy.'}
+              </p>
+            </details>
+          )}
+        </section>
+      </div>
+      {busy && (
+        <div className="ix-progress" role="status">
+          <i />
+          {progress}
+          <button onClick={stop}>Stop</button>
+        </div>
+      )}
+      <div className="ix-bottom">
+        <section className="ix-ask" aria-label="Ask your screenshot">
+          <div className="ix-kicker">
+            <MessageCircle /> Questions
+          </div>
+          <h2>Ask your screenshot</h2>
+          <p>Ask VisionPsy2 about the image. Quick questions below use the reviewed fields.</p>
+          <div className="ix-suggestions">
+            {[quickQuery, 'Does the math add up?'].map((q) => (
+              <button key={q} disabled={!!busy} onClick={() => quick(q)}>
+                {q}
+              </button>
+            ))}
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (query.trim() && !busy) {
+                if (offline) quick(query.trim())
+                else begin('ask')
+              }
+            }}
+          >
+            <textarea
+              aria-label="Question about the screenshot"
+              maxLength={400}
+              autoComplete="off"
+              value={query}
+              disabled={!!busy}
+              placeholder="What does the fee line say?"
+              rows={2}
+              onChange={(e) => write(e.target.value)}
+            />
+            <div className="ix-action">
+              {!offline && (
+                <button className="ix-ai" disabled={!query.trim() || !!busy || !loaded}>
+                  Ask VisionPsy2 <Send />
+                </button>
+              )}
+              <button
+                type={offline ? 'submit' : 'button'}
+                className="ix-outline"
+                disabled={!query.trim() || !!busy}
+                onClick={offline ? undefined : () => quick(query.trim())}
+              >
+                Use reviewed fields
+              </button>
+            </div>
+          </form>
+          <div className="ix-notes" aria-live="polite">
+            {notes.map((n, i) => (
+              <article key={notes.length - i}>
+                <small>{n.author}</small>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
+                {n.author === sources.model && (
+                  <small>Unverified response. Check it against the image.</small>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="ix-report">
+          <span className="ix-kicker">
+            <Download /> Investigation report
+          </span>
+          <h2>Keep the evidence</h2>
+          <p>
+            Save your readings, corrections and calculations in a printable HTML report. The image
+            and filename stay out.
+          </p>
+          <label>
+            <input type="checkbox" checked={include} onChange={(e) => share(e.target.checked)} />{' '}
+            Include original text, identifying fields, questions and focused reads
+          </label>
+          {include && (
+            <p className="ix-warning">May include private details. Review before sharing.</p>
+          )}
+          <button
+            className="ix-primary"
+            disabled={!!busy || (!firstRead && !hasEdits && !notes.length)}
+            onClick={() =>
+              exportReport({
+                source: sources[source],
+                result,
+                original,
+                raw: firstRead,
+                notes,
+                warnings,
+                include,
+                lines: scan.lines,
+                scan: scanResult,
+                example: !file,
+                edited: edits,
+              })
+            }
+          >
+            Download report <Download />
+          </button>
+          <p className="ix-caption">A math check cannot prove authenticity or confirm a payment.</p>
+        </section>
+      </div>
+      <dialog className="ix-gate" ref={gate} aria-labelledby="ix-ask-first">
+        <button
+          aria-label="Close model prompt"
+          className="ix-x"
+          onClick={() => gate.current?.close()}
+        >
+          <X />
+        </button>
+        <div className="ix-kicker">
+          <ScanLine /> VisionPsy2 · WebGPU
+        </div>
+        <h2 id="ix-ask-first">Run on this device?</h2>
+        <p>
+          First use downloads about 810 MB of model weights from Hugging Face and 28 MB of runtime
+          files. Downloads can repeat if storage is limited. Use a compatible WebGPU device with
+          enough memory.
+        </p>
+        <p>
+          The independent ONNX conversion runs locally. Images and questions stay here. Reuse the
+          loaded model for this case or release it at any time.
+        </p>
+        {hasEdits && consent === 'full' && (
+          <p className="ix-warning">A new reading resets your edits.</p>
+        )}
+        <div className="ix-action">
+          <button
+            className="ix-ai"
+            onClick={() => {
+              gate.current?.close()
+              if (consent) void run(consent)
+            }}
+          >
+            Load and run
+          </button>
+          <button onClick={() => gate.current?.close()}>Cancel</button>
+        </div>
+      </dialog>
+      <dialog ref={dialog} className="ml-modal" aria-label="Screenshot detail">
+        <button aria-label="Close image" onClick={() => dialog.current?.close()}>
+          <X />
+        </button>
+        <img src={src || undefined} alt="Full screenshot" />
+      </dialog>
+    </>
+  )
+}

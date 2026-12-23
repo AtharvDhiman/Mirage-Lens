@@ -1,0 +1,32 @@
+{
+  "startedUtc": "2026-12-23T08:47:00+00:00",
+  "name": "qvac/VisionPsy2-850M",
+  "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "sha256": "bdf263427062f5db29127a40411503cdb52a9b57a30d972c4f5a77c323c90de3",
+  "prompt": "Read this screenshot as plain text. Copy each visible label and its value on one line. Keep signs, decimal places, currency and percent symbols. Use ? for missing digits. Do not calculate or guess. No markdown.",
+  "maxNewTokens": 256,
+  "doSample": false,
+  "python": "3.13.9",
+  "torch": "2.13.0+cu126",
+  "transformers": "5.27.1",
+  "device": "NVIDIA GeForce GTX 1650",
+  "precision": "torch.float16",
+  "loadSeconds": 36.717,
+  "results": {
+    "tilted": {
+      "pngSha256": "fdb05af8e4aa8984a2b5bd63902e5994499ee61de768b9e8cdc69aeaf71610dd",
+      "seconds": 11.926,
+      "raw": "CAFÉ RECEIPT\nElm Street Bakery\nSubtotal $35.80\nTax $2.87\nTip $5.00\nTotal $43.67"
+    },
+    "compact": {
+      "pngSha256": "cbdff363a65871de4034c7fbcbce8ae65f3317d4b54cd3af8cd9fa7bf3f2e2ce",
+      "seconds": 6.003,
+      "raw": "TRANSFER\nPayment sent\nAmount\n$304.10\nFee\n$0.90\nTotal debited\n$306.00"
+    },
+    "columns": {
+      "pngSha256": "b8f366fc09a8e77f219ff650b95d9eb8c8aef0699b3cbb1417a04f0f557f14bd",
+      "seconds": 7.354,
+      "raw": "SHOP RECEIPT\nOrder summary\nTotal $74.40\nDiscount $12.00\nSubtotal $80.00\nTax $6.40"
+    }
+  }
+}

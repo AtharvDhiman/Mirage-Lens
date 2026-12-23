@@ -1,0 +1,6 @@
+{
+  "receipt": "STORE RECEIPT\nClay & Pine\nSubtotal $128.00\nTax $9.60\nDiscount $8.00\nTotal $135.60",
+  "transfer": "Payment Details\nTransfer complete\nAmount $250.00\nFee $1.25\nTotal debited $251.25",
+  "trade": "TRADE SUMMARY\nPosition closed\nSide LONG\nEntry price $125.00\nExit price $140.00\nQuantity 8\nProfit +$120.00\nReturn +18.00%",
+  "cropped": "STORE RECEIPT FICTIONAL EXAMPLE\nSubtotal $53.00\nTax $4.24\nDiscount $3.00\nTotal $5?"
+}

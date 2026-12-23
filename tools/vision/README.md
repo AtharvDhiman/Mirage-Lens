@@ -1,6 +1,12 @@
 # Mirage Lens · screenshot readers
 
-[Open Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/). Select **Flipped sign** to reveal the original answer or **All seven tests** to inspect the [desktop retest](EVALUATION.md). The public site can read a screenshot on your device without installing Python, launching a server or entering an API key.
+[Open Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/). The homepage checks receipts, transfers and trades. [Reproduce these four examples](investigate/README.md) and the [three additional layouts](investigate/stress/README.md). You can inspect original outputs, compare readers, crop a row, ask about the image and export reviewed figures.
+
+The homepage uses saved desktop responses on examples. New uploads use browser OCR. Select **Read with VisionPsy2**, **Recheck with VisionPsy2** or **Ask VisionPsy2** to use the WebGPU conversion. Approve the first model download before inference. Prompts are in [investigation.ts](../../apps/web/src/lens/investigation.ts). Stop or release the model to end that session.
+
+## Scorecard reader
+
+[Open Scorecards](https://atharvdhiman.github.io/Mirage-Lens/#/lens) for the original Flash and Harbor workflow. Select **Flipped sign** to reveal the original answer or **All seven tests** to inspect the [desktop retest](EVALUATION.md). The loopback Python server below serves this original workflow. Use the investigation capture script for the separate receipt, trade and transfer runs.
 
 ## Choose a reading mode
 

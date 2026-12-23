@@ -552,15 +552,16 @@ export function Lens() {
     <main className="mirage-lens" data-experience="">
       <div className="ml-wrap">
         <div className="ml-top">
-          <a className="ml-brand" href="#/lens" aria-label="Mirage Lens home">
+          <a className="ml-brand" href="#/investigate" aria-label="Mirage Lens home">
             <img alt="" src="./mirage.svg" /> Mirage
           </a>
           <nav aria-label="Mirage">
+            {!local && <a href="#/investigate">Investigate</a>}
             <a href="#/lens" aria-current="page">
-              Lens
+              {local ? 'Lens' : 'Cards'}
             </a>
             <a href="#/mirage">Story</a>
-            <a href="#/compare">
+            <a className="ml-compare-link" href="#/compare">
               Compare <ArrowUpRight />
             </a>
             <a href={repo} aria-label="GitHub source">

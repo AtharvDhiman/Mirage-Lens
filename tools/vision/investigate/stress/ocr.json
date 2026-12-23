@@ -1,0 +1,25 @@
+{
+  "startedUtc": "2026-12-23T08:47:22.522Z",
+  "name": "Tesseract.js",
+  "version": "7.0.0",
+  "browser": "Chromium 145.0.7632.6",
+  "language": "eng",
+  "pageSegmentation": "SINGLE_BLOCK",
+  "results": {
+    "tilted": {
+      "pngSha256": "fdb05af8e4aa8984a2b5bd63902e5994499ee61de768b9e8cdc69aeaf71610dd",
+      "seconds": 1.583,
+      "raw": "CAFE RECEIPT FICTIONAL\nElm Street Bakery\nSubtotal $35.80\nTax $2.87\nTip $5.00\nTotal $43.67"
+    },
+    "compact": {
+      "pngSha256": "cbdff363a65871de4034c7fbcbce8ae65f3317d4b54cd3af8cd9fa7bf3f2e2ce",
+      "seconds": 0.869,
+      "raw": "TRANSFER FICTIONAL\nPayment sent\nAmount $304.10\nFee $0.90\nTotal debited $306.00"
+    },
+    "columns": {
+      "pngSha256": "b8f366fc09a8e77f219ff650b95d9eb8c8aef0699b3cbb1417a04f0f557f14bd",
+      "seconds": 1.125,
+      "raw": "SHOP RECEIPT FICTIONAL\nOrder summary\nTotal Discount\n$74.40 $12.00\nSubtotal Tax\n$80.00 $6.40"
+    }
+  }
+}

@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test'
 
 for (const width of [320, 1440]) {
-  test('Lens opens first and keeps the selected evidence at ' + width, async ({ page }) => {
+  test('Scorecard mode keeps the selected evidence at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto(width === 320 ? '/#/' : '/')
+    await page.goto('/#/lens')
     const net = page.locator('#ml-net')
     const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
     const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
@@ -39,7 +39,7 @@ for (const width of [320, 1440]) {
 }
 
 test('the reader comparison never mixes answers across images', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#/lens')
   const pair = page.locator('details.ml-pair')
   await page.getByRole('button', { name: 'Compare with OCR' }).click()
   await expect(pair).toBeVisible({ timeout: 20000 })
@@ -57,7 +57,7 @@ test('the reader comparison never mixes answers across images', async ({ page })
 })
 
 test('fresh OCR preserves cropped-image review on a bundled card', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#/lens')
   await page.getByRole('button', { name: 'Cropped amount', exact: true }).click()
   await page.getByRole('button', { name: 'Compare with OCR' }).click()
   await expect(page.locator('.ml-pair')).toBeVisible({ timeout: 20000 })

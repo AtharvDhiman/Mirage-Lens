@@ -1,13 +1,21 @@
 # Mirage Lens verification
 
-## December 23, 2026 · Prototype release
+## December 23, 2026 · Screenshot investigation
+
+- [Four examples and two follow-up tasks on each receipt](../tools/vision/investigate/README.md) document fresh desktop reads. [Three additional layouts](../tools/vision/investigate/stress/README.md) compare label pairing. All seven images are controlled examples.
+- Chrome 159.0.8154.112 on the AMD WebGPU adapter ran the actual browser worker in a local production preview. A fresh upload of the receipt gave a $135.60 total, a calculated $129.60 and a $6 difference. The same session returned $135.60 for the selected total row. The question “What total is printed on this receipt?” yielded “The total printed on this receipt is $135.60.” Checking the detailed export and then clearing the case succeeded.
+- Elapsed times including browser polling were about 176 seconds for the initial run including downloads, 58 seconds for the crop and 131 seconds for the question on this machine under concurrent load. These are single observations. No image or prompt was submitted. The only network requests observed were local assets and model downloads from Hugging Face and its CDN.
+- The default export omitted the question and raw text. The detailed export escaped markup. Mobile browser emulations covered 320 and 390 pixel widths. A physical phone was unavailable.
+- The first integrated run passed 112 unit tests and 64 browser tests before adding the separate layout comparison dialog. After the dialog was added, the updated eight-test investigation suite passed, including the evidence comparison. Strict TypeScript, ESLint and the release archive check passed. The 96-second captioned walkthrough uses saved desktop answers and a fresh on-device OCR upload.
+
+## December 23, 2026 · Earlier scorecard prototype
 
 [Source build 375883b](https://github.com/AtharvDhiman/Mirage-Lens/commit/375883bf609abfc8ef77a854d09cc7d658f347fb) · [Pages release 33b9cc1](https://github.com/AtharvDhiman/Mirage-Lens/commit/33b9cc174372d5225c2a0789874a5d4706c92193) · [Site](https://atharvdhiman.github.io/Mirage-Lens/) · [Desktop retest](../tools/vision/EVALUATION.md)
 
 - Strict TypeScript, ESLint, 67 unit tests, 20 in-memory simulator checks and 15 Python reader and server tests passed. The in-memory checks made no external writes.
 - A full 56-test browser run passed. After the last mobile layout and OCR warning fixes, the 11 Lens tests passed on the release build, including a new regression test for confirming a cropped card after a second read.
 - Mobile Chromium and WebKit checks covered uploads, the cropped and blurred confirmation steps, switching readers, evidence and layout. Ten automated accessibility scans across these states found no violations. These are browser emulations. Physical phone testing remains unverified.
-- Signed-out Chrome and mobile WebKit opened the deployed site, checked the flipped sign and incomplete example, read a fresh Flash PNG with Tesseract and opened Story and Compare. Chrome also downloaded the HTML report, loaded the [89-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) at 1920 × 1080 and played the missing-digits chapter. The video has English captions and no audio.
+- Signed-out Chrome and mobile WebKit opened the deployed site, checked the flipped sign and incomplete example, read a fresh Flash PNG with Tesseract and opened Story and Compare. Chrome also downloaded the HTML report, loaded the [89-second walkthrough](https://github.com/AtharvDhiman/Mirage-Lens/blob/33b9cc174372d5225c2a0789874a5d4706c92193/demo/mirage-lens.mp4) at 1920 × 1080 and played the missing-digits chapter. The video has English captions and no audio.
 
 ## WebGPU check on the public site
 

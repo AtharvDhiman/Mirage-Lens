@@ -1,0 +1,262 @@
+{
+  "receipt": {
+    "text": "STORE RECEIPT FICTIONAL EXAMPLE\nWs Clay &Pine\nSubtotal $128.00\nTax $9.60\nDiscount $8.00\nTotal $135.60",
+    "lines": [
+      {
+        "text": "STORE RECEIPT FICTIONAL EXAMPLE",
+        "box": {
+          "x": 0.07045,
+          "y": 0.07472,
+          "width": 0.85682,
+          "height": 0.02025
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Ws Clay &Pine",
+        "box": {
+          "x": 0.07045,
+          "y": 0.17109,
+          "width": 0.39118,
+          "height": 0.08869
+        },
+        "confidence": 71
+      },
+      {
+        "text": "Subtotal $128.00",
+        "box": {
+          "x": 0.07102,
+          "y": 0.35964,
+          "width": 0.85796,
+          "height": 0.05447
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Tax $9.60",
+        "box": {
+          "x": 0.07045,
+          "y": 0.4986,
+          "width": 0.85853,
+          "height": 0.04469
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Discount $8.00",
+        "box": {
+          "x": 0.07216,
+          "y": 0.63757,
+          "width": 0.85682,
+          "height": 0.04469
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Total $135.60",
+        "box": {
+          "x": 0.07102,
+          "y": 0.79399,
+          "width": 0.85739,
+          "height": 0.07472
+        },
+        "confidence": 96
+      }
+    ]
+  },
+  "transfer": {
+    "text": "PAYMENT DETAILS FICTIONAL EXAMPLE\n® Transfer complete\nAmount $250.00\nFee $1.25\nTotal debited $251.25",
+    "lines": [
+      {
+        "text": "PAYMENT DETAILS FICTIONAL EXAMPLE",
+        "box": {
+          "x": 0.06013,
+          "y": 0.05101,
+          "width": 0.87862,
+          "height": 0.02083
+        },
+        "confidence": 96
+      },
+      {
+        "text": "® Transfer complete",
+        "box": {
+          "x": 0.23274,
+          "y": 0.20546,
+          "width": 0.53619,
+          "height": 0.08908
+        },
+        "confidence": 70
+      },
+      {
+        "text": "Amount $250.00",
+        "box": {
+          "x": 0.11136,
+          "y": 0.42098,
+          "width": 0.77673,
+          "height": 0.0467
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Fee $1.25",
+        "box": {
+          "x": 0.11359,
+          "y": 0.5625,
+          "width": 0.77394,
+          "height": 0.0467
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Total debited $251.25",
+        "box": {
+          "x": 0.11136,
+          "y": 0.73348,
+          "width": 0.77561,
+          "height": 0.05603
+        },
+        "confidence": 96
+      }
+    ]
+  },
+  "trade": {
+    "text": "TRADE SUMMARY FICTIONAL EXAMPLE\nPosition closed pa\nSide LONG\nEntry price $125.00\nExit price $140.00\nQuantity 8\nProfit +$120.00\nReturn +18.00%",
+    "lines": [
+      {
+        "text": "TRADE SUMMARY FICTIONAL EXAMPLE",
+        "box": {
+          "x": 0.06015,
+          "y": 0.04703,
+          "width": 0.87739,
+          "height": 0.01936
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Position closed pa",
+        "box": {
+          "x": 0.06304,
+          "y": 0.1231,
+          "width": 0.87276,
+          "height": 0.06017
+        },
+        "confidence": 74
+      },
+      {
+        "text": "Side LONG",
+        "box": {
+          "x": 0.06131,
+          "y": 0.2704,
+          "width": 0.87565,
+          "height": 0.0325
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Entry price $125.00",
+        "box": {
+          "x": 0.06189,
+          "y": 0.38036,
+          "width": 0.87739,
+          "height": 0.04426
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Exit price $140.00",
+        "box": {
+          "x": 0.06189,
+          "y": 0.49378,
+          "width": 0.87739,
+          "height": 0.04495
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Quantity 8",
+        "box": {
+          "x": 0.06131,
+          "y": 0.60788,
+          "width": 0.87796,
+          "height": 0.04772
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Profit +$120.00",
+        "box": {
+          "x": 0.06189,
+          "y": 0.71923,
+          "width": 0.87681,
+          "height": 0.05256
+        },
+        "confidence": 93
+      },
+      {
+        "text": "Return +18.00%",
+        "box": {
+          "x": 0.06189,
+          "y": 0.84025,
+          "width": 0.87565,
+          "height": 0.0332
+        },
+        "confidence": 93
+      }
+    ]
+  },
+  "cropped": {
+    "text": "STORE RECEIPT FICTIONAL EXAMPLE\nSubtotal $53.00\nTax $4.24\nDiscount $3.00\nTotal $!",
+    "lines": [
+      {
+        "text": "STORE RECEIPT FICTIONAL EXAMPLE",
+        "box": {
+          "x": 0.08176,
+          "y": 0.07303,
+          "width": 0.8478,
+          "height": 0.02656
+        },
+        "confidence": 95
+      },
+      {
+        "text": "Subtotal $53.00",
+        "box": {
+          "x": 0.08302,
+          "y": 0.2332,
+          "width": 0.84843,
+          "height": 0.06224
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Tax $4.24",
+        "box": {
+          "x": 0.08239,
+          "y": 0.40249,
+          "width": 0.85031,
+          "height": 0.05394
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Discount $3.00",
+        "box": {
+          "x": 0.08428,
+          "y": 0.56846,
+          "width": 0.8478,
+          "height": 0.05394
+        },
+        "confidence": 96
+      },
+      {
+        "text": "Total $!",
+        "box": {
+          "x": 0.08302,
+          "y": 0.75934,
+          "width": 0.91698,
+          "height": 0.0722
+        },
+        "confidence": 88
+      }
+    ]
+  }
+}

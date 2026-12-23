@@ -1,0 +1,17 @@
+{
+  "tilted": {
+    "kind": "receipt",
+    "values": { "subtotal": "$35.80", "tax": "$2.87", "tip": "$5.00", "total": "$43.67" },
+    "check": "match"
+  },
+  "compact": {
+    "kind": "transfer",
+    "values": { "amount": "$304.10", "fee": "$0.90", "total": "$306.00" },
+    "check": "different"
+  },
+  "columns": {
+    "kind": "receipt",
+    "values": { "subtotal": "$80.00", "tax": "$6.40", "discount": "$12.00", "total": "$74.40" },
+    "check": "match"
+  }
+}

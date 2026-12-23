@@ -10,12 +10,12 @@
 
 ## What to show
 
-Choose **Everyday Apps**. Lens helps reviewers compare fictional trading scorecards against a simulated order book. Show how VisionPsy2 reads a screenshot, what the reviewer corrects and how the replay checks the result.
+Choose **Everyday Apps**. Lens helps users check a receipt, transfer or trade against its visible figures. Show how VisionPsy2 associates labels with amounts, how the user checks a crop and where the model invents missing digits. The arithmetic is an independent check.
 
 - **Build history.** Explain who benefits, what the team built during the event and which parts it reused. The whole December project predates the event, including the Lens reader, interface, examples, review and report flow. Keep a baseline revision and an event-week change log. Confirm any eligibility questions with the organizers.
 - **Video.** Include a public end-to-end demonstration lasting at most two minutes. Show at least one difficult case. Check the link without signing in and attach it using **+ Video** on the Build form.
 - **Code.** Link a repository judges can open and include installation and run instructions, device, model version, prompt and each tool’s role. Identify the [reader](../tools/vision/README.md) in each demonstration. The public site automatically runs Tesseract.js on new images. Choose VisionPsy2 explicitly for the WebGPU conversion or use the desktop QVAC checkpoint. Label saved answers and manual entries.
-- **Results.** Link the [evaluation](../tools/vision/EVALUATION.md) or give its file path. Include three examples, one of them blurry, incomplete or confusing. For each show the image, expected output, original response and final outcome. Identify any corrections. Explain remaining failure modes and what the research team could improve.
+- **Results.** Link the [evaluation](../tools/vision/investigate/README.md) or give its file path. Include three examples, one of them blurry, incomplete or confusing. For each show the image, expected output, original response and final outcome. Identify any corrections. Explain remaining failure modes and what the research team could improve.
 - **Privacy and rights.** Share only examples the team may publish. Remove personal details, credentials and private data from source, screenshots, reports and recordings.
 
 ## How judges score projects
