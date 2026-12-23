@@ -1,6 +1,6 @@
 # Mirage Lens · Refund Investigator
 
-**Everyday Apps · Owner review draft · 23 December 2026.** These answers describe the local pre-event release. Include the actual event-week improvement and updated measurements before filing. No new public deployment, registration or submission is asserted.
+**Everyday Apps · Owner review draft · 23 December 2026.** The [public prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund) is available for testing. Include the actual event-week improvement and updated measurements before filing. Registration and submission are separate steps.
 
 ### What it does
 
@@ -20,7 +20,7 @@ In the first study OCR accepted a masked posting ID and incorrectly closed a ref
 
 ### Credits and history
 
-The source project is maintained under [AtharvDhiman](https://github.com/AtharvDhiman/Mirage-Lens). OpenAI Codex assisted with implementation, review, testing and documentation. Tether AI Research provided the QVAC checkpoints, cynthiateeters contributed the independent browser conversion and the runtime uses open-source OCR, wllama and llama.cpp. See [credits](../docs/NOTICES.md), [history](../docs/BUILD_LOG.md), [desktop](refund-desktop.png) and [mobile emulation](refund-mobile.png). This prototype reused the earlier Lens workers, static build and screenshot tools. Its multi-image ledger, comparison sets, privacy exports and tests were built in December. The owner will supply final public links and contributor confirmation.
+The source project is maintained under [AtharvDhiman](https://github.com/AtharvDhiman/Mirage-Lens). OpenAI Codex assisted with implementation, review, testing and documentation. Tether AI Research provided the QVAC checkpoints, cynthiateeters contributed the independent browser conversion and the runtime uses open-source OCR, wllama and llama.cpp. See [credits](../docs/NOTICES.md), [history](../docs/BUILD_LOG.md), [desktop](refund-desktop.png) and [mobile emulation](refund-mobile.png). This prototype reused the earlier Lens workers, static build and screenshot tools. Its multi-image ledger, comparison sets, privacy exports and tests were built in December. The owner will supply the final video link and confirm contributors.
 
 ## Earlier receipt-only draft and supporting evidence
 

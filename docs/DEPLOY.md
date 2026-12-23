@@ -1,8 +1,12 @@
 # Run and publish Mirage Lens
 
-### Refund Investigator local release
+### Refund Investigator on GitHub Pages
 
-The public links below describe earlier work. Receipt and scorecard URLs have not changed. There is no published refund route in this handoff. Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. Verify the ZIP in an installed source tree. In the fresh extraction run `npm ci` first so the checksum verifier can import its ZIP library, then run `node tools/handoff.mjs --lens-verify`. Use Node 22.19.0 and npm 11.6.2 for this release.
+Open [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) directly or use **Check a refund** on the homepage. The [verification log](VERIFICATION.md) identifies the published source and Pages commits. Receipt and scorecard URLs have not changed.
+
+### Local verification
+
+Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. Verify the ZIP in an installed source tree. In the fresh extraction run `npm ci` first so the checksum verifier can import its ZIP library, then run `node tools/handoff.mjs --lens-verify`. Use Node 22.19.0 and npm 11.6.2 for this release.
 
 ```sh
 npx playwright install chromium
@@ -22,6 +26,7 @@ To prepare a new source package, review `node tools/handoff.mjs --lens-review`, 
 
 | Destination | Link |
 | --- | --- |
+| Refund Investigator | [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) · **Try example** or **Use my screenshots** |
 | Screenshot investigation | [Homepage](https://atharvdhiman.github.io/Mirage-Lens/) · [#/investigate](https://atharvdhiman.github.io/Mirage-Lens/#/investigate) |
 | Walkthrough | [Live browser run](https://atharvdhiman.github.io/Mirage-Lens/demo/#layout) · [Side-by-side export](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair) |
 | Scorecard replay | [#/lens](https://atharvdhiman.github.io/Mirage-Lens/#/lens) |

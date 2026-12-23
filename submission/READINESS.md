@@ -1,6 +1,6 @@
-# Refund Investigator · Local release checklist
+# Refund Investigator · Published prototype
 
-The [three required examples](../RESULTS.md), [reproduction guide](../tools/vision/investigate/refunds/STUDY.md), [submission answers](DORAHACKS.md), [fictional volunteer task](USABILITY.md) and [staging procedure](../docs/DEPLOY.md) are available locally. No public release of this update, independent user study, registration or entry is claimed. The current date check fell back to [the December rules record](../docs/RULES.md) because DoraHacks was unavailable to the web reader.
+[Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) is live. The [three required examples](../RESULTS.md), [reproduction guide](../tools/vision/investigate/refunds/STUDY.md), [submission answers](DORAHACKS.md), [fictional volunteer task](USABILITY.md) and [staging procedure](../docs/DEPLOY.md) are in this repository. Read the [signed-out checks](../docs/VERIFICATION.md). Independent testing, registration and entry remain unconfirmed. The current date check fell back to [the December rules record](../docs/RULES.md) because DoraHacks was unavailable to the web reader.
 
 ### Next work in the published window
 
