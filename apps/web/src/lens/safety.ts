@@ -47,9 +47,12 @@ function reading(text: string, mode: Kind | undefined, clipped: boolean) {
         ...data,
         fields: data.fields.map((f) => ({ ...f, line: layout.source[f.line] ?? -1 })),
       })
+      const first = locate(candidate)
+      // Inline values have explicit labels in the original text. Show these
+      // verbatim tokens in the comparison, never the entire line as Amount.
       return {
-        plain,
-        first: locate(candidate),
+        plain: 'inline' in layout ? first : plain,
+        first,
         reason: layout.reason,
         apply: (edits: Record<string, string>) => locate(audit(layout.text, edits, mode)),
       }

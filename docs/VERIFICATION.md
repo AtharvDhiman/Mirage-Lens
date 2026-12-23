@@ -1,5 +1,16 @@
 # Mirage Lens verification
 
+## December 23, 2026 · Live VisionPsy2 on Android
+
+On [release 39a2ee40](https://github.com/AtharvDhiman/Mirage-Lens/tree/39a2ee40f2f2a2a9a031d414510cbe4e26fd3648), Android Chrome on a physical phone connected through Phone Link ran the official 490M model locally via WebAssembly. The previous WebGPU problem below relates to earlier builds. No phone identifier or personal screenshots were recorded.
+
+1. Open the public site on Wi-Fi and choose **Auto-read with VisionPsy2 → Read and enable**. The fictional receipt changed from Saved to **Live 490M**. The first run including download took about 245 seconds. The receipt showed $135.60. The readings for subtotal, tax and discount gave $129.60 and a $6.00 difference.
+2. **Read again with VisionPsy2** returned the same figures in about 18 seconds with the model in memory.
+3. **108-image study → Scan this example** passed a different fictional image through the upload path. OCR took about 7 seconds and read the tax as $0.7. Automatic live AI took about 18 seconds and retained $0.71. The model put the four labeled values on one line and the old parser grouped them into one field. The verdict stayed unresolved.
+4. The new regression test uses the observed single-line format. Check that each labeled amount appears in its own field and that visual confirmation is still required. Verify the $0.71 printed tax against the transfer before confirming. The calculated $317.50 and printed $317.49 should differ by one cent.
+
+These are timings from a single device and network. The second example used the built-in file, without opening the personal gallery. The recorded 850M WebGPU evidence in the study is separate from mobile live readings.
+
 ## December 23, 2026 · Live release 2fda7d0f
 
 - **Physical Android through Phone Link.** Opened the [public app](https://atharvdhiman.github.io/Mirage-Lens/) in Chrome and selected **108-image study → Scan this example**. The local text scan took 7.3 seconds. It returned $0.7 for the $0.71 tax. Lens showed **Needs review** and asked for the tax to be checked. Entering the missing digit showed **Figures differ**, calculated $317.50 and printed $317.49. This used a fictional image, no gallery and no volunteer data.

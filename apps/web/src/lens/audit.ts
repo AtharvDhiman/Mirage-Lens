@@ -597,6 +597,44 @@ export function reviewLayout(text: string) {
     .split(/\r\n?|\n/)
     .map((s) => s.trim())
     .filter(Boolean)
+  // A mobile transcription can put an entire labeled breakdown on one
+  // line. Split only at separators before explicit labels. Decimal commas
+  // and thousands separators are never treated as column breaks.
+  if (lines.length === 1 && lines[0].length <= 800) {
+    const parts = lines[0].split(/[,;]\s+(?=[a-z])/i)
+    if (parts.length < 3 || parts.length > 16) return
+    // A non-financial status footer may follow the last amount. Keep it
+    // in the source and reject arbitrary trailing text or extra amounts.
+    const footer =
+      /\s+((?:activity details|status|note):\s*(?:demo only|example only|completed|success))$/i.exec(
+        parts.at(-1)!,
+      )
+    if (footer) parts[parts.length - 1] = parts.at(-1)!.slice(0, footer.index)
+    const seen = new Set<Key>()
+    let currency = ''
+    let charges: Key[] = []
+    for (const [i, part] of parts.entries()) {
+      const pair = /^([^:]{1,40}):\s*(.+)$/.exec(part)
+      if (!pair) return
+      const key = exactLabel(pair[1])
+      if (!key || seen.has(key)) return
+      if (i === 0) {
+        if (key !== 'amount' && key !== 'subtotal') return
+        charges = key === 'amount' ? transferItems : receiptItems
+      } else if (i === parts.length - 1 ? key !== 'total' : !charges.includes(key)) return
+      const amount = decimal(pair[2], key)
+      if (!amount?.currency || amount.places !== 2 || (i && currency !== amount.currency)) return
+      currency = amount.currency
+      seen.add(key)
+    }
+    if (footer) parts.push(footer[1])
+    return {
+      inline: true,
+      text: parts.join('\n'),
+      source: parts.map(() => 0),
+      reason: 'Separated labeled amounts on one line. Verify each figure against the image.',
+    }
+  }
   if (lines.length < 3 || lines.length > 80) return
   const first = lines.findIndex((s) => /[\d$€£₹¥]/.test(s))
   if (first < 0) return

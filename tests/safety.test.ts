@@ -335,3 +335,41 @@ describe('Reading staggered panels and grids', () => {
       expect(verdict(read(text, '', true).result).tone, text).toBe('unknown')
   })
 })
+
+describe('Single-line mobile model output', () => {
+  const line =
+    'Transfer amount: $312.84, Transfer fee: $3.95, Tax on fee: $0.71, Total charged: $317.49 activity details: DEMO ONLY'
+  const scan =
+    'TRANSFER\nTransfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.7\nTotal charged $317.49'
+  it('shows the actual disputed tax and holds the one-cent difference until visual review', () => {
+    const pending = read(line, scan)
+    expect(pending.hold).toBe(true)
+    expect(pending.differences.map((row) => row.key)).toEqual(['tax'])
+    expect(pending.rows.find((row) => row.key === 'tax')).toMatchObject({
+      value: '$0.71',
+      second: '$0.7',
+      line: 0,
+    })
+    expect(verdict(pending.result).tone).toBe('unknown')
+    expect(verdict(read(line, scan, true).result).tone).toBe('different')
+    expect(read(line, scan, true).result.checks[0].detail).toContain('$0.01')
+    expect(verdict(read(scan, line, true).result).tone).toBe('unknown')
+    expect(verdict(read(line, scan, true, { tax: '' }).result).tone).toBe('unknown')
+  })
+  it('keeps the separators in grouped values and accepts only explicitly labeled charges', () => {
+    const raw = 'Subtotal: $1,112.00, Sales tax: $1.50, Total: $1,113.50'
+    expect(verdict(read(raw, '').result).tone).toBe('unknown')
+    expect(verdict(read(raw, '', true).result).tone).toBe('match')
+  })
+  it.each([
+    line.replace('0.71', '0.7'),
+    line.replace('0.71', '0.7?'),
+    line.replace('$0.71', '€0.71'),
+    line.replace('Tax on fee:', 'Fee:'),
+    line.replace('Tax on fee:', 'Mystery:'),
+    line + ' $0.01',
+    line.replace('DEMO ONLY', 'Refund pending'),
+  ])('rejects partial or unclear financial information in %s', (invalid) => {
+    expect(verdict(read(invalid, scan, true).result).tone).toBe('unknown')
+  })
+})

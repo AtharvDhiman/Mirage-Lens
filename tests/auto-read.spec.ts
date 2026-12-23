@@ -119,10 +119,10 @@ test.describe('mobile CPU reader', () => {
       calls++
       return route.fulfill({
         contentType: 'text/javascript',
-        body: `self.onmessage = ({data}) => {
+        body: `let run = 0; self.onmessage = ({data}) => {
         if (data.type === 'dispose') return self.postMessage({type:'disposed'})
         data.bitmap.close()
-        self.postMessage({type:'done', raw:'Receipt\\nSubtotal $128.00\\nTax $9.60\\nDiscount $8.00\\nTotal $135.60'})
+        self.postMessage({type:'done', raw:run++ ? 'Transfer amount: $312.84, Transfer fee: $3.95, Tax on fee: $0.71, Total charged: $317.49 activity details: DEMO ONLY' : 'Receipt\\nSubtotal $128.00\\nTax $9.60\\nDiscount $8.00\\nTotal $135.60'})
       }`,
       })
     })
@@ -139,6 +139,18 @@ test.describe('mobile CPU reader', () => {
     await expect(page.locator('.ix-verdict')).toContainText('129.60')
     expect(calls).toBe(1)
     expect(requests).toHaveLength(1)
+    await button(page, '108-image study').click()
+    await button(page, 'Scan this example').click()
+    await expect(page.locator('.ix-verdict')).toContainText('Separated labeled amounts', {
+      timeout: 25000,
+    })
+    await expect(page.locator('.ix-verdict')).toContainText('Needs review')
+    await expect(page.getByRole('textbox', { name: 'Tax', exact: true })).toHaveValue('$0.71')
+    await expect(page.getByRole('textbox', { name: 'Fee', exact: true })).toHaveValue('$3.95')
+    await button(page, 'I checked the selected figures against the image').click()
+    await expect(page.locator('.ix-verdict')).toContainText('Figures differ')
+    await expect(page.locator('.ix-verdict')).toContainText('$0.01')
+    expect(calls).toBe(1)
     await button(page, 'Turn off auto-read').click()
     await expect(button(page, 'Auto-read with VisionPsy2')).toHaveAttribute('aria-pressed', 'false')
   })
