@@ -1,4 +1,11 @@
-import type { DecisionRow, Destination, RefundEvent, RefundGroup, RefundResult } from './types'
+import { normalizeDate } from './safety'
+import {
+  ids,
+  type DecisionRow,
+  type RefundEvent,
+  type RefundGroup,
+  type RefundResult,
+} from './types'
 
 const links = ['group', 'returnId', 'order', 'payment', 'invoice'] as const
 const labels = {
@@ -16,32 +23,86 @@ const chronology = 'Check the dates and sequence of these changes in status.'
 const missingApproval = 'Add the refund approval showing its amount, destination and reference.'
 const amountIssue = 'Show the complete INR amount, including the right edge and all digits.'
 const destinationIssue = 'Show the refund destination and the matching payment method.'
+const maskedIssue = 'Show the complete, unmasked reference before linking this row.'
+const disputedIssue =
+  'The readings conflict. Check the status, amount and references against the original.'
 const context = (e: RefundEvent) => ['order', 'invoice', 'payment'].includes(e.status)
 const pending = (e: RefundEvent) => e.status === 'initiated' || e.status === 'pending'
 const inactive = (e: RefundEvent) => ['debit', 'failed', 'cancelled'].includes(e.status)
 const different = (a?: string, b?: string) => !!a && !!b && a !== b
-const shared = (a: RefundEvent, b: RefundEvent) => links.find((k) => a[k] && a[k] === b[k])
+const masked = (value?: string) =>
+  !!value && /x{2,}|[•●…■]|\.\.\.|[*?]{2,}|[*?]\d|\d[*?]/i.test(value)
+const shared = (a: RefundEvent, b: RefundEvent) =>
+  links.find((k) => a[k] && !masked(a[k]) && a[k] === b[k])
 const conflicts = (a: RefundEvent, b: RefundEvent) => links.some((k) => different(a[k], b[k]))
 const samePosting = (a: RefundEvent, b: RefundEvent) => !!a.posting && a.posting === b.posting
 const sameLeg = (a: RefundEvent, b: RefundEvent) =>
   samePosting(a, b) || (!!a.installment && a.installment === b.installment)
 const unique = (values: string[]) => [...new Set(values.filter(Boolean))].sort()
 
-function moneyIssue(e: RefundEvent): string {
+// Return an empty day for an optional or unrelated date, and null for a
+// transaction date that was present but could not be interpreted safely.
+function day(e: RefundEvent) {
+  if (!e.date || ['promise', 'statement', 'order'].includes(e.dateKind ?? '')) return ''
+  if (e.dateKind === 'unknown') return null
+  if (e.dateKind === 'approval' && e.status !== 'approved') return ''
+  if (e.dateKind === 'posting' && e.status !== 'posted') return ''
+  if (e.dateKind === 'initiation' && !pending(e)) return ''
+  if (e.dateKind === 'reversal' && e.status !== 'reversed') return ''
+  return normalizeDate(e.date)
+}
+
+function dateConflict(earlier: RefundEvent, later: RefundEvent) {
+  const a = day(earlier)
+  const b = day(later)
+  return a === null || b === null || (!!a && !!b && a > b)
+}
+
+function differentDay(a: RefundEvent, b: RefundEvent) {
+  const left = day(a)
+  const right = day(b)
+  return left === null || right === null || (!!left && !!right && left !== right)
+}
+
+function differentInstrument(a: RefundEvent, b: RefundEvent) {
+  return (
+    different(a.instrumentHint, b.instrumentHint) ||
+    (a.instrument !== 'unknown' &&
+      b.instrument !== 'unknown' &&
+      different(a.instrument, b.instrument))
+  )
+}
+
+function evidenceIssue(e: RefundEvent): string {
+  if (day(e) === null) return chronology
+  if (ids.some((k) => masked(e[k]))) return maskedIssue
+  if (e.issues.some((s) => /date|chronology/i.test(s))) return chronology
+  if (e.issues.some((s) => /conflict|disagree|contradict/i.test(s))) return disputedIssue
+  return ''
+}
+
+function invalidAmount(e: RefundEvent): string {
   if (e.currency !== undefined && e.currency !== 'INR')
     return 'Verify the currency on this row. Only explicit INR amounts can be compared.'
   if (e.amount === null || !Number.isSafeInteger(e.amount)) return amountIssue
   if (e.amount <= 0 && !(e.status === 'reversed' && e.amount < 0))
     return 'Check the sign and direction of the amount on this row.'
-  if (e.issues.length) return 'Check the disputed fields on this row against a clear original.'
   return ''
+}
+
+function moneyIssue(e: RefundEvent): string {
+  return (
+    invalidAmount(e) ||
+    evidenceIssue(e) ||
+    (e.issues.length ? 'Check the disputed fields on this row against a clear original.' : '')
+  )
 }
 
 type Ledger = {
   refs: RefundEvent
   group: RefundGroup
   aliases: Set<string>
-  method: Destination
+  method?: RefundEvent
   events: RefundEvent[]
 }
 
@@ -49,7 +110,13 @@ type Ledger = {
 // payments fit the same purchase, neither can supply its missing payment ID.
 function bridge(approval: RefundEvent, purchases: RefundEvent[]) {
   const refs = { ...approval }
-  const supporting = purchases.filter((e) => !e.issues.length && !e.duplicateOf)
+  const supporting = purchases.filter(
+    (e) =>
+      !e.issues.length &&
+      !e.duplicateOf &&
+      !evidenceIssue(e) &&
+      (e.status !== 'payment' || !moneyIssue(e)),
+  )
   for (let depth = 0; depth <= links.length; depth++) {
     const matches = supporting.filter((e) => shared(refs, e) && !conflicts(refs, e))
     let changed = false
@@ -63,28 +130,29 @@ function bridge(approval: RefundEvent, purchases: RefundEvent[]) {
     }
     if (!changed) break
   }
-  const payments = supporting.filter(
-    (e) =>
-      e.status === 'payment' &&
-      shared(refs, e) &&
-      !conflicts(refs, e) &&
-      e.destination !== 'unknown' &&
-      !moneyIssue(e),
+  // Also inspect disputed copies. Discarding an ambiguous payment first
+  // would make the other payment appear unique.
+  const payments = purchases.filter(
+    (e) => e.status === 'payment' && shared(refs, e) && !conflicts(refs, e),
   )
   const onePayment =
-    payments.length === 1 ||
-    (payments.length > 1 &&
-      !!payments[0].payment &&
-      payments.every(
-        (p) =>
-          p.payment === payments[0].payment &&
-          p.amount === payments[0].amount &&
-          p.destination === payments[0].destination &&
-          p.destinationId === payments[0].destinationId,
-      ))
-  const method = onePayment ? payments[0].destination : 'unknown'
-  if (method !== 'unknown' && refs.destination === 'original')
-    refs.destinationId ||= payments[0].destinationId
+    payments.length > 0 &&
+    (payments.length === 1 || !!payments[0].payment) &&
+    unique(payments.map((p) => day(p) ?? '')).length <= 1 &&
+    payments.every(
+      (p) =>
+        !moneyIssue(p) &&
+        !p.duplicateOf &&
+        p.destination !== 'unknown' &&
+        p.destination !== 'original' &&
+        p.payment === payments[0].payment &&
+        p.amount === payments[0].amount &&
+        p.destination === payments[0].destination &&
+        p.destinationId === payments[0].destinationId &&
+        p.instrument === payments[0].instrument &&
+        p.instrumentHint === payments[0].instrumentHint,
+    )
+  const method = onePayment ? payments[0] : undefined
   return { refs, method }
 }
 
@@ -92,20 +160,19 @@ function destination(e: RefundEvent, ledger: Ledger): 'same' | 'other' | 'check'
   const { refs, method } = ledger
   if (e.destination === 'unknown' || refs.destination === 'unknown') return 'check'
   if (different(e.destinationId, refs.destinationId)) return 'other'
-  if (e.destination === refs.destination) return 'same'
-  const resolve = (d: Destination) => (d === 'original' ? method : d)
-  if (resolve(e.destination) === resolve(refs.destination)) return 'same'
-  if (e.destination === 'voucher' || refs.destination === 'voucher') return 'other'
-  return 'check'
-}
-
-function dateConflict(earlier: RefundEvent, later: RefundEvent) {
-  if (!earlier.date || !later.date) return false
-  const iso = (date: string) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date)) &&
-    new Date(date).toISOString().slice(0, 10) === date
-  return !iso(earlier.date) || !iso(later.date) || earlier.date > later.date
+  const original = e.destination === 'original' || refs.destination === 'original'
+  if (original) {
+    if (
+      !method ||
+      [e, refs].some(
+        (p) => differentInstrument(p, method) || different(p.destinationId, method.destinationId),
+      )
+    )
+      return 'check'
+    if ([e, refs].some((p) => p.destination !== 'original' && p.destination !== method.destination))
+      return 'other'
+  } else if (e.destination !== refs.destination) return 'other'
+  return differentInstrument(e, refs) ? 'check' : 'same'
 }
 
 // A reviewer can attach an unobscured copy only to the same identified
@@ -116,6 +183,7 @@ function supportedCopy(e: RefundEvent, source?: RefundEvent) {
     source &&
     !source.duplicateOf &&
     !moneyIssue(source) &&
+    !evidenceIssue(e) &&
     e.status === 'posted' &&
     source.status === e.status &&
     samePosting(e, source) &&
@@ -125,8 +193,13 @@ function supportedCopy(e: RefundEvent, source?: RefundEvent) {
     (!e.issues.length ||
       (e.amount === null && e.issues.every((s) => /amount|right edge/i.test(s)))) &&
     !different(e.installment, source.installment) &&
-    !different(e.date, source.date) &&
-    !different(e.destinationId, source.destinationId) &&
+    !differentDay(e, source) &&
+    (!day(e) || day(source)) &&
+    !differentInstrument(e, source) &&
+    (!e.instrument || e.instrument === 'unknown' || e.instrument === source.instrument) &&
+    (!e.instrumentHint || source.instrumentHint) &&
+    (!e.destinationId || e.destinationId === source.destinationId) &&
+    links.every((key) => !e[key] || source[key]) &&
     (e.destination === 'unknown' || e.destination === source.destination) &&
     (!e.manualGroup || e.manualGroup === source.manualGroup)
   )
@@ -176,11 +249,33 @@ export function reconcile(events: RefundEvent[]): RefundResult {
     )
     if (prior) {
       prior.aliases.add(e.id)
-      if (!issue && prior.group.approved === e.amount && !conflicts(e, prior.refs)) {
+      if (
+        !issue &&
+        prior.group.approved === e.amount &&
+        !conflicts(e, prior.refs) &&
+        !differentInstrument(e, prior.refs) &&
+        !differentDay(e, prior.refs)
+      ) {
+        // A clearer duplicate can fill a gap in its first copy, but cannot
+        // override a known reference, calendar day or payment instrument.
+        const merged = { ...prior.refs }
+        if (!day(merged) && day(e)) {
+          merged.date = e.date
+          merged.dateKind = e.dateKind
+        }
+        if (!merged.instrument || merged.instrument === 'unknown') merged.instrument = e.instrument
+        merged.instrumentHint ||= e.instrumentHint
+        merged.destinationId ||= e.destinationId
+        for (const k of links) merged[k] ||= e[k]
+        Object.assign(prior, bridge(merged, purchases))
         mark(e, 'duplicate', 'The same refund approval is already included.', prior)
       } else {
         prior.group.approved = null
-        const reason = 'Check the conflicting amounts or references on these approvals.'
+        const reason = differentDay(e, prior.refs)
+          ? chronology
+          : differentInstrument(e, prior.refs)
+            ? destinationIssue
+            : 'Check the conflicting amounts or references on these approvals.'
         for (const id of prior.aliases) hold(byId.get(id)!, reason, [prior])
       }
       continue
@@ -188,7 +283,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
     const group: RefundGroup = {
       id: e.id,
       approvalId: e.id,
-      approved: issue ? null : e.amount,
+      approved: invalidAmount(e) || e.issues.length ? null : e.amount,
       credited: 0,
       initiated: 0,
       gap: null,
@@ -222,6 +317,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
   if (!ledgers.length) questions.add(missingApproval)
 
   const copies: RefundEvent[] = []
+  const disputedCopies = new Set<string>()
   const matches = new Map<RefundEvent, string>()
   for (const e of ordered) {
     if (e.status === 'approved') continue
@@ -258,6 +354,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       continue
     }
     if (e.duplicateOf) {
+      if (e.posting) disputedCopies.add(e.posting)
       const affected = ledgers.filter(
         (l) =>
           possible.includes(l) || (target && shared(target, l.refs) && !conflicts(target, l.refs)),
@@ -302,7 +399,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
             p !== e &&
             p.posting === posting &&
             (p.status === 'posted' || pending(p)) &&
-            !p.issues.length &&
+            !moneyIssue(p) &&
             !p.duplicateOf &&
             !conflicts(p, e),
         )
@@ -326,8 +423,10 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       }
     }
     if (candidates.length > 1) {
-      const same = candidates.filter((l) => destination(e, l) === 'same')
-      if (same.length) candidates = same
+      // A partial hint can flag a contradiction but cannot choose one of
+      // several refunds for a shared purchase.
+      const viable = candidates.filter((l) => destination(e, l) !== 'other')
+      if (viable.length) candidates = viable
     }
     if (candidates.length !== 1) {
       if (inactive(e)) mark(e, 'excluded', 'This status shows no posted refund credit.')
@@ -355,6 +454,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
     const credits: RefundEvent[] = []
     const waiting: RefundEvent[] = []
     const reversed = new Map<string, RefundEvent>()
+    const approvalRow = rows.get(group.approvalId)!
     for (const e of linked) {
       if (e.status === 'reversed') continue
       if (inactive(e)) {
@@ -369,7 +469,8 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       if (e.status === 'unknown') {
         review(
           e,
-          'Show the status and direction beside the amount. Success alone cannot establish a credit.',
+          evidenceIssue(e) ||
+            'Show the status and direction beside the amount. Success alone cannot establish a credit.',
         )
         continue
       }
@@ -377,6 +478,8 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       const to = destination(e, ledger)
       const related = linked.filter((p) => p !== e && p.status !== 'reversed' && sameLeg(e, p))
       if (issue) review(e, issue)
+      else if (approvalRow.disposition === 'review') review(e, approvalRow.reason)
+      else if (disputedCopies.has(e.posting)) review(e, overlap)
       else if (e.reverses) review(e, reversal)
       else if (to === 'other')
         mark(
@@ -389,6 +492,17 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       else if (e.status === 'posted' && !e.posting)
         review(e, 'Show the complete posting ID to rule out a duplicate credit.')
       else if (
+        dateConflict(ledger.refs, e) ||
+        related.some(
+          (p) =>
+            dateConflict(ledger.refs, p) ||
+            (pending(p) && e.status === 'posted' && dateConflict(p, e)) ||
+            (pending(e) && p.status === 'posted' && dateConflict(e, p)) ||
+            (p.status === e.status && differentDay(p, e)),
+        )
+      )
+        review(e, chronology)
+      else if (
         related.some(
           (p) =>
             inactive(p) ||
@@ -398,26 +512,23 @@ export function reconcile(events: RefundEvent[]): RefundResult {
             different(p.installment, e.installment) ||
             conflicts(p, e) ||
             different(p.destinationId, e.destinationId) ||
+            differentInstrument(p, e) ||
             destination(p, ledger) !== 'same' ||
-            (p.status === e.status &&
-              (different(p.date, e.date) || different(p.posting, e.posting))),
+            (p.status === e.status && different(p.posting, e.posting)),
         ) ||
         ledgers.some(
           (l) => l !== ledger && l.events.some((p) => p.status === 'posted' && samePosting(p, e)),
         ) ||
         (e.status === 'posted' &&
-          ordered.some((p) => p.status === 'posted' && samePosting(p, e) && conflicts(p, e)))
+          ordered.some(
+            (p) =>
+              (p.status === 'posted' || inactive(p) || pending(p)) &&
+              samePosting(p, e) &&
+              conflicts(p, e),
+          ))
       ) {
         review(e, overlap)
-      } else if (
-        related.some(
-          (p) =>
-            (pending(p) && e.status === 'posted' && dateConflict(p, e)) ||
-            (pending(e) && p.status === 'posted' && dateConflict(e, p)),
-        )
-      )
-        review(e, chronology)
-      else if (pending(e)) waiting.push(e)
+      } else if (pending(e)) waiting.push(e)
       else if (credits.some((p) => samePosting(e, p)))
         mark(
           e,
@@ -436,16 +547,29 @@ export function reconcile(events: RefundEvent[]): RefundResult {
         !original ||
         Math.abs(e.amount!) !== original.amount ||
         ordered.some(
-          (p) => p.status === 'reversed' && samePosting(p, e) && different(p.reverses, e.reverses),
+          (p) =>
+            samePosting(p, e) &&
+            (p.status === 'posted' ||
+              (p.status === 'reversed' && different(p.reverses, e.reverses))),
         ) ||
         conflicts(original, e) ||
+        differentInstrument(original, e) ||
         different(e.installment, original.installment) ||
         different(e.destinationId, original.destinationId) ||
         (e.destination !== 'unknown' && destination(e, ledger) !== 'same')
       )
         review(e, reversal)
-      else if (dateConflict(original, e)) review(e, chronology)
-      else if (prior && (different(e.posting, prior.posting) || different(e.date, prior.date)))
+      else if (
+        dateConflict(ledger.refs, e) ||
+        linked.some((p) => p.status !== 'reversed' && sameLeg(p, original) && dateConflict(p, e))
+      )
+        review(e, chronology)
+      else if (
+        prior &&
+        (different(e.posting, prior.posting) ||
+          differentDay(e, prior) ||
+          differentInstrument(e, prior))
+      )
         review(e, reversal)
       else if (prior) mark(e, 'duplicate', 'This full reversal has already been applied.', ledger)
       else {

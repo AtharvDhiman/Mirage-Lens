@@ -19,6 +19,18 @@ export const statuses = [
   'estimate',
 ] as const
 export const destinations = ['bank', 'original', 'voucher', 'unknown'] as const
+export const instruments = ['upi', 'credit-card', 'debit-card', 'card', 'bank', 'unknown'] as const
+export const dateKinds = [
+  'approval',
+  'posting',
+  'initiation',
+  'reversal',
+  'statement',
+  'promise',
+  'order',
+  'event',
+  'unknown',
+] as const
 export const ids = [
   'order',
   'invoice',
@@ -32,6 +44,8 @@ export const ids = [
 ] as const
 export type EventStatus = (typeof statuses)[number]
 export type Destination = (typeof destinations)[number]
+export type Instrument = (typeof instruments)[number]
+export type DateKind = (typeof dateKinds)[number]
 const key = z.string().max(96)
 const amount = z.number().int().safe().nullable()
 export const eventSchema = z
@@ -50,6 +64,9 @@ export const eventSchema = z
     installment: key,
     reverses: key,
     date: key,
+    dateKind: z.enum(dateKinds).optional(),
+    instrument: z.enum(instruments).optional(),
+    instrumentHint: key.optional(),
     issues: z.array(z.string().max(250)).max(64),
     manualGroup: key.optional(),
     duplicateOf: key.optional(),
@@ -102,6 +119,15 @@ export type Trace = {
   reason?: string
 }
 export type Row = {
+  identity?: string
+  layout?: {
+    header?: string
+    direction?: 'credit' | 'debit' | 'unknown'
+    balance?: string
+    sourceLines: number[]
+    amountColumn?: string
+    excluded?: string[]
+  }
   event: RefundEvent
   fields: Fields
   trace: Trace[]
@@ -112,6 +138,18 @@ export type Row = {
   disputed: FieldKey[]
 }
 export type Input = {
+  maskedLines?: number[]
+  incomplete?: string
+  visual?: {
+    identity: string
+    raw: string
+    kind: 'direction' | 'status' | 'posting'
+    region: Region
+    prompt: string
+    version: string
+    cached: boolean
+    elapsedMs: number
+  }[]
   raw: string
   lines?: TextLine[]
   vision?: string

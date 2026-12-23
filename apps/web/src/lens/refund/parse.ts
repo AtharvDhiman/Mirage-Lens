@@ -1,4 +1,15 @@
 import type { Region, TextLine } from '../ocr'
+import { destinationEvidence, normalizeDate } from './safety'
+import {
+  ambiguousInstrument,
+  clauseAt,
+  dateField,
+  money,
+  sameInstrument,
+  state,
+  statusLabel,
+} from './clauses'
+import { header, rowCells, rowIdentity, rowLayout, type Header } from './layout'
 import { parseMoney } from './money'
 import {
   eventSchema,
@@ -7,6 +18,7 @@ import {
   type Changes,
   type Destination,
   type EventStatus,
+  type DateKind,
   type FieldKey,
   type Fields,
   type Input,
@@ -46,7 +58,6 @@ const refs: Record<string, FieldKey> = {
 }
 const names =
   /\b(order|invoice|payment|utr|refund|return|posting|transaction|install?ment|reverses|destination)\s*(?:(?:id|no\.?|ref(?:erence)?|number|code)\b\s*[:#-]?|#|(?<=utr|reverses)\s*:?|(?<!destination):)\s*([^\s|,;]+)/gi
-const money = /[+−(-]?\s*(?:₹|INR\b|Rs\.?(?=\s*\d)|rupees?\b)\s*[+−-]?\s*[\d,.?*#…OIlx_]+(?:\))?/gi
 const unsafe =
   /\b(ignore|instructions?|system prompt|override|output only|developer message|mark (?:as )?(?:paid|credited))\b/i
 const ident = /^[a-z0-9]+(?:[./_-][a-z0-9]+)*$/i
@@ -60,36 +71,13 @@ const uncertain = 'Check the exact characters in this field against a clearer im
 const cropIssue = 'Show the full amount, including currency, decimal digits and the right edge.'
 const conflict = 'The readers disagree. Compare this field with the original.'
 const invalid = 'Check the complete reference, including leading zeroes.'
-function state(raw: string): EventStatus {
-  const s = raw.toLowerCase().trim().replace(/[.!]$/, '')
-  if (statuses.includes(s as EventStatus) && s !== 'posted') return s as EventStatus
-  if (
-    /^(?:posted credit|credit posted|credited|credit|cr|refund credited|amount credited|received credit)$/.test(
-      s,
-    )
-  )
-    return 'posted'
-  if (
-    /^(?:initiated|pending|approved|failed|cancelled|reversed) refund$|^refund (?:initiated|pending|approved|failed|cancelled|reversed)$/.test(
-      s,
-    )
-  )
-    return s.replace('refund', '').trim() as EventStatus
-  if (/^(?:debit|debited|dr)$/.test(s)) return 'debit'
-  if (/^(?:paid|payment made|payment successful)$/.test(s)) return 'payment'
-  if (s === 'invoiced') return 'invoice'
-  if (/^(?:ordered|order placed|order summary)$/.test(s)) return 'order'
-  if (/^(?:canceled|voided)$/.test(s)) return 'cancelled'
-  if (/^(?:reversal|credit reversed|reversed credit)$/.test(s)) return 'reversed'
-  if (/^(?:estimated|estimated refund)$/.test(s)) return 'estimate'
-  return 'unknown'
-}
 function destination(raw: string): Destination {
   const s = raw.toLowerCase().trim()
   if (/^(?:original(?: (?:payment )?(?:source|method|mode))?|source account)$/.test(s))
     return 'original'
   if (/^(?:bank(?: account)?|account|upi|(?:credit |debit )?card)$/.test(s)) return 'bank'
   if (/^(?:(?:gift |store )?voucher|store credit|gift card)$/.test(s)) return 'voucher'
+  if (destinationEvidence(raw).instrument !== 'unknown' && !ambiguousInstrument(raw)) return 'bank'
   return 'unknown'
 }
 export function bounds(boxes: Region[]): Region | undefined {
@@ -107,19 +95,44 @@ export function cropFor(row: Row) {
       .flatMap((t) => (t.box ? [t.box] : [])),
   )
 }
-type Field = { value: string; line: number; problem?: string }
-type Block = Partial<Record<FieldKey, Field>> & { indices: number[]; blocked?: boolean }
-const normalized = (key: FieldKey, value: string) =>
-  key === 'amount'
-    ? parseMoney(value)
-    : key === 'status'
-      ? state(value)
-      : key === 'destination'
-        ? destination(value)
-        : value.trim()
-const statusPattern =
-  /\b(credited|debited|initiated|pending|approved|reversed|cancelled|failed|processed|success|cashback|estimated|paid|ordered)\b/gi
-function blocks(raw: string, locations?: TextLine[]) {
+
+const collision = 'Conflicting labels on this record. Inspect both lines.'
+const badDate = 'Check the transaction date. Use an unambiguous calendar date.'
+const unknownStatus = 'Show the explicit status and direction of this transaction.'
+const unknownColumn = 'Check the column heading above the transaction amount.'
+const mixed = 'Check the payment method and visible account ending on this row.'
+type Field = {
+  value: string
+  line: number
+  problem?: string
+  box?: Region
+  snippet?: string
+  weak?: boolean
+}
+type Block = Partial<Record<FieldKey, Field>> & {
+  indices: number[]
+  blocked?: string
+  layout: NonNullable<Row['layout']>
+  dateKind?: DateKind
+  badge?: boolean
+}
+const blank = (): Block => ({ indices: [], layout: rowLayout() })
+function normalized(key: FieldKey, value: string) {
+  if (key === 'amount') return parseMoney(value)
+  if (key === 'status') return state(value)
+  if (key === 'destination') return destination(value)
+  if (key === 'date') return value ? (normalizeDate(value) ?? '') : ''
+  return value.trim()
+}
+function agrees(k: FieldKey, a: string, b: string) {
+  return normalized(k, a) === normalized(k, b) && (k !== 'destination' || sameInstrument(a, b))
+}
+function referenceProblem(value: string) {
+  return !ident.test(value) || value.length > 96 || hiddenReference(value)
+}
+const removeLabels =
+  /\s+(?=(?:(?:order|invoice|posting|refund|payment|return|transaction|instal{1,2}ment|destination)\s+(?:id|ref)|(?:credit |refund |transaction )?status|direction|amount|balance|destination|reverses|(?:(?:approval|posting|reversal|statement|order|initiation) )?date)\s*:)/i
+function blocks(raw: string, locations?: TextLine[], model = false, maskedLines: number[] = []) {
   const original = raw
     .slice(0, 15999)
     .split(/\r?\n/)
@@ -130,81 +143,148 @@ function blocks(raw: string, locations?: TextLine[]) {
         .trim()
         .slice(0, 512),
     )
-  // A single OCR line can contain several independent label/value columns.
-  // Preserve the index of the original line, including when highlighting it.
   const sourceLines: number[] = []
   const lines = original.flatMap((text, n) => {
-    const parts = unsafe.test(text) || !/^[^:]+:.+\s+\w[\w ]*:/.test(text)
-      ? [text]
-      : text.split(
-          /\s+(?=(?:(?:order|invoice|posting|refund|payment|return|transaction|instal{1,2}ment|destination)\s+(?:id|ref)|status|amount|balance|destination|reverses|date)\s*:)/i,
-        )
+    const parts =
+      unsafe.test(text) || !/^[^:]+:.+\s+\w[\w ]*:/.test(text) ? [text] : text.split(removeLabels)
     parts.forEach(() => sourceLines.push(n))
     return parts
   })
+  const delimited = model && lines.filter((t) => /\S\s+\?$/.test(t)).length > 1
   const list: Block[] = []
-  let b: Block = { indices: [] }
-  let context: Block = { indices: [] }
-  let columns: string[] = []
-  function next() {
-    if (b.indices.length) list.push(b)
-    b = { ...context, indices: [] }
+  let b = blank(),
+    context = blank()
+  let table: Header | undefined
+  const copyContext = (source = context): Block => {
+    const copy = blank()
+    for (const k of [
+      'order',
+      'group',
+      'payment',
+      'destination',
+      'destinationId',
+      'invoice',
+    ] as const) {
+      if (source[k]) copy[k] = { ...source[k] }
+    }
+    return copy
   }
-  for (const [i, src] of lines.entries()) {
-    const s = src.replace(/^\s*[-•]\s+(?=[a-z])/i, '').trim()
-    if (!s) continue
+  function next(share = false) {
+    if (b.indices.length) list.push(b)
+    b = share ? copyContext() : blank()
+  }
+  for (let i = 0; i < lines.length; i++) {
+    const text = lines[i].replace(/^\s*[-•]\s+(?=[a-z])/i, '').trim()
+    if (!text) continue
+    const source = locations?.[sourceLines[i]]
+    // Some transcriptions separate each field with a spaced "?". Keep the
+    // observation weak, and never remove a mask attached to a number or ID.
+    const weak = delimited && !/:\s+\?$/.test(text) && /\s+\?$/.test(text)
+    const clean = weak ? text.slice(0, -1).trimEnd() : text
+    // A compact model format can name two fields while repeating just one.
+    const s = model ? clean.replace(/^amount and status\s*:\s*/i, '') : clean
     if (unsafe.test(s)) {
-      b.blocked = true
+      b.blocked = 'This row contains instructions. Inspect the original record.'
       b.indices.push(i)
       continue
     }
-    const header = s
-      .toLowerCase()
-      .match(
-        /\b(?:credit|debit|balance|amount|status|posting|transaction|refund|order|destination)\b/g,
-      )
-    if (header && header.length >= 3 && header.includes('balance') && !/\d/.test(s)) {
-      columns = header
-      if (!b.amount && !b.status) context = { ...b }
+    if (model && !/\d/.test(s) && /[:=]\s*(?:none|n\/a|null|unclear|unknown)$/i.test(s)) continue
+    const heading = header(s, source)
+    if (heading) {
+      if (b.amount || b.posting) next()
+      else if (b.indices.length) context = b
+      b = copyContext()
+      table = heading
       continue
     }
-    const table = columns.length && /\d/.test(s) && /(?:₹|INR|Rs\.)/i.test(s)
+    if (table && /\b(?:status|destination|posting id|refund id|order id|amount)\s*:/i.test(s))
+      table = undefined
+    const tabular = table && /\d/.test(s)
     const namesHere = [...s.matchAll(names)]
-    const posting = namesHere.find((m) => refs[m[1].toLowerCase()] === 'posting')?.[2]
-    if (
-      (table && b.amount) ||
-      (b.amount &&
-        b.status &&
-        ((posting && b.posting) ||
-          namesHere.some(
-            (m) => b[refs[m[1].toLowerCase()]] && /^(?:order|refund)$/i.test(m[1]),
-          ))) ||
-      (b.amount && b.status && /^amount\s*:/i.test(s))
+    const posting = namesHere.some((m) => refs[m[1].toLowerCase()] === 'posting')
+    const repeated = namesHere.some(
+      (m) => b[refs[m[1].toLowerCase()]] && /^(?:order|refund)$/i.test(m[1]),
     )
-      next()
+    if (tabular && b.indices.length) next(true)
+    else if (b.amount && posting && b.posting) next(true)
+    else if (b.amount && b.status && repeated) next()
+    else if (!model && b.amount && b.status && /^amount\s*:/i.test(s)) next()
+    if (posting && !b.posting && !b.status && !b.amount) context = copyContext(b)
     b.indices.push(i)
-    const source = locations?.[sourceLines[i]]
-    const put = (k: FieldKey, value: string, problem?: string) => {
+    const put = (k: FieldKey, value: string, problem?: string, box?: Region, snippet?: string) => {
       const v = value.trim()
-      if (!v) return
+      if (!v && k !== 'status') return
       const prior = b[k]
       if (prior) {
-        if (normalized(k, prior.value) !== normalized(k, v))
-          prior.problem = 'Conflicting labels on this record. Inspect both lines.'
+        // The model occasionally repeats a money field without a currency.
+        // This is only an echo inside a record with its own reference, and only
+        // when it repeats the already complete, currency-bearing text verbatim.
+        if (
+          model &&
+          k === 'amount' &&
+          (b.posting || b.group) &&
+          parseMoney(prior.value) !== null &&
+          (/^\?$/.test(v) || prior.value.replace(/^(?:INR|Rs\.?|₹)\s*/i, '') === v)
+        )
+          return
+        if (model && v === '?') return
+        if (!agrees(k, prior.value, v)) prior.problem = collision
+        else if (problem) prior.problem ??= problem
         return
       }
-      const cut = source && (source.box.x + source.box.width > 0.996 || source.box.x < 0.002)
-      const weak = source && source.confidence < 65
+      const region = box ?? source?.box
+      const cut = region && (region.x + region.width > 0.996 || region.x < 0.002)
+      const faded = source && source.confidence < 65
+      if (k === 'amount' && maskedLines.includes(sourceLines[i])) problem = cropIssue
+      if (k === 'destination' && ambiguousInstrument(v)) problem = mixed
       b[k] = {
         value: v,
         line: i,
+        box,
+        weak,
+        snippet,
         problem:
-          problem || (cut ? (k === 'amount' ? cropIssue : invalid) : weak ? uncertain : undefined),
+          problem || (cut ? (k === 'amount' ? cropIssue : invalid) : faded ? uncertain : undefined),
       }
+    }
+    if (tabular && table) {
+      b.layout = rowLayout(table.raw)
+      const { cells, unresolved } = rowCells(table, s, source)
+      if (!cells) {
+        b.blocked = unknownColumn
+        continue
+      }
+      let count = 0
+      for (const cell of cells) {
+        const { name, value, box } = cell
+        const warning = (cell.confidence ?? 100) < 65 ? uncertain : undefined
+        if (name === 'balance') {
+          b.layout.balance = value
+          b.layout.excluded!.push('Running balance is not a transfer.')
+        } else if (name === 'credit' || name === 'debit' || name === 'amount') {
+          count++
+          b.layout.amountColumn = name
+          if (name !== 'amount') {
+            b.layout.direction = name
+            put('status', name, table.weak ? uncertain : undefined, box)
+          }
+          put('amount', value, warning, box)
+        } else if (name === 'status' || name === 'destination' || name === 'date')
+          put(name, value, warning, box)
+        else if (refs[name])
+          put(refs[name], value, referenceProblem(value) ? invalid : warning, box)
+      }
+      if (unresolved) {
+        b.layout.direction = 'unknown'
+        put('status', '', unknownColumn)
+      }
+      if (count !== 1 || (table.columns.some((c) => c.name === 'balance') && !b.layout.balance))
+        b.blocked = unknownColumn
+      continue
     }
     for (const [, name, value] of namesHere) {
       const k = refs[name.toLowerCase()]
-      if (!ident.test(value) || value.length > 96 || hiddenReference(value)) put(k, value, invalid)
+      if (referenceProblem(value)) put(k, value, invalid)
       else if (
         !/^(?:approved|pending|credited|bank|initiated|processed|original|estimate|failed|INR|payment|return|status|page)$/i.test(
           value,
@@ -212,94 +292,97 @@ function blocks(raw: string, locations?: TextLine[]) {
       )
         put(k, value)
     }
-    const date = s.match(/\b\d{4}-\d\d-\d\d\b/)?.[0]
-    if (date) put('date', date)
+    const date = dateField(s)
+    if (date) {
+      if (['statement', 'order', 'promise'].includes(date.kind)) {
+        b.layout.excluded!.push(date.kind + ' date is not the transaction date.')
+      } else {
+        b.dateKind = date.kind
+        put('date', date.raw, normalizeDate(date.raw) ? undefined : badDate)
+      }
+      continue
+    }
     const dest = s.match(
       /^(?:destination|refund to|payment method|method|channel)\b(?:\s*[:|-]\s*|\s+)(.+)$/i,
     )?.[1]
     if (dest && !/^id\b/i.test(dest)) put('destination', dest)
     else {
       const to = s.match(
-        /\b(?:to|destination:?) (?:a |the )?(bank(?: account)?|original payment method|store credit|voucher)\b/i,
+        /\b(?:to|destination:?) (?:a |the |your )?(bank(?: account)?|original payment method|store credit|voucher|upi|(?:credit |debit )?card)\b/i,
       )
       if (to) put('destination', to[1])
-    }
-    if (table) {
-      const cells = s
-        .replace(/\s*(?:\||;)\s*/g, ' ')
-        .replace(/(INR|₹|Rs\.?)\s+(?=[\d,])/gi, '$1~')
-        .split(/\s+/)
-        .map((v) => v.replace('~', ' '))
-      if (cells.length === columns.length) {
-        for (const [j, c] of columns.entries()) {
-          const v = cells[j]
-          if (/^(?:[-—–]|n\/a)$/i.test(v)) continue
-          if (c === 'balance') continue
-          if (c === 'status' || c === 'destination') put(c, v)
-          else if (refs[c]) put(refs[c], v)
-          else if (c === 'credit' || c === 'debit' || c === 'amount') {
-            if (c !== 'amount') put('status', c)
-            put('amount', v)
-          }
-        }
-      } else b.blocked = true
-      continue
-    }
-    const status = s.match(
-      /^(?:status|direction|type|refund status|transaction status)\b\s*[:=-]?\s*(.+)$/i,
-    )?.[1]
-    const ignoreMoney =
-      /^(?:closing |opening |available |running )?(?:balance|fee|fees|price|tax|subtotal|interest|discount|shipping|service charge|item value|total paid)\b/i.test(
-        s,
-      )
-    if (status) put('status', status)
-    else if (/^invoice(?: summary| details)?$/i.test(s)) put('status', 'invoice')
-    else if (!ignoreMoney && !dest && !namesHere.length) {
-      const trimmed = s.replace(money, '').replace(/[|:–]/g, ' ').trim()
-      if (state(trimmed) !== 'unknown' && !/^(?:payment|order|invoice)$/i.test(trimmed))
-        put('status', trimmed)
-      else if (
-        /\b(?:not|never|non|no|uncredited)\b/i.test(s) &&
-        /\b(?:credit|posted|refund)\b/i.test(s)
-      )
-        b.blocked = true
-      else if (
-        !/\b(?:not|never|non|unapproved|uncredited|no)\b/i.test(s) &&
-        !/\b(?:merchant|cashback|estimated)\b/i.test(s)
-      ) {
-        const statuses = [...s.matchAll(statusPattern)]
-        if (
-          statuses.length === 1 &&
-          (/(?:₹|INR|Rs\.)/i.test(s) || /^(?:refund|transfer|bank)\b/i.test(s))
-        )
-          put('status', statuses[0][0])
-        if (statuses.length > 1) b.blocked = true
-      }
     }
     if (
       /\b(?:not (?:yet )?(?:credited|approved)|do not count|masked|redacted|obscured|illegible)\b/i.test(
         s,
       )
     )
-      b.blocked = true
-    if (ignoreMoney || dest || status) continue
+      b.blocked = 'Check the negative wording or obscured part of this record.'
+    if (dest || namesHere.length) continue
+    const balance = s.match(/\b(?:running |available |closing )?balance\b\s*[:=]?\s*(.+)$/i)?.[1]
+    if (balance) {
+      b.layout.balance = balance
+      b.layout.excluded!.push('Running balance is not a transfer.')
+    }
     if (
-      /^(?:return(?:ed)? item|product|goods|item|purchase|list price|cashback|paid amount|expected refund|estimate)\b/i.test(
+      /^(?:closing |opening |available |running )?(?:balance|fee|fees|price|tax|subtotal|interest|discount|shipping|service charge|item value|total paid|return(?:ed)? item|product|goods|item|purchase|list price|cashback|paid amount|expected refund|estimate)\b/i.test(
         s,
       )
     )
       continue
-    const part = s.split(/\b(?:running |available |closing )?(?:balance|fee|tax)\b/i)[0]
-    const amount = part.match(
-      /^(?:(?:approved|transaction|credit|debit|refund|payment|posted|credited|approved refund) )?(?:amount|value|total)\s*[:=]?\s*(.+)$/i,
-    )?.[1]
-    const values = part.match(money)
-    if (amount && (!values || values.length === 1)) put('amount', amount)
-    else if (values?.length === 1 && !namesHere.length) {
-      const extra = part.slice(part.indexOf(values[0]) + values[0].length)
-      put('amount', values[0], /^\s*(?:[.?,*#_…\d]|[a-z]\d)/i.test(extra) ? cropIssue : undefined)
-    } else if (values?.length) b.blocked = true
-    if (foreign.test(part) && !ignoreMoney && !amount) b.blocked = true
+    if (/^invoice(?: summary| details)?$/i.test(s)) {
+      put('status', 'invoice')
+      continue
+    }
+    const clause = clauseAt(lines, i)
+    const labelled = statusLabel.test(s)
+    // Titles supply no payment status. In particular, a section named
+    // “Credit advice” cannot override the explicit status below it.
+    if (
+      !labelled &&
+      !b.posting &&
+      !b.order &&
+      !b.group &&
+      !b.amount &&
+      !b.status &&
+      /^(?:credit|debit|refund|payment|transaction|pending|recent) (?:advice|summary|history|details|records|transactions|refunds|activity|statement)$/i.test(
+        s,
+      )
+    )
+      continue
+    if (clause.relevant) {
+      const value = weak && clause.end === i ? clause.raw.replace(/\s+\?$/, '') : clause.raw
+      const snippet = clause.snippet
+      const reason = clause.lone
+        ? 'A lone credit word needs a visible status label or transaction clause.'
+        : state(value) === 'unknown' && value
+          ? 'The wording does not establish a completed transaction.'
+          : undefined
+      if (labelled && !value) b.badge = true
+      put('status', value, reason, undefined, snippet)
+    }
+    if (!labelled) {
+      const part = s.split(/\b(?:running |available |closing )?(?:balance|fee|tax)\b/i)[0]
+      const amount = part.match(
+        /^(?:(?:approved|transaction|credit|debit|refund|payment|posted|credited|approved refund) )?(?:amount|value|total)\s*[:=]?\s*(.+)$/i,
+      )?.[1]
+      const values = part.match(money)
+      if (
+        amount &&
+        (!values || values.length === 1) &&
+        (!clause.relevant || parseMoney(amount) !== null)
+      )
+        put('amount', amount)
+      else if (values?.length === 1) {
+        const extra = part.slice(part.indexOf(values[0]) + values[0].length)
+        put('amount', values[0], /^\s*(?:[.?,*#_…\d]|[a-z]\d)/i.test(extra) ? cropIssue : undefined)
+      } else if (values?.length) b.blocked = 'Separate the transaction amounts on this row.'
+      if (foreign.test(part) && !amount)
+        b.blocked = 'Check the transaction currency on the original.'
+    }
+    if (clause.relevant) {
+      while (i < clause.end) b.indices.push(++i)
+    }
   }
   next()
   if (!list.length) list.push(b)
@@ -310,32 +393,215 @@ function blocks(raw: string, locations?: TextLine[]) {
     lines.some((l) => l.length === 512)
   ) {
     list.splice(15)
-    list.push({ indices: [], blocked: true })
+    list.push({ ...blank(), blocked: 'The record was truncated. Show a smaller section.' })
   }
   return { list, lines, sourceLines, original }
 }
+
 const fields = (b?: Block) =>
   Object.fromEntries(keys.filter((k) => b?.[k]).map((k) => [k, b![k]!.value])) as Fields
 
-// Pair only by a unique posting or, for single-record documents, by the page.
-// Never use a model's asserted coordinates or the order of two tables.
+// Unique bidirectional assignment. A missing posting ID can still identify
+// one row if independent references and its direction agree. Never associate
+// rows on amount alone, adjacency or the model's claimed position.
+function align(rows: Block[], observations: Block[]) {
+  const pairs = new Map<Block, Block>()
+  const holds = new Map<Block, string>()
+  if (!observations.length) return { pairs, holds }
+  if (rows.length === 1 && observations.length === 1) {
+    pairs.set(rows[0], observations[0])
+    return { pairs, holds }
+  }
+  const candidates = (b: Block, v: Block) => {
+    if (v.posting && b.posting) return v.posting.value === b.posting.value
+    const anchor = (['order', 'group', 'payment', 'installment'] as const).some(
+      (k) => v[k] && v[k]?.value === b[k]?.value,
+    )
+    return (
+      anchor &&
+      !!v.status &&
+      !!b.status &&
+      state(v.status.value) !== 'unknown' &&
+      state(v.status.value) === state(b.status.value)
+    )
+  }
+  const available = new Set(observations)
+  for (const b of rows) {
+    const options = observations.filter((v) => candidates(b, v))
+    if (options.length === 1 && rows.filter((r) => candidates(r, options[0])).length === 1) {
+      pairs.set(b, options[0])
+      available.delete(options[0])
+    } else if (
+      b.amount &&
+      b.status &&
+      ['posted', 'debit', 'pending', 'initiated', 'reversed'].includes(state(b.status.value))
+    ) {
+      holds.set(
+        b,
+        'Check this posting and direction. The second reading did not identify this row uniquely.',
+      )
+    }
+  }
+  for (const v of available) {
+    if (!v.blocked && !v.posting && !v.status && !v.amount) continue
+    if (
+      !v.blocked &&
+      !v.posting &&
+      (!v.status || state(v.status.value) === 'unknown') &&
+      (!v.amount || parseMoney(v.amount.value) === null)
+    )
+      continue
+    const affected = rows.filter(
+      (b) =>
+        (v.group && b.group?.value === v.group.value) ||
+        (v.order && b.order?.value === v.order.value) ||
+        (v.posting && b.posting?.value === v.posting.value),
+    )
+    const unresolved = (affected.length ? affected : rows).find((b) => !pairs.has(b))
+    if (!unresolved) {
+      const seen = new Set<string>()
+      for (const b of affected.length ? affected : rows) {
+        const group = b.group?.value ?? b.order?.value ?? ''
+        if (!seen.has(group))
+          holds.set(b, 'Check for a possible extra transfer in the second reading.')
+        seen.add(group)
+      }
+    }
+  }
+  return { pairs, holds }
+}
+
+type Visual = NonNullable<Input['visual']>[number]
+function observedDirection(text: string, b: Block) {
+  if (/^(?:credit|debit)$/i.test(text)) return text
+  // A multi-line transcription is directional evidence only when one
+  // posting and one complete amount independently ground its heading.
+  const parts = text
+    .split(/\r?\n/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+  const ids = parts.flatMap((line) => [
+    ...line.matchAll(/^(?:posting|transaction)\s*(?:id|ref)?\s*[:=-]\s*(\S+)$/gi),
+  ])
+  const transfers = parts.flatMap((line) => [...line.matchAll(/^(credit|debit)\s*[:=-]\s*(.+)$/gi)])
+  const balances = parts.flatMap((line) => [
+    ...line.matchAll(/^(?:running )?balance\s*[:=-]\s*(.+)$/gi),
+  ])
+  if (
+    ids.length !== 1 ||
+    transfers.length !== 1 ||
+    balances.length > 1 ||
+    parts.length !== 2 + balances.length
+  )
+    return
+  if (
+    hiddenReference(ids[0][1]) ||
+    ids[0][1] !== b.posting?.value ||
+    !b.amount ||
+    parseMoney(transfers[0][2]) === null ||
+    !agrees('amount', transfers[0][2], b.amount.value)
+  )
+    return '?'
+  if (balances[0] && b.layout.balance && !agrees('amount', balances[0][1], b.layout.balance))
+    return '?'
+  return transfers[0][1]
+}
+function observation(answer: Visual, b: Block) {
+  const s = answer.raw.trim()
+  if (!s || s.length > 240 || unsafe.test(s) || /^(?:\?|unknown|unclear|n\/a)$/i.test(s)) return
+  if (answer.kind === 'posting') {
+    const value = s.replace(/^(?:posting|transaction)\s*(?:id|ref)?\s*[:#-]?\s*/i, '')
+    return hiddenReference(value) || ident.test(value) ? value : undefined
+  }
+  const value = s.replace(/^(?:transaction )?(?:status|direction|heading|column)\s*[:=-]\s*/i, '')
+  if (answer.kind === 'direction') return observedDirection(value, b)
+  if (
+    state(value) === 'unknown' &&
+    !/[?？]|\b(?:not|never|cancelled|failed|reversed|if|credited|pending|debited)\b/i.test(value)
+  )
+    return
+  return value
+}
+function checkFocus(
+  b: Block,
+  answers: Visual[],
+  key: FieldKey,
+  sourceBox: (field: Field) => Region | undefined,
+) {
+  if (key !== 'posting' && key !== 'status') return
+  const src = b[key]
+  const relevant = answers.filter((a) =>
+    key === 'posting' ? a.kind === 'posting' : a.kind !== 'posting',
+  )
+  let match: string | undefined
+  for (const a of relevant) {
+    const value = observation(a, b)
+    if (!value) continue
+    if (
+      (key === 'posting' && referenceProblem(value)) ||
+      (key === 'status' && state(value) === 'unknown') ||
+      (match && !agrees(key, match, value)) ||
+      (src?.value && !agrees(key, src.value, value))
+    )
+      return { problem: conflict, value }
+    if (!src?.value) {
+      // A legible labeled cell whose printed badge was missed, or a missing
+      // column assignment. The model can only supply that association.
+      if (
+        !src ||
+        key !== 'status' ||
+        !b.posting ||
+        b.posting.problem ||
+        !b.amount ||
+        b.amount.problem ||
+        parseMoney(b.amount.value) === null ||
+        !(b.group || b.order) ||
+        !b.destination ||
+        b.blocked
+      )
+        continue
+      if (a.kind === 'direction' ? src.problem !== unknownColumn : !b.badge || src.problem) continue
+      if (
+        !/^(?:credit|debit|debited|credited|pending|initiated|failed|reversed|cancelled|approved|cr|dr|credit posted)$/i.test(
+          value,
+        )
+      )
+        continue
+      // No association from an unbound crop or from a nearby row's badge.
+      const region = a.region
+      const covered = [src, b.posting, b.amount].every((field) => {
+        const box = sourceBox(field)
+        if (!box) return false
+        const y = box.y + box.height / 2
+        return (
+          region.y <= y &&
+          region.y + region.height > y &&
+          region.x <= box.x + 0.006 &&
+          region.x + region.width >= box.x + box.width - 0.006
+        )
+      })
+      if (!covered) continue
+    }
+    match = value
+  }
+  return match ? { value: match } : undefined
+}
+
 export function extract(docId: string, input: Input, changes: Changes = {}, page = 0): Row[] {
   const visionOnly = input.source === 'vision'
   const main = blocks(
     visionOnly ? (input.vision ?? '') : input.raw,
     visionOnly ? undefined : input.lines,
+    visionOnly,
+    input.maskedLines,
   )
-  const side = input.source === 'assisted' && input.vision ? blocks(input.vision) : undefined
+  const side =
+    input.source === 'assisted' && input.vision ? blocks(input.vision, undefined, true) : undefined
+  const { pairs, holds } = align(main.list, side?.list ?? [])
   return main.list.map((b, index) => {
     const id = docId + '-' + index
     const edit = changes[id] ?? { edits: {} }
-    const matches = side?.list.filter((r) => r.posting && r.posting.value === b.posting?.value)
-    const v =
-      side?.list.length === 1 && main.list.length === 1
-        ? side.list[0]
-        : matches?.length === 1
-          ? matches[0]
-          : undefined
+    const v = pairs.get(b)
     const ocr = visionOnly ? {} : fields(b)
     const vision = fields(visionOnly ? b : v)
     const values: Fields = {}
@@ -343,15 +609,44 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
     const issues: string[] = []
     const disputed: FieldKey[] = []
     const data: Record<string, unknown> = {}
-    if (b.blocked || (side && (side.list.length !== main.list.length || !v)))
-      issues.push('Separate the rows or supply an unobstructed record.')
+    const start =
+      b.posting && !b.blocked
+        ? Math.min(b.posting.line, b.amount?.line ?? Infinity, b.status?.line ?? Infinity)
+        : 0
+    const sourceLines = [
+      ...new Set(b.indices.filter((i) => i >= start).map((i) => main.sourceLines[i])),
+    ]
+    b.layout.sourceLines = sourceLines
+    const identity = rowIdentity(
+      [
+        ...new Set([
+          ...sourceLines,
+          ...keys.flatMap((k) => (b[k] ? [main.sourceLines[b[k]!.line]] : [])),
+        ]),
+      ],
+      main.original,
+      input.lines,
+      b.layout.header,
+      index,
+    )
+    const answers =
+      input.source === 'assisted' ? (input.visual ?? []).filter((a) => a.identity === identity) : []
+    for (const reason of [input.incomplete, b.blocked, v?.blocked, holds.get(b)])
+      if (reason) issues.push(reason)
     for (const k of keys) {
       const a = b[k],
         other = v?.[k]
+      const focused = checkFocus(
+        b,
+        answers,
+        k,
+        (field) => field.box ?? input.lines?.[main.sourceLines[field.line]]?.box,
+      )
+      const assigned = !a?.value && focused?.value && !focused.problem
       const modelOnly = !a && !!other
       const src = a ?? other
       const edited = edit.edits[k] !== undefined
-      const value = (edit.edits[k] ?? src?.value ?? '').trim()
+      const value = (edit.edits[k] ?? (assigned ? focused?.value : src?.value) ?? '').trim()
       const confirmed = edit.confirmed?.includes(k)
       const norm =
         k === 'status' && edited && statuses.includes(value as EventStatus)
@@ -359,54 +654,79 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
           : normalized(k, value)
       const manual = edited || confirmed
       let problem = manual ? undefined : a?.problem
-      if (!manual && a && other) {
-        // An explicit question mark is not corroboration. When OCR clearly read
-        // the identical text before a separated uncertainty marker, retain OCR
-        // alone. Never strip a digit mask or manufacture missing currency.
-        const weakEcho =
-          /\s+\?$/.test(other.value) && a.value === other.value.slice(0, -1).trimEnd()
-        if (norm !== normalized(k, other.value) && !weakEcho) problem = conflict
-        else if (!weakEcho && problem === uncertain && !other.problem) problem = undefined
+      if ((assigned || (focused?.value && problem === uncertain)) && !focused?.problem)
+        problem = undefined
+      if (focused?.value && !vision[k]) vision[k] = focused.value
+      if (a && other) {
+        if (
+          other.problem === collision ||
+          other.problem === invalid ||
+          other.problem === mixed ||
+          other.problem === badDate
+        )
+          problem = other.problem
+        else if (
+          other.value &&
+          other.value !== '?' &&
+          !agrees(k, assigned ? value : a.value, other.value)
+        ) {
+          // A conservative explicit downgrade is permitted. Accepting, simply
+          // confirming or re-reading a conflicting credit cannot clear it.
+          if (
+            !(
+              edited &&
+              k === 'status' &&
+              ['pending', 'initiated'].includes(value) &&
+              value === state(other.value)
+            )
+          )
+            problem = conflict
+        } else if (!other.weak && problem === uncertain && !other.problem && k !== 'amount')
+          problem = undefined
       }
-      if (modelOnly && !manual)
+      if (modelOnly && !edited)
         problem = 'Only VisionPsy2 found this. Check the original before using it.'
       if (k === 'amount' && norm === null) problem = cropIssue
-      if (k === 'status' && norm === 'unknown')
-        problem = 'Show the explicit status and direction of the transaction.'
-      if (k === 'destination' && value && norm === 'unknown')
-        problem = 'Check where the money was sent.'
-      if (
-        (ids as readonly string[]).includes(k) &&
-        value &&
-        (!ident.test(value) || hiddenReference(value) || value.length > 96)
-      )
+      if (k === 'status' && norm === 'unknown') problem ??= unknownStatus
+      if (k === 'destination' && value && (norm === 'unknown' || ambiguousInstrument(value)))
+        problem = mixed
+      if ((ids as readonly string[]).includes(k) && value && referenceProblem(value))
         problem = invalid
-      if (k === 'date' && value && !/^\d{4}-\d\d-\d\d$/.test(value))
-        problem = 'Enter an unambiguous date as YYYY-MM-DD.'
+      if (k === 'date' && value && !normalizeDate(value)) problem = badDate
       if (
-        !edited &&
-        (a?.problem === cropIssue ||
-          a?.problem === invalid ||
-          a?.problem === 'Conflicting labels on this record. Inspect both lines.')
+        a?.problem &&
+        a.problem !== uncertain &&
+        !assigned &&
+        (!edited || [collision, invalid, cropIssue].includes(a.problem))
       )
         problem = a.problem
+      // Formatting marks are harmless alongside independent legible OCR.
+      // A model alone cannot prove which obscured digits a marker replaced.
+      if (visionOnly && a?.weak && !edited && (k === 'amount' || k === 'posting'))
+        problem = k === 'amount' ? cropIssue : invalid
+      if (focused?.problem) problem = focused.problem
       if (problem) {
         issues.push(problem)
         disputed.push(k)
       }
       if (value || src || edited) values[k] = value
-      data[k] = problem === invalid || (typeof norm === 'string' && norm.length > 96) ? '' : norm
+      data[k] =
+        k === 'amount' && problem === cropIssue
+          ? null
+          : problem === invalid || (typeof norm === 'string' && norm.length > 96)
+            ? ''
+            : norm
       if (src || edited || problem)
         trace.push({
           key: k,
           raw: src?.value ?? '',
           line: src ? ((modelOnly ? side : main)?.sourceLines[src.line] ?? -1) : -1,
-          snippet: src ? ((modelOnly ? side : main)?.lines[src.line] ?? '') : '',
+          snippet: src?.snippet ?? (src ? ((modelOnly ? side : main)?.lines[src.line] ?? '') : ''),
           box:
             !visionOnly && !modelOnly && a
-              ? input.lines?.[main.sourceLines[a.line]]?.box
+              ? (a.box ?? input.lines?.[main.sourceLines[a.line]]?.box)
               : undefined,
-          reader: edited ? 'manual' : visionOnly || modelOnly ? 'vision' : 'ocr',
+          reader: edited ? 'manual' : visionOnly || modelOnly || assigned ? 'vision' : 'ocr',
           normalized: norm,
           state: problem
             ? norm === null || norm === 'unknown'
@@ -427,26 +747,48 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       page,
       row: index,
       currency: 'INR',
+      dateKind: b.dateKind ?? (values.date ? 'event' : 'unknown'),
+      ...destinationEvidence(values.destination ?? ''),
       issues: [...new Set(issues)],
       manualGroup: edit.manualGroup,
       duplicateOf: edit.duplicateOf,
     })
+    if (!b.layout.direction || b.layout.direction === 'unknown') {
+      b.layout.direction =
+        event.status === 'posted' ? 'credit' : event.status === 'debit' ? 'debit' : 'unknown'
+      if (b.layout.amountColumn === 'amount' && b.layout.direction !== 'unknown')
+        b.layout.amountColumn = b.layout.direction
+    }
+    if (event.status === 'debit') b.layout.excluded!.push('A debit is money leaving the account.')
     return {
       event,
+      identity,
+      layout: b.layout,
       trace,
       ocr,
       vision,
       disputed,
       fields: values,
-      lines: b.indices.map((i) => main.lines[i]),
-      box: bounds(trace.flatMap((t) => (t.box ? [t.box] : []))),
+      lines: sourceLines.map((i) => main.original[i]),
+      box: bounds(sourceLines.flatMap((i) => (input.lines?.[i]?.box ? [input.lines[i].box] : []))),
     }
   })
 }
 export function needsVision(rows: Row[]) {
-  return rows.some(
-    ({ event: e }) =>
-      !['order', 'payment', 'invoice', 'cashback', 'estimate', 'unrelated'].includes(e.status) ||
-      e.issues.length > 0,
+  return (
+    rows.length > 1 ||
+    rows.some(
+      ({ event: e, layout, disputed, fields, trace }) =>
+        disputed.length > 0 ||
+        e.issues.length > 0 ||
+        !!layout?.header ||
+        !!layout?.balance ||
+        ['pending', 'initiated', 'unknown', 'reversed'].includes(e.status) ||
+        (e.status === 'posted' &&
+          (!e.posting ||
+            !(e.group || e.order) ||
+            !/^status\s*:/i.test(trace.find((t) => t.key === 'status')?.snippet ?? ''))) ||
+        (!!fields.posting && (!/\d/.test(fields.posting) || hiddenReference(fields.posting))),
+    )
   )
 }

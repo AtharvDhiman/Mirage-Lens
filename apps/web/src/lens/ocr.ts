@@ -7,6 +7,7 @@ export type TextLine = {
   text: string
   box: Region
   confidence: number
+  words?: { text: string; box: Region; confidence: number }[]
   amounts?: { text: string; box: Region }[]
 }
 type TextScan = { text: string; lines: TextLine[] }
@@ -340,6 +341,40 @@ function recognize(
               const text = value.trim()
               if (!text) continue
               const row: TextLine = { text, box: { x, y, width, height }, confidence }
+              if (
+                line.words?.length &&
+                line.words.length <= 128 &&
+                line.words.map((w) => w.text).join(' ') === text
+              ) {
+                const words = line.words.flatMap((w) => {
+                  if (!w.bbox) return []
+                  const { x0, y0, x1, y1 } = w.bbox
+                  if (
+                    !(
+                      x1 > x0 &&
+                      x0 >= 0 &&
+                      y1 > y0 &&
+                      y0 >= 0 &&
+                      x1 <= canvas.width &&
+                      y1 <= canvas.height
+                    )
+                  )
+                    return []
+                  return [
+                    {
+                      text: w.text,
+                      confidence: Math.max(0, Math.min(100, w.confidence || 0)),
+                      box: {
+                        x: x0 / canvas.width,
+                        y: y0 / canvas.height,
+                        width: (x1 - x0) / canvas.width,
+                        height: (y1 - y0) / canvas.height,
+                      },
+                    },
+                  ]
+                })
+                if (words.length === line.words.length) row.words = words
+              }
               const amounts = amountBoxes(line, text, canvas)
               if (amounts) row.amounts = amounts
               const score = numberConfidence(line)
