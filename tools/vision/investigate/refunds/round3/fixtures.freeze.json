@@ -1,0 +1,18 @@
+{
+  "schema": "mirage-fixture-lock-v3",
+  "frozenUtc": "2026-12-23T17:00:33.085Z",
+  "inspection": "All candidate screens visually checked before scoring. Image digests are under index.json for each split. Only index, schedule and groups are needed for acquisition.",
+  "sha256": {
+    "index.json": "e2517d566d3724e44bc182fc33ad348aa86472f77a779817f0a35d54d3415803",
+    "groups.json": "f0c96db1d07964c581554aa09798c83c2972ca592e7a04a528413b8f6c9e8f42",
+    "schedule.json": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+    "manifest.json": "2a935bfd7f9f37ba0bd1dd13be7d3eb0848c7a5eb4d562b21486608e05f8c22d",
+    "dev/index.json": "40fea1f282b36002c5d7f4597cc947769ac93e3258d08eb6e3ec58ec1d7f6958",
+    "dev/groups.json": "9244be5d7026173da033975824b1688ad571d529bf71c5767c17a015ed343746",
+    "dev/schedule.json": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+    "dev/manifest.json": "76d70b76b3befeb36c58c14f7e7a26c58883c212379c15a150208a8bb8f48e9a",
+    "generate.mjs": "0b725bc24a18d53771dde4963ef427d20dbd5e67f6814e1a2ed49a7a4ad064b5",
+    "development.mjs": "6d25f4bde8522bcf0f699e4f252d690169bd4e528f0288221bdbbecba8af142b",
+    "fixture-kit.mjs": "68708c9ec87e2b7b373cf599c7fc094f32f6ca1bb4b1e3fa66b901648e93588e"
+  }
+}

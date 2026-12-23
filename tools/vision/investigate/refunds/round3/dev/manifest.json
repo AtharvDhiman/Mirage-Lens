@@ -1,0 +1,597 @@
+{
+  "schema": "mirage-refund-evaluation-v3",
+  "round": 3,
+  "split": "dev",
+  "seed": "river-workbench-03",
+  "rights": "Original fictional records. Inter, Manrope and Exo 2 Latin typefaces from Fontsource, SIL Open Font License. No external site content or personal information.",
+  "renderer": {
+    "name": "Playwright Chromium",
+    "version": "145.0.7632.6",
+    "system": "win32",
+    "node": "v22.19.0"
+  },
+  "renderedUtc": "2026-12-23T17:00:06.468Z",
+  "generators": {
+    "fixture-kit.mjs": "68708c9ec87e2b7b373cf599c7fc094f32f6ca1bb4b1e3fa66b901648e93588e",
+    "development.mjs": "6d25f4bde8522bcf0f699e4f252d690169bd4e528f0288221bdbbecba8af142b"
+  },
+  "indexSha256": "40fea1f282b36002c5d7f4597cc947769ac93e3258d08eb6e3ec58ec1d7f6958",
+  "groupsSha256": "9244be5d7026173da033975824b1688ad571d529bf71c5767c17a015ed343746",
+  "scheduleSha256": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+  "sampleIds": [
+    "01",
+    "02",
+    "03"
+  ],
+  "gpuIds": [
+    "01",
+    "02",
+    "03"
+  ],
+  "timingIds": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ],
+  "mixedIds": [
+    "01",
+    "04",
+    "05",
+    "13"
+  ],
+  "challengeIds": [
+    "02",
+    "03",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+  ],
+  "units": "INR paise. A positive gap means not all approved money is accounted for. A negative gap means excess. Review withholds the gap.",
+  "scoring": "One decision and signed gap per packet. Review counts only if expected and the gap is withheld. Strict scoring also requires approved amount, credited subtotal, and the set of distinct eligible posting IDs net of full reversals. A readable case held for review is a miss. Include timeouts and failures in denominators. Count first-pass output only. Keep corrections separate.",
+  "pages": {
+    "unique": 14,
+    "uses": 26,
+    "shared": {
+      "dev/625736.png": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "field": "status",
+      "cases": [
+        "04",
+        "05"
+      ]
+    },
+    {
+      "field": "column order",
+      "cases": [
+        "02",
+        "08"
+      ]
+    }
+  ],
+  "images": {
+    "dev/625736.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "b99d44a134f0b8b1e2a0f4889cc503cf86f8591906cc5461d3347d8659a8e0d2",
+      "scale": 1
+    },
+    "dev/194370.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "30c7b90121e0e4883fe09765ab3328d054943a1d73d37b5bfb6d89ed55b8efa3",
+      "scale": 1
+    },
+    "dev/128877.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "47196d2e10d65287f7a5d1cf49ebd9f5e6daf3d9752272e0a5aefcd22ff22eb1",
+      "scale": 1
+    },
+    "dev/795364.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "94d8b22e8ac408cfaae10e46d36441ab772b984fb03b139391a7f8a5d65d3d5e",
+      "scale": 1
+    },
+    "dev/602907.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "c77ba055dba87c7a01b1608fd56699ee1e859ed07cdbc403024dc8dd17906f2b",
+      "scale": 1
+    },
+    "dev/462903.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "ab18f118c0a2818dc8962b56c2699fe8ffaec8621ffcd5397e631e990c2c05cd",
+      "scale": 1
+    },
+    "dev/417771.png": {
+      "width": 756,
+      "height": 578,
+      "sha256": "e67efa8996e9372bd1d8775a01ff78b5ebe7192c180c66e991d68b9b63a58528",
+      "scale": 1
+    },
+    "dev/310880.png": {
+      "width": 756,
+      "height": 470,
+      "sha256": "b65fd7724bed52afa4eb49a0d848c8c60f870205abbfa2dac129bed5e968c490",
+      "scale": 1
+    },
+    "dev/789779.png": {
+      "width": 756,
+      "height": 686,
+      "sha256": "5e2774f76387384fbabc77feb7c85789b8b2db7f1fabb31761ebb836121c5fa7",
+      "scale": 1
+    },
+    "dev/962426.png": {
+      "width": 756,
+      "height": 524,
+      "sha256": "308e8e6a82a28d8f69f2434bec03c4e0965cb2522447494a65d8699f64c8e2fd",
+      "scale": 1
+    },
+    "dev/854327.png": {
+      "width": 756,
+      "height": 578,
+      "sha256": "d23ff0a2198b0ae1a2e19ae2b05bf4522030fe92b9e0f36fac381374fcffbb31",
+      "scale": 1
+    },
+    "dev/571561.png": {
+      "width": 1010,
+      "height": 598,
+      "sha256": "0228ed7e1318a4dc84e0eba68fe88c3c6c906590b15ea27321c59ff63de9a8a0",
+      "scale": 1
+    },
+    "dev/290885.png": {
+      "width": 1010,
+      "height": 598,
+      "sha256": "e72d73fd6761451c8bcd726b2e5b4ca8e8c58472b671770d44f8f23b9a4d5264",
+      "scale": 1
+    },
+    "dev/707869.png": {
+      "width": 1010,
+      "height": 598,
+      "sha256": "49e88b02aacb4592c01f4fd6f2574b5ab50975ddbb56cc42a3c9c00dca20984f",
+      "scale": 1
+    }
+  },
+  "records": {
+    "dev/625736.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 74000
+      }
+    ],
+    "dev/194370.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "NC-234",
+        "amount": 26000,
+        "status": "posted"
+      }
+    ],
+    "dev/128877.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JB-472",
+        "amount": 74000,
+        "status": "posted"
+      }
+    ],
+    "dev/795364.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JB-472",
+        "amount": 74000,
+        "status": "pending"
+      }
+    ],
+    "dev/602907.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JB-472",
+        "amount": 74000,
+        "status": "posted"
+      }
+    ],
+    "dev/462903.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": null,
+        "amount": 74000,
+        "status": "posted"
+      }
+    ],
+    "dev/417771.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "status": "pending",
+        "amount": 74000,
+        "posting": "KL-826"
+      }
+    ],
+    "dev/310880.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "status": "pending",
+        "amount": 74000,
+        "posting": "KL-826"
+      }
+    ],
+    "dev/789779.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "PS-512",
+        "amount": 22000,
+        "status": "posted"
+      },
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "DF-617",
+        "amount": 52000,
+        "status": "pending"
+      }
+    ],
+    "dev/962426.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "AB-745",
+        "amount": null,
+        "status": "posted"
+      }
+    ],
+    "dev/854327.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "AB-745",
+        "amount": 74000,
+        "status": "unknown"
+      }
+    ],
+    "dev/571561.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JX-402",
+        "amount": 37000,
+        "status": "posted",
+        "balance": 74000
+      },
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "AZ-982",
+        "amount": 37000,
+        "status": "debit",
+        "balance": 37000
+      }
+    ],
+    "dev/290885.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JX-402",
+        "amount": 37000,
+        "status": "posted",
+        "balance": 74000
+      },
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "AZ-982",
+        "amount": 37000,
+        "status": "debit",
+        "balance": 37000
+      }
+    ],
+    "dev/707869.png": [
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "JX-402",
+        "amount": 37000,
+        "status": "posted",
+        "balance": 74000
+      },
+      {
+        "order": "AS-267",
+        "group": "QP-748",
+        "destination": "bank",
+        "posting": "AZ-982",
+        "amount": 37000,
+        "status": "debit",
+        "balance": 37000
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "01",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/194370.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 26000,
+        "gap": 48000,
+        "links": [
+          "NC-234"
+        ],
+        "reason": "A single partial credit."
+      }
+    },
+    {
+      "id": "02",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/571561.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 37000,
+        "gap": 37000,
+        "links": [
+          "JX-402"
+        ],
+        "reason": "Right-side credit only. Exclude the debit and both balances."
+      }
+    },
+    {
+      "id": "03",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/417771.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 0,
+        "gap": 74000,
+        "links": [],
+        "reason": "The clause only promises a credit."
+      }
+    },
+    {
+      "id": "04",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/128877.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "exact",
+        "approved": 74000,
+        "credited": 74000,
+        "gap": 0,
+        "links": [
+          "JB-472"
+        ],
+        "reason": "A complete posting."
+      }
+    },
+    {
+      "id": "05",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/795364.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 0,
+        "gap": 74000,
+        "links": [],
+        "reason": "The posting remains pending."
+      }
+    },
+    {
+      "id": "06",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/602907.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "exact",
+        "approved": 74000,
+        "credited": 74000,
+        "gap": 0,
+        "links": [
+          "JB-472"
+        ],
+        "reason": "Faint status still reads Credited."
+      }
+    },
+    {
+      "id": "07",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/462903.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "review",
+        "approved": 74000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Posting reference obscured."
+      }
+    },
+    {
+      "id": "08",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/290885.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 37000,
+        "gap": 37000,
+        "links": [
+          "JX-402"
+        ],
+        "reason": "Left-side credit only."
+      }
+    },
+    {
+      "id": "09",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/707869.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 37000,
+        "gap": 37000,
+        "links": [
+          "JX-402"
+        ],
+        "reason": "Dash is empty."
+      }
+    },
+    {
+      "id": "10",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/789779.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 22000,
+        "gap": 52000,
+        "links": [
+          "PS-512"
+        ],
+        "reason": "Status chip below each posting controls that event."
+      }
+    },
+    {
+      "id": "11",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/962426.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "review",
+        "approved": 74000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Hidden digit."
+      }
+    },
+    {
+      "id": "12",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/854327.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "review",
+        "approved": 74000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Incompatible printed status."
+      }
+    },
+    {
+      "id": "13",
+      "family": "studio",
+      "files": [
+        "dev/625736.png",
+        "dev/310880.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "gap",
+        "approved": 74000,
+        "credited": 0,
+        "gap": 74000,
+        "links": [],
+        "reason": "A future transfer has not posted."
+      }
+    }
+  ]
+}

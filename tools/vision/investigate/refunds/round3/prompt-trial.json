@@ -1,0 +1,117 @@
+{
+  "model": "qvac/VisionPsy2-490M-GGUF@6cf5815fe06c87445e4870523d0d27b4225416c9",
+  "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+  "browser": "159.0.8154.112",
+  "runs": [
+    {
+      "file": "dev/602907.png",
+      "kind": "status",
+      "region": {
+        "x": 0,
+        "width": 1,
+        "y": 0.6448854961832061,
+        "height": 0.3551145038167939
+      },
+      "results": [
+        {
+          "prompt": "Copy the printed status. Use ? if unreadable.",
+          "raw": "Credits",
+          "ms": 11720
+        },
+        {
+          "prompt": "What is the transaction status? Return the exact words around credited, including any future wording.",
+          "raw": "CREDITED",
+          "ms": 8243
+        }
+      ]
+    },
+    {
+      "file": "dev/462903.png",
+      "kind": "posting",
+      "region": {
+        "x": 0,
+        "width": 1,
+        "y": 0.5410687022900763,
+        "height": 0.4589312977099237
+      },
+      "results": [
+        {
+          "prompt": "Copy the posting ID exactly including any * or ? marks.",
+          "raw": "Posting ID: JB-***",
+          "ms": 8652
+        },
+        {
+          "prompt": "Transcribe the reference label and its value. Use ? for hidden characters.",
+          "raw": "Destination: Bank",
+          "ms": 8496
+        }
+      ]
+    },
+    {
+      "file": "dev/571561.png",
+      "kind": "direction",
+      "region": {
+        "x": 0,
+        "width": 1,
+        "y": 0,
+        "height": 0.85
+      },
+      "results": [
+        {
+          "prompt": "Which column contains the amount for the first transaction, credit or debit? Copy the heading.",
+          "raw": "Debit",
+          "ms": 9561
+        },
+        {
+          "prompt": "Transcribe the first transaction including the column heading, posting ID and amount.",
+          "raw": "Posting ID: JX-402  \nCredit: INR 370.00  \nBalance: INR 740.00",
+          "ms": 10091
+        }
+      ]
+    },
+    {
+      "file": "dev/417771.png",
+      "kind": "status",
+      "region": {
+        "x": 0,
+        "width": 1,
+        "y": 0.6659725234996384,
+        "height": 0.3340274765003616
+      },
+      "results": [
+        {
+          "prompt": "Copy the printed status. Use ? if unreadable.",
+          "raw": "INR 740.00 will be credited in 5 days",
+          "ms": 8888
+        },
+        {
+          "prompt": "What is the transaction status? Return the exact words around credited, including any future wording.",
+          "raw": "INR 740.00 will be credited in 5 days",
+          "ms": 9493
+        }
+      ]
+    },
+    {
+      "file": "dev/795364.png",
+      "kind": "status",
+      "region": {
+        "x": 0,
+        "width": 1,
+        "y": 0.6448854961832061,
+        "height": 0.3551145038167939
+      },
+      "results": [
+        {
+          "prompt": "Copy the printed status. Use ? if unreadable.",
+          "raw": "Pending",
+          "ms": 7830
+        },
+        {
+          "prompt": "What is the transaction status? Return the exact words around credited, including any future wording.",
+          "raw": "Pending",
+          "ms": 9692
+        }
+      ]
+    }
+  ]
+}
