@@ -2,7 +2,7 @@
 
 **Can you spot the extra $6 on this receipt?** Two readers agree on the printed total of $135.60. The charges add up to $129.60.
 
-[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Inspect 33 labeled cases](tools/vision/investigate/benchmark/README.md) · [Mobile view](submission/ASSETS/investigator-mobile.png)
+[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Inspect 33 labeled cases](tools/vision/investigate/benchmark/README.md) · [Run 12 checks on your device](https://atharvdhiman.github.io/Mirage-Lens/check/) · [Mobile view](submission/ASSETS/investigator-mobile.png)
 
 [![Mirage Lens highlighting the receipt total and independently checking the arithmetic](submission/ASSETS/investigator.png)](https://atharvdhiman.github.io/Mirage-Lens/)
 

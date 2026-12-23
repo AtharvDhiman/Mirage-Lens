@@ -1,5 +1,11 @@
 # Mirage Lens verification
 
+## December 23, 2026 · Mobile comparison and corrections
+
+- **Physical Android, Chrome via Phone Link.** On the preceding public build (`9aa3c195`), opened the receipt and tried the fictional transfer pair. The second image scanned in the browser. The debits were $251.25 and $253.25. Confirming the pair showed +$2.00 for both fee and debit. Chrome reported a completed text download. Editing B cleared the confirmation. Restoring the number did not restore approval.
+- **Layout regression tests.** Browser emulation caught clipped amounts and hidden reading status. Checked the revised layouts at 15 viewport sizes with default and enlarged text (130%). Checked that a cleared optional fee stays editable and corrections invalidate previous confirmations.
+- **Repeat on a device.** Open [Check this device](https://atharvdhiman.github.io/Mirage-Lens/check/), press **Run checks** and leave the tab visible. The 12 checks use fictional images, read the reports in memory and keep results on the page. They exercise OCR and cancellation before the optional model download. The native gallery, WebGPU inference, touch responsiveness and scrolling frame rate require separate tests.
+
 ## December 23, 2026 · Two documents and reader disagreements
 
 **Reproduce the filmed browser read.** Download [the fictional receipt](../tools/vision/investigate/stress/columns.png), then upload it as a file on the [homepage](https://atharvdhiman.github.io/Mirage-Lens/). Expand the original OCR output. On a compatible WebGPU device, choose **Read with VisionPsy2** and review the download notice. The [layout chapter](https://atharvdhiman.github.io/Mirage-Lens/demo/#layout) condenses the wait. The images below were processed without using the name or an expected answer.

@@ -162,3 +162,90 @@ test('the layout comparison traces the model contribution to actual pairs', asyn
   await page.keyboard.press('Escape')
   await expect(panel).toHaveCount(0)
 })
+
+test.describe('Phone amount visibility', () => {
+  test.use({
+    isMobile: true,
+    hasTouch: true,
+    viewport: { width: 320, height: 720 },
+  })
+  test('keeps edited figures and evidence visible at phone widths and larger text sizes', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    const fits = async (name: string) => {
+      await expect
+        .poll(() => field(page, name).evaluate((input) => input.scrollWidth - input.clientWidth), {
+          message: name + ' clipped on a small screen',
+        })
+        .toBeLessThanOrEqual(1)
+    }
+    await button(page, 'Trade').tap()
+    await field(page, 'Profit').fill('+$1,234.56')
+    await field(page, 'Return').tap()
+    await expect(page.locator('.ix-row small', { hasText: 'Edited' })).toBeVisible()
+    await fits('Profit')
+    await button(page, 'Compare screenshots').tap()
+    await button(page, 'Try example pair').tap()
+    const pair = page.locator('.ix-pair')
+    const same = pair.getByRole('checkbox')
+    await expect(same).toBeVisible({ timeout: 25000 })
+    await field(page, 'B Total debited').fill('$1,202.75')
+    await same.tap()
+    await expect(pair).toContainText('+$951.50')
+    for (const width of [320, 360, 390, 412, 915]) {
+      await page.setViewportSize({ width, height: width === 915 ? 412 : 720 })
+      await fits('B Total debited')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+    }
+    await button(page, 'Undo B edits').tap()
+    await same.tap()
+    await page.addStyleTag({
+      content:
+        'html,body,body *{-webkit-text-size-adjust:130%!important;text-size-adjust:130%!important;}',
+    })
+    for (const width of [320, 360, 390, 412]) {
+      await page.setViewportSize({ width, height: 720 })
+      await fits('B Total debited')
+      await fits('B Amount')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+    }
+  })
+})
+
+test('on-device smoke checks exercise fictional data and keep all reports in memory', async ({
+  page,
+}) => {
+  const failures: string[] = []
+  page.on('download', () => failures.push('unexpected download'))
+  page.on('pageerror', (error) => failures.push(error.message))
+  page.on('request', (r) => {
+    if (
+      r.url().startsWith('http') &&
+      (!r.url().startsWith('http://127.0.0.1:4193/') ||
+        r.url().includes('vision-worker') ||
+        r.method() !== 'GET')
+    )
+      failures.push('unexpected request')
+  })
+  await page.setViewportSize({ width: 360, height: 780 })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Check this device' }).click()
+  const historySize = await page.evaluate(() => history.length)
+  await button(page, 'Run checks').click()
+  await expect(page.getByRole('status')).toHaveText('12/12 passed', { timeout: 35000 })
+  await expect(page.locator('iframe')).toHaveCount(0)
+  expect(await page.evaluate(() => history.length)).toBe(historySize)
+  await button(page, 'Run again').click()
+  await button(page, 'Stop').click()
+  await expect(page.getByRole('status')).toHaveText('Stopped')
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.goBack()
+  await expect(page.getByRole('link', { name: 'Check this device' })).toBeVisible()
+  expect(failures).toEqual([])
+})

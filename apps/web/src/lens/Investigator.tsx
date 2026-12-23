@@ -140,8 +140,9 @@ export function Investigator() {
         if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget as Node)) setDrag(false)
       }}
       onDrop={(e) => {
-        e.preventDefault()
         setDrag(false)
+        if (e.defaultPrevented) return
+        e.preventDefault()
         if (e.dataTransfer.files[0]) void take(e.dataTransfer.files[0])
       }}
     >
@@ -236,6 +237,11 @@ export function Investigator() {
             <LockKeyhole /> Your image stays on this device. Upload only images you have permission
             to use.
           </span>
+          {!offline && (
+            <a href="./check/">
+              Check this device <ArrowUpRight />
+            </a>
+          )}
           <a href={examples}>
             Examples &amp; model runs <ArrowUpRight />
           </a>
@@ -309,6 +315,18 @@ function Investigation({
   const [include, share] = useState(false)
   const [warm, setWarm] = useState(session.ready)
   const [reviewed, confirmRead] = useState(false)
+  // Reverting to an earlier value is a new review. It must not restore an
+  // earlier same-record confirmation or label old answers as current.
+  const [revision, revise] = useState(0)
+  function changeReview(next: boolean) {
+    confirmRead(next)
+    revise((n) => n + 1)
+  }
+  const history = notes.map((note) =>
+    note.reviewRevision !== undefined && note.reviewRevision !== revision
+      ? { ...note, author: 'Earlier answer · Reviewed fields have changed' }
+      : note,
+  )
   const [elapsed, setElapsed] = useState(0)
   const [timing, setTiming] = useState('')
   const responses = useRef(new Map<string, string>())
@@ -329,7 +347,9 @@ function Investigation({
   const imageB = useRef<HTMLImageElement>(null)
   const [scanB, setScanB] = useState<Scan>({ text: '', lines: [] })
   const [modelB, setModelB] = useState('')
+  const [noticeB, warnB] = useState('')
   function resetB() {
+    warnB('')
     setScanB({ text: '', lines: [] })
     setModelB('')
   }
@@ -398,7 +418,7 @@ function Investigation({
     setRecheck(undefined)
   }
   function changeReader(s: Source) {
-    confirmRead(false)
+    changeReview(false)
     select(s)
     selectField('')
     edit({})
@@ -424,14 +444,16 @@ function Investigation({
     void run(job)
   }
   async function run(job: Job) {
-    const img = job === 'scanB' || job === 'fullB' ? imageB.current : image.current
+    const forB = job === 'scanB' || job === 'fullB'
+    const img = forB ? imageB.current : image.current
+    const notify = forB ? warnB : warn
     if (!img || reader.current || offline) return
     if (job === 'crop' && !rect) return
     const control = new AbortController()
     reader.current = control
     setElapsed(0)
     setBusy(job)
-    warn('')
+    notify('')
     tell(job === 'scan' || job === 'scanB' ? 'Reading text…' : 'Checking this device…')
     const signal = control.signal
     try {
@@ -440,10 +462,10 @@ function Investigation({
         if (signal.aborted) return
         if (job === 'scanB') {
           setScanB(text)
-          if (!text.text.trim()) warn('No readable text in B. Try a clearer screenshot.')
+          if (!text.text.trim()) warnB('No readable text in B. Try a clearer screenshot.')
           return
         }
-        confirmRead(false)
+        changeReview(false)
         setScan(text)
         if (!text.text.trim())
           warn('No readable text found. Try VisionPsy2 or crop to a clearer area.')
@@ -500,7 +522,7 @@ function Investigation({
     } catch (e) {
       if (signal.aborted) return
       if (job !== 'scan' && job !== 'scanB') setWarm(false)
-      warn(
+      notify(
         (e instanceof Error ? e.message : 'Reader unavailable.') +
           ' You can still review the figures or ask using the extracted text.',
       )
@@ -520,6 +542,7 @@ function Investigation({
       {
         title: question,
         author: 'Reviewed fields · Local lookup',
+        reviewRevision: revision,
         text:
           response ??
           'I could not find this in the reviewed fields. Check the original output or ask VisionPsy2 about the image.',
@@ -556,6 +579,8 @@ function Investigation({
           src={src}
           example={pair === 'example'}
           busy={!!busy || !loaded}
+          revision={revision}
+          notice={noticeB}
           scan={scanB}
           model={modelB}
           image={imageB}
@@ -792,7 +817,7 @@ function Investigation({
               value={mode ?? ''}
               disabled={!!busy}
               onChange={(e) => {
-                confirmRead(false)
+                changeReview(false)
                 edit({})
                 choose((e.target.value as Kind) || undefined)
                 selectField('')
@@ -852,7 +877,7 @@ function Investigation({
                 disabled={!!busy}
                 className="ix-outline"
                 aria-pressed={reviewed}
-                onClick={() => confirmRead(!reviewed)}
+                onClick={() => changeReview(!reviewed)}
               >
                 {reviewed
                   ? 'Undo visual confirmation'
@@ -934,8 +959,10 @@ function Investigation({
                     {compareRows.map((row) => (
                       <tr key={row.key} data-u={row.diff !== 'Same'}>
                         <th>{row.label}</th>
-                        <td>{row.value || '—'}</td>
-                        <td>{row.second || '—'}</td>
+                        <td data-reader={current}>{row.value || '—'}</td>
+                        <td data-reader={source === 'ocr' ? 'VisionPsy2' : 'OCR'}>
+                          {row.second || '—'}
+                        </td>
                         <td>{row.diff}</td>
                       </tr>
                     ))}
@@ -962,7 +989,7 @@ function Investigation({
               <button
                 disabled={!!busy}
                 onClick={() => {
-                  confirmRead(false)
+                  changeReview(false)
                   edit(suggestion.edits)
                 }}
               >
@@ -979,7 +1006,7 @@ function Investigation({
                     disabled={!!busy}
                     className="ix-link"
                     onClick={() => {
-                      confirmRead(false)
+                      changeReview(false)
                       edit({})
                     }}
                   >
@@ -1026,7 +1053,7 @@ function Investigation({
                         if (!custom) selectField(f.key)
                       }}
                       onChange={(e) => {
-                        confirmRead(false)
+                        changeReview(false)
                         edit((prev) => ({ ...prev, [f.key]: e.target.value }))
                       }}
                     />
@@ -1136,7 +1163,7 @@ function Investigation({
             </div>
           </form>
           <div className="ix-notes" aria-live="polite">
-            {notes.map((n, i) => (
+            {history.map((n, i) => (
               <article key={notes.length - i}>
                 <small>{n.author}</small>
                 <h3>{n.title}</h3>
@@ -1173,7 +1200,7 @@ function Investigation({
                 raw: firstRead,
                 peer: otherModel,
                 rows: compareRows,
-                notes,
+                notes: history,
                 warnings,
                 include,
                 lines: scan.lines,

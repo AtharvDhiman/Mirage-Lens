@@ -14,7 +14,7 @@ const allow = [
     vite.config.ts vitest.config.ts playwright.config.ts
   `),
   ...group('apps/web/', `
-    index.html public/mirage.svg public/Inter-LICENSE.txt public/Manrope-LICENSE.txt
+    index.html public/check/index.html public/check/check.js public/mirage.svg public/Inter-LICENSE.txt public/Manrope-LICENSE.txt
     src/Chart.tsx src/Compare.tsx src/Evidence.tsx src/FlowScene.tsx src/Pages.tsx src/Stress.tsx
     src/chartDepth.css src/depth.css src/depth.ts src/Instruments.tsx src/instruments.css
     src/outcomes.css src/QueueChapter.tsx src/queue.css src/queueField.ts

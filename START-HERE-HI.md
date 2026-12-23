@@ -2,6 +2,8 @@
 
 [Live Lens kholo](https://atharvdhiman.github.io/Mirage-Lens/) · [108-second demo dekho](https://atharvdhiman.github.io/Mirage-Lens/demo/)
 
+Phone par [Check this device](https://atharvdhiman.github.io/Mirage-Lens/check/) kholkar **Run checks** dabao. Screen chalu rakho. Ye 12 checks sample images se hote hain. Gallery, account ya AI model download ki zarurat nahi hai.
+
 1. **Receipt** par $135.60 likha hai. Subtotal, tax aur discount se $129.60 banta hai. **Total** select karke image par wahi line dekho. **Compare readers** se VisionPsy2 aur OCR ka original output compare karo.
 2. **Cropped total** mein amount adhoora hai. **Where the model went wrong** mein AI ke galat answers dikhte hain. Missing digits ko khud se fill mat karo.
 3. Apni English receipt, transfer ya trade screenshot ke liye **Upload screenshot** dabao. PNG ya JPEG 4 MiB aur 8 megapixels ke andar honi chahiye. Personal details pehle crop karo. Browser turant local OCR chalata hai.

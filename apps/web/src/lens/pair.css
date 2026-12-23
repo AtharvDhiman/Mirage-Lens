@@ -151,6 +151,29 @@
 }
 
 @media (max-width: 600px) {
+  .ix-pair tbody tr {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .ix-pair tbody td:nth-child(2)::before {
+    content: 'A';
+    content: 'A' / '';
+    margin-bottom: 13px;
+  }
+  .ix-pair tbody td:nth-child(3)::before {
+    content: 'B · edit';
+    content: 'B · edit' / '';
+  }
+  .ix-pair tbody tr[data-state='Check'] td:last-child::before {
+    content: 'Change ';
+    content: 'Change ' / '';
+    display: inline;
+    color: var(--faint);
+  }
+  .ix .ix-pair td input:not([type='range'], [type='checkbox']) {
+    padding: 6px;
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+  }
   .ix-tray > .ix-action {
     display: grid;
     grid-template-columns: 1fr 1fr;

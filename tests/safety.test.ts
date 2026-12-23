@@ -118,3 +118,23 @@ describe('Reviewer-assisted layout recovery', () => {
       expect(layoutSuggestion(raw, audit(raw))).toBeUndefined()
   })
 })
+
+describe('Editable comparisons', () => {
+  it('keeps a cleared B-only charge visible for repair', () => {
+    const a = audit(receipt),
+      b = audit(tip, { tip: '' })
+    const review = reconcile(a, b, false)
+    expect(review.rows.find((r) => r.key === 'tip')).toMatchObject({ value: '', second: '' })
+    expect(review.unknown).toBe(true)
+  })
+  it('withholds changes until the reviewer confirms compatible records', () => {
+    const original = audit(transfer)
+    const a = { source: 'OCR', original, result: original, edits: {}, example: false }
+    const edits = { fee: '$5.00', total: '$55.00' }
+    const b = { ...a, result: audit(transfer, edits), edits }
+    expect(reconcile(a.result, b.result, false).rows.every((r) => r.delta === undefined)).toBe(true)
+    expect(pairReport(a, b, false)).not.toMatch(/\+\$2\.00|edited from/)
+    expect(pairReport(a, b, true)).toContain('+$2.00')
+    expect(pairReport(a, b, true)).toContain('edited from $3.00')
+  })
+})

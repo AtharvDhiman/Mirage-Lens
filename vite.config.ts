@@ -175,7 +175,13 @@ export default defineConfig({
       name: 'mirage-notices',
       generateBundle() {
         // Emit only the app assets. Old illustration caches can remain on disk.
-        for (const fileName of ['mirage.svg', 'Inter-LICENSE.txt', 'Manrope-LICENSE.txt']) {
+        for (const fileName of [
+          'mirage.svg',
+          'Inter-LICENSE.txt',
+          'Manrope-LICENSE.txt',
+          'check/index.html',
+          'check/check.js',
+        ]) {
           this.emitFile({
             type: 'asset',
             fileName,

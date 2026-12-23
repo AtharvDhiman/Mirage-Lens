@@ -14,6 +14,8 @@ type Props = {
   src: string
   example: boolean
   busy: boolean
+  notice: string
+  revision: number
   scan: Scan
   model: string
   image: RefObject<HTMLImageElement | null>
@@ -27,7 +29,9 @@ export function PairPanel({
   a,
   src,
   example,
-  busy,
+  busy: reading,
+  notice,
+  revision,
   scan,
   model,
   image,
@@ -37,6 +41,8 @@ export function PairPanel({
   read,
 }: Props) {
   const [file, setFile] = useState<File>()
+  const [validating, setValidating] = useState(false)
+  const busy = reading || validating
   const [right, setRight] = useState(example ? statement : '')
   const [error, setError] = useState('')
   const [queued, queueScan] = useState(false)
@@ -50,6 +56,8 @@ export function PairPanel({
   const seq = useRef(0)
   const panel = useRef<HTMLElement>(null)
   useEffect(() => {
+    // The opening button unmounts. Keep the next paste inside B.
+    panel.current?.focus({ preventScroll: true })
     panel.current?.scrollIntoView({ block: 'start' })
     return () => {
       seq.current++
@@ -87,11 +95,12 @@ export function PairPanel({
     edits,
     example: !file,
   }
-  const key = JSON.stringify([a, snapshot, checked])
+  const key = JSON.stringify([revision, a, snapshot, checked])
   const same = key === approved
-  const view = reconcile(a.result, b.result, same)
+  const view = reconcile(a.result, b.result, same, edits)
   async function take(f: File) {
     const id = ++seq.current
+    setValidating(true)
     setError('')
     try {
       await validateScreenshot(f)
@@ -108,6 +117,8 @@ export function PairPanel({
     } catch {
       if (id === seq.current)
         setError('B was not changed. Use a PNG or JPEG up to 4 MiB and 8 megapixels.')
+    } finally {
+      if (id === seq.current) setValidating(false)
     }
   }
   function save() {
@@ -117,7 +128,9 @@ export function PairPanel({
     const link = document.createElement('a')
     link.href = url
     link.download = 'mirage-comparison.txt'
+    document.body.append(link)
     link.click()
+    link.remove()
     setTimeout(() => URL.revokeObjectURL(url), 30000)
   }
   function changeReader(text: boolean) {
@@ -128,7 +141,26 @@ export function PairPanel({
   }
   const changes = Object.keys(edits).length > 0
   return (
-    <section className="ix-pair" aria-label="Screenshot comparison" ref={panel}>
+    <section
+      className="ix-pair"
+      aria-label="Screenshot comparison"
+      ref={panel}
+      tabIndex={-1}
+      onPaste={(e) => {
+        const next = e.clipboardData.files[0]
+        if (!next?.type.startsWith('image/')) return
+        e.preventDefault()
+        e.stopPropagation()
+        if (!busy) void take(next)
+      }}
+      onDrop={(e) => {
+        const next = e.dataTransfer.files[0]
+        if (!next) return
+        // Let the outer drop handler clear its drag highlight without replacing A.
+        e.preventDefault()
+        if (!busy) void take(next)
+      }}
+    >
       <div className="ix-bar">
         <span className="ix-kicker">
           <ArrowLeftRight /> Screenshot comparison
@@ -174,6 +206,11 @@ export function PairPanel({
       {error && (
         <p role="alert" className="ix-warning">
           {error}
+        </p>
+      )}
+      {notice && (
+        <p role="alert" className="ix-warning">
+          {notice}
         </p>
       )}
       {right && (
@@ -285,7 +322,7 @@ export function PairPanel({
                 </thead>
                 <tbody>
                   {view.rows.map((r) => (
-                    <tr key={r.key} data-state={r.diff}>
+                    <tr key={r.key} data-state={same && !view.blocked ? r.diff : undefined}>
                       <th>
                         {r.label}
                         {r.key in edits ? ' *' : ''}

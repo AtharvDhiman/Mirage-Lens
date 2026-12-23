@@ -136,3 +136,104 @@ test('heading correction is explicit and can be undone', async ({ page }) => {
   await click(page, 'Undo edits')
   await expect(page.locator('.ix-verdict')).toContainText('Needs review')
 })
+
+test('earlier answers stay labeled after edits and a new answer in the report', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await click(page, 'What is the total?')
+  await page.getByRole('textbox', { name: 'Total', exact: true }).fill('129.60')
+  await expect(page.locator('.ix-verdict')).toContainText('Figures agree')
+  const notes = page.locator('.ix-notes article')
+  await expect(notes.first()).toContainText('Earlier answer')
+  await expect(notes.first()).toContainText('$135.60')
+  await click(page, 'What is the total?')
+  await expect(notes.first()).not.toContainText('Earlier answer')
+  await expect(notes.first()).toContainText('129.60')
+  await page.locator('.ix-report input[type=checkbox]').check()
+  const downloaded = page.waitForEvent('download')
+  await click(page, 'Download report')
+  const report = await readFile(await (await downloaded).path(), 'utf8')
+  expect(report).toContain('Earlier answer · Reviewed fields have changed')
+  expect(report).toContain('129.60 (reviewed value)')
+  await click(page, 'Undo edits')
+  await expect(notes.first()).toContainText('Earlier answer')
+  await click(page, 'Transfer')
+  await expect(notes).toHaveCount(0)
+  await expect(page.locator('.ix-report input[type=checkbox]')).not.toBeChecked()
+})
+
+test('B-only charges remain editable and rolling back A cannot restore confirmation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 780, height: 400 })
+  await page.setContent(
+    '<style>body{font:34px/65px Arial;margin:24px;background:white;color:black}</style>STORE RECEIPT<br>Subtotal $100.00<br>Tax $8.00<br>Handling charge $3.00<br>Total $111.00',
+  )
+  const buffer = await page.screenshot()
+  await page.setViewportSize({ width: 375, height: 820 })
+  await page.goto('/')
+  await click(page, 'Compare screenshots')
+  const panel = page.locator('.ix-pair')
+  await page
+    .getByLabel('Screenshot B', { exact: true })
+    .setInputFiles({ name: 'handling.png', mimeType: 'image/png', buffer })
+  const checkbox = panel.getByRole('checkbox')
+  await checkbox.check({ timeout: 20000 })
+  await page.getByRole('textbox', { name: 'Total', exact: true }).fill('129.60')
+  await expect(checkbox).not.toBeChecked()
+  await click(page, 'Undo edits')
+  await expect(checkbox).not.toBeChecked()
+  await expect(panel.locator('tr[data-state]')).toHaveCount(0)
+  const handling = panel.getByLabel('B Handling', { exact: true })
+  await handling.fill('')
+  await expect(handling).toBeFocused()
+  await expect(panel).toContainText('B · Needs review')
+  await handling.fill('$3.00')
+  await expect(panel).toContainText('B · Figures agree')
+  await checkbox.check()
+  await expect(panel.locator('tr[data-state]').first()).toBeVisible()
+})
+
+test('pasting or dropping within B keeps A intact and clearing B removes its errors', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('textbox', { name: 'Total', exact: true }).fill('129.60')
+  await click(page, 'Compare screenshots')
+  const panel = page.locator('.ix-pair')
+  const send = async (type: 'paste' | 'drop', file: Buffer) =>
+    panel.evaluate(
+      (element, { type, base64 }) => {
+        const data = new DataTransfer()
+        data.items.add(
+          new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], 'sample.png', {
+            type: 'image/png',
+          }),
+        )
+        const event =
+          type === 'paste'
+            ? new ClipboardEvent(type, { clipboardData: data, bubbles: true, cancelable: true })
+            : new DragEvent(type, { dataTransfer: data, bubbles: true, cancelable: true })
+        element.dispatchEvent(event)
+      },
+      { type, base64: file.toString('base64') },
+    )
+  await expect(panel).toBeFocused()
+  await send('paste', await readFile(doc + 'receipt.png'))
+  await expect(panel.getByLabel('B Total', { exact: true })).toHaveValue('$135.60', {
+    timeout: 20000,
+  })
+  await expect(page.getByRole('textbox', { name: 'Total', exact: true })).toHaveValue('129.60')
+  const blank = await page.evaluate(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 400
+    canvas.height = 300
+    return canvas.toDataURL().split(',')[1]
+  })
+  await send('drop', Buffer.from(blank, 'base64'))
+  await expect(panel.getByRole('alert')).toContainText('No readable text in B', { timeout: 20000 })
+  await click(page, 'Close comparison & clear B')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.getByRole('textbox', { name: 'Total', exact: true })).toHaveValue('129.60')
+})

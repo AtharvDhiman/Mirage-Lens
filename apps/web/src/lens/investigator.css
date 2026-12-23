@@ -717,17 +717,6 @@
   .ix .ix-play {
     font-size: 12px;
   }
-  .ix-row {
-    grid-template-columns: minmax(0, 1fr) 39% 50px;
-    gap: 6px;
-  }
-  .ix-row button {
-    gap: 4px;
-    font-size: 12px;
-  }
-  .ix-row small {
-    font-size: 11px;
-  }
   .ix-tabs .ix-link {
     margin-left: 0;
   }
@@ -745,11 +734,100 @@
     max-width: 100%;
   }
 }
-@media (max-width: 375px) {
+@media (max-width: 600px) {
+  /* Keep the table headers available to assistive technology. Each field
+     gets two labeled readings and a separate line for the result. */
+  .ix-compare table,
+  .ix-pair table,
+  .ix-compare tbody,
+  .ix-pair tbody {
+    display: block;
+  }
+  .ix-compare thead,
+  .ix-pair thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ix-compare tbody tr,
+  .ix-pair tbody tr {
+    display: grid;
+    gap: 8px 10px;
+    align-items: start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--edge);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ix-compare tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ix-compare tbody tr > *,
+  .ix-pair tbody tr > * {
+    position: static;
+    padding: 0;
+    font-size: inherit;
+    background: none;
+    border: 0;
+    min-width: 0;
+  }
+  .ix-compare tbody th,
+  .ix-pair tbody th {
+    color: #f2f2f5;
+    font-weight: 600;
+  }
+  .ix-compare tbody td:last-child,
+  .ix-pair tbody td:last-child {
+    grid-area: 1 / 2;
+    text-align: right;
+    font-size: 13px;
+  }
+  .ix-compare td[data-reader]::before,
+  .ix-pair tbody td::before {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cool);
+    margin-bottom: 4px;
+  }
+  .ix-compare td[data-reader]::before {
+    content: attr(data-reader);
+    content: attr(data-reader) / '';
+  }
+  .ix-compare tbody td:nth-child(3) {
+    text-align: right;
+  }
+}
+@media (max-width: 480px) {
   .ix-samples {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .ix .ix-samples button {
+    white-space: normal;
+    min-height: 42px;
+  }
+  .ix-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    padding: 4px 0 9px;
+  }
+  .ix-row button {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .ix-row small {
+    grid-area: 1 / 2;
+  }
+  .ix-row input {
+    grid-column: 1 / -1;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 375px) {
   .ix .ix-tray .ix-primary {
     padding-inline: 8px;
   }
@@ -762,12 +840,6 @@
   }
   .ix .ml-eyebrow {
     font-size: 8px;
-  }
-  .ix-row {
-    grid-template-columns: minmax(0, 1fr) 49%;
-  }
-  .ix-row small {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

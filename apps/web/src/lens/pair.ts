@@ -2,10 +2,18 @@ import { difference, type Audit } from './audit'
 import { aligned } from './safety'
 import { privateKeys, verdict } from './investigation'
 
-export function reconcile(a: Audit, b: Audit, confirmed: boolean) {
-  const rows = aligned(a, b)
-    .filter((r) => r.value || r.second)
-    .map((r) => ({ ...r, delta: difference(r.key, r.value, r.second) }))
+export function reconcile(
+  a: Audit,
+  b: Audit,
+  confirmed: boolean,
+  edits: Record<string, string> = {},
+) {
+  // Keep an input mounted when its last character is deleted. Blank optional
+  // defaults, such as a tip that neither reader saw, need no comparison.
+  const required = new Set([...a.checks, ...b.checks].flatMap((c) => c.keys))
+  const rows = aligned(a, b).filter(
+    (r) => r.value || r.second || required.has(r.key) || Object.hasOwn(edits, r.key),
+  )
   const identity = rows.filter(
     (r) =>
       ['reference', 'recipient', 'sender', 'date', 'symbol', 'merchant'].includes(r.key) &&
@@ -42,7 +50,17 @@ export function reconcile(a: Audit, b: Audit, confirmed: boolean) {
         : unknown
           ? 'Some fields are missing or unclear. Treat differences as provisional.'
           : 'Change shows B minus A. Amounts from different currencies are never subtracted.'
-  return { title, reason, rows, blocked: incompatible || !!identity.length, unknown }
+  const blocked = incompatible || !!identity.length
+  return {
+    title,
+    reason,
+    blocked,
+    unknown,
+    rows: rows.map((r) => ({
+      ...r,
+      delta: confirmed && !blocked ? difference(r.key, r.value, r.second) : undefined,
+    })),
+  }
 }
 
 export type PairInfo = {
@@ -53,7 +71,8 @@ export type PairInfo = {
   original: Audit
 }
 export function pairReport(a: PairInfo, b: PairInfo, confirmed: boolean) {
-  const review = reconcile(a.result, b.result, confirmed)
+  const review = reconcile(a.result, b.result, confirmed, b.edits)
+  const showChanges = confirmed && !review.blocked
   // Whitelist redacted values. No free-form OCR, annotations or identifiers.
   function value(input?: string) {
     if (!input) return 'Unknown'
@@ -73,7 +92,9 @@ export function pairReport(a: PairInfo, b: PairInfo, confirmed: boolean) {
     ].join(' / ')
   const before = (item: PairInfo, key: string) =>
     Object.hasOwn(item.edits, key)
-      ? ' (edited from ' + value(item.original.fields.find((f) => f.key === key)?.value) + ')'
+      ? showChanges
+        ? ' (edited from ' + value(item.original.fields.find((f) => f.key === key)?.value) + ')'
+        : ' (edited)'
       : ''
   return [
     'MIRAGE LENS     /     TWO SCREENSHOTS',
@@ -81,7 +102,7 @@ export function pairReport(a: PairInfo, b: PairInfo, confirmed: boolean) {
     review.reason,
     'A   ' + describe(a),
     'B   ' + describe(b),
-    'Same record confirmed by reviewer: ' + (confirmed && !review.blocked ? 'Yes' : 'No'),
+    'Same record confirmed by reviewer: ' + (showChanges ? 'Yes' : 'No'),
     '',
     'Field   /   A   /   B   /   Change (B minus A)',
     ...review.rows
@@ -91,7 +112,7 @@ export function pairReport(a: PairInfo, b: PairInfo, confirmed: boolean) {
           r.label,
           value(r.value) + before(a, r.key),
           value(r.second) + before(b, r.key),
-          confirmed && !review.blocked ? (r.delta ?? r.diff) : 'Unconfirmed',
+          showChanges ? (r.delta ?? r.diff) : 'Unconfirmed',
         ].join('   /   '),
       ),
     '',

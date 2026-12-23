@@ -29,6 +29,7 @@ export type Note = {
   region?: Region
   original?: string
   caution?: string
+  reviewRevision?: number
 }
 export type Scan = { text: string; lines: TextLine[] }
 
