@@ -188,9 +188,9 @@ export function reviewCase(
             completeLayoutUnits(read),
         )
       if (precision && !inspect) hidden.add(field.key)
-      // A separately listed charge on the second reader may change the sum.
-      // Make the reviewer supply its value instead of approving its omission.
-      if (isMoneyField(field.key) && !selectedValue && field.value) hidden.add(field.key)
+      // An extra line in one complete reading is already a dispute. The
+      // reviewer can reject that line after checking the source. Missing
+      // digits, obscured units and clipped pages still require new evidence.
     }
   }
   const relevant = [...selected.fields, ...other.fields]

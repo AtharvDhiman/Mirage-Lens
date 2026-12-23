@@ -2,7 +2,7 @@
 
 ### Refund Investigator local release
 
-The public links below describe earlier work. Receipt and scorecard URLs have not changed. There is no published refund route in this handoff. Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. From an unpacked source archive, check `node tools/handoff.mjs --lens-verify` before and after installation. Use Node 22.19.0 and npm 11.6.2 for this release.
+The public links below describe earlier work. Receipt and scorecard URLs have not changed. There is no published refund route in this handoff. Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. Verify the ZIP in an installed source tree. In the fresh extraction run `npm ci` first so the checksum verifier can import its ZIP library, then run `node tools/handoff.mjs --lens-verify`. Use Node 22.19.0 and npm 11.6.2 for this release.
 
 ```sh
 npx playwright install chromium

@@ -948,6 +948,7 @@ function Investigation({
             {!file && id === 'cropped' && (
               <p className="ix-warning">
                 The right edge is missing. A second read can invent digits. Leave the total blank.
+                Recording a visual review cannot resolve the missing digits.
               </p>
             )}
             {!pending &&
@@ -966,7 +967,9 @@ function Investigation({
                   Review {findKey(key)?.label} in the image
                 </button>
               ))}
-            {canConfirm && !pending && (
+            {/* The incomplete gallery example can record a visual inspection. The
+                calculator still withholds the total independently of this flag. */}
+            {(canConfirm || (!file && id === 'cropped' && hold)) && !pending && (
               <button
                 disabled={!!busy}
                 className="ix-outline"
