@@ -1,0 +1,143 @@
+{
+  "sha256": "e3264dc7cb49e5937692f1c338e0bdf4794df18d89ac25d0321db7596f720168",
+  "started": "2026-12-23T15:09:46.870Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-259 Destination: Bank\nStatus: Credited\nAmount: INR 615.00 Balance: INR 1,230.00\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-879 Destination: Bank\nStatus: Debited\nAmount: INR 615.00 Balance: INR 615.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.04216216216216216,
+        "y": 0.1695040710584752,
+        "width": 0.28216216216216217,
+        "height": 0.03923019985196152
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04162162162162162,
+        "y": 0.30199851961509994,
+        "width": 0.7135135135135134,
+        "height": 0.029607698001480387
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-259 Destination: Bank",
+      "box": {
+        "x": 0.04162162162162162,
+        "y": 0.3752775721687639,
+        "width": 0.7075675675675676,
+        "height": 0.03552923760177645
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.04108108108108108,
+        "y": 0.4478164322723908,
+        "width": 0.2183783783783784,
+        "height": 0.02812731310140637
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 615.00 Balance: INR 1,230.00",
+      "box": {
+        "x": 0.04,
+        "y": 0.5484826054774241,
+        "width": 0.7497297297297297,
+        "height": 0.031088082901554404
+      },
+      "confidence": 94,
+      "amounts": [
+        {
+          "text": "615.00",
+          "box": {
+            "x": 0.22,
+            "y": 0.5499629903774982,
+            "width": 0.09783783783783784,
+            "height": 0.028867505551443375
+          }
+        },
+        {
+          "text": "1,230.00",
+          "box": {
+            "x": 0.6843243243243243,
+            "y": 0.5484826054774241,
+            "width": 0.10540540540540541,
+            "height": 0.031088082901554404
+          }
+        }
+      ]
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04162162162162162,
+        "y": 0.6720947446336047,
+        "width": 0.7135135135135134,
+        "height": 0.030347890451517423
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-879 Destination: Bank",
+      "box": {
+        "x": 0.04162162162162162,
+        "y": 0.7453737971872687,
+        "width": 0.7075675675675676,
+        "height": 0.0355292376017764
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Debited",
+      "box": {
+        "x": 0.04108108108108108,
+        "y": 0.8171724648408586,
+        "width": 0.20756756756756758,
+        "height": 0.02812731310140637
+      },
+      "confidence": 90
+    },
+    {
+      "text": "Amount: INR 615.00 Balance: INR 615.00",
+      "box": {
+        "x": 0.04,
+        "y": 0.9185788304959289,
+        "width": 0.7275675675675676,
+        "height": 0.031088082901554404
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "615.00",
+          "box": {
+            "x": 0.22,
+            "y": 0.920059215396003,
+            "width": 0.09783783783783784,
+            "height": 0.028867505551443375
+          }
+        },
+        {
+          "text": "615.00",
+          "box": {
+            "x": 0.6837837837837838,
+            "y": 0.9185788304959289,
+            "width": 0.08378378378378379,
+            "height": 0.025166543301258327
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Refund ID: QN-984 ? Order ID: GN-875 ? Destination: Bank ? Status: Credited Amount: INR 615.00 ? Balance: INR 1,230.00 ? Refund ID: QN-984 ? Order ID: GN-875 ? Destination: Bank ? Status: Debited Amount: INR 615.00 ? Balance: INR 615.00",
+  "ocrMs": 765,
+  "visionMs": 14930,
+  "readyMs": 37
+}

@@ -1,0 +1,63 @@
+{
+  "sha256": "dd5a3d82a412d524a159368e1eaae83055224e8ed5ab8bcd3d7ebe4b5d3e7721",
+  "started": "2026-12-23T15:10:43.144Z",
+  "first": false,
+  "cached": true,
+  "raw": "Store voucher\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-387 Destination: Voucher\nStatus: Credited\nAmount: INR 805.00",
+  "lines": [
+    {
+      "text": "Store voucher",
+      "box": {
+        "x": 0.041015625,
+        "y": 0.26857749469214437,
+        "width": 0.25439453125,
+        "height": 0.06263269639065816
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.47876857749469215,
+        "width": 0.71337890625,
+        "height": 0.047770700636942665
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-387 Destination: Voucher",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.5966029723991507,
+        "width": 0.75244140625,
+        "height": 0.05520169851380041
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.041015625,
+        "y": 0.7112526539278131,
+        "width": 0.21826171875,
+        "height": 0.0445859872611466
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 805.00",
+      "box": {
+        "x": 0.0400390625,
+        "y": 0.8736730360934183,
+        "width": 0.27783203125,
+        "height": 0.04564755838641188
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: QN-984 ? Order ID: GN-875 ? Posting ID: CX-387 ? Destination: Voucher ? Status: Credited ? Amount: INR 805.00 ?",
+  "ocrMs": 546,
+  "visionMs": 10617,
+  "readyMs": 14
+}

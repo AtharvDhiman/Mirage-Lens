@@ -1,0 +1,93 @@
+{
+  "sha256": "1ed358e5a57f4f33025e3b28e6e2c435fe9194c700cd528ce1d8f6c4c1de6087",
+  "started": "2026-12-23T15:12:23.320Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL June Pines\nStatement entry\nRefund ID: TX-442\nOrder ID: JH-779\nPosting ID: CX-664\nDestination: Bank\nAmount: INR 236,745.21\nStatus: Credited",
+  "lines": [
+    {
+      "text": "FICTIONAL June Pines",
+      "box": {
+        "x": 0.050683371298405465,
+        "y": 0.054813773717498245,
+        "width": 0.8992027334851936,
+        "height": 0.04708362614195361
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.05125284738041002,
+        "y": 0.2037947997189037,
+        "width": 0.3564920273348519,
+        "height": 0.05551651440618413
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: TX-442",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.3408292340126493,
+        "width": 0.3359908883826879,
+        "height": 0.03513703443429378
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: JH-779",
+      "box": {
+        "x": 0.051822323462414575,
+        "y": 0.4364019676739283,
+        "width": 0.3109339407744875,
+        "height": 0.03373155305692199
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Posting ID: CX-664",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.5305692199578356,
+        "width": 0.3462414578587699,
+        "height": 0.04427266338721014
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.6261419536191145,
+        "width": 0.3080865603644647,
+        "height": 0.035137034434293835
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 236,745.21",
+      "box": {
+        "x": 0.050683371298405465,
+        "y": 0.7371749824314828,
+        "width": 0.5187927107061503,
+        "height": 0.049191848208011146
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.051822323462414575,
+        "y": 0.8552354181307098,
+        "width": 0.2733485193621868,
+        "height": 0.03373155305692199
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: TX-442 ?  \nOrder ID: JH-779 ?  \nPosting ID: CX-664 ?  \nDestination: Bank ?  \nAmount: INR 236,745.21 ?  \nStatus: Credited ?",
+  "ocrMs": 651,
+  "visionMs": 13432,
+  "readyMs": 17
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "dee363d80d5dd1bcd989d51f1c1a2f8bcc8dfe53084b07a9374fbd8ef6aa02d0",
+  "started": "2026-12-23T15:13:37.243Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Honey Metro\nStatement entry\nRefund ID: NY-277\nOrder ID: NU-234\nPosting ID: CX-922\nDestination: Bank\nStatus: Credited\nAmount: INR 264.00",
+  "lines": [
+    {
+      "text": "FICTIONAL Honey Metro",
+      "box": {
+        "x": 0.053516819571865444,
+        "y": 0.05725190839694656,
+        "width": 0.892966360856269,
+        "height": 0.04198473282442748
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.10856269113149847,
+        "y": 0.1946564885496183,
+        "width": 0.4220183486238532,
+        "height": 0.0534351145038168
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: NY-277",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.33435114503816793,
+        "width": 0.38073394495412843,
+        "height": 0.032061068702290085
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: NU-234",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.4221374045801527,
+        "width": 0.3570336391437309,
+        "height": 0.029770992366412175
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-922",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.5053435114503817,
+        "width": 0.3876146788990826,
+        "height": 0.04045801526717552
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10932721712538226,
+        "y": 0.5908396946564886,
+        "width": 0.345565749235474,
+        "height": 0.0312977099236641
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.7030534351145038,
+        "width": 0.3188073394495413,
+        "height": 0.032061068702290085
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 264.00",
+      "box": {
+        "x": 0.10703363914373089,
+        "y": 0.8450381679389313,
+        "width": 0.4602446483180428,
+        "height": 0.03435114503816794
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: NY-277  \nOrder ID: NU-234  \nPosting ID: CX-922  \nDestination: Bank  \nStatus: Credited  \nAmount: INR 264.00  \nAmount: INR 264.00",
+  "ocrMs": 518,
+  "visionMs": 11706,
+  "readyMs": 13
+}

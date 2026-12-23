@@ -1,0 +1,113 @@
+{
+  "sha256": "098c15492b5f2832de59825b372bf18653af7f750c8f0ef1feaaec304fd2bc76",
+  "started": "2026-12-23T15:07:44.895Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Jade & Jute\nInvoice - Page 1 of 2\nOrder ID: KP-0736\nInvoice ID: NR-349\nGoods: INR 2,485.00\nTax: INR 132.90\nShipping fee: INR 55.00\nAmount: INR 2,672.90\nStatus: Invoiced\nCe",
+  "lines": [
+    {
+      "text": "FICTIONAL Jade & Jute",
+      "box": {
+        "x": 0.06742209631728045,
+        "y": 0.06492589978828511,
+        "width": 0.8651558073654391,
+        "height": 0.0374029640084686
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Invoice - Page 1 of 2",
+      "box": {
+        "x": 0.06968838526912181,
+        "y": 0.17360621030345802,
+        "width": 0.4753541076487252,
+        "height": 0.062103034580098804
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: KP-0736",
+      "box": {
+        "x": 0.06855524079320113,
+        "y": 0.3211009174311927,
+        "width": 0.30708215297450425,
+        "height": 0.031051517290049402
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Invoice ID: NR-349",
+      "box": {
+        "x": 0.06912181303116147,
+        "y": 0.4050811573747354,
+        "width": 0.31161473087818703,
+        "height": 0.032462949894142556
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Goods: INR 2,485.00",
+      "box": {
+        "x": 0.06855524079320113,
+        "y": 0.4883556810162315,
+        "width": 0.863456090651558,
+        "height": 0.04587155963302747
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Tax: INR 132.90",
+      "box": {
+        "x": 0.0679886685552408,
+        "y": 0.5800988002822866,
+        "width": 0.8640226628895185,
+        "height": 0.03458009880028223
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Shipping fee: INR 55.00",
+      "box": {
+        "x": 0.06855524079320113,
+        "y": 0.6676076217360621,
+        "width": 0.863456090651558,
+        "height": 0.044460127028934315
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 2,672.90",
+      "box": {
+        "x": 0.06742209631728045,
+        "y": 0.7925194071983063,
+        "width": 0.8645892351274788,
+        "height": 0.04798870853916726
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Invoiced",
+      "box": {
+        "x": 0.06855524079320113,
+        "y": 0.8800282286520819,
+        "width": 0.8628895184135978,
+        "height": 0.04587155963302758
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Ce",
+      "box": {
+        "x": 0,
+        "y": 0.9781227946365562,
+        "width": 1,
+        "height": 0.019760056457304165
+      },
+      "confidence": 12
+    }
+  ],
+  "vision": "Fictional  \nJade & Jute  \nInvoice · Page 1 of 2  \nOrder ID: KP-0736  \nInvoice ID: NR-349  \nGoods: INR 2,485.00  \nTax: INR 132.90  \nShipping fee: INR 55.00  \nAmount: INR 2,672.90  \nStatus: Invoiced",
+  "ocrMs": 858,
+  "visionMs": 14236,
+  "readyMs": 24
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "060c11a5ca3c0a856eb4a84ca6e9ccc16a6b42cb4fd1e2fec6188d2aa0bb246b",
+  "started": "2026-12-23T15:11:42.862Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Blue Violet\nAccount history\nRefund ID: WS-696\nOrder ID: BW-946\nPosting ID: CX-859\nDestination: Bank\nStatus: Failed\nAmount: Rs. 1,430.40",
+  "lines": [
+    {
+      "text": "FICTIONAL Blue Violet",
+      "box": {
+        "x": 0.0658682634730539,
+        "y": 0.06666666666666667,
+        "width": 0.8694610778443114,
+        "height": 0.03061224489795919
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Account history",
+      "box": {
+        "x": 0.0658682634730539,
+        "y": 0.1816326530612245,
+        "width": 0.4035928143712575,
+        "height": 0.06122448979591835
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: WS-696",
+      "box": {
+        "x": 0.1347305389221557,
+        "y": 0.33877551020408164,
+        "width": 0.3784431137724551,
+        "height": 0.03605442176870749
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: BW-946",
+      "box": {
+        "x": 0.13353293413173653,
+        "y": 0.42653061224489797,
+        "width": 0.35029940119760483,
+        "height": 0.03469387755102038
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-859",
+      "box": {
+        "x": 0.10179640718562874,
+        "y": 0.5122448979591837,
+        "width": 0.37425149700598803,
+        "height": 0.045578231292516924
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10179640718562874,
+        "y": 0.5986394557823129,
+        "width": 0.33413173652694605,
+        "height": 0.0374149659863946
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Failed",
+      "box": {
+        "x": 0.10059880239520957,
+        "y": 0.736734693877551,
+        "width": 0.2568862275449102,
+        "height": 0.03673469387755102
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 1,430.40",
+      "box": {
+        "x": 0.1,
+        "y": 0.8367346938775511,
+        "width": 0.49640718562874253,
+        "height": 0.051700680272108834
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: WS-696  \nOrder ID: BW-946  \nPosting ID: CX-859  \nDestination: Bank  \nStatus: Failed  \nAmount: Rs. 1,430.40  \nAmount: 1,430.40  \nStatus: Failed",
+  "ocrMs": 603,
+  "visionMs": 13323,
+  "readyMs": 13
+}

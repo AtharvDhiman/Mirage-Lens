@@ -1,0 +1,83 @@
+{
+  "sha256": "f5fc4a845383617e8f60c104cca88077c60dd557bfaa611dc2a39878871bad97",
+  "started": "2026-12-23T15:12:10.496Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL June Pines\nRefund request\nRefund ID: TX-442\nOrder ID: JH-779\nDestination: Bank\nAmount: ¥2,36,745.21\nStatus: Approved",
+  "lines": [
+    {
+      "text": "FICTIONAL June Pines",
+      "box": {
+        "x": 0.05089334055224689,
+        "y": 0.06351550960118169,
+        "width": 0.8987547374120195,
+        "height": 0.03840472673559822
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund request",
+      "box": {
+        "x": 0.05251759610178668,
+        "y": 0.22378138847858198,
+        "width": 0.3383865728207905,
+        "height": 0.06277695716395865
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: TX-442",
+      "box": {
+        "x": 0.05251759610178668,
+        "y": 0.3766617429837518,
+        "width": 0.33567948023822414,
+        "height": 0.03914327917282129
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: JH-779",
+      "box": {
+        "x": 0.051434759068760154,
+        "y": 0.48227474150664695,
+        "width": 0.3113156469951272,
+        "height": 0.03692762186115217
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05251759610178668,
+        "y": 0.5864106351550961,
+        "width": 0.3075257173795344,
+        "height": 0.03840472673559814
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: ¥2,36,745.21",
+      "box": {
+        "x": 0.05089334055224689,
+        "y": 0.7097488921713442,
+        "width": 0.46886843530048733,
+        "height": 0.05391432791728212
+      },
+      "confidence": 86
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.051434759068760154,
+        "y": 0.8404726735598228,
+        "width": 0.29507309149972927,
+        "height": 0.04652880354505162
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund request  \nRefund ID: TX-442  \nOrder ID: JH-779  \nDestination: Bank  \nAmount: ₹2,36,745.21  \nStatus: Approved",
+  "ocrMs": 628,
+  "visionMs": 12183,
+  "readyMs": 24
+}

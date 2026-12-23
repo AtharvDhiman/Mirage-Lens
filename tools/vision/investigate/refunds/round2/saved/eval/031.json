@@ -1,0 +1,93 @@
+{
+  "sha256": "83188f1cf5c099f51f7407ff0692c2f598d5d71cdfd7f05d2b4280902fcf92d9",
+  "started": "2026-12-23T15:12:50.324Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL June Pines\nStatement entry\nRefund ID: TX-442\nOrder ID: JH-779\nPosting ID: CX-689\nDestination: Bank\nAmount: INR 18.50\nStatus: Cashback",
+  "lines": [
+    {
+      "text": "FICTIONAL June Pines",
+      "box": {
+        "x": 0.050683371298405465,
+        "y": 0.05762473647224174,
+        "width": 0.8992027334851936,
+        "height": 0.03513703443429375
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.05125284738041002,
+        "y": 0.2037947997189037,
+        "width": 0.3564920273348519,
+        "height": 0.05551651440618413
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: TX-442",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.3408292340126493,
+        "width": 0.3359908883826879,
+        "height": 0.03513703443429378
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: JH-779",
+      "box": {
+        "x": 0.051822323462414575,
+        "y": 0.4364019676739283,
+        "width": 0.3109339407744875,
+        "height": 0.03373155305692199
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-689",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.5305692199578356,
+        "width": 0.3451025056947608,
+        "height": 0.04427266338721014
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05239179954441914,
+        "y": 0.6261419536191145,
+        "width": 0.3080865603644647,
+        "height": 0.035137034434293835
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 18.50",
+      "box": {
+        "x": 0.050683371298405465,
+        "y": 0.7371749824314828,
+        "width": 0.3946469248291572,
+        "height": 0.04005621925509484
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Cashback",
+      "box": {
+        "x": 0.051822323462414575,
+        "y": 0.8559381588193956,
+        "width": 0.3001138952164009,
+        "height": 0.03302881236823618
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Refund ID: TX-442 ? Order ID: JH-779 ? Posting ID: CX-689 ? Destination: Bank ? Amount: INR 18.50 ? Status: Cashback ?",
+  "ocrMs": 591,
+  "visionMs": 10907,
+  "readyMs": 17
+}

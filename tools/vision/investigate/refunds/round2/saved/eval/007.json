@@ -1,0 +1,93 @@
+{
+  "sha256": "857a6e4119c129523006a33ffbd98c10b886a8bca35d2f3ee5082c1bb6b9299e",
+  "started": "2026-12-23T15:07:32.537Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Hazelpost\nStatement details\nRefund ID: VG-592\nOrder ID: MD-472\nPosting ID: CX-462\nDestination: Bank\nStatus: Credited\nAmount: INR 425.00",
+  "lines": [
+    {
+      "text": "FICTIONAL Hazelpost",
+      "box": {
+        "x": 0.058109280138768434,
+        "y": 0.05893909626719057,
+        "width": 0.8846487424111015,
+        "height": 0.03732809430255403
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Statement details",
+      "box": {
+        "x": 0.10841283607979185,
+        "y": 0.1944990176817289,
+        "width": 0.43972246313963576,
+        "height": 0.046168958742632604
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: VG-592",
+      "box": {
+        "x": 0.10841283607979185,
+        "y": 0.3143418467583497,
+        "width": 0.388551604509974,
+        "height": 0.037328094302554016
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: MD-472",
+      "box": {
+        "x": 0.10754553339115351,
+        "y": 0.4165029469548134,
+        "width": 0.3694709453599306,
+        "height": 0.0353634577603143
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-462",
+      "box": {
+        "x": 0.10841283607979185,
+        "y": 0.5166994106090373,
+        "width": 0.3946227233304423,
+        "height": 0.046168958742632604
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10841283607979185,
+        "y": 0.6198428290766208,
+        "width": 0.3512575888985256,
+        "height": 0.036345776031434185
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.10754553339115351,
+        "y": 0.7278978388998035,
+        "width": 0.3417172593235039,
+        "height": 0.036345776031434185
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Amount: INR 425.00",
+      "box": {
+        "x": 0.10667823070251518,
+        "y": 0.8516699410609038,
+        "width": 0.4718126626192541,
+        "height": 0.04027504911591351
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: VG-592 ?\nOrder ID: MD-472 ?\nPosting ID: CX-462 ?\nDestination: Bank ?\nStatus: Credited ?\nAmount: INR 425.00 ?",
+  "ocrMs": 531,
+  "visionMs": 11818,
+  "readyMs": 14
+}

@@ -1,0 +1,83 @@
+{
+  "sha256": "b68cd2a555aa5f0d6b6eb1373d21fef32784ccd994a3f386ffa3493fad63bb27",
+  "started": "2026-12-23T15:10:02.579Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-624 Destination: Bank\nStatus: Credited\nAmount: INR 805.00 Balance: INR 1,420.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.0419921875,
+        "y": 0.26963906581740976,
+        "width": 0.2822265625,
+        "height": 0.06157112526539277
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.47876857749469215,
+        "width": 0.71337890625,
+        "height": 0.047770700636942665
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-624 Destination: Bank",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.5966029723991507,
+        "width": 0.70751953125,
+        "height": 0.05520169851380041
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.041015625,
+        "y": 0.7112526539278131,
+        "width": 0.21826171875,
+        "height": 0.0445859872611466
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 805.00 Balance: INR 1,420.00",
+      "box": {
+        "x": 0.0400390625,
+        "y": 0.8704883227176221,
+        "width": 0.75,
+        "height": 0.04989384288747345
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "805.00",
+          "box": {
+            "x": 0.22021484375,
+            "y": 0.8736730360934183,
+            "width": 0.09765625,
+            "height": 0.045647558386411886
+          }
+        },
+        {
+          "text": "1,420.00",
+          "box": {
+            "x": 0.6845703125,
+            "y": 0.8704883227176221,
+            "width": 0.10546875,
+            "height": 0.049893842887473464
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Refund ID: QN-984 ? Credit Status: Credited Amount: INR 805.00 Balance: INR 1,420.00 Destination: Bank ? Order ID: GN-875 ? Destination: Bank ? Status: Credited Amount: INR 805.00",
+  "ocrMs": 691,
+  "visionMs": 16420,
+  "readyMs": 17
+}

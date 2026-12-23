@@ -1,0 +1,83 @@
+{
+  "sha256": "148cfd55f6700f877ef8abab1940409a59a23e543031b2de2fd4ff1856737467",
+  "started": "2026-12-23T15:13:26.044Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Honey Metro\nReturn confirmation\nRefund ID: NY-277\nOrder ID: NU-234\nDestination: Bank\nStatus: Approved\nAmount: INR 678.36",
+  "lines": [
+    {
+      "text": "FICTIONAL Honey Metro",
+      "box": {
+        "x": 0.053516819571865444,
+        "y": 0.06260434056761269,
+        "width": 0.892966360856269,
+        "height": 0.045909849749582635
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Return confirmation",
+      "box": {
+        "x": 0.10932721712538226,
+        "y": 0.21118530884808012,
+        "width": 0.5198776758409785,
+        "height": 0.047579298831385675
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: NY-277",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.3656093489148581,
+        "width": 0.38073394495412843,
+        "height": 0.03505843071786313
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: NU-234",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.46160267111853087,
+        "width": 0.3570336391437309,
+        "height": 0.03338898163606013
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10932721712538226,
+        "y": 0.5525876460767947,
+        "width": 0.345565749235474,
+        "height": 0.03422370617696158
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.6786310517529215,
+        "width": 0.3432721712538226,
+        "height": 0.04173622704507518
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 678.36",
+      "box": {
+        "x": 0.10703363914373089,
+        "y": 0.830550918196995,
+        "width": 0.4602446483180428,
+        "height": 0.037562604340567574
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Refund ID: NY-277 ?  \nOrder ID: NU-234 ?  \nDestination: Bank ?  \nStatus: Approved ?  \nAmount: INR 678.36 ?",
+  "ocrMs": 542,
+  "visionMs": 10648,
+  "readyMs": 13
+}

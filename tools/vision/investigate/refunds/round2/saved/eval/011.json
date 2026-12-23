@@ -1,0 +1,103 @@
+{
+  "sha256": "ed242578e69ddf4d3f765d3e26f479d138bc8d71611ecb71724dfa8db5d8e128",
+  "started": "2026-12-23T15:08:29.328Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Jade & Jute\nRefund confirmation\nRefund ID: YM-883\nOrder ID: KP-0736\nPayment ID: PA-577\nDestination: Original payment method\nAmount: INR 965.80\nStatus: Approved\nEEE",
+  "lines": [
+    {
+      "text": "FICTIONAL Jade & Jute",
+      "box": {
+        "x": 0.06785137318255251,
+        "y": 0.07206537890044576,
+        "width": 0.8648357565966612,
+        "height": 0.04309063893016345
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Refund confirmation",
+      "box": {
+        "x": 0.06946688206785137,
+        "y": 0.1924219910846954,
+        "width": 0.48303715670436187,
+        "height": 0.05423476968796434
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: YM-883",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.35438335809806837,
+        "width": 0.31879375336564353,
+        "height": 0.03566121842496284
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: KP-0736",
+      "box": {
+        "x": 0.0683898761443188,
+        "y": 0.45022288261515603,
+        "width": 0.30748519116855144,
+        "height": 0.034175334323922724
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PA-577",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.5445765230312035,
+        "width": 0.33117932148626816,
+        "height": 0.04457652303120363
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Original payment method",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.6359583952451708,
+        "width": 0.6182014001077006,
+        "height": 0.04606240713224374
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 965.80",
+      "box": {
+        "x": 0.06731287022078622,
+        "y": 0.7704309063893017,
+        "width": 0.8648357565966612,
+        "height": 0.0534918276374442
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.0683898761443188,
+        "y": 0.8684992570579495,
+        "width": 0.8626817447495961,
+        "height": 0.052748885586924144
+      },
+      "confidence": 96
+    },
+    {
+      "text": "EEE",
+      "box": {
+        "x": 0,
+        "y": 0.9777117384843982,
+        "width": 1,
+        "height": 0.022288261515601815
+      },
+      "confidence": 30
+    }
+  ],
+  "vision": "Fictional Refund confirmation  \nJade & Jute  \nRefund ID: YM-883  \nOrder ID: KP-0736  \nPayment ID: PA-577  \nDestination: Original payment method  \nAmount: INR 965.80  \nStatus: Approved",
+  "ocrMs": 1012,
+  "visionMs": 13455,
+  "readyMs": 23
+}

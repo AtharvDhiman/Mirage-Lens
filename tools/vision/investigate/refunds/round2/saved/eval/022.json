@@ -1,0 +1,83 @@
+{
+  "sha256": "d95ac20ba61633f7e1bc42f2331719dbe1e78d534ff3bd61c3c2be05efa2661d",
+  "started": "2026-12-23T15:10:54.316Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Blue Violet\nReturn overview\nRefund ID: WS-696\nOrder ID: BW-946\nDestination: Bank\nStatus: Approved\nAmount: Rs. 1,430.40",
+  "lines": [
+    {
+      "text": "FICTIONAL Blue Violet",
+      "box": {
+        "x": 0.0658682634730539,
+        "y": 0.07313432835820896,
+        "width": 0.8694610778443114,
+        "height": 0.033582089552238806
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Return overview",
+      "box": {
+        "x": 0.06826347305389222,
+        "y": 0.19925373134328359,
+        "width": 0.4125748502994012,
+        "height": 0.05373134328358206
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: WS-696",
+      "box": {
+        "x": 0.1347305389221557,
+        "y": 0.3716417910447761,
+        "width": 0.3784431137724551,
+        "height": 0.03955223880597014
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Order ID: BW-946",
+      "box": {
+        "x": 0.13353293413173653,
+        "y": 0.467910447761194,
+        "width": 0.35029940119760483,
+        "height": 0.03805970149253729
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10179640718562874,
+        "y": 0.5619402985074626,
+        "width": 0.33413173652694605,
+        "height": 0.040298507462686595
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.10059880239520957,
+        "y": 0.7141791044776119,
+        "width": 0.3317365269461078,
+        "height": 0.04850746268656725
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 1,430.40",
+      "box": {
+        "x": 0.1,
+        "y": 0.8223880597014925,
+        "width": 0.49640718562874253,
+        "height": 0.057462686567164134
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: WS-696  \nOrder ID: BW-946  \nDestination: Bank  \nStatus: Approved  \nAmount: Rs. 1,430.40",
+  "ocrMs": 572,
+  "visionMs": 10678,
+  "readyMs": 12
+}

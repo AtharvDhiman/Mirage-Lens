@@ -1,0 +1,103 @@
+{
+  "sha256": "1f9feb1c71614712c5aba1f058adaee8714288d4047e849057f8bf23987da166",
+  "started": "2026-12-23T15:11:18.186Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Blue Violet\nAccount history\nRefund ID: WS-696\nOrder ID: BW-946\nPosting ID: CX-553\nReverses: CX-397\nDestination: Bank\nStatus: Reversed\nAmount: Rs. 1,430.40",
+  "lines": [
+    {
+      "text": "FICTIONAL Blue Violet",
+      "box": {
+        "x": 0.06617192331478046,
+        "y": 0.06144890038809832,
+        "width": 0.8688930117501545,
+        "height": 0.027813712807244498
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Account history",
+      "box": {
+        "x": 0.06617192331478046,
+        "y": 0.16688227684346701,
+        "width": 0.4032158317872604,
+        "height": 0.05692108667529108
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: WS-696",
+      "box": {
+        "x": 0.13481756338899195,
+        "y": 0.3117723156532988,
+        "width": 0.37847866419294984,
+        "height": 0.03298835705045278
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Order ID: BW-946",
+      "box": {
+        "x": 0.13358070500927643,
+        "y": 0.3926261319534282,
+        "width": 0.3500309214594929,
+        "height": 0.03234152652005173
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-553",
+      "box": {
+        "x": 0.10142238713667286,
+        "y": 0.4715394566623545,
+        "width": 0.3747680890538033,
+        "height": 0.04204398447606722
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Reverses: CX-397",
+      "box": {
+        "x": 0.13481756338899195,
+        "y": 0.5523932729624839,
+        "width": 0.35497835497835495,
+        "height": 0.03169469598965069
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10142238713667286,
+        "y": 0.630659767141009,
+        "width": 0.33457019171304886,
+        "height": 0.034282018111254864
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Reversed",
+      "box": {
+        "x": 0.10080395794681508,
+        "y": 0.758732212160414,
+        "width": 0.3234384662956092,
+        "height": 0.03298835705045278
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: Rs. 1,430.40",
+      "box": {
+        "x": 0.10018552875695733,
+        "y": 0.851228978007762,
+        "width": 0.49598021026592454,
+        "height": 0.047865459249676556
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Refund ID: WS-696  \nOrder ID: BW-946  \nPosting ID: CX-553  \nReverses: CX-397  \nDestination: Bank  \nStatus: Reversed  \nAmount: Rs. 1,430.40",
+  "ocrMs": 646,
+  "visionMs": 11614,
+  "readyMs": 16
+}

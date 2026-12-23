@@ -1,0 +1,103 @@
+{
+  "sha256": "6943ad121feb64a7a5fdd8402d51f50f836fac43e5b6d298c90c146984e33585",
+  "started": "2026-12-23T15:14:13.138Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Honey Metro\nStatement entry\nRefund ID: NY-277\nOrder ID: NU-234\nPosting ID: CX-368\nInstallment ID: ZK-272\nDestination: Bank\nStatus: Processed\nAmount: INR 414.36",
+  "lines": [
+    {
+      "text": "FICTIONAL Honey Metro",
+      "box": {
+        "x": 0.053516819571865444,
+        "y": 0.05270555165144062,
+        "width": 0.892966360856269,
+        "height": 0.038650737877723114
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.10856269113149847,
+        "y": 0.1791988756148981,
+        "width": 0.4220183486238532,
+        "height": 0.04919184820801123
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: NY-277",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.30780042164441324,
+        "width": 0.38073394495412843,
+        "height": 0.029515108924806743
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Order ID: NU-234",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.38861560084328883,
+        "width": 0.3570336391437309,
+        "height": 0.028109627547435012
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-368",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.4652143359100492,
+        "width": 0.38837920489296635,
+        "height": 0.03724525650035143
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Installment ID: ZK-272",
+      "box": {
+        "x": 0.13761467889908258,
+        "y": 0.5446240337315531,
+        "width": 0.4510703363914373,
+        "height": 0.028109627547434957
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.10932721712538226,
+        "y": 0.6212227687983134,
+        "width": 0.345565749235474,
+        "height": 0.028812368236120878
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Processed",
+      "box": {
+        "x": 0.13685015290519878,
+        "y": 0.7273366127898805,
+        "width": 0.36009174311926606,
+        "height": 0.028109627547435068
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 414.36",
+      "box": {
+        "x": 0.10703363914373089,
+        "y": 0.8573436401967673,
+        "width": 0.4602446483180428,
+        "height": 0.03162333099086445
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Refund ID: NY-277 ?  \nOrder ID: NU-234 ?  \nPosting ID: CX-368 ?  \nInstallment ID: ZK-272 ?  \nDestination: Bank ?  \nStatus: Processed ?  \nAmount: INR 414.36 ?",
+  "ocrMs": 566,
+  "visionMs": 11113,
+  "readyMs": 10
+}

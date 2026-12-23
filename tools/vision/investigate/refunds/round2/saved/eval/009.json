@@ -1,0 +1,93 @@
+{
+  "sha256": "6a1961f46f16080b9dd6831fb9cba339d949bb0d4ddbad0f3d86e3d8db64d853",
+  "started": "2026-12-23T15:08:00.001Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Jade & Jute\nInvoice - Page 2 of 2\nOrder ID: KP-0736\nInvoice ID: NR-349\nReturns: Send by post\nAmount: INR 2,672.90\nStatus: Invoiced\nCe",
+  "lines": [
+    {
+      "text": "FICTIONAL Jade & Jute",
+      "box": {
+        "x": 0.06769230769230769,
+        "y": 0.08580343213728549,
+        "width": 0.8651282051282051,
+        "height": 0.032761310452418105
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Invoice - Page 2 of 2",
+      "box": {
+        "x": 0.06974358974358974,
+        "y": 0.2121684867394696,
+        "width": 0.4753846153846154,
+        "height": 0.07566302652106083
+      },
+      "confidence": 76
+    },
+    {
+      "text": "Order ID: KP-0736",
+      "box": {
+        "x": 0.06820512820512821,
+        "y": 0.3915756630265211,
+        "width": 0.3076923076923077,
+        "height": 0.03822152886115443
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Invoice ID: NR-349",
+      "box": {
+        "x": 0.06923076923076923,
+        "y": 0.49453978159126366,
+        "width": 0.31128205128205133,
+        "height": 0.03978159126365055
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Returns: Send by post",
+      "box": {
+        "x": 0.06923076923076923,
+        "y": 0.6006240249609984,
+        "width": 0.3589743589743589,
+        "height": 0.04836193447737913
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 2,672.90",
+      "box": {
+        "x": 0.06769230769230769,
+        "y": 0.7457098283931357,
+        "width": 0.8646153846153846,
+        "height": 0.057722308892355745
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Invoiced",
+      "box": {
+        "x": 0.06871794871794872,
+        "y": 0.8541341653666147,
+        "width": 0.8625641025641027,
+        "height": 0.055382215288611536
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Ce",
+      "box": {
+        "x": 0,
+        "y": 0.9734789391575663,
+        "width": 1,
+        "height": 0.024180967238689566
+      },
+      "confidence": 14
+    }
+  ],
+  "vision": "Fictional  \nJade & Jute  \nInvoice · Page 2 of 2  \nOrder ID: KP-0736  \nInvoice ID: NR-349  \nReturns: Send by post  \nAmount: INR 2,672.90  \nStatus: Invoiced",
+  "ocrMs": 1661,
+  "visionMs": 13554,
+  "readyMs": 15
+}

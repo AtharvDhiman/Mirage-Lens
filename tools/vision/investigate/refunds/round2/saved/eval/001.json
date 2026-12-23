@@ -1,0 +1,83 @@
+{
+  "sha256": "5354bb7a4fbcca1364e54bc513a1233fd0e6ce5a0ad1aac4be1c04468667d2fc",
+  "started": "2026-12-23T15:06:14.302Z",
+  "first": true,
+  "cached": true,
+  "raw": "FICTIONAL Hazelpost\nReturn confirmation\nRefund ID: VG-592\nOrder ID: MD-472\nDestination: Bank\nStatus: Approved\nAmount: INR 855.00",
+  "lines": [
+    {
+      "text": "FICTIONAL Hazelpost",
+      "box": {
+        "x": 0.05781710914454277,
+        "y": 0.05799256505576208,
+        "width": 0.8849557522123894,
+        "height": 0.04981412639405205
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Return confirmation",
+      "box": {
+        "x": 0.10855457227138643,
+        "y": 0.21561338289962825,
+        "width": 0.5014749262536873,
+        "height": 0.05278810408921933
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: VG-592",
+      "box": {
+        "x": 0.1079646017699115,
+        "y": 0.34944237918215615,
+        "width": 0.3893805309734513,
+        "height": 0.041635687732342
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Order ID: MD-472",
+      "box": {
+        "x": 0.10737463126843658,
+        "y": 0.462453531598513,
+        "width": 0.3687315634218289,
+        "height": 0.04014869888475836
+      },
+      "confidence": 90
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.1079646017699115,
+        "y": 0.5747211895910781,
+        "width": 0.35280235988200587,
+        "height": 0.040892193308550207
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.10737463126843658,
+        "y": 0.6988847583643123,
+        "width": 0.36696165191740415,
+        "height": 0.04981412639405203
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 855.00",
+      "box": {
+        "x": 0.10619469026548672,
+        "y": 0.8342007434944237,
+        "width": 0.47256637168141596,
+        "height": 0.04535315985130117
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Refund ID: VG-592 ? Order ID: MD-472 ? Destination: Bank ? Status: Approved ? Amount: INR 855.00 ?",
+  "ocrMs": 648,
+  "visionMs": 13182,
+  "readyMs": 1905
+}

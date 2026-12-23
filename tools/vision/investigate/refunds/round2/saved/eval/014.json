@@ -1,0 +1,103 @@
+{
+  "sha256": "ee3eb94f885899cab94de314de7ec9bcc720687d3581b3fab0748211e83659eb",
+  "started": "2026-12-23T15:09:09.835Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Jade & Jute\nBank account activity\nRefund ID: YM-883\nOrder ID: KP-0736\nPosting ID: CX-589\nDestination: Bank\nAmount: INR 482.90\nStatus: Credited\nEEE",
+  "lines": [
+    {
+      "text": "FICTIONAL Jade & Jute",
+      "box": {
+        "x": 0.06785137318255251,
+        "y": 0.07800891530460624,
+        "width": 0.8648357565966612,
+        "height": 0.029717682020802383
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Bank account activity",
+      "box": {
+        "x": 0.06946688206785137,
+        "y": 0.1924219910846954,
+        "width": 0.511039310716209,
+        "height": 0.06835066864784548
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: YM-883",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.35438335809806837,
+        "width": 0.31879375336564353,
+        "height": 0.03566121842496284
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Order ID: KP-0736",
+      "box": {
+        "x": 0.0683898761443188,
+        "y": 0.45022288261515603,
+        "width": 0.30748519116855144,
+        "height": 0.034175334323922724
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: CX-589",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.5430906389301634,
+        "width": 0.3166397415185784,
+        "height": 0.04606240713224374
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.06892837910608508,
+        "y": 0.6359583952451708,
+        "width": 0.2827140549273021,
+        "height": 0.036404160475483005
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 482.90",
+      "box": {
+        "x": 0.06731287022078622,
+        "y": 0.7704309063893017,
+        "width": 0.8648357565966612,
+        "height": 0.049777117384843916
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.0683898761443188,
+        "y": 0.8707280832095097,
+        "width": 0.8626817447495961,
+        "height": 0.03789004457652301
+      },
+      "confidence": 96
+    },
+    {
+      "text": "EEE",
+      "box": {
+        "x": 0,
+        "y": 0.9777117384843982,
+        "width": 1,
+        "height": 0.022288261515601815
+      },
+      "confidence": 30
+    }
+  ],
+  "vision": "Refund ID: YM-883  \nOrder ID: KP-0736  \nPosting ID: CX-589  \nDestination: Bank  \nAmount: INR 482.90  \nStatus: Credited",
+  "ocrMs": 991,
+  "visionMs": 12182,
+  "readyMs": 23
+}

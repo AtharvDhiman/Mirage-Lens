@@ -1,0 +1,63 @@
+{
+  "sha256": "086287e386378a40016f0097103d06469e1945e2bca08e8ce4da5a43a2f82429",
+  "started": "2026-12-23T15:10:31.650Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-624 Destination: Bank\nStatus: Credited\nAmount: INR 888.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.0419921875,
+        "y": 0.26963906581740976,
+        "width": 0.2822265625,
+        "height": 0.06157112526539277
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.47876857749469215,
+        "width": 0.71337890625,
+        "height": 0.047770700636942665
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Posting ID: CX-624 Destination: Bank",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.5966029723991507,
+        "width": 0.70751953125,
+        "height": 0.05520169851380041
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.041015625,
+        "y": 0.7112526539278131,
+        "width": 0.21826171875,
+        "height": 0.0445859872611466
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 888.00",
+      "box": {
+        "x": 0.0400390625,
+        "y": 0.8683651804670913,
+        "width": 0.28369140625,
+        "height": 0.06794055201698512
+      },
+      "confidence": 13
+    }
+  ],
+  "vision": "Refund ID: QN-984 ? Order ID: GN-875 ? Posting ID: CX-624 ? Destination: Bank ? Status: Credited ? Amount: INR 8.00 ? Amount: 8.00",
+  "ocrMs": 760,
+  "visionMs": 10725,
+  "readyMs": 15
+}

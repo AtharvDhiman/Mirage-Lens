@@ -1,0 +1,93 @@
+{
+  "sha256": "1752d4f63e9cf4636d48ff252428008fa145063ceb393da6728ff13afbe4747c",
+  "started": "2026-12-23T15:08:15.230Z",
+  "first": false,
+  "cached": true,
+  "raw": "FICTIONAL Jade & Jute\nPayment receipt\nOrder ID: KP-0736\nPayment ID: PA-577\nDestination: Bank\nAmount: INR 2,672.90\nStatus: Paid\nCe",
+  "lines": [
+    {
+      "text": "FICTIONAL Jade & Jute",
+      "box": {
+        "x": 0.06769230769230769,
+        "y": 0.08580343213728549,
+        "width": 0.8651282051282051,
+        "height": 0.032761310452418105
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Payment receipt",
+      "box": {
+        "x": 0.06974358974358974,
+        "y": 0.2121684867394696,
+        "width": 0.3851282051282051,
+        "height": 0.07566302652106083
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: KP-0736",
+      "box": {
+        "x": 0.06820512820512821,
+        "y": 0.3915756630265211,
+        "width": 0.3076923076923077,
+        "height": 0.03822152886115443
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PA-577",
+      "box": {
+        "x": 0.06923076923076923,
+        "y": 0.4960998439937597,
+        "width": 0.3307692307692308,
+        "height": 0.049141965678627164
+      },
+      "confidence": 81
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.06923076923076923,
+        "y": 0.5990639625585024,
+        "width": 0.2825641025641026,
+        "height": 0.03978159126365055
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 2,672.90",
+      "box": {
+        "x": 0.06769230769230769,
+        "y": 0.7457098283931357,
+        "width": 0.8646153846153846,
+        "height": 0.057722308892355745
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Paid",
+      "box": {
+        "x": 0.06871794871794872,
+        "y": 0.8572542901716068,
+        "width": 0.8625641025641027,
+        "height": 0.04212168486739476
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Ce",
+      "box": {
+        "x": 0,
+        "y": 0.9734789391575663,
+        "width": 1,
+        "height": 0.024180967238689566
+      },
+      "confidence": 14
+    }
+  ],
+  "vision": "Fictional  \nJade & Jute  \nPayment receipt  \nOrder ID: KP-0736  \nPayment ID: PA-577  \nDestination: Bank  \nAmount: INR 2,672.90  \nStatus: Paid",
+  "ocrMs": 1405,
+  "visionMs": 12679,
+  "readyMs": 15
+}

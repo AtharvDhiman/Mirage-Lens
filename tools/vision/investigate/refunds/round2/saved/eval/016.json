@@ -1,0 +1,53 @@
+{
+  "sha256": "81e1c8ee2f29c359c248e3aacc381c21d55fb5686b4461425d2e497cdc37cc47",
+  "started": "2026-12-23T15:09:35.404Z",
+  "first": false,
+  "cached": true,
+  "raw": "Refund decision\nRefund ID: QN-984 Order ID: GN-875\nDestination: Bank Status: Approved\nAmount: INR 1,420.00",
+  "lines": [
+    {
+      "text": "Refund decision",
+      "box": {
+        "x": 0.0419921875,
+        "y": 0.30023923444976075,
+        "width": 0.2900390625,
+        "height": 0.07296650717703351
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.5394736842105263,
+        "width": 0.71337890625,
+        "height": 0.053827751196172224
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Bank Status: Approved",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.6710526315789473,
+        "width": 0.72119140625,
+        "height": 0.062200956937799035
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 1,420.00",
+      "box": {
+        "x": 0.0400390625,
+        "y": 0.8600478468899522,
+        "width": 0.30419921875,
+        "height": 0.06459330143540665
+      },
+      "confidence": 89
+    }
+  ],
+  "vision": "Refund decision  \nRefund ID: QN-984  \nDestination: Bank  \nOrder ID: GN-875  \nStatus: Approved  \nAmount: INR 1,420.00  \nApproved",
+  "ocrMs": 535,
+  "visionMs": 10923,
+  "readyMs": 12
+}

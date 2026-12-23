@@ -1,0 +1,83 @@
+{
+  "sha256": "dae72155cd939c3c613daf68cce2d18dc107c4c2737368ee2d48f2c181b1c865",
+  "started": "2026-12-23T15:10:19.708Z",
+  "first": false,
+  "cached": true,
+  "raw": "Bank statement\nRefund ID: QN-984 Order ID: GN-875\nPosting ID: CX-624 Destination: Bank\nStatus: Pending\nAmount: INR 805.00 Balance: INR 615.00",
+  "lines": [
+    {
+      "text": "Bank statement",
+      "box": {
+        "x": 0.0419921875,
+        "y": 0.26963906581740976,
+        "width": 0.2822265625,
+        "height": 0.06157112526539277
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Refund ID: QN-984 Order ID: GN-875",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.47876857749469215,
+        "width": 0.71337890625,
+        "height": 0.047770700636942665
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Posting ID: CX-624 Destination: Bank",
+      "box": {
+        "x": 0.04150390625,
+        "y": 0.5966029723991507,
+        "width": 0.70751953125,
+        "height": 0.05520169851380041
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Pending",
+      "box": {
+        "x": 0.041015625,
+        "y": 0.7112526539278131,
+        "width": 0.21337890625,
+        "height": 0.05732484076433131
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 805.00 Balance: INR 615.00",
+      "box": {
+        "x": 0.0400390625,
+        "y": 0.8704883227176221,
+        "width": 0.72705078125,
+        "height": 0.04883227176220806
+      },
+      "confidence": 95,
+      "amounts": [
+        {
+          "text": "805.00",
+          "box": {
+            "x": 0.22021484375,
+            "y": 0.8736730360934183,
+            "width": 0.09765625,
+            "height": 0.045647558386411886
+          }
+        },
+        {
+          "text": "615.00",
+          "box": {
+            "x": 0.68359375,
+            "y": 0.8704883227176221,
+            "width": 0.08349609375,
+            "height": 0.040339702760084924
+          }
+        }
+      ]
+    }
+  ],
+  "vision": "Refund ID: QN-984 ? Pending Amount: INR 805.00 Balance: INR 615.00 ? Order ID: GN-875 Destination: Bank ? Posting ID: CX-624 ? Status: Pending ?",
+  "ocrMs": 747,
+  "visionMs": 11181,
+  "readyMs": 17
+}
