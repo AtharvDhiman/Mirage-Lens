@@ -96,6 +96,7 @@ test('device advice and upload controls fit at phone width and expose readable c
   await setup(page, 'success')
   await button(page, 'Auto-read with VisionPsy2').click()
   const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('Low memory can reload a phone tab')
   expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth + 1)).toBeTruthy()
   const results = await new AxeBuilder({ page }).include('dialog[open]').analyze()
   expect(results.violations).toEqual([])

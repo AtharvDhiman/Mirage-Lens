@@ -1,5 +1,13 @@
 # Mirage Lens verification
 
+## December 23, 2026 · Live release 2fda7d0f
+
+- **Physical Android through Phone Link.** Opened the [public app](https://atharvdhiman.github.io/Mirage-Lens/) in Chrome and selected **108-image study → Scan this example**. The local text scan took 7.3 seconds. It returned $0.7 for the $0.71 tax. Lens showed **Needs review** and asked for the tax to be checked. Entering the missing digit showed **Figures differ**, calculated $317.50 and printed $317.49. This used a fictional image, no gallery and no volunteer data.
+- **Physical device suite.** On the same Android Chrome tab, **Check this device → Run checks** returned **12/12 passed**. The device page tests the local path and cancellation before a model download. It exercises the app with fictional file inputs in the browser and checks reports in memory. It does not test native gallery selection, saved files on disk or GPU inference.
+- **Phone inference remains unverified.** The phone selected compact mode by default. Running VisionPsy2 on the fictional receipt reached GPU preparation. Phone Link disconnected, and the reconnected tab showed a saved example with auto-read off. We could not establish the cause or verify a live mobile inference. Camera, gallery and personal files were not used.
+- **Real compact model on desktop.** Ran the production build in Chrome with a touch viewport and previously downloaded model files. The first live read found the $6 receipt discrepancy in 56.5 seconds. The next upload automatically ran OCR (1.2 seconds) and the browser model (53.5 seconds). The model combined a transfer heading and Amount on one line. The calculator could not assign the amount confidently, so Lens requested review even though the number was in the raw text. Turning off auto-read released the model. The browser reported only local requests. These are single-run timings.
+- **Signed-out checks.** Verified published file contents against GitHub, ran the one-cent correction, two-image comparison, device checks (12/12 on Chromium and WebKit) and checked chapter playback with all 22 caption cues. The automated checks ran on desktop browsers, including mobile emulation.
+
 ## December 23, 2026 · Optional automatic reads and the missing cent
 
 - [The paired study](../tools/vision/investigate/fieldtest/README.md) uses 108 fictional images and 12 preselected WebGPU reads. The independent browser conversion recovered the missing tax digit on case 017. VisionPsy2 produced 9/12 correct document decisions and OCR produced 10/12 with the same calculator. That includes four correct holds by each. The faster reader made one incorrect match.

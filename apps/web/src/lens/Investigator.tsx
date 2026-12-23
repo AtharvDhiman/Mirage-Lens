@@ -602,7 +602,9 @@ function Investigation({
   const validRect = rect && rect.width > 0.018 && rect.height > 0.012
   const quickQuery = result.kind === 'trade' ? 'What return is shown?' : 'What is the total?'
   const current = source === 'ocr' ? 'Text scan' : 'VisionPsy2'
-  const pending = busy === 'scan' && !firstRead
+  // The file appears before its image load event starts OCR. Keep the live region
+  // pending in that interval so it cannot announce a review of a blank document.
+  const pending = !firstRead && (busy === 'scan' || (!!file && !loaded && !alert && !offline))
   const issue = alert && (
     <p role="alert" className="ix-warning">
       {alert}
@@ -1327,6 +1329,10 @@ function Investigation({
                 </small>
               </span>
             </label>
+            <p className="ix-auto-note">
+              Low memory can reload a phone tab and clear your work. If this happens, use the text
+              scan or try VisionPsy2 on a computer.
+            </p>
             <DeviceAdvice />
           </>
         )}
