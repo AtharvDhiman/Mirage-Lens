@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { routes, type Page } from './state'
 
-type Screen = Page | 'Story' | 'Casebook' | 'Lens' | 'Investigate'
+type Screen = Page | 'Story' | 'Casebook' | 'Lens' | 'Investigate' | 'Refund'
 const touch = matchMedia('(pointer: coarse)')
 const quiet = matchMedia('(prefers-reduced-motion: reduce)')
 const curve = 'cubic-bezier(.19,.8,.23,1)'

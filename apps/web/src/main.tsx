@@ -35,7 +35,9 @@ import './depth.css'
 import { Story } from './story/Story'
 import { Lens } from './lens/Lens'
 import { Investigator } from './lens/Investigator'
-const experience = (): 'Lens' | 'Investigate' | null => {
+import { Refund } from './lens/refund/Refund'
+const experience = (): 'Lens' | 'Investigate' | 'Refund' | null => {
+  if (location.hash === '#/refund') return 'Refund'
   if (location.hash === '#/lens') return 'Lens'
   if (['', '#/', '#/investigate'].includes(location.hash))
     return location.origin === 'http://127.0.0.1:4189' ? 'Lens' : 'Investigate'
@@ -64,7 +66,7 @@ function App() {
     const title =
       extra ?? (story ? 'One signal, many followers' : journal !== null ? 'Casebook' : v.page)
     document.title =
-      extra === 'Investigate' ? 'Mirage Lens · Screenshot investigation' : 'Mirage · ' + title
+      extra === 'Refund' ? 'Mirage Lens · Refund Investigator' : extra === 'Investigate' ? 'Mirage Lens · Screenshot investigation' : 'Mirage · ' + title
     if (story && location.hash === '#/northline') history.replaceState(null, '', '#/mirage')
   }, [story, journal, v.page, extra])
   const [notice, noticeSet] = useState(() =>
@@ -151,6 +153,7 @@ function App() {
       share(url)
     }
   }
+  if (extra === 'Refund') return <Refund />
   if (extra === 'Investigate') return <Investigator />
   if (extra === 'Lens') return <Lens />
   if (story) return <Story returning={returning} />

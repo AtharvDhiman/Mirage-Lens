@@ -340,3 +340,36 @@ describe('Recorded development examples', () => {
     )
   })
 })
+describe('Second policy development checks', () => {
+  test('a mixed line keeps typed IDs, a status badge and a balance apart', () => {
+    const raw =
+      'Order ID: ZX-099   Refund ID: RG-105\nPosting ID: ST-68    Destination: Bank\nAmount: INR 100.00   Balance: INR 100.00\nStatus: Credited'
+    const r = extract('d', { source: 'ocr', version: 'Tesseract 7', raw })[0]
+    expect(r.event).toMatchObject({
+      order: 'ZX-099',
+      posting: 'ST-68',
+      group: 'RG-105',
+      status: 'posted',
+      amount: 10000,
+      destination: 'bank',
+      issues: [],
+    })
+    expect(r.trace.find((t) => t.key === 'destination')?.line).toBe(1)
+  })
+  test.each(['PM-•••', 'PM-***', 'PM-xxx', 'PM-ooo', 'PM-zzz'])(
+    'no matching based on possible mask %s',
+    (posting) => {
+      const raw =
+        'Posting ID: ' +
+        posting +
+        '\nRefund ID: F-103\nDestination: Bank\nAmount: INR 100\nStatus: Credited'
+      const r = extract(
+        'd',
+        { source: 'ocr', version: 'Tesseract 7', raw },
+        { 'd-0': { edits: {}, confirmed: ['posting'] } },
+      )[0]
+      expect(r.event.posting).toBe('')
+      expect(r.event.issues.length).toBeGreaterThan(0)
+    },
+  )
+})

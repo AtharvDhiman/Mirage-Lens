@@ -180,6 +180,7 @@ export function Investigator() {
               Do the numbers add up? Check a receipt, transfer or trade. Trace each figure back to
               the image and ask about anything that looks off.
             </p>
+            <a className="refund-home" href="#/refund">Check a refund <span aria-hidden="true">↗</span></a>
           </div>
           <Optics />
         </div>
