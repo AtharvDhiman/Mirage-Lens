@@ -1,0 +1,4070 @@
+[
+  {
+    "id": "001",
+    "kind": "receipt",
+    "title": "Hearth Market",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$17.83"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$0.89"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$20.22"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "004",
+    "kind": "receipt",
+    "title": "Hearth Market",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$20.62"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$1.03"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$19.85"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "007",
+    "kind": "receipt",
+    "title": "Hearth Market",
+    "layout": "ledger",
+    "width": 538,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$23.41"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$1.17"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "total",
+        "Total paid",
+        null
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "002",
+    "kind": "transfer",
+    "title": "Hearth Payments",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$59.19"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.20"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$60.49"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "005",
+    "kind": "transfer",
+    "title": "Hearth Payments",
+    "layout": "ledger",
+    "width": 538,
+    "issue": "partial",
+    "fragment": "$113.",
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$109.92"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.52"
+      ],
+      [
+        "total",
+        "Total charged",
+        null
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "008",
+    "kind": "transfer",
+    "title": "Hearth Payments",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$160.65"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$0.00"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$160.65"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "003",
+    "kind": "trade",
+    "title": "Hearth Portfolio",
+    "layout": "ledger",
+    "width": 538,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "EUR 27.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$7.96"
+      ],
+      [
+        "return",
+        "Return",
+        "7.96%"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "006",
+    "kind": "trade",
+    "title": "Hearth Portfolio",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$93.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "8"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.08"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$56.08"
+      ],
+      [
+        "return",
+        "ROI",
+        "-7.01%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "009",
+    "kind": "trade",
+    "title": "Hearth Portfolio",
+    "layout": "ledger",
+    "width": 538,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$212.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$121.90"
+      ],
+      [
+        "return",
+        "Return",
+        "6.00%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "010",
+    "kind": "receipt",
+    "title": "Clover Market",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$26.20"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$1.57"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$32.47"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "013",
+    "kind": "receipt",
+    "title": "Clover Market",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$28.99"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$1.74"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$29.78"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "016",
+    "kind": "receipt",
+    "title": "Clover Market",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$31.78"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$1.91"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$34.93"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "011",
+    "kind": "transfer",
+    "title": "Clover Payments",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$211.38"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.09"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$211.97"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "014",
+    "kind": "transfer",
+    "title": "Clover Payments",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$262.11"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.32"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$264.18"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "017",
+    "kind": "transfer",
+    "title": "Clover Payments",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$312.84"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.71"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$317.49"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "012",
+    "kind": "trade",
+    "title": "Clover Portfolio",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$46.50"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$28.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "-7.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "015",
+    "kind": "trade",
+    "title": "Clover Portfolio",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$132.50"
+      ],
+      [
+        "quantity",
+        "Units",
+        "10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$77.00"
+      ],
+      [
+        "return",
+        "Return",
+        "6.00%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "018",
+    "kind": "trade",
+    "title": "Clover Portfolio",
+    "layout": "slip",
+    "width": 382,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$24.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$5.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "-4.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "019",
+    "kind": "receipt",
+    "title": "Lantern Market",
+    "layout": "panel",
+    "width": 645,
+    "issue": "partial",
+    "fragment": "$36.",
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$34.57"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$2.42"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Total paid",
+        null
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "022",
+    "kind": "receipt",
+    "title": "Lantern Market",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$37.36"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$2.62"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$42.73"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "025",
+    "kind": "receipt",
+    "title": "Lantern Market",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$40.15"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$2.81"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$41.70"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "020",
+    "kind": "transfer",
+    "title": "Lantern Payments",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$363.57"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.52"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$366.99"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "023",
+    "kind": "transfer",
+    "title": "Lantern Payments",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$414.30"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$0.00"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$414.29"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "026",
+    "kind": "transfer",
+    "title": "Lantern Payments",
+    "layout": "panel",
+    "width": 645,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$465.03"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.20"
+      ],
+      [
+        "total",
+        "Total debit",
+        "EUR 466.32"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "021",
+    "kind": "trade",
+    "title": "Lantern Portfolio",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$106.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$61.90"
+      ],
+      [
+        "return",
+        "Return",
+        "5.99%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "024",
+    "kind": "trade",
+    "title": "Lantern Portfolio",
+    "layout": "panel",
+    "width": 645,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        null
+      ],
+      [
+        "quantity",
+        "Shares",
+        "5"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.05"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$40.05"
+      ],
+      [
+        "return",
+        "ROI",
+        "-4.00%"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "027",
+    "kind": "trade",
+    "title": "Lantern Portfolio",
+    "layout": "panel",
+    "width": 645,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$56.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$23.96"
+      ],
+      [
+        "return",
+        "Return",
+        "11.98%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "028",
+    "kind": "receipt",
+    "title": "Acorn Market",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Grand total",
+        "$46.68"
+      ],
+      [
+        "subtotal",
+        "Subtotal",
+        "$42.94"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$3.44"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$1.25"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "031",
+    "kind": "receipt",
+    "title": "Acorn Market",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Amount due",
+        "$53.38"
+      ],
+      [
+        "subtotal",
+        "Sub-total",
+        "$45.73"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$3.66"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$2.50"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "034",
+    "kind": "receipt",
+    "title": "Acorn Market",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total paid",
+        "$51.45"
+      ],
+      [
+        "subtotal",
+        "Items total",
+        "$48.52"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$3.88"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "029",
+    "kind": "transfer",
+    "title": "Acorn Payments",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debit",
+        "$517.82"
+      ],
+      [
+        "amount",
+        "You sent",
+        "$515.76"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.32"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "032",
+    "kind": "transfer",
+    "title": "Acorn Payments",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total charged",
+        "$572.65"
+      ],
+      [
+        "amount",
+        "Transfer amount",
+        "$566.49"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.71"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "035",
+    "kind": "transfer",
+    "title": "Acorn Payments",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debited",
+        "$617.81"
+      ],
+      [
+        "amount",
+        "You sent",
+        "$617.22"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.09"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "030",
+    "kind": "trade",
+    "title": "Acorn Portfolio",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "ROI",
+        "-3.00%"
+      ],
+      [
+        "entry",
+        "Entry price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$120.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$25.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "033",
+    "kind": "trade",
+    "title": "Acorn Portfolio",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "Return",
+        "12.00%"
+      ],
+      [
+        "entry",
+        "Open price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$28.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "4"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$12.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "036",
+    "kind": "trade",
+    "title": "Acorn Portfolio",
+    "layout": "inbox",
+    "width": 447,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "ROI",
+        "4.00%"
+      ],
+      [
+        "entry",
+        "Buy price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$103.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$24.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "037",
+    "kind": "receipt",
+    "title": "Pebble Market",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$51.31"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$4.62"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$60.18"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "040",
+    "kind": "receipt",
+    "title": "Pebble Market",
+    "layout": "terminal",
+    "width": 540,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$54.10"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$4.87"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Total paid",
+        "EUR 57.46"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "043",
+    "kind": "receipt",
+    "title": "Pebble Market",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$56.89"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$5.12"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$61.01"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "038",
+    "kind": "transfer",
+    "title": "Pebble Payments",
+    "layout": "terminal",
+    "width": 540,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$667.95"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$0.00"
+      ],
+      [
+        "total",
+        "Total debited",
+        null
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "041",
+    "kind": "transfer",
+    "title": "Pebble Payments",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$718.68"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.20"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$719.97"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "044",
+    "kind": "transfer",
+    "title": "Pebble Payments",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$769.41"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.52"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$772.84"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "039",
+    "kind": "trade",
+    "title": "Pebble Portfolio",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$224.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$95.96"
+      ],
+      [
+        "return",
+        "Return",
+        "11.99%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "042",
+    "kind": "trade",
+    "title": "Pebble Portfolio",
+    "layout": "terminal",
+    "width": 540,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$51.50"
+      ],
+      [
+        "quantity",
+        "Units",
+        "8"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.08"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$11.92"
+      ],
+      [
+        "return",
+        "ROI",
+        "3.98%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "045",
+    "kind": "trade",
+    "title": "Pebble Portfolio",
+    "layout": "terminal",
+    "width": 540,
+    "issue": "partial",
+    "fragment": "$122.",
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        null
+      ],
+      [
+        "quantity",
+        "Shares",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$25.10"
+      ],
+      [
+        "return",
+        "Return",
+        "-2.01%"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "046",
+    "kind": "receipt",
+    "title": "Finch Market",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total paid",
+        "$66.40"
+      ],
+      [
+        "subtotal",
+        "Sub-total",
+        "$59.68"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$2.98"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$1.25"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "049",
+    "kind": "receipt",
+    "title": "Finch Market",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Grand total",
+        "$67.14"
+      ],
+      [
+        "subtotal",
+        "Items total",
+        "$62.47"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$3.12"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "052",
+    "kind": "receipt",
+    "title": "Finch Market",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Amount due",
+        "$69.47"
+      ],
+      [
+        "subtotal",
+        "Subtotal",
+        "$65.26"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$3.26"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$3.75"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "047",
+    "kind": "transfer",
+    "title": "Finch Payments",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total charged",
+        "$824.80"
+      ],
+      [
+        "amount",
+        "Transfer amount",
+        "$820.14"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.71"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "050",
+    "kind": "transfer",
+    "title": "Finch Payments",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debited",
+        "$871.47"
+      ],
+      [
+        "amount",
+        "You sent",
+        "$870.87"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.09"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "053",
+    "kind": "transfer",
+    "title": "Finch Payments",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debit",
+        "$923.67"
+      ],
+      [
+        "amount",
+        "Transfer amount",
+        "$921.60"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.32"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "048",
+    "kind": "trade",
+    "title": "Finch Portfolio",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "ROI",
+        "4.00%"
+      ],
+      [
+        "entry",
+        "Open price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$25.75"
+      ],
+      [
+        "quantity",
+        "Units",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$6.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "051",
+    "kind": "trade",
+    "title": "Finch Portfolio",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "Return",
+        "-2.00%"
+      ],
+      [
+        "entry",
+        "Buy price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$98.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$20.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "054",
+    "kind": "trade",
+    "title": "Finch Portfolio",
+    "layout": "banner",
+    "width": 390,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "ROI",
+        "8.00%"
+      ],
+      [
+        "entry",
+        "Entry price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$216.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$80.00"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "055",
+    "kind": "receipt",
+    "title": "Atlas Market",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$68.05"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$4.08"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$71.87"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "058",
+    "kind": "receipt",
+    "title": "Atlas Market",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$70.84"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$4.25"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$75.05"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "061",
+    "kind": "receipt",
+    "title": "Atlas Market",
+    "layout": "photo",
+    "width": 468,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        null
+      ],
+      [
+        "tax",
+        "VAT",
+        "$4.42"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$79.04"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "056",
+    "kind": "transfer",
+    "title": "Atlas Payments",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$972.33"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.20"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$973.63"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "059",
+    "kind": "transfer",
+    "title": "Atlas Payments",
+    "layout": "photo",
+    "width": 468,
+    "issue": "partial",
+    "fragment": "$1,023.",
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        null
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.52"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$1,026.48"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "062",
+    "kind": "transfer",
+    "title": "Atlas Payments",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$1,073.79"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$0.00"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$1,073.79"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "057",
+    "kind": "trade",
+    "title": "Atlas Portfolio",
+    "layout": "photo",
+    "width": 468,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "EUR 49.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$10.10"
+      ],
+      [
+        "return",
+        "Return",
+        "-2.02%"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "060",
+    "kind": "trade",
+    "title": "Atlas Portfolio",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$135.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "5"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.05"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$49.95"
+      ],
+      [
+        "return",
+        "ROI",
+        "7.99%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "063",
+    "kind": "trade",
+    "title": "Atlas Portfolio",
+    "layout": "photo",
+    "width": 468,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$23.25"
+      ],
+      [
+        "quantity",
+        "Units",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$5.04"
+      ],
+      [
+        "return",
+        "Return",
+        "-7.04%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "064",
+    "kind": "receipt",
+    "title": "Larch Market",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$76.42"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$5.35"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$83.03"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "067",
+    "kind": "receipt",
+    "title": "Larch Market",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$79.21"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$5.54"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$89.24"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "070",
+    "kind": "receipt",
+    "title": "Larch Market",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$82.00"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$5.74"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$85.54"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "065",
+    "kind": "transfer",
+    "title": "Larch Payments",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$1,124.52"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.09"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$1,124.82"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "068",
+    "kind": "transfer",
+    "title": "Larch Payments",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$1,175.25"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.32"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$1,177.32"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "071",
+    "kind": "transfer",
+    "title": "Larch Payments",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$1,225.98"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.71"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$1,230.63"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "066",
+    "kind": "trade",
+    "title": "Larch Portfolio",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$108.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$40.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "8.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "069",
+    "kind": "trade",
+    "title": "Larch Portfolio",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$186.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "4"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$54.00"
+      ],
+      [
+        "return",
+        "Return",
+        "-7.00%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "072",
+    "kind": "trade",
+    "title": "Larch Portfolio",
+    "layout": "strip",
+    "width": 360,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$53.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$24.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "7.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "073",
+    "kind": "receipt",
+    "title": "Reed Market",
+    "layout": "tiles",
+    "width": 596,
+    "issue": "partial",
+    "fragment": "$84.",
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        null
+      ],
+      [
+        "tax",
+        "VAT",
+        "$6.78"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$93.07"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "076",
+    "kind": "receipt",
+    "title": "Reed Market",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$87.58"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$7.01"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$95.58"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "079",
+    "kind": "receipt",
+    "title": "Reed Market",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$90.37"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$7.23"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$98.10"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "074",
+    "kind": "transfer",
+    "title": "Reed Payments",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "$1,276.71"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.52"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$1,280.13"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "077",
+    "kind": "transfer",
+    "title": "Reed Payments",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Principal",
+        "$1,327.44"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$0.00"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$1,327.43"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "080",
+    "kind": "transfer",
+    "title": "Reed Payments",
+    "layout": "tiles",
+    "width": 596,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Amount sent",
+        "EUR 1,378.17"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.20"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$1,379.46"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "075",
+    "kind": "trade",
+    "title": "Reed Portfolio",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$116.25"
+      ],
+      [
+        "quantity",
+        "Units",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$33.04"
+      ],
+      [
+        "return",
+        "Return",
+        "-7.01%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "078",
+    "kind": "trade",
+    "title": "Reed Portfolio",
+    "layout": "tiles",
+    "width": 596,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        null
+      ],
+      [
+        "quantity",
+        "Shares",
+        "8"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.08"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$11.92"
+      ],
+      [
+        "return",
+        "ROI",
+        "5.96%"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "081",
+    "kind": "trade",
+    "title": "Reed Portfolio",
+    "layout": "tiles",
+    "width": 596,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$96.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$40.10"
+      ],
+      [
+        "return",
+        "Return",
+        "-4.01%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "082",
+    "kind": "receipt",
+    "title": "Brook Market",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$93.16"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$8.38"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$105.28"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "085",
+    "kind": "receipt",
+    "title": "Brook Market",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$95.95"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$8.64"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$2.50"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$105.14"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "088",
+    "kind": "receipt",
+    "title": "Brook Market",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$98.74"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$8.89"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$112.62"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "083",
+    "kind": "transfer",
+    "title": "Brook Payments",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$1,428.90"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.32"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$1,430.96"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "086",
+    "kind": "transfer",
+    "title": "Brook Payments",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$1,479.63"
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.71"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$1,484.29"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "089",
+    "kind": "transfer",
+    "title": "Brook Payments",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$1,530.36"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.09"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$1,530.95"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "084",
+    "kind": "trade",
+    "title": "Brook Portfolio",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$212.00"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$96.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "6.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "087",
+    "kind": "trade",
+    "title": "Brook Portfolio",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$48.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$20.00"
+      ],
+      [
+        "return",
+        "Return",
+        "-4.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "090",
+    "kind": "trade",
+    "title": "Brook Portfolio",
+    "layout": "fold",
+    "width": 438,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$140.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$75.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "13.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "091",
+    "kind": "receipt",
+    "title": "Mint Market",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Amount due",
+        "$109.10"
+      ],
+      [
+        "subtotal",
+        "Items total",
+        "$101.53"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$5.08"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "094",
+    "kind": "receipt",
+    "title": "Mint Market",
+    "layout": "summary",
+    "width": 665,
+    "issue": "mixed",
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total paid",
+        "$109.79"
+      ],
+      [
+        "subtotal",
+        "Subtotal",
+        "EUR 104.32"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$5.22"
+      ],
+      [
+        "tip",
+        "Gratuity",
+        "$2.75"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$2.50"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "097",
+    "kind": "receipt",
+    "title": "Mint Market",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Grand total",
+        "$109.71"
+      ],
+      [
+        "subtotal",
+        "Sub-total",
+        "$107.11"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$5.36"
+      ],
+      [
+        "handling",
+        "Handling",
+        "$0.99"
+      ],
+      [
+        "discount",
+        "Discount",
+        "-$3.75"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "092",
+    "kind": "transfer",
+    "title": "Mint Payments",
+    "layout": "summary",
+    "width": 665,
+    "issue": "masked",
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debited",
+        "$1,581.09"
+      ],
+      [
+        "amount",
+        "Principal",
+        null
+      ],
+      [
+        "fee",
+        "Service fee",
+        "$0.00"
+      ]
+    ],
+    "checks": [
+      "unknown"
+    ]
+  },
+  {
+    "id": "095",
+    "kind": "transfer",
+    "title": "Mint Payments",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total debit",
+        "$1,633.11"
+      ],
+      [
+        "amount",
+        "Amount sent",
+        "$1,631.82"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$1.09"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.20"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "098",
+    "kind": "transfer",
+    "title": "Mint Payments",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "total",
+        "Total charged",
+        "$1,685.98"
+      ],
+      [
+        "amount",
+        "Principal",
+        "$1,682.55"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$2.90"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.52"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "093",
+    "kind": "trade",
+    "title": "Mint Portfolio",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "Return",
+        "-4.04%"
+      ],
+      [
+        "entry",
+        "Buy price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$24.00"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "10"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.10"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$10.10"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  },
+  {
+    "id": "096",
+    "kind": "trade",
+    "title": "Mint Portfolio",
+    "layout": "summary",
+    "width": 665,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "return",
+        "ROI",
+        "12.99%"
+      ],
+      [
+        "entry",
+        "Entry price",
+        "$100.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$112.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "5"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.05"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$59.95"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "099",
+    "kind": "trade",
+    "title": "Mint Portfolio",
+    "layout": "summary",
+    "width": 665,
+    "issue": "partial",
+    "fragment": "$206.",
+    "rows": [
+      [
+        "return",
+        "Return",
+        "3.00%"
+      ],
+      [
+        "entry",
+        "Open price",
+        "$200.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        null
+      ],
+      [
+        "quantity",
+        "Shares",
+        "4"
+      ],
+      [
+        "fee",
+        "Trading fee",
+        "$0.04"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$23.96"
+      ]
+    ],
+    "checks": [
+      "unknown",
+      "unknown"
+    ]
+  },
+  {
+    "id": "100",
+    "kind": "receipt",
+    "title": "Birch Market",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Sub-total",
+        "$109.90"
+      ],
+      [
+        "tax",
+        "VAT",
+        "$6.59"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$1.25"
+      ],
+      [
+        "total",
+        "Total paid",
+        "$114.29"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "103",
+    "kind": "receipt",
+    "title": "Birch Market",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Items total",
+        "$112.69"
+      ],
+      [
+        "tax",
+        "Sales tax",
+        "$6.76"
+      ],
+      [
+        "shipping",
+        "Delivery fee",
+        "$4.99"
+      ],
+      [
+        "total",
+        "Grand total",
+        "$124.44"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "106",
+    "kind": "receipt",
+    "title": "Birch Market",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "subtotal",
+        "Subtotal",
+        "$115.48"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$6.93"
+      ],
+      [
+        "surcharge",
+        "Surcharge",
+        "$1.55"
+      ],
+      [
+        "discount",
+        "Coupon",
+        "-$3.75"
+      ],
+      [
+        "total",
+        "Amount due",
+        "$119.92"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "101",
+    "kind": "transfer",
+    "title": "Birch Payments",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$1,733.28"
+      ],
+      [
+        "fee",
+        "Transfer fee",
+        "$3.95"
+      ],
+      [
+        "tax",
+        "Tax",
+        "$0.71"
+      ],
+      [
+        "total",
+        "Total charged",
+        "$1,737.94"
+      ]
+    ],
+    "checks": [
+      "match"
+    ]
+  },
+  {
+    "id": "104",
+    "kind": "transfer",
+    "title": "Birch Payments",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "Transfer amount",
+        "$1,784.01"
+      ],
+      [
+        "fee",
+        "Fee",
+        "$0.50"
+      ],
+      [
+        "tax",
+        "Tax on fee",
+        "$0.09"
+      ],
+      [
+        "total",
+        "Total debited",
+        "$1,784.61"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "107",
+    "kind": "transfer",
+    "title": "Birch Payments",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "amount",
+        "You sent",
+        "$1,834.74"
+      ],
+      [
+        "fee",
+        "Bank fee",
+        "$1.75"
+      ],
+      [
+        "tax",
+        "GST",
+        "$0.32"
+      ],
+      [
+        "total",
+        "Total debit",
+        "$1,836.52"
+      ]
+    ],
+    "checks": [
+      "different"
+    ]
+  },
+  {
+    "id": "102",
+    "kind": "trade",
+    "title": "Birch Portfolio",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Open price",
+        "$50.00"
+      ],
+      [
+        "exit",
+        "Close price",
+        "$56.00"
+      ],
+      [
+        "quantity",
+        "Units",
+        "5"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$30.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "13.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "different"
+    ]
+  },
+  {
+    "id": "105",
+    "kind": "trade",
+    "title": "Birch Portfolio",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Buy price",
+        "$125.00"
+      ],
+      [
+        "exit",
+        "Sell price",
+        "$128.75"
+      ],
+      [
+        "quantity",
+        "Shares",
+        "4"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "$15.01"
+      ],
+      [
+        "return",
+        "Return",
+        "3.00%"
+      ]
+    ],
+    "checks": [
+      "different",
+      "match"
+    ]
+  },
+  {
+    "id": "108",
+    "kind": "trade",
+    "title": "Birch Portfolio",
+    "layout": "haze",
+    "width": 408,
+    "issue": null,
+    "fragment": null,
+    "rows": [
+      [
+        "entry",
+        "Entry price",
+        "$25.00"
+      ],
+      [
+        "exit",
+        "Exit price",
+        "$24.50"
+      ],
+      [
+        "quantity",
+        "Quantity",
+        "8"
+      ],
+      [
+        "profit",
+        "Net profit",
+        "-$4.00"
+      ],
+      [
+        "return",
+        "ROI",
+        "-2.00%"
+      ]
+    ],
+    "checks": [
+      "match",
+      "match"
+    ]
+  }
+]

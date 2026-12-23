@@ -12,6 +12,10 @@
 | [Video](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [MP4](https://atharvdhiman.github.io/Mirage-Lens/demo/mirage-lens.mp4?v=3) | 108-second December rehearsal with English captions. The demonstration includes a fresh browser model read, shortened wait, human confirmation, a cropped amount and the two-document export. |
 | [Build description](DORAHACKS.md) | Draft for reviewer questions with links, model critique and disclosure. |
 
+## Additional work before the event
+
+The [108-image study](../tools/vision/investigate/fieldtest/README.md), local auto-read, manual review safeguards for tabular layouts and partial decimals, [review metrics](../docs/REVIEW-METRICS.md), [volunteer test](USABILITY.md) and one-cent demonstration all predate the event. Preserve the actual last pre-event source revision when measuring January changes. The 108-second video covers the earlier December build. It does not show these additions.
+
 ## January checklist
 
 1. Verify registration, team details and the [official rules](https://dorahacks.io/hackathon/visionpsy/detail). The published submission window runs from **11 January 2027 at 17:30 IST to 17 January at 21:30 IST**. Recheck it before filing.

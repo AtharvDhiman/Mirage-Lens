@@ -68,6 +68,12 @@ function pixelBounds(image: HTMLImageElement, region: Region): [number, number, 
 // Each investigator owns one lazy worker. It keeps only the model between
 // questions. A cancelled GPU operation must stop before a new one can start.
 export class VisionSession {
+  // Limit the AI copy only. Original pixels, independent OCR and saved
+  // evidence stay full size, and the caller can opt back into full resolution.
+  compact =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(pointer: coarse) and (max-width: 900px)').matches
+
   get ready() {
     return !!this.worker && !this.cancel
   }
@@ -125,21 +131,50 @@ export class VisionSession {
       }
       const cancel = () => finish(undefined, cancelled)
       this.cancel = cancel
-      const timer = window.setTimeout(() => finish(undefined, timedOut), 600000)
+      // Large downloads on Wi-Fi may outlive a fixed ten-minute timer.
+      // Extend only for a new progress event and always cap the lifetime.
+      const started = Date.now()
+      let lastProgress = ''
+      const schedule = () =>
+        window.setTimeout(
+          () => finish(undefined, timedOut),
+          Math.max(0, Math.min(600000, 1800000 - (Date.now() - started))),
+        )
+      let timer = schedule()
       signal.addEventListener('abort', cancel, { once: true })
       worker.onerror = worker.onmessageerror = () =>
         finish(undefined, 'VisionPsy2 is unavailable in this browser.')
       worker.onmessage = ({ data }) => {
         if (this.cancel !== cancel) return
-        if (data?.type === 'progress' && typeof data.message === 'string') progress(data.message)
-        else if (data?.type === 'done' && typeof data.raw === 'string' && data.raw.trim())
+        if (data?.type === 'progress' && typeof data.message === 'string') {
+          if (data.message !== lastProgress) {
+            lastProgress = data.message
+            window.clearTimeout(timer)
+            timer = schedule()
+          }
+          progress(data.message)
+        } else if (data?.type === 'done' && typeof data.raw === 'string' && data.raw.trim())
           finish(data.raw)
         else finish(undefined, data?.type === 'error' ? data.message : undefined)
       }
       const start = async () => {
+        const width = bounds?.[2] ?? image.naturalWidth
+        const height = bounds?.[3] ?? image.naturalHeight
+        // Crops already contain just the selected evidence. Keep them at
+        // native resolution rather than discarding tiny fractional digits.
+        const factor =
+          this.compact && !bounds
+            ? Math.min(1, 480 / Math.max(width, height), Math.sqrt(96000 / (width * height)))
+            : 1
         const bitmap = await (bounds
           ? createImageBitmap(image, ...bounds)
-          : createImageBitmap(image))
+          : factor < 1
+            ? createImageBitmap(image, {
+                resizeWidth: Math.max(1, Math.round(width * factor)),
+                resizeHeight: Math.max(1, Math.round(height * factor)),
+                resizeQuality: 'high',
+              })
+            : createImageBitmap(image))
         if (this.cancel !== cancel) return bitmap.close()
         try {
           worker.postMessage({ bitmap, prompt: prompt.trim(), cropped: !!region }, [bitmap])

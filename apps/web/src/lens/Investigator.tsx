@@ -49,6 +49,8 @@ import { checkPreview, qualityNotes } from './review'
 import { validateScreenshot } from './file'
 import { PairPanel } from './PairPanel'
 import { Benchmark } from './Benchmark'
+import { ReviewLog } from './ReviewLog'
+import { ReaderBar, DeviceAdvice, ScanProgress } from './ReaderBar'
 import { Feedback } from './Feedback'
 import { LayoutEvidence } from './LayoutEvidence'
 import { Optics } from './Optics'
@@ -82,11 +84,13 @@ export function Investigator() {
   const [drag, setDrag] = useState(false)
   const [pair, setPair] = useState<'choose' | 'example' | null>(null)
   const [serial, update] = useState(0)
+  const [automatic, setAutomatic] = useState(false)
   const [session] = useState(() => new VisionSession())
   useEffect(() => () => session.dispose(), [session])
   const picker = useRef<HTMLInputElement>(null)
   const request = useRef(0)
   function show(value: Id, release = false) {
+    if (release || !session.ready) setAutomatic(false)
     if (release) session.dispose()
     request.current++
     setPair(null)
@@ -101,6 +105,7 @@ export function Investigator() {
     try {
       await validateScreenshot(f)
       if (current === request.current) {
+        if (!session.ready) setAutomatic(false)
         setPair(null)
         setFile(f)
         update((n) => n + 1)
@@ -222,8 +227,11 @@ export function Investigator() {
         <Investigation
           key={serial}
           file={file}
+          openSample={take}
           id={id}
           session={session}
+          automatic={automatic}
+          setAutomatic={setAutomatic}
           pair={pair}
           closePair={() => setPair(null)}
           examplePair={() => {
@@ -281,10 +289,13 @@ export function Investigator() {
 
 type Job = 'scan' | 'full' | 'crop' | 'ask' | 'scanB' | 'fullB'
 function Investigation({
+  openSample,
   file,
   id,
   clear,
   session,
+  automatic,
+  setAutomatic,
   pair,
   closePair,
   examplePair,
@@ -293,9 +304,12 @@ function Investigation({
   closePair: () => void
   examplePair: () => void
   file?: File
+  openSample: (file: File) => Promise<void>
   id: Id
   clear: () => void
   session: VisionSession
+  automatic: boolean
+  setAutomatic: (on: boolean) => void
 }) {
   const [src, setSrc] = useState(file ? '' : gallery[id])
   const [source, select] = useState<Source>(file ? 'ocr' : 'saved')
@@ -314,6 +328,7 @@ function Investigation({
   const [notes, record] = useState<Note[]>([])
   const [include, share] = useState(false)
   const [warm, setWarm] = useState(session.ready)
+  const [compact, setCompact] = useState(session.compact)
   const [reviewed, confirmRead] = useState(false)
   // Reverting to an earlier value is a new review. It must not restore an
   // earlier same-record confirmation or label old answers as current.
@@ -328,7 +343,8 @@ function Investigation({
       : note,
   )
   const [elapsed, setElapsed] = useState(0)
-  const [timing, setTiming] = useState('')
+  const [ocrMs, setOcrMs] = useState<number>()
+  const [aiMs, setAiMs] = useState<number>()
   const responses = useRef(new Map<string, string>())
   useEffect(() => {
     if (!busy) return
@@ -341,7 +357,7 @@ function Investigation({
   }, [busy])
   const [loaded, ready] = useState(false)
   const [recheck, setRecheck] = useState<Note>()
-  const [consent, setConsent] = useState<Job>()
+  const [consent, setConsent] = useState<Job | 'auto'>()
   const [compare, showCompare] = useState(false)
   const reader = useRef<AbortController | null>(null)
   const imageB = useRef<HTMLImageElement>(null)
@@ -426,6 +442,7 @@ function Investigation({
     showCompare(false)
   }
   function stop() {
+    setAutomatic(false)
     reader.current?.abort()
     reader.current = null
     setBusy(null)
@@ -434,16 +451,18 @@ function Investigation({
     session.dispose()
     responses.current.clear()
   }
-  function begin(job: Job) {
+  function begin(job: Job, followWithAI = false) {
     if (reader.current || (!loaded && job !== 'scanB') || offline) return
-    if (job !== 'scan' && job !== 'scanB' && !session.ready) {
+    if (job !== 'scan' && job !== 'scanB' && (!session.ready || (job === 'full' && hasEdits))) {
       setConsent(job)
       gate.current?.showModal()
       return
     }
-    void run(job)
+    void run(job, followWithAI)
   }
-  async function run(job: Job) {
+  // Enabling the mode starts a real read of the visible image. Only a
+  // successful read can arm future uploads. No preference survives reload.
+  async function run(job: Job, followWithAI = false, enable = false) {
     const forB = job === 'scanB' || job === 'fullB'
     const img = forB ? imageB.current : image.current
     const notify = forB ? warnB : warn
@@ -458,6 +477,7 @@ function Investigation({
     const signal = control.signal
     try {
       if (job === 'scan' || job === 'scanB') {
+        const scanStart = performance.now()
         const text = await scanText(img, signal, tell)
         if (signal.aborted) return
         if (job === 'scanB') {
@@ -465,6 +485,7 @@ function Investigation({
           if (!text.text.trim()) warnB('No readable text in B. Try a clearer screenshot.')
           return
         }
+        setOcrMs(Math.round(performance.now() - scanStart))
         changeReview(false)
         setScan(text)
         if (!text.text.trim())
@@ -492,8 +513,10 @@ function Investigation({
       const duration = cached
         ? 'Reused in this case'
         : ((performance.now() - clock) / 1000).toFixed(1) + ' s'
-      if (job === 'full') setTiming(duration)
-      else if (!cached) {
+      if (job === 'full') {
+        setAiMs(Math.round(performance.now() - clock))
+        if (enable) setAutomatic(true)
+      } else if (!cached) {
         if (responses.current.size >= 12)
           responses.current.delete(responses.current.keys().next().value!)
         responses.current.set(cacheKey, output)
@@ -521,7 +544,10 @@ function Investigation({
       }
     } catch (e) {
       if (signal.aborted) return
-      if (job !== 'scan' && job !== 'scanB') setWarm(false)
+      if (job !== 'scan' && job !== 'scanB') {
+        setWarm(false)
+        setAutomatic(false)
+      }
       notify(
         (e instanceof Error ? e.message : 'Reader unavailable.') +
           ' You can still review the figures or ask using the extracted text.',
@@ -529,8 +555,19 @@ function Investigation({
     } finally {
       if (reader.current === control) {
         reader.current = null
-        setBusy(null)
-        tell('')
+        if (
+          followWithAI &&
+          automatic &&
+          !signal.aborted &&
+          session.ready &&
+          (job === 'scan' || job === 'scanB')
+        ) {
+          // Finish OCR first so failed or cancelled GPU reads leave an independent result.
+          void run(job === 'scanB' ? 'fullB' : 'full')
+        } else {
+          setBusy(null)
+          tell('')
+        }
       }
     }
   }
@@ -573,6 +610,22 @@ function Investigation({
   )
   return (
     <>
+      {!offline && (
+        <ReaderBar
+          onScan={openSample}
+          replace={!!file || !!pair || hasEdits || notes.length > 0}
+          enabled={automatic}
+          warm={warm}
+          busy={!!busy || !loaded}
+          onToggle={() => {
+            if (automatic) stop()
+            else {
+              setConsent('auto')
+              gate.current?.showModal()
+            }
+          }}
+        />
+      )}
       {pair && (
         <PairPanel
           a={{ result, source: sources[source], original, example: !file, edits }}
@@ -590,7 +643,7 @@ function Investigation({
           }}
           tryPair={examplePair}
           replace={resetB}
-          read={(useModel) => begin(useModel ? 'fullB' : 'scanB')}
+          read={(useModel, fresh) => begin(useModel ? 'fullB' : 'scanB', fresh)}
         />
       )}
       <button
@@ -651,7 +704,7 @@ function Investigation({
                     flag(checkPreview(e.currentTarget).map((v) => qualityNotes[v]))
                     if (file && !oneScan.current && !offline) {
                       oneScan.current = true
-                      void run('scan')
+                      void run('scan', true)
                     }
                   }}
                   onError={() => warn('Unable to open this image.')}
@@ -842,7 +895,15 @@ function Investigation({
               )}
               {pending ? 'Reading your image…' : status.title}
             </h2>
-            {source === 'model' && timing && <small>VisionPsy2 · {timing} on this device</small>}
+            {source === 'model' && aiMs !== undefined && (
+              <small>VisionPsy2 · {(aiMs / 1000).toFixed(1)} s on this device</small>
+            )}
+            {file && ocrMs !== undefined && (
+              <small>
+                Text scan · {(ocrMs / 1000).toFixed(1)} s
+                {busy === 'full' ? ' · Waiting for AI' : ''}
+              </small>
+            )}
             {hasEdits && <small>Includes your edits</small>}
             {!pending &&
               (result.checks.length ? (
@@ -1107,12 +1168,7 @@ function Investigation({
           )}
         </section>
       </div>
-      {busy && (
-        <div className="ix-progress" role="status">
-          <i />
-          {progress} · {elapsed}s<button onClick={stop}>Stop</button>
-        </div>
-      )}
+      {busy && <ScanProgress message={progress} elapsed={elapsed} onStop={stop} />}
       <div className="ix-bottom">
         <section className="ix-ask" aria-label="Ask your screenshot">
           <div className="ix-kicker">
@@ -1213,6 +1269,16 @@ function Investigation({
             Download report <Download />
           </button>
           <p className="ix-caption">A math check cannot prove authenticity or confirm a payment.</p>
+          <ReviewLog
+            original={original}
+            result={result}
+            edits={edits}
+            source={source}
+            reviewed={reviewed}
+            busy={!!busy}
+            ocrMs={ocrMs}
+            aiMs={aiMs}
+          />
         </section>
       </div>
       <dialog className="ix-gate" ref={gate} aria-labelledby="ix-ask-first">
@@ -1226,19 +1292,45 @@ function Investigation({
         <div className="ix-kicker">
           <ScanLine /> VisionPsy2 · WebGPU
         </div>
-        <h2 id="ix-ask-first">Run on this device?</h2>
+        <h2 id="ix-ask-first">
+          {consent === 'auto' ? 'Read uploads automatically?' : 'Run on this device?'}
+        </h2>
+        {consent === 'auto' && (
+          <p className="ix-auto-note">
+            This reads the current image now. Then each new upload, including a second image, gets a
+            text scan followed by VisionPsy2. Stop, release the model, clear the image or leave Lens
+            to switch it off.
+          </p>
+        )}
         <p>
-          First use downloads about 810 MB of model weights from Hugging Face and 28 MB of runtime
-          files. Downloads can repeat if storage is limited. Use a compatible WebGPU device with
-          enough memory. The first read can take several minutes. The text scan and saved examples
-          work without this download.
+          {warm
+            ? 'The model is already loaded in this tab.'
+            : 'First use downloads about 810 MB of weights from Hugging Face and 28 MB of runtime files. Use Wi-Fi. Loading can take several minutes and downloads may repeat if storage is limited.'}
         </p>
         <p>
-          The independent ONNX conversion runs locally. Images and questions stay here. Reuse the
-          loaded model across images in this tab. Repeated questions and crops reuse the same answer
-          within this case. Release the model at any time.
+          Images and questions stay here. The independent ONNX model runs on your GPU. Text scans
+          and saved examples also work without it.
         </p>
-        {hasEdits && consent === 'full' && (
+        {!warm && (
+          <>
+            <label className="ix-compact">
+              <input
+                type="checkbox"
+                checked={compact}
+                onChange={(e) => setCompact(e.target.checked)}
+              />
+              <span>
+                Compact AI input{' '}
+                <small>
+                  Uses a smaller copy to reduce GPU memory on phones. Small print may be harder to
+                  read. OCR and the original stay full size.
+                </small>
+              </span>
+            </label>
+            <DeviceAdvice />
+          </>
+        )}
+        {hasEdits && (consent === 'full' || consent === 'auto') && (
           <p className="ix-warning">A new reading resets your edits.</p>
         )}
         <div className="ix-action">
@@ -1246,10 +1338,12 @@ function Investigation({
             className="ix-ai"
             onClick={() => {
               gate.current?.close()
-              if (consent) void run(consent)
+              session.compact = compact
+              if (consent === 'auto') void run('full', false, true)
+              else if (consent) void run(consent)
             }}
           >
-            Load and run
+            {consent === 'auto' ? 'Read and enable' : warm ? 'Run again' : 'Load and run'}
           </button>
           <button onClick={() => gate.current?.close()}>Cancel</button>
         </div>

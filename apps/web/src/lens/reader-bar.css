@@ -1,0 +1,116 @@
+.ix .ix-auto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 16px;
+  margin: -8px 0 18px;
+  color: var(--faint);
+  font-size: 13px;
+}
+.ix .ix-auto span,
+.ix .ix-auto button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ix .ix-auto svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ix .ix-auto button {
+  padding: 6px 12px;
+  min-height: 38px;
+  border-radius: 20px;
+  color: var(--cool);
+  background: #bce2fa0a;
+  font-weight: 560;
+}
+.ix .ix-auto[data-active='true'] span {
+  color: var(--good);
+}
+.ix .ix-auto[data-active='true'] button {
+  color: var(--faint);
+}
+.ix .ix-gate .ix-auto-note {
+  color: var(--cool);
+}
+.ix .ix-device {
+  margin: -8px 0 14px;
+}
+.ix .ix-device small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ix .ix-loading {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ix .ix-loading progress {
+  width: 100%;
+  accent-color: var(--cool);
+  height: 6px;
+}
+.ix .ix-progress {
+  bottom: max(env(safe-area-inset-bottom, 0px), 14px);
+}
+.ix .ix-progress button {
+  flex: none;
+  min-width: 64px;
+  white-space: nowrap;
+}
+.ix .ix-loading small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .ix .ix-auto {
+    justify-content: center;
+    gap: 8px;
+    margin: -6px 0 16px;
+  }
+  .ix .ix-auto button {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+  .ix .ix-gate {
+    max-height: 90dvh;
+    padding: 20px;
+  }
+  .ix .ix-gate p {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .ix .ix-progress {
+    padding: 10px;
+    gap: 8px;
+    font-size: 13px;
+  }
+}
+
+.ix .ix-compact {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+  cursor: pointer;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.ix .ix-compact input {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--cool);
+  margin-top: 2px;
+}
+.ix .ix-compact small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}

@@ -1,0 +1,80 @@
+{
+  "labelsSha256": "9de1020c316441aa1298f43c72f5bdfedb14e27613e07cc5b97073c8f8931e61",
+  "startedUtc": "2026-12-23T10:25:24.658Z",
+  "name": "cynthiateeters/VisionPsy2-850M-ONNX",
+  "revision": "5ad0e427c20c9bb6b4c082f582412e0cdc16665b",
+  "prompt": "Read this screenshot as plain text. Copy each visible label and its value on one line. Keep signs, decimal places, currency and percent symbols. Use ? for missing digits. Do not calculate or guess. No markdown.",
+  "browser": "Chrome 159.0.8154.112",
+  "gpu": {
+    "vendor": "amd",
+    "architecture": "gcn-5"
+  },
+  "workerSha256": "cbeed11e7f0f30ec5fa84d3d191b0d9260fb0e1cb46035bef6dbd636cdb16a1b",
+  "warmup": {
+    "raw": "STORE RECEIPT\nClay & Pine\nSubtotal $128.00\nTax $9.60\nDiscount $8.00\nTotal $135.60",
+    "seconds": 196.003,
+    "pngSha256": "db522893ec987413d0e742dd360540832aec6b319d14f67a787f7f82a4da5b4b"
+  },
+  "results": {
+    "103": {
+      "raw": "RECEIPT\nItems total $112.69\nSales tax $6.76\nDelivery fee $4.99\nGrand total $124.44",
+      "seconds": 55.638,
+      "pngSha256": "abf762d3a1ebf799c42ec074a22ea131988468cb470ca9fb03a6f3a78bc54fff"
+    },
+    "001": {
+      "raw": "RECEIPT $17.83\nFICTIONAL EXAMPLE $0.89\nHearth Market Subtotal $17.83\nSales tax $0.89\nGratuity $2.75\nDiscount -1.25\nGrand total $20.22",
+      "seconds": 71.28,
+      "pngSha256": "73e9c3bf03e885e2c0dec96a3505a1d75c37772217498611e8982f55142de546"
+    },
+    "017": {
+      "raw": "Transfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.71\nTotal charged $317.49",
+      "seconds": 52.968,
+      "pngSha256": "5bb5f90e57614e962fcbccf3d22d47205707aff7d5d5cecb424254dec29271d5"
+    },
+    "024": {
+      "raw": "Buy price $200.00\nSell price ?\nShares 5\nTrading fee $0.05\nNet profit -40.05\nROI -4.00%",
+      "seconds": 91.204,
+      "pngSha256": "4044a1e9adb479d55af4a9073862581ea65f0e6e7a3911e5bdc2c271ffe9c15d"
+    },
+    "034": {
+      "raw": "RECEIPT Total paid $51.45\nItems total $48.52\nVAT $3.88\nSurcharge $1.55\nACTIVITY DETAILS DEMO ONLY",
+      "seconds": 68.972,
+      "pngSha256": "3ca8f6be46be6f95ae8295a2616786fe05913a9febc9dc813f9c39bc13bffcd3"
+    },
+    "038": {
+      "raw": "Transfer Amount sent $667.95\nFee $0.00\nTotal debited ?\nActivity details DEMO ONLY",
+      "seconds": 55.244,
+      "pngSha256": "df3b3ff5a7d84245b35b6ae92c47786e5d1d394b6b8f59a27406c7d7843aaaae"
+    },
+    "054": {
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nROI 8.00%\nEntry price $200.00\nExit price $216.00\nQuantity 5\nNet profit $80.00",
+      "seconds": 55.684,
+      "pngSha256": "871c9bd36f2c86f5d3c82e3c15543e896a247e49da625f73950690adcf6a9284"
+    },
+    "062": {
+      "raw": "TRANSFER $1,073.79\nFICTIONAL EXAMPLE\nAtlas Payments $1,073.79\nFee $0.00\nTotal debited $1,073.79\nACTIVITY DETAILS DEMO ONLY",
+      "seconds": 52.144,
+      "pngSha256": "6da4873796d01620342dad656fafadd3bee83d3ba95bdd79538b5cde664b3c64"
+    },
+    "072": {
+      "raw": "Open price $50.00\nClose price $53.00\nShares 8\nNet profit $24.00\nROI 7.00%",
+      "seconds": 31.311,
+      "pngSha256": "9571a23d49f85074aee90d25b9bf11d120fe9f6c5c15e21c1311fb1d1c828f17"
+    },
+    "080": {
+      "raw": "TRANSFER\nEUR 1,378.17\nFICTIONAL EXAMPLE\nReed Payments\nAmount sent\nEUR 1,378.17\nService fee\n$1.09\nGST\n$0.20\nTotal debit\n$1,379.46",
+      "seconds": 60.588,
+      "pngSha256": "9339f10d033fc2c6165c2498435a36bd045dc4f4344ea180270fd75db2e7c8b8"
+    },
+    "085": {
+      "raw": "RECEIPT\nBrook Market\nSub-total $95.95\nTax $8.64\nSurcharge $1.55\nCoupon -2.50\nAmount due $105.14",
+      "seconds": 67.675,
+      "pngSha256": "bb8d1209133084cc0e545e361db7bdf26de724f79440f833df3302ef47c15765"
+    },
+    "099": {
+      "raw": "CLOSED TRADE\nMint Portfolio\nReturn 3.00%\nOpen price $200.00\nClose price $206.\nShares 4\nTrading fee $0.04\nNet profit $23.96",
+      "seconds": 86.575,
+      "pngSha256": "c637631501af6cb304215a6b9be718186e9c893c191f2a5ebe047ae157ca3b2b"
+    }
+  }
+}

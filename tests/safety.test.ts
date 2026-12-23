@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest'
+import desktop from '../tools/vision/investigate/benchmark/desktop.json'
+import ocr from '../tools/vision/investigate/benchmark/ocr.json'
+import scores from '../tools/vision/investigate/benchmark/results.json'
 import { audit, difference } from '../apps/web/src/lens/audit'
 import { verdict, reportHTML } from '../apps/web/src/lens/investigation'
 import { reviewCase, checkResponse, layoutSuggestion } from '../apps/web/src/lens/safety'
@@ -136,5 +139,199 @@ describe('Editable comparisons', () => {
     expect(pairReport(a, b, false)).not.toMatch(/\+\$2\.00|edited from/)
     expect(pairReport(a, b, true)).toContain('+$2.00')
     expect(pairReport(a, b, true)).toContain('edited from $3.00')
+  })
+})
+
+describe('Provisional layout readings', () => {
+  const columns = 'RECEIPT\nTotal Discount\n$20.50 $1.25\nSubtotal Tax\n$20.00 $1.75'
+  const reversed = 'TRANSFER\n€53.30\nAmount\n€0.60\nFee\n€53.90\nTotal debited'
+  it.each([
+    [columns, 'match', 'total', '$20.50', 2],
+    [columns.replace('$20.50', '$21.50'), 'different', 'tax', '$1.75', 4],
+    [reversed, 'match', 'fee', '€0.60', 3],
+    [
+      'Delivery invoice\nSubtotal £12\nShipping £3\nHandling £1\nTotal £13',
+      'different',
+      'shipping',
+      '£3',
+      2,
+    ],
+    ['TRANSFER\nTotal debited Fee\n$53.50 $3.00\nAmount\n$50.00', 'different', 'fee', '$3.00', 2],
+    [
+      'TRANSFER Transfer amount ₹5,000\nSAMPLE Service fee ₹4\nTotal debit ₹5,004',
+      'match',
+      'amount',
+      '₹5,000',
+      0,
+    ],
+    [
+      'Trade details\nEntry price Quantity\n$20 2\nSide Exit price\nLONG $22\nReturn Profit\n+10% +$4',
+      'match',
+      'return',
+      '+10%',
+      6,
+    ],
+  ] as const)(
+    'reviews label and value rows without altering source lines for %s',
+    (raw, outcome, key, value, line) => {
+      const report = read(raw, '')
+      expect(report.hold).toBe(true)
+      expect(verdict(report.result).tone).toBe('unknown')
+      expect(report.ocr.fields.find((f) => f.key === key)).toMatchObject({ value, line })
+      expect(verdict(read(raw, '', true).result).tone).toBe(outcome)
+      expect(verdict(audit(raw)).tone).toBe('unknown')
+    },
+  )
+  it('retains disagreement from the unprojected transcript and respects edits', () => {
+    const peer = 'Receipt\nTotal $20.50\nDiscount $1.25\nSubtotal $20.00\nTax $1.75'
+    const report = read(columns, peer)
+    expect(report.differences.length).toBeGreaterThan(0)
+    expect(report.hold).toBe(true)
+    expect(read(peer, columns).hold).toBe(true)
+    expect(verdict(read(columns, peer, true, { total: '$25.10' }).result).tone).toBe('different')
+    expect(verdict(read(columns, peer, true, { discount: '' }).result).tone).toBe('unknown')
+    expect(verdict(read(columns, peer).result).tone).toBe('unknown')
+  })
+  it('does not repair cropped, incomplete, repeated, or incompatible amounts', () => {
+    for (const raw of [
+      columns.replace('$1.25', '$1.?'),
+      columns.replace('$1.25', '€1.25'),
+      columns.replace('Subtotal Tax', 'Subtotal Discount'),
+      columns.replace('$1.25', '$1.25 $1.00'),
+      columns.replace('$1.25', ''),
+      reversed.replace('Amount\n', ''),
+      reversed.replace('Fee\n', 'Fee\n€4\nFee\n'),
+      'Delivery bill\nSubtotal $10\nShipping $1\nShipping $2\nTotal $13',
+    ]) {
+      expect(verdict(read(raw, '', true).result).tone).toBe('unknown')
+    }
+    expect(
+      verdict(
+        reviewCase(columns, '', {}, undefined, { text: columns, lines: [] }, true, true).result,
+      ).tone,
+    ).toBe('unknown')
+  })
+})
+
+// Post hoc regression, not new inference or observed user approvals. Reuse
+// only the raw text. The frozen expectations enter after running the parser.
+it.each([
+  ['desktop', desktop.results, ['09', '12', '16']],
+  ['ocr', ocr.results, ['04', '09', '18', '28']],
+] as const)(
+  'holds every new %s layout until simulated confirmation',
+  (reader, records, recovered) => {
+    const changed: string[] = []
+    for (const id of Object.keys(records) as (keyof typeof records)[]) {
+      const text = records[id].raw
+      const pending = read(text, '')
+      const reviewed = read(text, '', true)
+      const prior = scores[reader].detail[id]
+      expect(verdict(pending.result).tone).toBe(prior.observed)
+      const actual = verdict(reviewed.result).tone
+      if (actual !== prior.observed) {
+        expect(pending.hold).toBe(true)
+        expect(actual).toBe(prior.expected)
+        changed.push(id)
+      }
+    }
+    expect(changed.sort()).toEqual(recovered)
+  },
+)
+
+describe('Mixed monetary precision', () => {
+  it('holds a coincidentally balanced debit when a digit may have been lost', () => {
+    const raw =
+      'TRANSFER\nTransfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.7\nTotal charged $317.49'
+    expect(verdict(audit(raw)).tone).toBe('match')
+    const result = read(raw, '')
+    expect(result.warnings.join(' ')).toContain('Tax has one decimal digit')
+    expect(verdict(result.result).tone).toBe('unknown')
+    expect(result.result.fields.find((f) => f.key === 'tax')?.value).toBe('$0.7')
+    expect(verdict(read(raw, raw).result).tone).toBe('unknown')
+    expect(verdict(read(raw, raw, true).result).tone).toBe('unknown')
+    expect(read(raw, '').issues).toBe(false)
+    expect(verdict(read(raw, '', true, { fee: '$3' }).result).tone).toBe('unknown')
+    expect(verdict(read(raw, '', false, { tax: '$0.71' }).result).tone).toBe('different')
+  })
+  it('also reviews a short total and allows explicitly checked mixed precision', () => {
+    const raw = 'RECEIPT\nSubtotal EUR 20.15\nTax EUR 1.05\nTotal EUR 21.2'
+    expect(verdict(read(raw, '', true).result).tone).toBe('unknown')
+    expect(verdict(read(raw, '', false, { total: 'EUR 21.2' }).result).tone).toBe('match')
+  })
+  it('does not flag consistent tenths, fractional share counts or percentage precision', () => {
+    expect(read('TRANSFER\nAmount $32.5\nFee $1.5\nTotal $34.0', '').hold).toBe(false)
+    expect(
+      read('TRADE\nEntry $20.00\nExit $21.00\nQty 2.5\nProfit $2.50\nReturn 5.0%', '').hold,
+    ).toBe(false)
+  })
+})
+
+describe('Reading staggered panels and grids', () => {
+  it.each([
+    [
+      'Receipt\nHorizon Subtotal £80.25\nBakery\nSales tax £2.25\nTotal £82.50',
+      'subtotal',
+      '£80.25',
+      1,
+      'match',
+    ],
+    [
+      'Transfer\nWillow Amount sent ₹530\nFinance\nService fee ₹1\nTotal debited ₹530',
+      'amount',
+      '₹530',
+      1,
+      'different',
+    ],
+    [
+      'Receipt\nItems total VAT\n€80.00 €6.40\nDiscount Grand total\n€2.00 €84.40\nTHANK YOU FOR VISITING',
+      'total',
+      '€84.40',
+      4,
+      'match',
+    ],
+    ['Transfer\nAmount Fee\n£250 £5\nTotal paid\n£257\nCustomer copy', 'fee', '£5', 2, 'different'],
+    [
+      'Receipt\nGrand total Subtotal €24.00\n€25.50 Tax €1.50\nCustomer copy',
+      'total',
+      '€25.50',
+      2,
+      'match',
+    ],
+    [
+      'Transfer\nTotal debited Amount $35.00\n$37.10 Fee $2.00\nGST $0.09',
+      'amount',
+      '$35.00',
+      1,
+      'different',
+    ],
+    [
+      'Trade\nReturn Entry price $100\n5.00% Exit price $105\nUnits 2\nNet profit $10',
+      'return',
+      '5.00%',
+      2,
+      'match',
+    ],
+  ] as const)(
+    'requires verification and preserves the source of %s',
+    (text, key, value, line, tone) => {
+      const initial = read(text, '')
+      expect(initial.hold).toBe(true)
+      expect(verdict(initial.result).tone).toBe('unknown')
+      expect(initial.ocr.fields.find((f) => f.key === key)).toMatchObject({ value, line })
+      expect(verdict(read(text, '', true).result).tone).toBe(tone)
+    },
+  )
+  it('declines unsafe projections even when generic review is confirmed', () => {
+    for (const text of [
+      'Transfer\nPrevious Amount $310.00\nBank\nFee $2.00\nTotal paid $312.00',
+      'Receipt\nVilla Subtotal $42.10\nMarket\nVAT $3.45\nTotal $45.',
+      'Trade\nVilla Entry price $20.00\nBrokers\nExit price 1\nUnits 3\nNet profit $3.00\nReturn 5.00%',
+      'Receipt\nTotal Subtotal $42.30\n$47.35 Tax $2.05\nTax $3.00',
+      'Transfer\nAmount Fee\n£250 £5\nTotal debit\n£255\nTax missing',
+      'Transfer\nTotal debited Amount €530.00\n$534.00 Fee $4.00',
+      'Trade\nReturn Entry price $40\n4.0% Exit price $41.\nUnits 3\nNet profit $3.00',
+    ])
+      expect(verdict(read(text, '', true).result).tone, text).toBe('unknown')
   })
 })

@@ -4,6 +4,12 @@
 
 Phone par [Check this device](https://atharvdhiman.github.io/Mirage-Lens/check/) kholkar **Run checks** dabao. Screen chalu rakho. Ye 12 checks sample images se hote hain. Gallery, account ya AI model download ki zarurat nahi hai.
 
+**Naya example** — **108-image study** mein $0.71 tax ko OCR ne $0.7 padha. Original image aur AI ka jawab compare karo. **Scan this example** se fresh scan chalao aur missing digit ko original se verify karo.
+
+**Automatic AI** ke liye **Auto-read with VisionPsy2** dabao. GPU check bina model download kiye ho sakta hai. Wi-Fi par notice padhkar **Read and enable** chuno. Pehla read successful hua toh isi tab mein har nayi image par text scan ke baad AI chalega. **Turn off auto-read** ya **Clear image** se band hoga. Compact mode mein AI ko chhoti copy milti hai. Fine print original se zaroor check karo.
+
+**Testing** ke liye page ke neeche **Try a 60-second challenge → Volunteer test** chuno. Teen fictional receipts aayengi. Feedback ka JSON apne device par hi download hota hai.
+
 1. **Receipt** par $135.60 likha hai. Subtotal, tax aur discount se $129.60 banta hai. **Total** select karke image par wahi line dekho. **Compare readers** se VisionPsy2 aur OCR ka original output compare karo.
 2. **Cropped total** mein amount adhoora hai. **Where the model went wrong** mein AI ke galat answers dikhte hain. Missing digits ko khud se fill mat karo.
 3. Apni English receipt, transfer ya trade screenshot ke liye **Upload screenshot** dabao. PNG ya JPEG 4 MiB aur 8 megapixels ke andar honi chahiye. Personal details pehle crop karo. Browser turant local OCR chalata hai.

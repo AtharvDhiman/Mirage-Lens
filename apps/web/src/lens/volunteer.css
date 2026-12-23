@@ -1,0 +1,63 @@
+.ix-vol {
+  max-width: 580px;
+  padding: 12px 0;
+}
+.ix-vol h3 {
+  scroll-margin-top: 24px;
+}
+.ix-vol [role='timer'] {
+  color: var(--cool);
+  font-variant-numeric: tabular-nums;
+}
+.ix-vol-paper {
+  margin: 14px 0;
+  padding: 16px 20px;
+  background: #fff8ec;
+  color: #222328;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ix-vol-paper div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+}
+.ix-vol-paper dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.ix-vol-paper div:first-child {
+  font-size: 14px;
+  font-weight: 620;
+  color: #5d4836;
+  border-bottom: 1px dashed #ada499;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+}
+.ix-vol-paper div:last-child {
+  border-top: 1px solid #ada499;
+  padding-top: 10px;
+  margin-top: 6px;
+  font-weight: 680;
+}
+.ix-vol ol {
+  padding-left: 22px;
+}
+.ix-vol li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.ix-vol li strong {
+  color: var(--accent);
+}
+.ix .ix-vol button.ix-vol-exit {
+  display: block;
+  margin-top: 10px;
+  min-height: 44px;
+}
+.ix .ix-vol p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 12px 0;
+}

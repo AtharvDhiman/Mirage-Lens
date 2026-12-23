@@ -1,0 +1,551 @@
+{
+  "labelsSha256": "9de1020c316441aa1298f43c72f5bdfedb14e27613e07cc5b97073c8f8931e61",
+  "startedUtc": "2026-12-23T10:22:54.392Z",
+  "name": "Tesseract.js",
+  "version": "7.0.0",
+  "browser": "Chromium 145.0.7632.6",
+  "language": "eng",
+  "pageSegmentation": "SINGLE_BLOCK",
+  "results": {
+    "100": {
+      "pngSha256": "08c5e7cab8c27879649a2c6bd991beef066151bcfeb788e7681624d46fcf1546",
+      "seconds": 0.815,
+      "raw": "RECEIPT f TIONAL EXAMPLE\nBirch Market\nSub - total $109 90\nVAT $6 59\nSurcharge $155\nCoupon -$125\nTotal paid $114 29\nCo ET."
+    },
+    "101": {
+      "pngSha256": "03bd523d0e7d5160b80005591fde81d6772f41e75ba658d9d2ed71f0071d4e77",
+      "seconds": 0.904,
+      "raw": "TRANSFER ¥ TIONAL EXAMPLE\nBirch Payments\nYou sent $1,73328\nTransfer fee $395\nTax $071\nTotal charged $1737 94"
+    },
+    "102": {
+      "pngSha256": "6281afd4a08ec9d59bf557c9c3cb95fd638a44415e6be6f19dfc9d9a29a70bbe",
+      "seconds": 0.963,
+      "raw": "LOSED TRADE FICTIONAL EXAMPLE\nBirch Portfolio\nOpen price $5000\nClose price $56 00\nunits 5\nNet profit $3000\nROI 13.00%\nCo a"
+    },
+    "103": {
+      "pngSha256": "abf762d3a1ebf799c42ec074a22ea131988468cb470ca9fb03a6f3a78bc54fff",
+      "seconds": 0.892,
+      "raw": "RECEIPT f TIONAL EXAMPLE\nBirch Market\nItems total $11269\nSales tax $6.76\nDelivery fee $4.99\nGrand total $124 44\nACTIV ITYOETALS 06 MO ONLY"
+    },
+    "104": {
+      "pngSha256": "07999a14939d87179770df805a48a862f16e2ae7ad2ec58ce9906e7f70ee0550",
+      "seconds": 0.914,
+      "raw": "TRANSIER ¥ TIONAL EXAMPLE\nBirch Payments\nTransfer amount $178401\nFee $0.50\nTax on fee $009\nTotal debited $1,784 61\nCo CL"
+    },
+    "105": {
+      "pngSha256": "5cf1f22430a8ea05e06125bf401f2c144a28f6aac44021c0507ddf663278f13a",
+      "seconds": 1.239,
+      "raw": "LOSED TRADE FICTIONAL EXAMPLE\nBirch Portfolio\nBuy price $12500\nSell price $128 75\nShares 4\nNet profit $1501\nReturn 3.00%\nCo ET."
+    },
+    "106": {
+      "pngSha256": "785906ec034c7a098265f309d8af7b75291f70dda9bfe3dbc73a015aceaf4e7b",
+      "seconds": 1.238,
+      "raw": "RECEIPT FIC TIONAL EXAMPLE\nBirch Market\nSubtotal $115.48\nTax $6 93\nSurcharge $155\nCoupon -$375\nAmount due $11992\nCo Co"
+    },
+    "107": {
+      "pngSha256": "ec4effc32face8da9859434b29198d2d0e2c59d4a45884fbbcb0cb854116a5b5",
+      "seconds": 1.049,
+      "raw": "TRANSFER ¥ TIONAL EXAMPLE\nBirch Payments\nYou sent $183474\nBank fee $175\nGST $032\nTotal debt $183652"
+    },
+    "108": {
+      "pngSha256": "62e8507cf9e25aa500fd1d4b21ca460af2611f94bc1afec7fc104912fe1787b1",
+      "seconds": 0.883,
+      "raw": "LOSED TRADE FIC TIONAL EXAMPLE\nBirch Portfolio\nEntry price $2500\nExit price $24 50\nQuantity 8\nNet profit -$4 00\nROI -2.00°%\nCo Co"
+    },
+    "001": {
+      "pngSha256": "73e9c3bf03e885e2c0dec96a3505a1d75c37772217498611e8982f55142de546",
+      "seconds": 1.038,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nSubtotal $17.83\nSales tax $0.89\nGratuity $2.75\nDiscount -$1.25\nGrand total $20.22\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "002": {
+      "pngSha256": "044f5fc1af1286b5f26bd080ea4195963686c4051c9a5437794db61a989c3951",
+      "seconds": 0.778,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nAmount sent $59.19\nFee $1.09\nTax on fee $0.20\nTotal debit $60.49\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "003": {
+      "pngSha256": "6774c44924835b8728ef76851b13397ab91d699a632cfe6fbd37a04b1544d2c7",
+      "seconds": 0.84,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nEntry price $25.00\nExit price EUR 27.00\nShares 4\nTrading fee $0.04\nNet profit $7.96\nReturn 7.96%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "004": {
+      "pngSha256": "2cec8e6ef2b535d3d9da14229610f398bd8032d85f895ca5506f9ef38bc06ecb",
+      "seconds": 0.757,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nSub-total $20.62\nTax $1.03\nHandling $0.99\nDiscount -$2.50\nAmount due $19.85\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "005": {
+      "pngSha256": "8b20f56cb576d9b087a169de7ebb620b627d472b8fa43ca7b791834744ca8f9a",
+      "seconds": 0.747,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nPrincipal $109.92\nBank fee $2.90\nGST $0.52\nTotal charged $113.\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "006": {
+      "pngSha256": "215efccf6063b35e4af3b408b6a73ca08deec28469567dc84a188f83328d00ed",
+      "seconds": 0.915,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nOpen price $100.00\nClose price $93.00\nQuantity 8\nTrading fee $0.08\nNet profit -$56.08\nROI -7.01%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "007": {
+      "pngSha256": "d872373484e3c3677f239e94ce89a10e8c9f3ac7f6b140d03005db1557c914e5",
+      "seconds": 0.826,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nItems total $23.41\nVAT $1.17\nGratuity $2.75\nTotal paid De\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "008": {
+      "pngSha256": "e36e8464f41fe726ed5d2bc3bfa9f1ad4b9a5cda651ac313cfc7b0a9ba5bdd02",
+      "seconds": 0.756,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nAmount sent $160.65\nService fee $0.00\nTotal debited $160.65\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "009": {
+      "pngSha256": "01f75c3d003125b38fa51c18f93cfff210f06c9f09a24393fb3e10f1e06ee17b",
+      "seconds": 0.932,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nBuy price $200.00\nSell price $212.00\nUnits 10\nTrading fee $0.10\nNet profit $121.90\nReturn 6.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "010": {
+      "pngSha256": "a20628b9741f3d74961be841d5b51321397ae0d3af964c3c6ff10c1f62a21113",
+      "seconds": 0.785,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nItems total $26.20\nTax $1.57\nDelivery fee $4.99\nAmount due $32.47\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "011": {
+      "pngSha256": "3d8ed2ff789d4fc2d16a7120efc7d396a7a125a31744764f4278f67d8a859996",
+      "seconds": 0.798,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nTransfer amount $211.38\nBank fee $0.50\nGST $0.09\nTotal debited $211.97\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "012": {
+      "pngSha256": "f1c7f28e9a36039da3687ab300571351284eefc0f8f7774ea89b960bcb3270bf",
+      "seconds": 0.883,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nBuy price $50.00\nSell price $46.50\nQuantity 8\nNet profit -$28.00\nROI -7.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "013": {
+      "pngSha256": "9c6ce144390a928d69219db9acb18fe095103ad1c19b1a2a5a268295fc16fd83",
+      "seconds": 1.061,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nSubtotal $28.99\nVAT $1.74\nSurcharge $1.55\nCoupon -$2.50\nTotal paid $29.78\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "014": {
+      "pngSha256": "ec4508f031fbd620d2ecf3997831d0cb5de77e3aa087c16ad4df324bf0a5981b",
+      "seconds": 1.307,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nYou sent $262.11\nService fee $1.75\nTax $0.32\nTotal debit $264.18\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "015": {
+      "pngSha256": "60309e3af7ed5ce24fb1ee1461d8579b832b34f652349769a2f76cda6e8b84c9",
+      "seconds": 1.394,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nEntry price $125.00\nExit price $132.50\nUnits 10\nNet profit $77.00\nReturn 6.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "016": {
+      "pngSha256": "d39df7d6f99b02379efb90d4bfb8e493b2b61bb2588fdf6947b62bbd3480bd53",
+      "seconds": 0.913,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nSub-total $31.78\nSales tax $1.91\nDelivery fee $4.99\nCoupon -$3.75\nGrand total $34.93\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "017": {
+      "pngSha256": "5bb5f90e57614e962fcbccf3d22d47205707aff7d5d5cecb424254dec29271d5",
+      "seconds": 0.932,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nTransfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.7\nTotal charged $317.49\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "018": {
+      "pngSha256": "24255941f00d16bae053768a30e6bc57cdae5c2ccbd87b4baff47d584e46b45a",
+      "seconds": 1.078,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nOpen price $25.00\nClose price $24.00\nShares 5\nNet profit -$5.00\nROI -4.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "019": {
+      "pngSha256": "ea9905c136e91424aea488b9f6b3874f1642178086a27dd0c5c9138ad3d40c0e",
+      "seconds": 1.15,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Sub-total $34.57\nMarket\nVAT $2.42\nHandling $0.99\nDiscount -$1.25\nTotal paid $36.\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "020": {
+      "pngSha256": "a9d5a6ea2ee1d9eec46876ddafa12b7a991d117d42ff1d5adb45ab0fb2db2de7",
+      "seconds": 1.142,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Principal $363.57\nPayments\nService fee $2.90\nTax $0.52\nTotal charged $366.99\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "021": {
+      "pngSha256": "5a7448e4d65b1d08e84d46f56c4cd33a490fb61bd831f6913bfad026c531f43e",
+      "seconds": 1.118,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Open price $100.00\nPortfolio\nClose price $106.00\nUnits 10\nTrading fee $0.10\nNet profit $61.90\nReturn 5.99%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "022": {
+      "pngSha256": "e75d8155d3d74fefa2c6d0c37599a34684827dbae6c0d7d5b5f47a445a053023",
+      "seconds": 0.923,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Items total $37.36\nMarket\nSales tax $2.62\nGratuity $2.75\nGrand total $42.73\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "023": {
+      "pngSha256": "045c411a9682c00c1e1b60bdb0c0a688476ffc710bab16929c7233c634623b7e",
+      "seconds": 0.89,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Amount sent $414.30\nPayments\nTransfer fee $0.00\nTotal debited $414.29\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "024": {
+      "pngSha256": "4044a1e9adb479d55af4a9073862581ea65f0e6e7a3911e5bdc2c271ffe9c15d",
+      "seconds": 1.087,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Buy price $200.00\nPortfolio\nSell price 1\nShares 5\nTrading fee $0.05\nNet profit -$40.05\nROI -4.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "025": {
+      "pngSha256": "4cb8537a2495c5a91673a945b7a211c7a0d61a42bc7a1ee146f7c69b14cb5d8c",
+      "seconds": 0.95,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Subtotal $40.15\nMarket\nTax $2.81\nHandling $0.99\nDiscount -$3.75\nAmount due $41.70\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "026": {
+      "pngSha256": "f84fe69c5653224299e0a9e9525624011eccda40236aaa12053e57a72eeec2e0",
+      "seconds": 0.858,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Principal $465.03\nPayments\nFee $1.09\nGST $0.20\nTotal debit EUR 466.32\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "027": {
+      "pngSha256": "1242db75031a3bc51192b8b96756d379b8b9ec0bb979735f7e250730f185a6ea",
+      "seconds": 0.957,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Entry price $50.00\nPortfolio\nExit price $56.00\nQuantity 4\nTrading fee $0.04\nNet profit $23.96\nReturn 11.98%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "028": {
+      "pngSha256": "f54b8def0bd2a6a91fae9d605a3a47dcad4257743646daeefa7573e31411db9c",
+      "seconds": 0.839,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nGrand total $46.68\nSubtotal $42.94\nSales tax $3.44\nSurcharge $1.55\nCoupon -$1.25\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "029": {
+      "pngSha256": "b9cf23acb5fbdb350cab57285c806f03a259fae167107af0d43e8e68cc52528f",
+      "seconds": 0.863,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal debit $517.82\nYou sent $515.76\nTransfer fee $1.75\nTax on fee $0.32\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "030": {
+      "pngSha256": "f8704cf2a39587b8651feb5e711a1aaf9ab6b1c3accbf01ba48ce68837624ca1",
+      "seconds": 0.903,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nROI -3.00%\nEntry price $125.00\nExit price $120.00\nShares 5\nNet profit -$25.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "031": {
+      "pngSha256": "c328a5d75dcff84b3a022807c98095eb37b9d4b85c9e53f9cf58ba532fe20065",
+      "seconds": 0.969,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nAmount due $53.38\nSub-total $45.73\nTax $3.66\nDelivery fee $4.99\nCoupon -$2.50\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "032": {
+      "pngSha256": "7c758ed30f2feae1b538474c7d453293240cae1d2859751f3af6280887058d77",
+      "seconds": 0.865,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal charged $572.65\nTransfer amount $566.49\nFee $3.95\nGST $0.71\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "033": {
+      "pngSha256": "2c25e0ba2f1c99ce51a4abf3190041390cc2f49e6dcab29c0f32127a6d0995ef",
+      "seconds": 0.965,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nReturn 12.00%\nOpen price $25.00\nClose price $28.00\nQuantity 4\nNet profit $12.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "034": {
+      "pngSha256": "3ca8f6be46be6f95ae8295a2616786fe05913a9febc9dc813f9c39bc13bffcd3",
+      "seconds": 0.945,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nTotal paid $51.45\nItems total $48.52\nVAT $3.88\nSurcharge $1.55\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "035": {
+      "pngSha256": "9122c09cd8994da624f94b3157af5714ce9e9bf50a6512debb63750e38f82295",
+      "seconds": 0.897,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal debited $617.81\nYou sent $617.22\nBank fee $0.50\nTax $0.09\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "036": {
+      "pngSha256": "72460f8b8fcd79da5ad8cd4c76af84bf7f4ce967e83908e19ee4767ddf6980d2",
+      "seconds": 0.773,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nROI 4.00%\nBuy price $100.00\nSell price $103.00\nUnits 8\nNet profit $24.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "037": {
+      "pngSha256": "2fe0e7a19a9be2a96b39dc36d1a953b9b8ec60ac11c84ee29474c4abeb979348",
+      "seconds": 0.957,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nItems total $51.31\nTax $4.62\nGratuity $2.75\nAmount due $60.18\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "038": {
+      "pngSha256": "df3b3ff5a7d84245b35b6ae92c47786e5d1d394b6b8f59a27406c7d7843aaaae",
+      "seconds": 1.127,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nAmount sent $667.95\nFee $0.00\nTotal debited rr\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "039": {
+      "pngSha256": "15c7205f63859bacad27970a573d812610fe277fdec0a6c256f79e1509da3459",
+      "seconds": 1.428,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nBuy price $200.00\nSell price $224.00\nQuantity a4\nTrading fee $0.04\nNet profit $95.96\nReturn 11.99%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "040": {
+      "pngSha256": "32d72918c6933068c7897c070655fe76128dfb6495fb244ad24436f5c8c6f9a8",
+      "seconds": 1.275,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nSubtotal $54.10\nVAT $4.87\nHandling $0.99\nDiscount -$2.50\nTotal paid EUR 57.46\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "041": {
+      "pngSha256": "d9a534b67ce24dcfbb503361a8811fb6b987108b83b7ecde56e579505e3e958f",
+      "seconds": 1.328,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nPrincipal $718.68\nBank fee $1.09\nTax $0.20\nTotal debit $719.97\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "042": {
+      "pngSha256": "6512babafd0ade3d9ea27b4adb0fb0d4b28b759405138709102e6b0f94873cf4",
+      "seconds": 1.39,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nEntry price $50.00\nExit price $51.50\nUnits 8\nTrading fee $0.08\nNet profit $11.92\nROI 3.98%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "043": {
+      "pngSha256": "62a3b6958cbed20af904e924194297bf93f30e64ea820a97a9da1ad2e2cb0d68",
+      "seconds": 1.426,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nSub-total $56.89\nSales tax $5.12\nGratuity $2.75\nDiscount -$3.75\nGrand total $61.01\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "044": {
+      "pngSha256": "b101f28822bebb44ff068754ad976f4fd4ecb0f9e377ef97b62afa6e24278209",
+      "seconds": 1.356,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nAmount sent $769.41\nService fee $2.90\nTax on fee $0.52\nTotal charged $772.84\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "045": {
+      "pngSha256": "1f14076053cca4f96b6cd7de72ef708516762796be5ada32d06a8da7bb089ad6",
+      "seconds": 1.316,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nOpen price $125.00\nClose price $122.\nShares 10\nTrading fee $0.10\nNet profit -$25.10\nReturn -2.01%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "046": {
+      "pngSha256": "40beea258049cbdb605cbf2dbf25e14624e9fa110fa62e22cd0bfbc551d524c8",
+      "seconds": 1.373,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nTotal paid $66.40\nSub-total $59.68\nVAT $2.98\nDelivery fee $4.99\nCoupon -8$1.25\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "047": {
+      "pngSha256": "497fe7043333b3eba8feba8d7afa03a2737824bbbe9e6801e8961d4f3c9cd280",
+      "seconds": 1.388,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nTotal charged $824.80\nTransfer amount $820.14\nBank fee $3.95\nTax $0.71\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "048": {
+      "pngSha256": "87e340339201edba31e9f4434672642ec0b7db239a92ea78848da3ec72c82a8c",
+      "seconds": 1.539,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nROI 4.00%\nOpen price $25.00\nClose price $25.75\nUnits 8\nNet profit $6.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "049": {
+      "pngSha256": "99e29043be059d4d55c28a00e0e51729bec1d1ccfec54262572ebfe83a42d3e0",
+      "seconds": 1.082,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nGrand total $67.14\nItems total $62.47\nSales tax $3.12\nSurcharge $1.55\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "050": {
+      "pngSha256": "cc33eeb9ccc88173cd8a345052e4c10dc85004216e7e3801a927fa799d5437de",
+      "seconds": 1.024,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nTotal debited $871.47\nYou sent $870.87\nService fee $0.50\nTax on fee $0.09\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "051": {
+      "pngSha256": "74379f9d15bdf58cab21b376d5683f1d6f775457566ca0551dc4debb721e1196",
+      "seconds": 1.126,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nReturn -2.00%\nBuy price $100.00\nSell price $98.00\nShares 10\nNet profit -$20.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "052": {
+      "pngSha256": "0dbac728c2856bdbdb0fce63aada4733e7ca99f5d9768be3076447a2aef99086",
+      "seconds": 1.119,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAmount due $69.47\nSubtotal $65.26\nTax $3.26\nDelivery fee $4.99\nCoupon -83.75\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "053": {
+      "pngSha256": "2d0a067bb50e13e3863f631508f0a992fadd2058924cef4a1de0c6d30f0ba117",
+      "seconds": 0.9,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nTotal debit $923.67\nTransfer amount $921.60\nTransfer fee $1.75\nGST $0.32\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "054": {
+      "pngSha256": "871c9bd36f2c86f5d3c82e3c15543e896a247e49da625f73950690adcf6a9284",
+      "seconds": 0.776,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nROI 8.00%\nEntry price $200.00\nExit price $216.00\nQuantity 5\nNet profit $80.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "055": {
+      "pngSha256": "f8c6b263a51c9957983196befb80ab8a64b901be36ad580d4de2a3a52ef2ce3e",
+      "seconds": 0.775,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nSubtotal $68.05\nSales tax $4.08\nHandling $0.99\nDiscount -$1.25\nGrand total $71.87\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "056": {
+      "pngSha256": "b80bef6ee5889f95f363a7833d29f7d21290a74b4d4deaa3051b4bd7403968dc",
+      "seconds": 0.775,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nPrincipal $972.33\nService fee $1.09\nTax on fee $0.20\nTotal debit $973.63\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "057": {
+      "pngSha256": "7dd4eb0e41a5b340b4c39bce077e4c293fa4a435fd38dd5edc7d526f2d593efc",
+      "seconds": 0.799,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nEntry price $50.00\nExit price EUR 49.00\nShares 10\nTrading fee $0.10\nNet profit -$10.10\nReturn -2.02%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "058": {
+      "pngSha256": "b54aed541b592c786f1a49ca5a3175c0cc1867b48973ca434702b25841e10390",
+      "seconds": 0.814,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nSub-total $70.84\nTax $4.25\nGratuity $2.75\nDiscount -$2.50\nAmount due $75.05\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "059": {
+      "pngSha256": "6d644dce4e8dd4d92cf248fef65668fcb72c46034cd69caa378c20567b62a17c",
+      "seconds": 0.89,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nAmount sent $1,023.\nTransfer fee $2.90\nGST $0.52\nTotal charged $1,026.48\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "060": {
+      "pngSha256": "a569a88a19ce955f9fe872afaa8fd7b941ab8c4c9f2d4406da3472dad51c6ed6",
+      "seconds": 1.078,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nOpen price $125.00\nClose price $135.00\nQuantity 5\nTrading fee $0.05\nNet profit $49.95\nROI 7.99%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "061": {
+      "pngSha256": "5e2ad4ba63dddaea0588ee6b92f5d4c51e5bd53fcef644fb148bb9a040090457",
+      "seconds": 0.863,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nItems total []\nVAT $4.42\nHandling $0.99\nTotal paid $79.04\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "062": {
+      "pngSha256": "6da4873796d01620342dad656fafadd3bee83d3ba95bdd79538b5cde664b3c64",
+      "seconds": 0.836,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nPrincipal $1,073.79\nFee $0.00\nTotal debited $1,073.79\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "063": {
+      "pngSha256": "e65fe975b6b32a258bcadd19e5aa5190868ce752e87d5669ad91fe283bb801f0",
+      "seconds": 0.956,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nBuy price $25.00\nSell price $23.25\nUnits 4\nTrading fee $0.04\nNet profit -$5.04\nReturn -7.04%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "064": {
+      "pngSha256": "92fe01d64ffcae6a4cb3e7995f582766b0c9a3969b1e3178aee0d970bf63fc49",
+      "seconds": 0.826,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nItems total $76.42\nTax $5.35\nSurcharge $1.55\nAmount due $83.03\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "065": {
+      "pngSha256": "51cc3c6059db0ba44a0f85e00acdafbe0f5fcea7bbd46724733d73538b2edf60",
+      "seconds": 0.803,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nYou sent $1,124.52\nTransfer fee $0.50\nGST $0.09\nTotal debited $1,124.82\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "066": {
+      "pngSha256": "b9a766ac07abc0c4e8c13098e4b54fce7e12aa406db827f17eb45014ad06e2e3",
+      "seconds": 0.847,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nBuy price $100.00\nSell price $108.00\nQuantity 5\nNet profit $40.00\nROI 8.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "067": {
+      "pngSha256": "8e8224b84a285d1a51513ab4707c73a1608fdf96a38bfd9a89c85892fef7dc53",
+      "seconds": 0.869,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nSubtotal $79.21\nVAT $5.54\nDelivery fee $4.99\nCoupon -$2.50\nTotal paid $89.24\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "068": {
+      "pngSha256": "5eeaa03d6320e510ea12badcf2aa6289a3cec50d187f369c2b43350c3d15f699",
+      "seconds": 0.851,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nTransfer amount $1,175.25\nFee $1.75\nTax $0.32\nTotal debit $1,177.32\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "069": {
+      "pngSha256": "d0dbaba344f2079b4dfc3f2f4f4b7d6e27d6d65f93024d6feadb0e1f56192057",
+      "seconds": 0.956,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nEntry price $200.00\nExit price $186.00\nUnits 4\nNet profit -$54.00\nReturn -7.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "070": {
+      "pngSha256": "1e5fe1cba6c79fdbdb470eb9445dc2df9c524a120dd283bc72dd9af9e1d6c0a2",
+      "seconds": 0.916,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nSub-total $82.00\nSales tax $5.74\nSurcharge $1.55\nCoupon -$3.75\nGrand total $85.54\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "071": {
+      "pngSha256": "2a5ac7c05e94cd305dc7e6cc7019121f623521baabdd8f3d7eaef07b322692da",
+      "seconds": 0.85,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nYou sent $1,225.98\nBank fee $3.95\nTax on fee $0.71\nTotal charged $1,230.63\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "072": {
+      "pngSha256": "9571a23d49f85074aee90d25b9bf11d120fe9f6c5c15e21c1311fb1d1c828f17",
+      "seconds": 0.898,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nOpen price $50.00\nClose price $53.00\nShares 8\nNet profit $24.00\nROI 7.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "073": {
+      "pngSha256": "2f5e3a54adf807783dd95c1e000858c2cb792f7e856a37b188039b9b892b220e",
+      "seconds": 1.072,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nSub-total VAT\n$84. $6.78\nGratuity Discount\n$2.75 -$1.25\nTotal paid\n$93.07\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "074": {
+      "pngSha256": "ef7d48b98f8ceebf1cca4993791aea7e110cd426a593f363edb88bdbc591c425",
+      "seconds": 1.083,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nAmount sent Fee\n$1,276.71 $2.90\nTax Total charged\n$0.52 $1,280.13\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "075": {
+      "pngSha256": "ebc5f2a5e886c1cf8ad13b8a510b7bd2566b76595758fb07670ba676bf793e58",
+      "seconds": 1.203,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nOpen price Close price\n$125.00 $116.25\nUnits Trading fee\n4 $0.04\nNet profit Return\n-$33.04 -7.01%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "076": {
+      "pngSha256": "7d0af90564d3267b71cb72a1c11cad1fcb4c944a258c0a53540ccecdf4560927",
+      "seconds": 0.988,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nItems total Sales tax\n$87.58 $7.01\nHandling Grand total\n$0.99 $95.58\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "077": {
+      "pngSha256": "f95ba491d49e4f3839aa3dd94163f8b6165667c1649c64d6e3c40a122348a9d7",
+      "seconds": 0.991,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nPrincipal Bank fee\n$1,327.44 $0.00\nTotal debited\n$1,327.43\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "078": {
+      "pngSha256": "40c39d244aa0e5c4bc0269992f52aa80af50e13777e9e424bd6e50c7604393ad",
+      "seconds": 1.057,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nBuy price Sell price\n$25.00 —\nShares Trading fee\n8 $0.08\nNet profit ROI\n$11.92 5.96%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "079": {
+      "pngSha256": "6d3e0902c27dd952cfb8d5795f9dca1df0e7546b1a9efb1ee98a1f6ca39df57e",
+      "seconds": 1.05,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nSubtotal Tax\n$90.37 $7.23\nGratuity Discount\n$2.75 -$3.75\nAmount due\n$98.10\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "080": {
+      "pngSha256": "9339f10d033fc2c6165c2498435a36bd045dc4f4344ea180270fd75db2e7c8b8",
+      "seconds": 0.958,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nAmount sent Service fee\nEUR 1,378.17 $1.09\nGST Total debit\n$0.20 $1,379.46\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "081": {
+      "pngSha256": "1a9d58f062398a3796f15e06c2ff94d45bc385a74394eea3bfc22eecbd05049c",
+      "seconds": 1.056,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nEntry price Exit price\n$100.00 $96.00\nQuantity Trading fee\n10 $0.10\nNet profit Return\n-$40.10 -4.01%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "082": {
+      "pngSha256": "bb58f40f051fb7c4de90eb1e60d92e1c0dab4b9c4e8ba962fd08a6b4e3748ff5",
+      "seconds": 1.098,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nSubtotal $93.16\nSales tax $8.38\nDelivery fee $4.99\nCoupon -$1.25\nGrand total $105.28\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "083": {
+      "pngSha256": "8416dfe2976afc0ed56f98a7c31669c7bffef32db0d69877256ae11561dd36ee",
+      "seconds": 0.986,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nTransfer amount $1,428.90\nBank fee $1.75\nTax on fee $0.32\nTotal debit $1,430.96\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "084": {
+      "pngSha256": "66b484713b7bada9cb4782213e4c2d70e3e2b9f311ad986c3a2e8edab8de60b9",
+      "seconds": 1.02,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nEntry price $200.00\nExit price $212.00\nShares 8\nNet profit $96.00\nROI 6.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "085": {
+      "pngSha256": "bb8d1209133084cc0e545e361db7bdf26de724f79440f833df3302ef47c15765",
+      "seconds": 0.973,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nSub-total $95.95\nTax $8.64\nSurcharge $1.55\nCoupon -$2.50\nAmount due $105.14\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "086": {
+      "pngSha256": "cb08f64efc1e18477b801c477753b442e6294017034e85d13e31cfd497639531",
+      "seconds": 0.833,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nYou sent $1,479.63\nService fee $3.95\nGST $0.71\nTotal charged $1,484.29\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "087": {
+      "pngSha256": "0e397e35e4f7ba35ae433a2d90d6cbdc33d7144cab66f217b3d8adc8bfc52959",
+      "seconds": 0.914,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nOpen price $50.00\nClose price $48.00\nQuantity 10\nNet profit -$20.00\nReturn -4.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "088": {
+      "pngSha256": "12d63a9288098abad0b9e54f92482b400a8621e717c98568b7fa50e072fd6e15",
+      "seconds": 0.85,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nItems total $98.74\nVAT $8.89\nDelivery fee $4.99\nTotal paid $112.62\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "089": {
+      "pngSha256": "e142e1dc6025cf0ca0d0d218c2da1bea5637b6eb41160e17f4f447d49943ce6a",
+      "seconds": 0.979,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nTransfer amount $1,530.36\nTransfer fee $0.50\nTax $0.09\nTotal debited $1,530.95\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "090": {
+      "pngSha256": "d6444f10000640385f4003b5145a0d933bb737097e523bce1efc0437e58245f2",
+      "seconds": 1.066,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nBuy price $125.00\nSell price $140.00\nUnits 5\nNet profit $75.00\nROI 13.00%\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "091": {
+      "pngSha256": "5ea2e08280c28a3ef27cbd8f1839d82165cd8cd2cedfc806d5e20f9de3c1abba",
+      "seconds": 1.112,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nAmount due Items total $101.53\n$109.10 Tax $5.08\nHandling $0.99\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "092": {
+      "pngSha256": "e601332f975a8f6d7e088f9ca1334b1837732dead410b632f07f131816415a0c",
+      "seconds": 1.166,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal debited Principal CC)\n$1,581.09 Service fee $0.00\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "093": {
+      "pngSha256": "67287877fc6bfc1338e02165664d0b9dca63f614dd5c56aa69a6897530dd1f64",
+      "seconds": 1.042,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nReturn Buy price $25.00\n-4.04% Sell price $24.00\nQuantity 10\nTrading fee $0.10\nNet profit -$10.10\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "094": {
+      "pngSha256": "09b7657e8b3211026b4951fb212c800455646a0e6dccc73c71bc23c6aec2046e",
+      "seconds": 0.857,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nTotal paid Subtotal EUR 104.32\n$109.79 VAT $5.22\nGratuity $2.75\nDiscount -$2.50\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "095": {
+      "pngSha256": "d83480b2f7b341f56e7a219953a62008c6437e710e80a84aa87bdc47027e4661",
+      "seconds": 0.816,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal debit Amount sent $1,631.82\n$1,633.11 Transfer fee $1.09\nTax $0.20\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "096": {
+      "pngSha256": "8268989fcf86403eef9a5710099058a6090114f9011c6ec25cb067841eed1d51",
+      "seconds": 1.015,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nROI Entry price $100.00\n12.99% Exit price $112.00\nUnits 5\nTrading fee $0.05\nNet profit $59.95\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "097": {
+      "pngSha256": "9f0179730e9ba94cde4c59b7e2ec9327e2dcacd2b871e43b1962e1ab74d5ccb1",
+      "seconds": 1.06,
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nGrand total Sub-total $107.11\n$109.71 Sales tax $5.36\nHandling $0.99\nDiscount -$3.75\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "098": {
+      "pngSha256": "6972c40064a614f67efcade59fb955f6772657cab5163abd7b513f805029bab5",
+      "seconds": 0.954,
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal charged Principal $1,682.55\n$1,685.98 Fee $2.90\nTax on fee $0.52\nACTIVITY DETAILS DEMO ONLY"
+    },
+    "099": {
+      "pngSha256": "c637631501af6cb304215a6b9be718186e9c893c191f2a5ebe047ae157ca3b2b",
+      "seconds": 1.091,
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nReturn Open price $200.00\n3.00% Close price $206.\nShares 4\nTrading fee $0.04\nNet profit $23.96\nACTIVITY DETAILS DEMO ONLY"
+    }
+  }
+}

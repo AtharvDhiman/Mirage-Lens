@@ -1,0 +1,102 @@
+import { test, expect, type Page } from '@playwright/test'
+import { AxeBuilder } from '@axe-core/playwright'
+const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
+const upload = (p: Page, name: string, b = false) =>
+  p
+    .getByLabel(b ? 'Screenshot B' : 'Screenshot file', { exact: true })
+    .setInputFiles('tools/vision/investigate/' + name + '.png')
+
+// Synthetic worker replies isolate the upload state machine and denial paths.
+// Model quality is evaluated by the separate browser capture script.
+async function setup(p: Page, mode: 'success' | 'error' | 'delay') {
+  let workers = 0
+  await p.route('**/reader/vision-worker.mjs', (route) => {
+    workers++
+    return route.fulfill({
+      contentType: 'application/javascript',
+      body: `
+      let count=0
+      self.onmessage=({data})=>{
+        if(!data.bitmap){self.postMessage({type:'disposed'});return}
+        data.bitmap.close()
+        self.postMessage({type:'progress',message:'Loading VisionPsy2 on this device…'})
+        const n=count++
+        if (n>0 && '${mode}'==='delay')return
+        const text=['Subtotal $128.00\\nTax $9.60\\nDiscount $8.00\\nTotal $135.60','Transfer\\nAmount $250.00\\nFee $1.25\\nTotal debited $251.25','Transfer\\nAmount $250.00\\nFee $3.25\\nTotal debited $253.25']
+        setTimeout(()=>self.postMessage((n>0 && '${mode}'==='error')?{type:'error',message:'GPU unavailable.'}:{type:'done',raw:text[n]}),90)
+      }`,
+    })
+  })
+  await p.setViewportSize({ width: 320, height: 700 })
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await p.goto('/')
+  return () => workers
+}
+const enable = async (p: Page) => {
+  await button(p, 'Auto-read with VisionPsy2').click()
+  await button(p, 'Read and enable').click()
+  await expect(button(p, 'Turn off auto-read')).toBeVisible()
+}
+test('AI uploads require consent and reuse one worker for A and B until clear', async ({
+  page,
+}) => {
+  const count = await setup(page, 'success')
+  await button(page, 'Auto-read with VisionPsy2').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('810 MB')
+  await button(page, 'Check GPU without downloading').click()
+  await expect(dialog.locator('.ix-device small')).not.toBeEmpty()
+  await button(page, 'Cancel').click()
+  expect(count()).toBe(0)
+  await enable(page)
+  await upload(page, 'transfer')
+  await expect(page.locator('.ix-right > .ix-bar')).toContainText('Live', { timeout: 25000 })
+  await expect(page.locator('.ix-verdict')).toContainText('251.25')
+  await expect(page.locator('.ix-verdict')).toContainText('Text scan')
+  await button(page, 'Compare screenshots').click()
+  await upload(page, 'statement', true)
+  await expect(button(page, 'Use B text scan')).toBeVisible({ timeout: 25000 })
+  await page.locator('.ix-pair-confirm input').check()
+  await expect(page.locator('.ix-pair-summary')).toContainText('2 figures differ')
+  expect(count()).toBe(1)
+  await button(page, 'Clear image').click()
+  await expect(button(page, 'Auto-read with VisionPsy2')).toHaveAttribute('aria-pressed', 'false')
+  await upload(page, 'transfer')
+  await expect(page.locator('.ix-verdict')).toContainText('251.25', { timeout: 25000 })
+  await expect(page.locator('.ix-right > .ix-bar')).toContainText('Text scan')
+  expect(count()).toBe(1)
+})
+for (const mode of ['error', 'delay'] as const) {
+  test('Keep OCR and disarm auto reads on ' + mode, async ({ page }) => {
+    const count = await setup(page, mode)
+    await enable(page)
+    await upload(page, 'transfer')
+    if (mode === 'delay') {
+      await expect(page.locator('.ix-progress')).toContainText('Loading VisionPsy2', {
+        timeout: 25000,
+      })
+      expect(
+        await button(page, 'Stop').evaluate(
+          (el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().width > 58,
+        ),
+      ).toBe(true)
+      await button(page, 'Stop').click()
+    } else
+      await expect(page.getByRole('alert')).toContainText('GPU unavailable', { timeout: 25000 })
+    await expect(page.locator('.ix-verdict')).toContainText('251.25')
+    await expect(button(page, 'Auto-read with VisionPsy2')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('.ix-progress')).toHaveCount(0)
+    await expect(button(page, 'Live AI')).toHaveCount(0)
+    expect(count()).toBe(1)
+  })
+}
+test('device advice and upload controls fit at phone width and expose readable controls', async ({
+  page,
+}) => {
+  await setup(page, 'success')
+  await button(page, 'Auto-read with VisionPsy2').click()
+  const dialog = page.getByRole('dialog')
+  expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth + 1)).toBeTruthy()
+  const results = await new AxeBuilder({ page }).include('dialog[open]').analyze()
+  expect(results.violations).toEqual([])
+})

@@ -140,6 +140,23 @@ describe('VisionPsy2 session', () => {
     await expect(next).rejects.toThrow('cancelled')
     expect(workers[1].terminate).toHaveBeenCalledOnce()
   })
+  it('shrinks just the compact AI input and gives a progressing download time to finish', async () => {
+    const session = new api.VisionSession()
+    session.compact = true
+    const first = session.run(image, 'read', request.signal, progress)
+    await Promise.resolve()
+    expect(decode).toHaveBeenCalledWith(image, {
+      resizeWidth: 438,
+      resizeHeight: 219,
+      resizeQuality: 'high',
+    })
+    vi.advanceTimersByTime(550000)
+    workers[0].send({ type: 'progress', message: 'Loading VisionPsy2 · 92%' })
+    vi.advanceTimersByTime(120000)
+    workers[0].send({ type: 'done', raw: 'Receipt' })
+    await expect(first).resolves.toBe('Receipt')
+    expect(vi.getTimerCount()).toBe(0)
+  })
   it('terminates stalled operations and rejects a malformed worker response', async () => {
     const session = new api.VisionSession()
     const first = session.run(image, 'read', request.signal, progress)

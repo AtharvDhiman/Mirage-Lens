@@ -1,0 +1,2261 @@
+{
+  "labelsSha256": "9de1020c316441aa1298f43c72f5bdfedb14e27613e07cc5b97073c8f8931e61",
+  "ocr": {
+    "rawSha256": "217ed5f3af4b1742f95767104c5769c7a618968c1322dc598bfdb69672d86bfe",
+    "seconds": {
+      "total": 107.553,
+      "median": 0.9565
+    },
+    "types": 108,
+    "visible": 492,
+    "paired": 392,
+    "hidden": 12,
+    "hiddenBlank": 2,
+    "frozen": {
+      "total": 108,
+      "correct": 78,
+      "correctResolved": 60,
+      "resolvable": 90,
+      "correctAbstentions": 18,
+      "ambiguities": 18,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 31,
+          "different": 0,
+          "unknown": 14
+        },
+        "different": {
+          "match": 1,
+          "different": 29,
+          "unknown": 15
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 18
+        }
+      }
+    },
+    "corrected": {
+      "total": 108,
+      "correct": 78,
+      "correctResolved": 60,
+      "resolvable": 90,
+      "correctAbstentions": 18,
+      "ambiguities": 18,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 31,
+          "different": 0,
+          "unknown": 13
+        },
+        "different": {
+          "match": 1,
+          "different": 29,
+          "unknown": 16
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 18
+        }
+      }
+    },
+    "individualChecks": {
+      "total": 144,
+      "correct": 104,
+      "correctResolved": 80,
+      "resolvable": 120,
+      "correctAbstentions": 24,
+      "ambiguities": 24,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 51,
+          "different": 0,
+          "unknown": 23
+        },
+        "different": {
+          "match": 1,
+          "different": 29,
+          "unknown": 16
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 24
+        }
+      }
+    },
+    "detail": {
+      "100": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$109.90",
+            "actual": ""
+          },
+          {
+            "key": "tax",
+            "expected": "$6.59",
+            "actual": "$6 59"
+          },
+          {
+            "key": "surcharge",
+            "expected": "$1.55",
+            "actual": "$155"
+          },
+          {
+            "key": "discount",
+            "expected": "-$1.25",
+            "actual": "-$125"
+          },
+          {
+            "key": "total",
+            "expected": "$114.29",
+            "actual": "$114 29"
+          }
+        ]
+      },
+      "101": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,733.28",
+            "actual": "$1,73328"
+          },
+          {
+            "key": "fee",
+            "expected": "$3.95",
+            "actual": "$395"
+          },
+          {
+            "key": "tax",
+            "expected": "$0.71",
+            "actual": "$071"
+          },
+          {
+            "key": "total",
+            "expected": "$1,737.94",
+            "actual": "$1737 94"
+          }
+        ]
+      },
+      "102": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$50.00",
+            "actual": "$5000"
+          },
+          {
+            "key": "exit",
+            "expected": "$56.00",
+            "actual": "$56 00"
+          },
+          {
+            "key": "profit",
+            "expected": "$30.00",
+            "actual": "$3000"
+          }
+        ]
+      },
+      "103": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$112.69",
+            "actual": "$11269"
+          },
+          {
+            "key": "total",
+            "expected": "$124.44",
+            "actual": "$124 44"
+          }
+        ]
+      },
+      "104": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,784.01",
+            "actual": "$178401"
+          },
+          {
+            "key": "tax",
+            "expected": "$0.09",
+            "actual": "$009"
+          },
+          {
+            "key": "total",
+            "expected": "$1,784.61",
+            "actual": "$1,784 61"
+          }
+        ]
+      },
+      "105": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$125.00",
+            "actual": "$12500"
+          },
+          {
+            "key": "exit",
+            "expected": "$128.75",
+            "actual": "$128 75"
+          },
+          {
+            "key": "profit",
+            "expected": "$15.01",
+            "actual": "$1501"
+          }
+        ]
+      },
+      "106": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "tax",
+            "expected": "$6.93",
+            "actual": "$6 93"
+          },
+          {
+            "key": "surcharge",
+            "expected": "$1.55",
+            "actual": "$155"
+          },
+          {
+            "key": "discount",
+            "expected": "-$3.75",
+            "actual": "-$375"
+          },
+          {
+            "key": "total",
+            "expected": "$119.92",
+            "actual": "$11992"
+          }
+        ]
+      },
+      "107": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,834.74",
+            "actual": "$183474"
+          },
+          {
+            "key": "fee",
+            "expected": "$1.75",
+            "actual": "$175"
+          },
+          {
+            "key": "tax",
+            "expected": "$0.32",
+            "actual": "$032"
+          },
+          {
+            "key": "total",
+            "expected": "$1,836.52",
+            "actual": "debt $183652"
+          }
+        ]
+      },
+      "108": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$25.00",
+            "actual": "$2500"
+          },
+          {
+            "key": "exit",
+            "expected": "$24.50",
+            "actual": "$24 50"
+          },
+          {
+            "key": "profit",
+            "expected": "-$4.00",
+            "actual": "-$4 00"
+          },
+          {
+            "key": "return",
+            "expected": "-2.00%",
+            "actual": "-2.00°%"
+          }
+        ]
+      },
+      "001": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "004": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "007": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": null,
+            "actual": "De"
+          }
+        ]
+      },
+      "002": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "005": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": null,
+            "actual": "$113."
+          }
+        ]
+      },
+      "008": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "003": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": []
+      },
+      "006": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "009": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different",
+          "match"
+        ],
+        "errors": []
+      },
+      "010": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "013": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "016": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "011": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "014": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "017": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": [
+          {
+            "key": "tax",
+            "expected": "$0.71",
+            "actual": "$0.7"
+          }
+        ]
+      },
+      "012": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "015": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different",
+          "match"
+        ],
+        "errors": []
+      },
+      "018": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "019": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$34.57",
+            "actual": ""
+          },
+          {
+            "key": "total",
+            "expected": null,
+            "actual": "$36."
+          }
+        ]
+      },
+      "022": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$37.36",
+            "actual": ""
+          }
+        ]
+      },
+      "025": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$40.15",
+            "actual": ""
+          }
+        ]
+      },
+      "020": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$363.57",
+            "actual": ""
+          }
+        ]
+      },
+      "023": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$414.30",
+            "actual": ""
+          }
+        ]
+      },
+      "026": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$465.03",
+            "actual": ""
+          }
+        ]
+      },
+      "021": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$100.00",
+            "actual": ""
+          }
+        ]
+      },
+      "024": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$200.00",
+            "actual": ""
+          },
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "1"
+          }
+        ]
+      },
+      "027": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$50.00",
+            "actual": ""
+          }
+        ]
+      },
+      "028": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "031": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "034": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "029": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "032": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "035": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "030": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "033": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "036": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "037": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "040": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": []
+      },
+      "043": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "038": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": null,
+            "actual": "rr"
+          }
+        ]
+      },
+      "041": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "044": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "039": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "quantity",
+            "expected": "4",
+            "actual": "a4"
+          }
+        ]
+      },
+      "042": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "045": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "$122."
+          }
+        ]
+      },
+      "046": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "discount",
+            "expected": "-$1.25",
+            "actual": "-8$1.25"
+          }
+        ]
+      },
+      "049": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "052": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": [
+          {
+            "key": "discount",
+            "expected": "-$3.75",
+            "actual": "-83.75"
+          }
+        ]
+      },
+      "047": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "050": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "053": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "048": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "051": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "054": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "055": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "058": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "061": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": null,
+            "actual": "[]"
+          }
+        ]
+      },
+      "056": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "059": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": null,
+            "actual": "$1,023."
+          }
+        ]
+      },
+      "062": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "057": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": []
+      },
+      "060": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "063": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different",
+          "match"
+        ],
+        "errors": []
+      },
+      "064": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "067": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "070": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "065": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "068": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "071": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "066": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "069": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different",
+          "match"
+        ],
+        "errors": []
+      },
+      "072": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "073": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": null,
+            "actual": "VAT"
+          },
+          {
+            "key": "tax",
+            "expected": "$6.78",
+            "actual": ""
+          },
+          {
+            "key": "tip",
+            "expected": "$2.75",
+            "actual": "Discount"
+          },
+          {
+            "key": "discount",
+            "expected": "-$1.25",
+            "actual": ""
+          }
+        ]
+      },
+      "076": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$87.58",
+            "actual": "Sales tax"
+          },
+          {
+            "key": "tax",
+            "expected": "$7.01",
+            "actual": ""
+          },
+          {
+            "key": "handling",
+            "expected": "$0.99",
+            "actual": "Grand total"
+          },
+          {
+            "key": "total",
+            "expected": "$95.58",
+            "actual": ""
+          }
+        ]
+      },
+      "079": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$90.37",
+            "actual": "Tax"
+          },
+          {
+            "key": "tax",
+            "expected": "$7.23",
+            "actual": ""
+          },
+          {
+            "key": "tip",
+            "expected": "$2.75",
+            "actual": "Discount"
+          },
+          {
+            "key": "discount",
+            "expected": "-$3.75",
+            "actual": ""
+          }
+        ]
+      },
+      "074": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,276.71",
+            "actual": "Fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$2.90",
+            "actual": ""
+          },
+          {
+            "key": "tax",
+            "expected": "$0.52",
+            "actual": "Total charged"
+          },
+          {
+            "key": "total",
+            "expected": "$1,280.13",
+            "actual": ""
+          }
+        ]
+      },
+      "077": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,327.44",
+            "actual": "Bank fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$0.00",
+            "actual": ""
+          }
+        ]
+      },
+      "080": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "EUR 1,378.17",
+            "actual": "Service fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$1.09",
+            "actual": ""
+          },
+          {
+            "key": "tax",
+            "expected": "$0.20",
+            "actual": "Total debit"
+          },
+          {
+            "key": "total",
+            "expected": "$1,379.46",
+            "actual": ""
+          }
+        ]
+      },
+      "075": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$125.00",
+            "actual": "Close price"
+          },
+          {
+            "key": "exit",
+            "expected": "$116.25",
+            "actual": ""
+          },
+          {
+            "key": "quantity",
+            "expected": "4",
+            "actual": "Trading fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$0.04",
+            "actual": ""
+          },
+          {
+            "key": "profit",
+            "expected": "-$33.04",
+            "actual": "Return"
+          },
+          {
+            "key": "return",
+            "expected": "-7.01%",
+            "actual": ""
+          }
+        ]
+      },
+      "078": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$25.00",
+            "actual": "Sell price"
+          },
+          {
+            "key": "quantity",
+            "expected": "8",
+            "actual": "Trading fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$0.08",
+            "actual": ""
+          },
+          {
+            "key": "profit",
+            "expected": "$11.92",
+            "actual": "ROI"
+          },
+          {
+            "key": "return",
+            "expected": "5.96%",
+            "actual": ""
+          }
+        ]
+      },
+      "081": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$100.00",
+            "actual": "Exit price"
+          },
+          {
+            "key": "exit",
+            "expected": "$96.00",
+            "actual": ""
+          },
+          {
+            "key": "quantity",
+            "expected": "10",
+            "actual": "Trading fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$0.10",
+            "actual": ""
+          },
+          {
+            "key": "profit",
+            "expected": "-$40.10",
+            "actual": "Return"
+          },
+          {
+            "key": "return",
+            "expected": "-4.01%",
+            "actual": ""
+          }
+        ]
+      },
+      "082": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "085": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "088": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "083": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "086": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "089": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "084": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "087": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "090": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "091": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$109.10",
+            "actual": "Items total $101.53"
+          },
+          {
+            "key": "subtotal",
+            "expected": "$101.53",
+            "actual": ""
+          }
+        ]
+      },
+      "094": {
+        "kind": "receipt",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$109.79",
+            "actual": "Subtotal EUR 104.32"
+          },
+          {
+            "key": "subtotal",
+            "expected": "EUR 104.32",
+            "actual": ""
+          }
+        ]
+      },
+      "097": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$109.71",
+            "actual": "Sub-total $107.11"
+          },
+          {
+            "key": "subtotal",
+            "expected": "$107.11",
+            "actual": ""
+          }
+        ]
+      },
+      "092": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$1,581.09",
+            "actual": "Principal CC)"
+          }
+        ]
+      },
+      "095": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$1,633.11",
+            "actual": "Amount sent $1,631.82"
+          },
+          {
+            "key": "amount",
+            "expected": "$1,631.82",
+            "actual": ""
+          }
+        ]
+      },
+      "098": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$1,685.98",
+            "actual": "Principal $1,682.55"
+          },
+          {
+            "key": "amount",
+            "expected": "$1,682.55",
+            "actual": ""
+          }
+        ]
+      },
+      "093": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "return",
+            "expected": "-4.04%",
+            "actual": "Buy price $25.00"
+          },
+          {
+            "key": "entry",
+            "expected": "$25.00",
+            "actual": ""
+          }
+        ]
+      },
+      "096": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "return",
+            "expected": "12.99%",
+            "actual": "Entry price $100.00"
+          },
+          {
+            "key": "entry",
+            "expected": "$100.00",
+            "actual": ""
+          }
+        ]
+      },
+      "099": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "return",
+            "expected": "3.00%",
+            "actual": "Open price $200.00"
+          },
+          {
+            "key": "entry",
+            "expected": "$200.00",
+            "actual": ""
+          },
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "$206."
+          }
+        ]
+      }
+    }
+  },
+  "ocrSample": {
+    "rawSha256": "217ed5f3af4b1742f95767104c5769c7a618968c1322dc598bfdb69672d86bfe",
+    "seconds": {
+      "total": 11.553,
+      "median": 0.9515
+    },
+    "types": 12,
+    "visible": 51,
+    "paired": 41,
+    "hidden": 3,
+    "hiddenBlank": 0,
+    "frozen": {
+      "total": 12,
+      "correct": 10,
+      "correctResolved": 6,
+      "resolvable": 8,
+      "correctAbstentions": 4,
+      "ambiguities": 4,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 3,
+          "different": 0,
+          "unknown": 1
+        },
+        "different": {
+          "match": 1,
+          "different": 3,
+          "unknown": 0
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 4
+        }
+      }
+    },
+    "corrected": {
+      "total": 12,
+      "correct": 10,
+      "correctResolved": 6,
+      "resolvable": 8,
+      "correctAbstentions": 4,
+      "ambiguities": 4,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 3,
+          "different": 0,
+          "unknown": 1
+        },
+        "different": {
+          "match": 1,
+          "different": 3,
+          "unknown": 0
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 4
+        }
+      }
+    },
+    "individualChecks": {
+      "total": 16,
+      "correct": 14,
+      "correctResolved": 8,
+      "resolvable": 10,
+      "correctAbstentions": 6,
+      "ambiguities": 6,
+      "falseAlerts": 0,
+      "falseReassurances": 1,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 5,
+          "different": 0,
+          "unknown": 1
+        },
+        "different": {
+          "match": 1,
+          "different": 3,
+          "unknown": 0
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "detail": {
+      "103": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$112.69",
+            "actual": "$11269"
+          },
+          {
+            "key": "total",
+            "expected": "$124.44",
+            "actual": "$124 44"
+          }
+        ]
+      },
+      "001": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "017": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": [
+          {
+            "key": "tax",
+            "expected": "$0.71",
+            "actual": "$0.7"
+          }
+        ]
+      },
+      "024": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "entry",
+            "expected": "$200.00",
+            "actual": ""
+          },
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "1"
+          }
+        ]
+      },
+      "034": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "038": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": null,
+            "actual": "rr"
+          }
+        ]
+      },
+      "054": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "062": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "072": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "080": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "EUR 1,378.17",
+            "actual": "Service fee"
+          },
+          {
+            "key": "fee",
+            "expected": "$1.09",
+            "actual": ""
+          },
+          {
+            "key": "tax",
+            "expected": "$0.20",
+            "actual": "Total debit"
+          },
+          {
+            "key": "total",
+            "expected": "$1,379.46",
+            "actual": ""
+          }
+        ]
+      },
+      "085": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "099": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "return",
+            "expected": "3.00%",
+            "actual": "Open price $200.00"
+          },
+          {
+            "key": "entry",
+            "expected": "$200.00",
+            "actual": ""
+          },
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "$206."
+          }
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "stage": "complete",
+    "scored": [
+      "001",
+      "017",
+      "024",
+      "034",
+      "038",
+      "054",
+      "062",
+      "072",
+      "080",
+      "085",
+      "099",
+      "103"
+    ],
+    "pending": []
+  },
+  "browserSample": {
+    "rawSha256": "fdaad07eda12d4a043c7c3814cb8299f9f7d70b01cecaa30f81bcd1e6bc1fa5b",
+    "seconds": {
+      "total": 749.283,
+      "median": 58.136
+    },
+    "types": 12,
+    "visible": 51,
+    "paired": 44,
+    "hidden": 3,
+    "hiddenBlank": 2,
+    "frozen": {
+      "total": 12,
+      "correct": 9,
+      "correctResolved": 5,
+      "resolvable": 8,
+      "correctAbstentions": 4,
+      "ambiguities": 4,
+      "falseAlerts": 0,
+      "falseReassurances": 0,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 2,
+          "different": 0,
+          "unknown": 2
+        },
+        "different": {
+          "match": 0,
+          "different": 3,
+          "unknown": 1
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 4
+        }
+      }
+    },
+    "corrected": {
+      "total": 12,
+      "correct": 9,
+      "correctResolved": 5,
+      "resolvable": 8,
+      "correctAbstentions": 4,
+      "ambiguities": 4,
+      "falseAlerts": 0,
+      "falseReassurances": 0,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 2,
+          "different": 0,
+          "unknown": 2
+        },
+        "different": {
+          "match": 0,
+          "different": 3,
+          "unknown": 1
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 4
+        }
+      }
+    },
+    "individualChecks": {
+      "total": 16,
+      "correct": 13,
+      "correctResolved": 7,
+      "resolvable": 10,
+      "correctAbstentions": 6,
+      "ambiguities": 6,
+      "falseAlerts": 0,
+      "falseReassurances": 0,
+      "decisionsOnUnknown": 0,
+      "expectedThenObserved": {
+        "match": {
+          "match": 4,
+          "different": 0,
+          "unknown": 2
+        },
+        "different": {
+          "match": 0,
+          "different": 3,
+          "unknown": 1
+        },
+        "unknown": {
+          "match": 0,
+          "different": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "detail": {
+      "103": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match"
+        ],
+        "errors": []
+      },
+      "001": {
+        "kind": "receipt",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "subtotal",
+            "expected": "$17.83",
+            "actual": ""
+          },
+          {
+            "key": "discount",
+            "expected": "-$1.25",
+            "actual": "-1.25"
+          }
+        ]
+      },
+      "017": {
+        "kind": "transfer",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": []
+      },
+      "024": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "profit",
+            "expected": "-$40.05",
+            "actual": "-40.05"
+          }
+        ]
+      },
+      "034": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "total",
+            "expected": "$51.45",
+            "actual": ""
+          }
+        ]
+      },
+      "038": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$667.95",
+            "actual": "sent $667.95"
+          }
+        ]
+      },
+      "054": {
+        "kind": "trade",
+        "expected": "match",
+        "observed": "match",
+        "observedChecks": [
+          "match",
+          "match"
+        ],
+        "errors": []
+      },
+      "062": {
+        "kind": "transfer",
+        "expected": "match",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "amount",
+            "expected": "$1,073.79",
+            "actual": ""
+          }
+        ]
+      },
+      "072": {
+        "kind": "trade",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "match",
+          "different"
+        ],
+        "errors": []
+      },
+      "080": {
+        "kind": "transfer",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown"
+        ],
+        "errors": []
+      },
+      "085": {
+        "kind": "receipt",
+        "expected": "different",
+        "observed": "different",
+        "observedChecks": [
+          "different"
+        ],
+        "errors": [
+          {
+            "key": "discount",
+            "expected": "-$2.50",
+            "actual": "-2.50"
+          }
+        ]
+      },
+      "099": {
+        "kind": "trade",
+        "expected": "unknown",
+        "observed": "unknown",
+        "observedChecks": [
+          "unknown",
+          "unknown"
+        ],
+        "errors": [
+          {
+            "key": "exit",
+            "expected": null,
+            "actual": "$206."
+          }
+        ]
+      }
+    }
+  }
+}

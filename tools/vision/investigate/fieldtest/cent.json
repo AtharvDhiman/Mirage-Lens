@@ -1,0 +1,12 @@
+{
+  "ocr": {
+    "pngSha256": "5bb5f90e57614e962fcbccf3d22d47205707aff7d5d5cecb424254dec29271d5",
+    "seconds": 0.932,
+    "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nTransfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.7\nTotal charged $317.49\nACTIVITY DETAILS DEMO ONLY"
+  },
+  "browser": {
+    "raw": "Transfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.71\nTotal charged $317.49",
+    "seconds": 52.968,
+    "pngSha256": "5bb5f90e57614e962fcbccf3d22d47205707aff7d5d5cecb424254dec29271d5"
+  }
+}

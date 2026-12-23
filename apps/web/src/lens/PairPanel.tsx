@@ -22,7 +22,7 @@ type Props = {
   close: () => void
   tryPair: () => void
   replace: () => void
-  read: (model: boolean) => void
+  read: (model: boolean, fresh?: boolean) => void
 }
 
 export function PairPanel({
@@ -73,8 +73,8 @@ export function PairPanel({
   useEffect(() => {
     if (!queued || busy || !image.current?.naturalWidth) return
     queueScan(false)
-    read(false)
-  }, [busy, queued, read, image])
+    read(false, !!file)
+  }, [busy, queued, read, image, file])
   const ai = !!model && !ocr
   const raw = ai ? model : scan.text
   const snapshot = JSON.stringify([raw, model, scan.text, edits, mode])

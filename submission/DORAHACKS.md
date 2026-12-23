@@ -41,6 +41,14 @@ On the second receipt the right edge cuts through the total. We expected the mod
 
 The app checks arithmetic on a limited set of English labels. A screenshot cannot prove a payment, trading outcome or image authenticity. Real-world accuracy remains unmeasured.
 
+## Additional pre-event evidence
+
+[108 fictional images](../tools/vision/investigate/fieldtest/README.md) span 12 layouts. We froze a 12-image subset for the browser VisionPsy2 comparison. In [one transfer](../tools/vision/investigate/fieldtest/images/017.png), a lost tax digit turned a one-cent discrepancy into a false match. The [unedited readings](../tools/vision/investigate/fieldtest/cent.json) show the model retaining the digit. Lens now requires a field-level correction or re-entry for this ambiguity. The revised safety check was developed after we saw the failure. Treat the replay as a regression test.
+
+On those same 12 images, VisionPsy2 paired 44/51 values with the right label and OCR paired 41/51. The original calculator returned 9/12 correct verdicts with the browser model and 10/12 with OCR. OCR made one false match. Both readers held all four ambiguous examples. In a [separate fresh upload test](../tools/vision/investigate/fieldtest/uploads.json) with the revised safeguards, Lens made 48 correct automatic decisions and asked for review on the other 60 images, including 42 readable ones. Results apply to these synthetic fixtures only.
+
+The one-cent comparison, upload automation, 108-image study, compact phone setting, [volunteer exercise](USABILITY.md) and [local review metrics](../docs/REVIEW-METRICS.md) were all developed before January. No volunteer results are included.
+
 ## Prior work and credits
 
 The simulator, scorecard reader, initial UI and report came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). The separate Lens repository, investigation workflow, two-document comparison, usability challenge, example images, benchmarks, WebGPU worker, local calculator, reports and demo all predate January. QVAC supplied the model. The browser version uses the conversion by [cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX). OpenAI Codex assisted with code, design, evaluation and video production.

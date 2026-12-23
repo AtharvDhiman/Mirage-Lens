@@ -586,3 +586,242 @@ export function answer(result: Audit, question: string): string | null {
     })
     .join(' · ')
 }
+
+// Reconstruct only complete, unambiguous text layouts for visual review.
+// audit() remains the plain-text calculator used by archived benchmarks.
+// Keep line indices anchored to the original OCR value row, even when two
+// columns become two fields. Never choose a layout based on the sums.
+export function reviewLayout(text: string) {
+  if (!text || text.length > 4096 || /[?…]|\.{2,}/.test(text)) return
+  const lines = text
+    .split(/\r\n?|\n/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (lines.length < 3 || lines.length > 80) return
+  const first = lines.findIndex((s) => /[\d$€£₹¥]/.test(s))
+  if (first < 0) return
+  const headings = lines.slice(0, first)
+  const source = lines.map((_, i) => i)
+
+  // Only the exact title above a separately labelled shipping amount is
+  // exempt. Keep ambiguous headings and every repeated charge for review.
+  const title = headings.findIndex((s) => /^delivery (?:bill|invoice|receipt)$/i.test(s))
+  if (
+    title >= 0 &&
+    lines.slice(first).some((s) => /^sub[\s-]?total\b/i.test(s)) &&
+    lines.slice(first).some((s) => /^shipping\b/i.test(s))
+  ) {
+    lines[title] = 'Document heading'
+    return {
+      text: lines.join('\n'),
+      source,
+      reason: 'Treated the delivery heading as a title. Verify the separate shipping charge.',
+    }
+  }
+
+  function exactLabel(s: string) {
+    const value = s.trim().replace(/:$/, '').trim()
+    const key = labels.find((l) => l.pattern.exec(value)?.[0].length === value.length)?.key
+    return key && (numeric(key) || key === 'side') ? key : undefined
+  }
+  // A title or watermark may share its row with a complete labelled
+  // figure. Strip only a standalone prefix before a verified label and
+  // value. Never drop a charge, infer a label, or alter a valid row.
+  let separated = false
+  const split = lines.map((line) => {
+    const match = /^(?:transfer|receipt|invoice|sample|demo|fictional|example|test)\s+(.+)$/i.exec(
+      line,
+    )
+    if (!match || line.length > 160) return line
+    const rest = match[1]
+    for (const { key, pattern } of labels) {
+      const name = pattern.exec(rest)?.[0]
+      if (!name || !numeric(key) || !decimal(rest.slice(name.length).replace(/^[:\s]+/, ''), key))
+        continue
+      // "Transfer fee" and "Transfer amount" are already legitimate labels.
+      const current = pattern.exec(line)?.[0]
+      if (current && decimal(line.slice(current.length).replace(/^[:\s]+/, ''), key)) return line
+      separated = true
+      return rest
+    }
+    return line
+  })
+  if (separated)
+    return {
+      text: split.join('\n'),
+      source,
+      reason: 'A heading shared a line with an amount. Verify the label and amount on each row.',
+    }
+  function labelRow(line: string, count: number) {
+    if (count === 1) return exactLabel(line) ? [line] : undefined
+    if (count !== 2 || line.length > 96) return
+    const words = line.split(/\s+/)
+    let pair: string[] | undefined
+    for (let i = 1; i < words.length; ++i) {
+      const cells = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
+      if (!cells.every(exactLabel)) continue
+      if (pair) return // Two valid splits are ambiguous.
+      pair = cells
+    }
+    return pair
+  }
+
+  // Some OCR engines serialize a left-hand summary alongside the first
+  // two itemized rows. Read the first label's value directly below it,
+  // only if the remaining row pairs form a complete, typed breakdown.
+  const lead = lines[first].split(/\s+/)
+  const next = lines[first + 1]?.split(/\s+/)
+  const open = (k: Key | undefined) => k === 'amount' || k === 'subtotal' || k === 'entry'
+  const follows = (k: Key, other: Key | undefined) =>
+    k === 'entry'
+      ? other === 'exit'
+      : k === 'amount'
+        ? other === 'fee'
+        : !!other && receiptItems.includes(other)
+  const clearPrefix = headings.every(
+    (s) => !exactLabel(s) && !/\b(?:unknown|hidden|missing|cropped)\b/i.test(s),
+  )
+  if (clearPrefix && lead.length >= 3 && next?.length >= 3) {
+    const names = labelRow(lead.slice(0, -1).join(' '), 2)
+    if (names) {
+      const left = exactLabel(names[0])!
+      const base = exactLabel(names[1])!
+      const right = next.slice(1, -1).join(' ')
+      const adjacent = exactLabel(right)
+      const amount = lead.at(-1)!
+      const charge = next.at(-1)!
+      if (
+        open(base) &&
+        left === (base === 'entry' ? 'return' : 'total') &&
+        adjacent &&
+        follows(base, adjacent) &&
+        decimal(amount, base)?.currency &&
+        decimal(next[0], left)?.currency &&
+        decimal(charge, adjacent)?.currency
+      ) {
+        const rows = [...lines]
+        rows.splice(
+          first,
+          2,
+          names[0] + ' ' + next[0],
+          names[1] + ' ' + amount,
+          right + ' ' + charge,
+        )
+        source.splice(first, 2, first + 1, first, first + 1)
+        return {
+          text: rows.join('\n'),
+          source,
+          reason:
+            'A summary sits beside itemized amounts. Check the summary and the first two rows.',
+        }
+      }
+    }
+  }
+
+  // A split title can share the first row with a financial label.
+  // Keep the two title words, require a compatible next item and keep
+  // numeric, private, or charge-like prefixes out of this rule.
+  if (clearPrefix && first > 0 && lead.length >= 3 && next?.length === 1 && lines[first + 2]) {
+    const neutralTitle = (word: string) =>
+      /^[A-Z][a-z]{2,30}$/.test(word) &&
+      !labels.some((l) => l.pattern.test(word)) &&
+      !/^(?:previous|prior|old|new|estimated|pending|opening|closing|adjusted|partial|refund|refunded|refunds|reversed|cashback|balance|gross|net|unpaid|paid|original|hidden|missing|unknown|cropped|short)$/i.test(
+        word,
+      )
+    const name = lead.slice(1, -1).join(' ')
+    const base = exactLabel(name)
+    const after = lines[first + 2].split(/\s+/)
+    const adjacent = exactLabel(after.slice(0, -1).join(' '))
+    if (
+      neutralTitle(lead[0]) &&
+      neutralTitle(next[0]) &&
+      base &&
+      open(base) &&
+      adjacent &&
+      follows(base, adjacent) &&
+      decimal(lead.at(-1)!, base)?.currency &&
+      decimal(after.at(-1)!, adjacent)?.currency
+    ) {
+      const rows = [...lines]
+      rows[first] = lead[0] + ' ' + next[0]
+      rows[first + 1] = lead.slice(1).join(' ')
+      source[first + 1] = first
+      return {
+        text: rows.join('\n'),
+        source,
+        reason: 'A title shared the first row with a figure. Verify the opening amount and label.',
+      }
+    }
+  }
+
+  // Reversed rows have a value first and a label last. A grid begins
+  // with two labels and has one matching pair of values directly below.
+  const last = lines.at(-1)!
+  // Keep one trailing text caption in the transcript, outside the grid.
+  const footer =
+    /^[A-Za-z ]+$/.test(last) &&
+    !labels.some((l) => l.pattern.test(last)) &&
+    !/\b(?:tax|fees?|charge|discount|shipping|refund|missing|total|hidden|cropped)\b/i.test(last)
+  const end = lines.length - Number(footer)
+  const reverse = decimal(lines[first], 'amount') !== null && (end - first) % 2 === 0
+  const start = reverse ? first : first - 1
+  if (start < 0 || (end - start) % 2 || end - start < 4) return
+  const prefix = lines.slice(0, start)
+  if (prefix.some((s) => exactLabel(s) || /\b(?:unknown|hidden|missing|cropped)\b/i.test(s))) return
+  const seen = new Set<Key>()
+  const result = [...prefix]
+  const rowMap = source.slice(0, start)
+  let grid = false
+  for (let i = start; i < end; i += 2) {
+    const valueLine = reverse ? i : i + 1
+    const values = reverse ? [lines[i]] : lines[i + 1].split(/\s+/)
+    const names = labelRow(lines[reverse ? i + 1 : i], values.length)
+    if (!names) return
+    grid ||= values.length === 2
+    for (const [j, name] of names.entries()) {
+      const key = exactLabel(name)!
+      const value = values[j]
+      if (seen.has(key) || !(key === 'side' ? /^(?:long|buy)$/i.test(value) : decimal(value, key)))
+        return
+      seen.add(key)
+      result.push(name + ' ' + value)
+      rowMap.push(valueLine)
+    }
+  }
+  if (reverse) {
+    if (!seen.has('amount') || !seen.has('fee') || !seen.has('total')) return
+  } else if (!grid) return
+  if (footer) {
+    result.push(last)
+    rowMap.push(end)
+  }
+  return {
+    text: result.join('\n'),
+    source: rowMap,
+    reason: reverse
+      ? 'Paired each amount with the label below it. Check the order against the image.'
+      : 'Paired two columns from left to right. Verify each amount under its label.',
+  }
+}
+
+// A single short decimal among cent-precision amounts may be a clipped
+// digit. Never pad or infer the missing place. Exclude percentages, share
+// quantities, identifiers and rates. Deliberate mixed precision is possible.
+export function shortDecimal(result: Audit) {
+  const amounts = result.fields.filter((f) => moneyFields.has(f.key as Key) && f.value)
+  if (amounts.length < 3) return
+  const places = amounts.map((f) => decimal(f.value, f.key as Key)?.places)
+  const at = places.indexOf(1)
+  if (at >= 0 && places.every((n, i) => i === at || n === 2)) return amounts[at]
+}
+
+// In a reconstructed layout, a bare OCR digit among currency-labelled
+// amounts may represent a clipped figure. Never accept a partial unit set.
+export function completeLayoutUnits(result: Audit) {
+  const units = new Set(
+    result.fields
+      .filter((f) => moneyFields.has(f.key as Key) && f.value)
+      .map((f) => decimal(f.value, f.key as Key)?.currency),
+  )
+  return units.size === 1 && !units.has(undefined)
+}

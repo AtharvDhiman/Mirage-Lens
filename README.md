@@ -2,11 +2,19 @@
 
 **Can you spot the extra $6 on this receipt?** Two readers agree on the printed total of $135.60. The charges add up to $129.60.
 
-[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Inspect 33 labeled cases](tools/vision/investigate/benchmark/README.md) · [Run 12 checks on your device](https://atharvdhiman.github.io/Mirage-Lens/check/) · [Mobile view](submission/ASSETS/investigator-mobile.png)
+[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [108-image study](tools/vision/investigate/fieldtest/README.md) · [Inspect 33 labeled cases](tools/vision/investigate/benchmark/README.md) · [Run 12 checks on your device](https://atharvdhiman.github.io/Mirage-Lens/check/) · [Mobile view](submission/ASSETS/investigator-mobile.png)
 
 [![Mirage Lens highlighting the receipt total and independently checking the arithmetic](submission/ASSETS/investigator.png)](https://atharvdhiman.github.io/Mirage-Lens/)
 
 Lens helps someone reviewing a receipt, transfer confirmation or closed trade check what a screenshot actually says. QVAC VisionPsy2 reads the pixels. A second pass can read just one area or answer a question. An independent calculator shows which figures agree, which differ and which remain unreadable.
+
+## Can a missing cent hide a discrepancy?
+
+Open **108-image study**. On the [same fictional transfer](tools/vision/investigate/fieldtest/images/017.png), OCR copied $0.71 as $0.7. The independent WebGPU conversion of VisionPsy2 read $0.71. That changes the expected total from $317.49 to $317.50. The app now asks for the short amount to be re-entered before it can clear a check. Inspect both original outputs or select **Scan this example** to run OCR again. Results can vary by device.
+
+- **Automatic AI.** Choose **Auto-read with VisionPsy2**, inspect the download notice and select **Read and enable**. After a successful read, both new A and B uploads get local OCR followed by AI. Stopping, releasing, clearing or leaving resets the mode. No model download starts on a fresh page until you opt in.
+- **Phones.** The prompt offers a GPU compatibility check and a compact input setting. Compact mode limits whole-image AI input to 96,000 pixels. Fine print can be less legible. The original and OCR retain their normal resolution. A successful device probe cannot guarantee inference on a mobile driver.
+- **Evaluation.** Download [review metrics](docs/REVIEW-METRICS.md) for image A separately from the normal report. Use the [volunteer protocol](submission/USABILITY.md) for a randomized exercise without personal screenshots. Nothing is submitted automatically. No independent human outcomes are claimed.
 
 ## Try it in a minute
 
@@ -63,6 +71,8 @@ npm run check
 node --import tsx tools/vision/investigate/check.mjs
 node --import tsx tools/vision/investigate/stress/check.mjs
 node --import tsx tools/vision/investigate/benchmark/check.mjs
+node --import tsx tools/vision/investigate/fieldtest/check.mjs
+node --import tsx tools/vision/investigate/fieldtest/review.mjs
 ```
 
 [Run fresh desktop inference](tools/vision/investigate/README.md) · [Additional layout tests](tools/vision/investigate/stress/README.md) · [Deployment](docs/DEPLOY.md) · [Verification](docs/VERIFICATION.md) · [Notices](docs/NOTICES.md)

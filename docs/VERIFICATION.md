@@ -1,5 +1,12 @@
 # Mirage Lens verification
 
+## December 23, 2026 · Optional automatic reads and the missing cent
+
+- [The paired study](../tools/vision/investigate/fieldtest/README.md) uses 108 fictional images and 12 preselected WebGPU reads. The independent browser conversion recovered the missing tax digit on case 017. VisionPsy2 produced 9/12 correct document decisions and OCR produced 10/12 with the same calculator. That includes four correct holds by each. The faster reader made one incorrect match.
+- [The default upload test](../tools/vision/investigate/fieldtest/uploads.json) applied the additional safeguards to fresh scans in a 390-pixel Chrome viewport. Of 90 readable examples, 48 got the right decision and 42 required review. All 18 ambiguous cases required review. There were no incorrect definitive results in this regression run. This does not estimate real-world accuracy.
+- **Reproduce the correction.** Open **108-image study**, inspect the two original responses, then **Scan this example**. If the tax reads $0.7, Lens should ask for review. Compare the image before typing $0.71 in Tax. The expected result is a $0.01 difference.
+- **Physical Android test.** On the preceding public version, the fictional receipt reached WebGPU processing but did not return a usable live model read. Smaller AI input is available for limited devices. It preserves the original and the text scan, but smaller characters can become harder to read. Passing the hardware check does not guarantee inference. The automated tests for cancellation, error fallback, reader conflicts and worker reuse use a controlled worker response. They do not measure phone inference.
+
 ## December 23, 2026 · Mobile comparison and corrections
 
 - **Physical Android, Chrome via Phone Link.** On the preceding public build (`9aa3c195`), opened the receipt and tried the fictional transfer pair. The second image scanned in the browser. The debits were $251.25 and $253.25. Confirming the pair showed +$2.00 for both fee and debit. Chrome reported a completed text download. Editing B cleared the confirmation. Restoring the number did not restore approval.

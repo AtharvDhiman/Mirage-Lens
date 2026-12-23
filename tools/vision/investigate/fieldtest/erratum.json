@@ -1,0 +1,9 @@
+{
+  "observedUtc": "2026-12-23T10:23:24.5389233Z",
+  "id": "039",
+  "issue": "The renderer produced 11.99% for exactly 11.995%. Rounding to hundredths with ties away from zero gives 12.00%. The net profit remains correct. Identified by arithmetic review before scoring. Original files and primary frozen scores remain unchanged.",
+  "checks": [
+    "match",
+    "different"
+  ]
+}
