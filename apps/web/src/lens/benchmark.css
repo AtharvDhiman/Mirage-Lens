@@ -1,0 +1,46 @@
+.ix-gate.ix-benchmark {
+  width: min(550px, 94vw);
+  max-height: 90svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 28px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ix-benchmark h2 {
+  margin-top: 0;
+  margin-right: 40px;
+}
+.ix-benchmark h3 {
+  margin: 18px 0 6px;
+}
+.ix-benchmark table {
+  font-variant-numeric: tabular-nums;
+}
+.ix-benchmark th,
+.ix-benchmark td {
+  position: static;
+  background: none;
+  padding: 6px 3px;
+  border-bottom: 1px solid var(--edge);
+}
+.ix-benchmark th {
+  color: var(--faint);
+  font-weight: 480;
+}
+.ix-benchmark thead th {
+  color: var(--accent);
+  font-weight: 610;
+}
+.ix-benchmark td,
+.ix-benchmark th[scope='col'] {
+  white-space: nowrap;
+}
+.ix-benchmark tbody tr:first-child td {
+  color: var(--good);
+  font-weight: 650;
+}
+.ix-benchmark a {
+  display: inline-block;
+  padding-block: 6px;
+}

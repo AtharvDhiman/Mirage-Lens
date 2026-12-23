@@ -22,8 +22,10 @@ const allow = [
     src/caseAura.ts src/caseInput.ts src/caseLens.ts src/Casebook.tsx
     src/casebook.css src/JournalBook.tsx src/ledger.css
   `),
-  ...group('apps/web/src/lens/', 'Investigator.tsx LayoutEvidence.tsx investigation.ts investigator.css audit.ts locations.json Readers.tsx EvidenceTable.tsx evidence-table.css examples.ts extraction.ts ocr.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
-  ...group('tools/vision/investigate/', 'answers.json run.json capture.py check.mjs generate.mjs README.md receipt.png transfer.png cropped.png trade.png'),
+  ...group('apps/web/src/lens/', 'Investigator.tsx PairPanel.tsx Feedback.tsx Benchmark.tsx benchmark.css feedback.css pair.css file.ts safety.ts pair.ts LayoutEvidence.tsx investigation.ts investigator.css audit.ts locations.json Readers.tsx EvidenceTable.tsx evidence-table.css examples.ts extraction.ts ocr.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
+  ...group('tools/vision/investigate/', 'answers.json run.json capture.py check.mjs generate.mjs README.md receipt.png statement.png transfer.png cropped.png trade.png'),
+  ...group('tools/vision/investigate/benchmark/', 'README.md cases.json manifest.json generate.mjs scan.mjs capture.py check.mjs desktop.json ocr.json results.json'),
+  ...Array.from({length:33}, (_,i)=>'tools/vision/investigate/benchmark/images/'+String(i+1).padStart(2,'0')+'.png'),
   ...group('tools/vision/investigate/stress/', 'tilted.png compact.png columns.png targets.json desktop.json ocr.json generate.mjs capture.py scan.mjs check.mjs README.md'),
   ...group('tools/vision/', 'README.md EVALUATION.md evaluate.py score.mjs pre-event-2026-12-23.json RESULTS.md results.json vision-worker.mjs cards.mjs challenges.mjs challenge-results.json examples/blurred.png examples/clipped.png examples/ticket.png examples/reversed.png reader.py requirements.txt serve.py test_server.py test_reader.py examples/covered.png examples/flash.png examples/harbor.png'),
   ...group('apps/web/src/explore/', 'types.ts Explorer.tsx explore.css pages.css useChapterScroll.ts method.ts lab.ts receipt.ts history.ts'),
@@ -44,7 +46,7 @@ const allow = [
     local/evm.ts local/Rehearsal.sol
   `),
   ...group('tools/', 'benchmark.ts deck.ts doctor.mjs evidence.mjs handoff.mjs receipt.ts record.ts'),
-  ...group('tests/', 'investigator.spec.ts lens-session.test.ts lens-audit.test.ts lens-home.spec.ts labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
+  ...group('tests/', 'investigator.spec.ts benchmark.spec.ts charges.spec.ts feedback.spec.ts pair.spec.ts safety.test.ts lens-session.test.ts lens-audit.test.ts lens-home.spec.ts labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
   ...group('docs/', `
     ARCHITECTURE.md BUILD_LOG.md CHAIN.md COINGECKO.md DEPLOY.md ENABLE_EL1READ.md
     METHOD.md NOTICES.md PRODUCT.md RULES.md THREAT_MODEL.md VERIFICATION.md
@@ -56,7 +58,7 @@ const allow = [
   `),
   ...group('submission/', 'README.md demo/index.html DORAHACKS.md DEMO.md PITCH.md PITCH.html QA.md READINESS.md REHEARSAL.webm TAIKAI.md'),
   ...group('submission/ASSETS/', `
-    investigator.png investigator-mobile.png lens.png lens-mobile.png comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
+    investigator.png investigator-mobile.png pair.png investigator-pair-mobile.png lens.png lens-mobile.png comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
     share.png favicon.svg logo.svg
   `),
 ].sort()

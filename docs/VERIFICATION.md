@@ -1,6 +1,48 @@
 # Mirage Lens verification
 
-## December 23, 2026 · Screenshot investigation
+## December 23, 2026 · Two documents and reader disagreements
+
+**Reproduce the filmed browser read.** Download [the fictional receipt](../tools/vision/investigate/stress/columns.png), then upload it as a file on the [homepage](https://atharvdhiman.github.io/Mirage-Lens/). Expand the original OCR output. On a compatible WebGPU device, choose **Read with VisionPsy2** and review the download notice. The [layout chapter](https://atharvdhiman.github.io/Mirage-Lens/demo/#layout) condenses the wait. The images below were processed without using the name or an expected answer.
+
+The recorded run used a local production preview during development, Chrome 159.0.8154.112, Windows, an AMD WebGPU adapter with shader-f16 and the pinned independent ONNX conversion. The [worker](../tools/vision/vision-worker.mjs) received the [full transcription prompt](../apps/web/src/lens/investigation.ts). Its 308.4 seconds include loading the model. At 218 seconds the reader was still downloading. This is a single cold run, not a throughput estimate. The monitor saw only the local preview, huggingface.co and us.aws.cdn.hf.co with no outbound request body or page error. After switching to the cropped example, **Release model** remained available.
+
+| Input | Expected | Result |
+| --- | --- | --- |
+| Two-column layout | Total $74.40, discount $12.00, subtotal $80.00, tax $6.40 | WebGPU read all four amounts with labels. OCR copied the numbers but paired none correctly. |
+| Unconfirmed result | Hold when the readers disagree | **Needs review**. The model's arithmetic remained provisional until a visual comparison. |
+| After checking the image | $80.00 + $6.40 − $12.00 = $74.40 | Confirmed the four figures as printed. No field changes. |
+
+**Browser text scan**
+
+```text
+SHOP RECEIPT FICTIONAL
+Order summary
+Total Discount
+$74.40 $12.00
+Subtotal Tax
+$80.00 $6.40
+```
+
+**Browser VisionPsy2 output**
+
+```text
+SHOP RECEIPT
+Order summary
+Total $74.40
+Discount $12.00
+Subtotal $80.00
+Tax $6.40
+```
+
+**Separate experiment.** [33 labeled fictional cases](../tools/vision/investigate/benchmark/README.md) measured desktop VisionPsy2 versus browser OCR before any user review. The respective results were 29/33 and 27/33. These scores exclude follow-up questions and the app's cross-reader guard. A [second look at the delivery bill](../tools/vision/investigate/benchmark/images/09.png) exposed a heading mistaken for an amount. The app now offers optional layout corrections for some ambiguous headers and reversed rows. Accepting a suggestion is an edit. The original missed cases remain in the scores. Reproduce the recovery controls with the [unit cases](../tests/safety.test.ts) and a freshly rendered [Tax Invoice browser test](../tests/pair.spec.ts).
+
+**Two-screen check.** [A](../tools/vision/investigate/transfer.png) and [B](../tools/vision/investigate/statement.png) each add up independently. The [comparison](../submission/ASSETS/pair.png) requires an explicit link between records and displays +$2.00 on the fee and total debit. Chrome at 1440 px and touch WebKit at 390 px both exercised the example, two fresh file uploads, download prompt cancellation, local comparison export and clearing. Both comparison accessibility scans returned zero violations. [Mobile capture](../submission/ASSETS/investigator-pair-mobile.png) uses browser emulation. No physical device or volunteer outcome is included in this measurement.
+
+**Release checks.** TypeScript and ESLint passed, along with 179 unit tests, 15 Python tests and 20 in-memory simulator checks. Six new real browser OCR cases cover both correct and incorrect totals with handling, GST and tip. After the final scan scheduling change, all 80 browser tests passed, including five focused pair and layout tests. The scripted disagreement test stubs the reader to force a deterministic conflict. The WebGPU run above used the actual model.
+
+**Current film.** [108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) in H.264 at 1920 × 1080, 30 fps, 3,240 decoded frames, original stereo music, 22 English cues and four chapters. SHA-256 of the [MP4](https://atharvdhiman.github.io/Mirage-Lens/demo/mirage-lens.mp4?v=3) is b0cc6fbde37e5aa51d3b5afcb977b19744286f75d2a15dfdc0c15aae41aedf48.
+
+## December 23, 2026 · Earlier screenshot investigation
 
 - [Four examples and two follow-up tasks on each receipt](../tools/vision/investigate/README.md) document fresh desktop reads. [Three additional layouts](../tools/vision/investigate/stress/README.md) compare label pairing. All seven images are controlled examples.
 - Chrome 159.0.8154.112 on the AMD WebGPU adapter ran the actual browser worker in a local production preview. A fresh upload of the receipt gave a $135.60 total, a calculated $129.60 and a $6 difference. The same session returned $135.60 for the selected total row. The question “What total is printed on this receipt?” yielded “The total printed on this receipt is $135.60.” Checking the detailed export and then clearing the case succeeded.

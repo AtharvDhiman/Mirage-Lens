@@ -2,7 +2,7 @@
 
 **[VisionPsy Hackathon](https://dorahacks.io/hackathon/visionpsy/detail) · Everyday Apps · Pre-event draft**
 
-[Try it](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 96-second demo](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Source](https://github.com/AtharvDhiman/Mirage-Lens) · [Reproduce results](../tools/vision/investigate/README.md)
+[Try it](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second demo](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Source](https://github.com/AtharvDhiman/Mirage-Lens) · [Reproduce results](../tools/vision/investigate/README.md)
 
 A customer receives a screenshot of a receipt. The amount looks plausible and two readers agree on the total. But the store's own figures add up to $6 less. Mirage Lens helps people check that kind of discrepancy without sending the image to an external AI service. You can see where each value came from, zoom into a disputed line, ask the model about the image and export the calculations.
 
@@ -29,6 +29,10 @@ The [calculator](../apps/web/src/lens/audit.ts) separately checks labeled amount
 | [Trade](../tools/vision/investigate/trade.png) | Long, $125 entry, $140 exit, 8 units, $120 profit, 18% return | Profit agrees. Simple return is 12%. |
 | [Cropped receipt](../tools/vision/investigate/cropped.png) | Raw total ends in `$5?` | Blank after parsing. Needs an uncropped source. |
 
+**A second task.** Two individual transfers show the same $250.00 amount. The first fee is $1.25 and the second is $3.25. Each calculation is internally consistent. Once the user confirms the fictional records correspond, Lens shows a $2.00 change in both the fee and debit. [See the comparison](ASSETS/pair.png) and [watch the export](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair). If one reader misses a financial field, Lens asks for review. It never averages amounts.
+
+The [33-image comparison](../tools/vision/investigate/benchmark/README.md) covers 11 receipts, 11 transfers and 11 trades. With the same calculator, the desktop model gave 29 correct outcomes versus 27 for Tesseract. Both withheld a verdict in all seven deliberately ambiguous cases. Of 26 solvable images the model resolved 22 and OCR resolved 20. [An independent browser run](../docs/VERIFICATION.md) documents a fresh two-column upload, 308.4 seconds including the initial download and manual review. The video shortens the waiting time.
+
 The [original outputs](../tools/vision/investigate/answers.json) preserve all four cases. No manual corrections were made in scoring. The desktop run recovered all 16 fully visible target values on these controlled examples. All five expected decisions were reproduced, including the unknown result. [Separate layout tests](../tools/vision/investigate/stress/README.md) compare the readers on additional inputs.
 
 ## 3. What went wrong?
@@ -39,6 +43,6 @@ The app checks arithmetic on a limited set of English labels. A screenshot canno
 
 ## Prior work and credits
 
-The simulator, scorecard reader, initial UI and report came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). The separate Lens repository, investigation workflow, example images, benchmarks, WebGPU worker, local calculator, reports and demo all predate January. QVAC supplied the model. The browser version uses the conversion by [cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX). OpenAI Codex assisted with code, design, evaluation and video production.
+The simulator, scorecard reader, initial UI and report came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). The separate Lens repository, investigation workflow, two-document comparison, usability challenge, example images, benchmarks, WebGPU worker, local calculator, reports and demo all predate January. QVAC supplied the model. The browser version uses the conversion by [cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX). OpenAI Codex assisted with code, design, evaluation and video production.
 
 **Before filing**, document the actual event-week changes, source links, contributors and roles, fresh results and final video. See [the January checklist](READINESS.md).

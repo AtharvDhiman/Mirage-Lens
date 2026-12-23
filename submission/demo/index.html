@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Where did the extra $6 come from? · Mirage Lens</title>
+    <title>Would you notice an extra $6? · Mirage Lens</title>
     <meta
       name="description"
-      content="Check a receipt, trace a $6 discrepancy and see how Lens handles invented digits in a cropped photo."
+      content="See Mirage Lens run VisionPsy2 in Chrome, trace a $6 receipt discrepancy, handle missing digits and compare two screenshots."
     />
     <meta name="theme-color" content="#1b1b1e" />
     <link rel="icon" href="../mirage.svg" />
@@ -144,6 +144,31 @@
           padding: 0.7em;
         }
       }
+      .cuts[hidden] {
+        display: none;
+      }
+      .cuts button {
+        min-height: 4.6em;
+      }
+      .cuts button[aria-current='true'] span {
+        color: #b9e2f9;
+      }
+      .cuts button[aria-current='true'] span::after {
+        content: '  •';
+      }
+      details h2 {
+        font-size: 1rem;
+        margin: 1.5em 0 0;
+        color: #ffca98;
+      }
+      details p {
+        margin: 0.3em 0 0;
+      }
+      @media (max-width: 740px) {
+        .cuts button {
+          flex-basis: 42%;
+        }
+      }
     </style>
   </head>
   <body>
@@ -159,53 +184,71 @@
           <small>QVAC VisionPsy2 · Pre-event demo</small>
           <h1>Spot the <em>extra $6.</em></h1>
         </div>
-        <span>01:36 &nbsp;·&nbsp; Silent with captions</span>
+        <span>01:48 &nbsp;·&nbsp; English captions &nbsp;·&nbsp; Instrumental music</span>
       </header>
       <video
-        aria-label="Mirage Lens walkthrough"
+        aria-label="Mirage Lens walkthrough with open English captions"
+        aria-describedby="filming"
         controls
         playsinline
         preload="metadata"
-        poster="cover.jpg?v=2"
+        poster="cover.jpg?v=3"
       >
-        <source src="mirage-lens.mp4?v=2" type="video/mp4" />
-        <track kind="captions" src="mirage-lens.vtt?v=2" label="English" srclang="en" />
-        <a href="mirage-lens.mp4?v=2">Watch the video</a>
+        <source src="mirage-lens.mp4?v=3" type="video/mp4" />
+        <track kind="captions" src="mirage-lens.vtt?v=3" label="English" srclang="en" />
+        <a href="mirage-lens.mp4?v=3">Watch the video</a>
       </video>
       <div class="cuts" role="group" aria-label="Jump to a chapter" hidden>
-        <button data-time="0"><span>00:00</span>Read the receipt</button>
-        <button data-time="22"><span>00:22</span>Check the math</button>
-        <button data-time="46"><span>00:46</span>Missing digits</button>
-        <button data-time="72"><span>01:12</span>More screenshots</button>
+        <button data-time="0" data-mark="receipt"><span>00:00</span>Check the math</button>
+        <button data-time="27" data-mark="layout"><span>00:27</span>Read the layout</button>
+        <button data-time="60" data-mark="crop"><span>01:00</span>Missing digits</button>
+        <button data-time="84" data-mark="pair"><span>01:24</span>Compare and export</button>
       </div>
-      <p>
-        These fictional examples use saved desktop VisionPsy2 responses. The final upload runs
-        Tesseract OCR in the browser. Try the same examples or run VisionPsy2 locally on your own
-        image.
+      <p id="filming">
+        At <a href="#layout">00:27</a>, a fresh VisionPsy2 run uses the
+        <a
+          href="https://github.com/AtharvDhiman/Mirage-Lens/blob/codex/visionpsy/tools/vision/investigate/stress/columns.png"
+          >two-column receipt</a
+        >
+        in a pre-release build of Lens. Chrome runs an independent ONNX conversion on the GPU. The
+        wait is shortened. The other fictional examples use saved desktop readings or OCR.
+        <a
+          href="https://github.com/AtharvDhiman/Mirage-Lens/blob/codex/visionpsy/docs/VERIFICATION.md"
+          >See the run details ↗</a
+        >
       </p>
       <details>
         <summary>Read the walkthrough</summary>
+        <h2>00:00 &nbsp; Check the math</h2>
         <p>
-          Clay &amp; Pine printed a total of $135.60. VisionPsy2 copied it correctly. I select the
-          total and check the original row. An independent text scan agrees.
+          Would you notice an extra $6 on a receipt? Clay &amp; Pine printed a total of $135.60.
+          VisionPsy2 read the same total from the image. Select Total to trace that number back to
+          the image. The charges add up to $129.60. The receipt is $6 higher.
         </p>
+        <h2>00:27 &nbsp; Read the layout</h2>
         <p>
-          The arithmetic tells a different story. $128.00 plus $9.60 tax minus an $8 discount gives
-          $129.60. The receipt is $6 higher. I download the report without embedding the screenshot.
+          I upload a two-column receipt. OCR runs automatically. OCR finds four amounts. The labels
+          are on separate lines. I opt in to run VisionPsy2 on the same image. 308.4 seconds with
+          downloads. The wait is shortened. VisionPsy2 pairs all four prices with the right labels.
+          OCR left the total blank. I check against the image. After review, the figures add up to
+          $74.40.
         </p>
+        <h2>01:00 &nbsp; Missing digits</h2>
         <p>
-          On a second receipt, the right edge cuts through the total. The first read ends in a
-          question mark. Asked directly, the model invents $55.00. The cropped row yields only $5.
-          Lens keeps the field unresolved.
+          Now the right edge of the receipt is missing. The first reading ends with a question mark.
+          Asked for a total, the model guesses $55.00. Reading the row alone gives just $5. Lens
+          leaves the total unresolved. Ask for the full image.
         </p>
+        <h2>01:24 &nbsp; Compare and export</h2>
         <p>
-          On a transfer, $250 plus $1.25 matches the debit. On a simple trade, the $120 profit
-          checks out but the return is 12% instead of the displayed 18%. I upload the first receipt
-          for a fresh local OCR scan. Matching arithmetic cannot establish authenticity.
+          Two views of one transfer. Both show $250 sent. First I confirm the screenshots refer to
+          the same record. A $2 fee difference explains the $2 debit gap. I save a text report
+          without the names or images. Matching figures alone cannot prove a payment.
         </p>
       </details>
       <footer>
-        <a href="mirage-lens.mp4?v=2">Direct MP4 ↗</a>
+        <a href="mirage-lens.mp4?v=3">Direct MP4 ↗</a>
+        <a href="mirage-lens.vtt?v=3" download="mirage-lens.vtt">English captions ↓</a>
         <a
           href="https://github.com/AtharvDhiman/Mirage-Lens/blob/codex/visionpsy/tools/vision/investigate/README.md"
           >Inspect the results ↗</a
@@ -220,6 +263,7 @@
       cuts.hidden = false
       for (const button of buttons) {
         button.onclick = () => {
+          history.replaceState(null, '', '#' + button.dataset.mark)
           video.currentTime = Number(button.dataset.time)
           video.play().catch(() => video.focus())
         }
@@ -228,6 +272,20 @@
         const current = buttons.filter((el) => Number(el.dataset.time) <= video.currentTime).pop()
         for (const el of buttons) el.setAttribute('aria-current', String(el === current))
       }
+      function seekChapter() {
+        const target = buttons.find((el) => '#' + el.dataset.mark === location.hash)
+        // Skip the eight-frame dissolve so a paused deep link shows the chosen chapter.
+        if (target) video.currentTime = Number(target.dataset.time) + 0.3
+        markChapter()
+      }
+      document.querySelector('#filming a[href="#layout"]').addEventListener('click', (event) => {
+        event.preventDefault()
+        video.focus()
+        buttons[1].click()
+      })
+      if (video.readyState) seekChapter()
+      else video.addEventListener('loadedmetadata', seekChapter, { once: true })
+      window.addEventListener('hashchange', seekChapter)
       video.addEventListener('timeupdate', markChapter)
       markChapter()
     </script>

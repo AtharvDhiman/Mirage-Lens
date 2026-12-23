@@ -4,6 +4,10 @@
 
 [Four original transcriptions](answers.json) · [Prompts, timings and four follow-up responses](run.json) · [Independent arithmetic checks](../../../apps/web/src/lens/audit.ts)
 
+[33 additional cases, both readers](benchmark/README.md) · [Actual browser read](../../../docs/VERIFICATION.md) · [Two-image export](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair)
+
+The generator now also writes [a second transfer view](statement.png) for the comparison workflow. Its fee and debit are both $2.00 higher than the first transfer. The local text scan handles this companion image. It is outside the original four desktop scores.
+
 ## Inputs and decisions
 
 All four screenshots are fictional. Each depicts a different test condition. The labels in [check.mjs](check.mjs) describe the visible inputs, including intentionally inconsistent claims. They enter the evaluation only after model generation. No reviewer changed a value in the scored transcriptions.

@@ -5,6 +5,7 @@
 | Destination | Link |
 | --- | --- |
 | Screenshot investigation | [Homepage](https://atharvdhiman.github.io/Mirage-Lens/) · [#/investigate](https://atharvdhiman.github.io/Mirage-Lens/#/investigate) |
+| Walkthrough | [Live browser run](https://atharvdhiman.github.io/Mirage-Lens/demo/#layout) · [Side-by-side export](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair) |
 | Scorecard replay | [#/lens](https://atharvdhiman.github.io/Mirage-Lens/#/lens) |
 | Four interactive chapters | [#/mirage](https://atharvdhiman.github.io/Mirage-Lens/#/mirage) |
 | Compare the simulated order books | [#/compare](https://atharvdhiman.github.io/Mirage-Lens/#/compare) |
@@ -41,9 +42,12 @@ The [Vite configuration](../vite.config.ts) uses relative paths so scripts, imag
 
 ## Verify the release
 
-- Open the homepage in a fresh tab. Load the four links above directly, then refresh each one. Check that **GitHub source** leads to `AtharvDhiman/Mirage-Lens`.
+- Open the homepage in a fresh tab. Load the links above directly, then refresh each one. Check that **GitHub source** leads to `AtharvDhiman/Mirage-Lens`.
 - Select **Receipt** and verify the $6 discrepancy in Lens. Open **Why VisionPsy2?** and check the three layouts. Check the question and export flow. In **Scorecards**, select **Flipped sign** and choose **Compare with replay**. The example shows +$2.00, while the simulated group net is −$2.00. Confirm that the result reads **Figures differ** and that the report downloads.
 - Choose [a fresh test image](../tools/vision/investigate/transfer.png) from disk. For the browser text reader, check that the worker and English data load under `/Mirage-Lens/reader/` and that no image is sent to a server.
 - Test on a narrow screen. Open **Story**, return to Scorecards and check that **Open this comparison** loads the reviewed follower count in Compare.
+
+- Choose **Compare screenshots → Try example pair**. Confirm the example and check both +$2.00 changes. Download the text file. Repeat with [A](../tools/vision/investigate/transfer.png) and [B](../tools/vision/investigate/statement.png) as uploads. Check a first-time visitor sees the model download notice and can cancel.
+- Verify that the 108-second walkthrough plays, the four chapters seek and the subtitle track loads. The player, VTT, cover and MP4 must be updated together.
 
 If a release needs to be rolled back, revert the release commit on `codex/pages` in this repository and repeat the checks above.

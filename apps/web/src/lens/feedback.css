@@ -1,0 +1,63 @@
+.ix-challenge-start {
+  max-width: 62ch;
+}
+.ix-challenge-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 385px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 42px);
+  align-items: start;
+  max-width: 1000px;
+  padding: 16px 0;
+}
+.ix-challenge-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.ix-challenge-grid h3 {
+  margin: 10px 0;
+  line-height: 1.35;
+}
+.ix-challenge-math {
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: #ffca9709;
+  font-variant-numeric: tabular-nums;
+}
+.ix-challenge-math strong {
+  color: var(--accent);
+  display: block;
+}
+.ix-challenge-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+.ix-challenge-answers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ix .ix-challenge-answers button {
+  min-height: 44px;
+  padding-inline: 8px;
+}
+.ix-challenge-choices label {
+  display: grid;
+  align-content: space-between;
+  font-size: 13px;
+  gap: 8px;
+}
+.ix .ix-challenge-choices select {
+  max-width: 100%;
+  min-height: 44px;
+  width: 100%;
+  font-size: 16px;
+}
+@media (max-width: 740px) {
+  .ix-challenge-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ix-challenge-grid img {
+    max-width: 360px;
+  }
+}

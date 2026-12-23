@@ -2,7 +2,7 @@
 
 **Can you spot the extra $6 on this receipt?** Two readers agree on the printed total of $135.60. The charges add up to $129.60.
 
-[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 96-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Inspect the experiment](tools/vision/investigate/README.md) · [Mobile view](submission/ASSETS/investigator-mobile.png)
+[Try Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the 108-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Inspect 33 labeled cases](tools/vision/investigate/benchmark/README.md) · [Mobile view](submission/ASSETS/investigator-mobile.png)
 
 [![Mirage Lens highlighting the receipt total and independently checking the arithmetic](submission/ASSETS/investigator.png)](https://atharvdhiman.github.io/Mirage-Lens/)
 
@@ -16,7 +16,16 @@ Lens helps someone reviewing a receipt, transfer confirmation or closed trade ch
 4. Upload, paste or drop a cropped English PNG or JPEG within 4 MiB and 8 megapixels. **Read with VisionPsy2** runs the visual model on demand. **Compare readers** shows unedited values. Choose a highlighted row or **Select area** and **Recheck with VisionPsy2**. The second answer never silently replaces your fields.
 5. **Ask your screenshot** accepts free-text questions about the image. **Use reviewed fields** answers supported lookup and arithmetic questions locally. Download the printable report. Including identifying fields, raw text and question history is optional.
 
+6. Choose **Compare screenshots → Try example pair**. Each transfer adds up in isolation. After confirming the fictional records belong together, look at the fee in B. It rose from $1.25 to $3.25. The debit moved by exactly the same $2.00. Use **Save comparison** to keep a text report.
+7. With your own image open, choose **Compare screenshots → Upload screenshot B**. Check both references and dates before linking records. A stays in the main reviewer. B has its own optional VisionPsy2 read, original output, corrections and undo. Replacing A starts a fresh case. Switching readers resets edits.
+
+[![A transfer confirmation and a statement disagree by two dollars](submission/ASSETS/pair.png)](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair)
+
 ## Why use the model?
+
+On **[33 newly labeled fictional screenshots](tools/vision/investigate/benchmark/README.md)**, VisionPsy2 on desktop plus the calculator got **29/33** expected outcomes. Browser OCR plus the same calculator got **27/33**. This counts seven deliberately unresolvable cases. Among the 26 solvable screenshots the readers resolved 22 and 20 respectively. Neither incorrectly cleared an inconsistent screenshot in this set. Both asked for review on a delivery bill. Three transfers were easier for OCR. These are single-reader benchmarks. The interactive app adds a separate check for disagreements.
+
+In [one browser run](docs/VERIFICATION.md) on the [two-column image](tools/vision/investigate/stress/columns.png), the live WebGPU model recovered all four pairs. The initial download and generation took 308.4 seconds on the test machine. **Watch [the actual run](https://atharvdhiman.github.io/Mirage-Lens/demo/#layout)** with the wait shortened or start with the local text scan. The example gallery uses clearly labeled saved answers.
 
 On [three additional fictional layouts](tools/vision/investigate/stress/README.md), both readers found all 11 dollar amounts. VisionPsy2 paired 11 with the correct labels and OCR paired 7. The difference came from one two-column receipt. OCR ran faster and kept the fictional notice on all three images. Choose **Why VisionPsy2?** to see the original readings and the calculator outcomes. These results describe only the supplied layouts.
 
@@ -27,10 +36,12 @@ On [three additional fictional layouts](tools/vision/investigate/stress/README.m
 | Saved AI | Recorded [QVAC VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M/tree/f394118eec4441c9a3f3e282402778f550ca8241) desktop responses to the supplied fictional images. No model download needed. |
 | Automatic scan | Tesseract.js reads new images locally, provides line locations and supplies an independent reading. Highlights locate evidence and can be inaccurate. |
 | Live AI | A compatible WebGPU browser with shader-f16 runs a [pinned independent ONNX conversion](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b). First use requires about 810 MB of weights plus 28 MB of runtime downloads. Allow several minutes on slower hardware. |
-| Focused reads and questions | A single worker reuses the model for the current case. Each question receives fresh pixels and its own prompt. Stop, clear or release the model to end the session. |
+| Focused reads and questions | The tab reuses loaded model weights across images. Each new prompt runs independently. Up to 12 identical crop or question results can be reused in the same case. Replacing an image drops that case. Stop, clear, release or leave the workspace to close the worker. |
 | Arithmetic | [The checker](apps/web/src/lens/audit.ts) uses fixed-point arithmetic on visible or edited fields. The calculated result never supplies a missing input. |
 
 No camera, wallet, paid service, API key or sign-in is required. Images and questions stay on the device. The site fetches static resources. When you opt into WebGPU it also fetches model files from Hugging Face. Downloads can repeat if browser storage is limited. Share only images you have permission to use and inspect downloaded reports before sharing them.
+
+**Review safeguards.** A one-sided fee, disputed amount, uncertain OCR line or clipped edge can put the check on hold. Compare the originals before confirming. Possible layout corrections are opt-in edits. Incomplete or unsupported math stays unresolved even after confirmation. Follow-up answers that mention figures outside the reviewed fields carry a warning. Matching a number is insufficient to validate a model answer.
 
 **Limits.** Lens checks labeled English amounts, additive transfer fees and simple unleveraged long trades. Mixed currencies, hidden fees, unfamiliar wording, incomplete screenshots or recognition mistakes can make a check unreliable. Confirm the labels and assumptions. A match cannot authenticate an image, establish that money moved or verify real trading performance.
 
@@ -51,6 +62,7 @@ npx playwright install chromium
 npm run check
 node --import tsx tools/vision/investigate/check.mjs
 node --import tsx tools/vision/investigate/stress/check.mjs
+node --import tsx tools/vision/investigate/benchmark/check.mjs
 ```
 
 [Run fresh desktop inference](tools/vision/investigate/README.md) · [Additional layout tests](tools/vision/investigate/stress/README.md) · [Deployment](docs/DEPLOY.md) · [Verification](docs/VERIFICATION.md) · [Notices](docs/NOTICES.md)

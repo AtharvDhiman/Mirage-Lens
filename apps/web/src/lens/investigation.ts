@@ -28,6 +28,7 @@ export type Note = {
   author: string
   region?: Region
   original?: string
+  caution?: string
 }
 export type Scan = { text: string; lines: TextLine[] }
 
@@ -98,6 +99,8 @@ export type ReportData = {
   result: Audit
   original: Audit
   raw: string
+  peer?: string
+  rows?: { key: string; label: string; value: string; second: string; diff: string }[]
   notes: Note[]
   warnings: string[]
   include: boolean
@@ -179,7 +182,9 @@ export function reportHTML(data: ReportData) {
           : '') +
         '<pre>' +
         esc(n.text) +
-        '</pre></article>',
+        '</pre>' +
+        esc(n.caution ?? '') +
+        '</article>',
     )
     .join('')
   return (
@@ -219,9 +224,30 @@ export function reportHTML(data: ReportData) {
             '</tbody></table>'
         : '',
     ) +
+    (data.peer && data.rows
+      ? section(
+          'Reader comparison before edits',
+          data.rows
+            .filter((r) => (include || !privateKeys.has(r.key)) && (r.value || r.second))
+            .map(
+              (r) =>
+                '<p>' +
+                esc(r.label) +
+                ' · ' +
+                esc(r.diff) +
+                ' · Selected ' +
+                display(r.value) +
+                ' · Other ' +
+                display(r.second) +
+                '</p>',
+            )
+            .join(''),
+        )
+      : '') +
     section('Review notes', warnings.map((w) => '<p>' + esc(w) + '</p>').join('')) +
     (include
       ? section('Reader output', '<pre>' + esc(raw) + '</pre>') +
+        (data.peer ? section('Other reader output', '<pre>' + esc(data.peer) + '</pre>') : '') +
         section('Questions and focused reads', trail)
       : '<p>Raw text, identifying fields and questions were omitted.</p>') +
     '<footer>Checks reflect the active reading and any edits at export. Visual answers may contain errors. No original image or filename is embedded. Matching arithmetic cannot prove a payment, a trading result or the authenticity of a screenshot.</footer></main></html>'

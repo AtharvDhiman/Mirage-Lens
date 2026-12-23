@@ -27,9 +27,9 @@ import cropped from '../../../../tools/vision/investigate/cropped.png'
 import saved from '../../../../tools/vision/investigate/answers.json'
 import locations from './locations.json'
 import runData from '../../../../tools/vision/investigate/run.json'
-import { audit, answer, type Kind } from './audit'
+import { reviewCase, checkResponse, layoutSuggestion } from './safety'
+import { compareFieldValues, answer, type Kind } from './audit'
 import {
-  comparison,
   evidence,
   expand,
   exportReport,
@@ -46,6 +46,10 @@ import {
 } from './investigation'
 import { VisionSession, scanText, type Region } from './ocr'
 import { checkPreview, qualityNotes } from './review'
+import { validateScreenshot } from './file'
+import { PairPanel } from './PairPanel'
+import { Benchmark } from './Benchmark'
+import { Feedback } from './Feedback'
 import { LayoutEvidence } from './LayoutEvidence'
 import { Optics } from './Optics'
 import './investigator.css'
@@ -76,11 +80,16 @@ export function Investigator() {
   const [file, setFile] = useState<File>()
   const [error, setError] = useState('')
   const [drag, setDrag] = useState(false)
+  const [pair, setPair] = useState<'choose' | 'example' | null>(null)
   const [serial, update] = useState(0)
+  const [session] = useState(() => new VisionSession())
+  useEffect(() => () => session.dispose(), [session])
   const picker = useRef<HTMLInputElement>(null)
   const request = useRef(0)
-  function show(value: Id) {
+  function show(value: Id, release = false) {
+    if (release) session.dispose()
     request.current++
+    setPair(null)
     setId(value)
     setError('')
     setFile(undefined)
@@ -89,37 +98,17 @@ export function Investigator() {
   async function take(f: File) {
     const current = ++request.current
     setError('')
-    const png = f.type === 'image/png'
-    if ((!png && f.type !== 'image/jpeg') || !f.size || f.size > 4194304) {
-      setError('Use a PNG or JPEG up to 4 MiB and 8 megapixels. Your previous case is still open.')
-      return
-    }
     try {
-      const bytes = new Uint8Array(await f.slice(0, 32).arrayBuffer())
-      const header = png ? [137, 80, 78, 71, 13, 10, 26, 10] : [255, 216, 255]
-      if (!header.every((v, i) => bytes[i] === v)) throw Error()
-      if (png && bytes.length >= 24) {
-        const data = new DataView(bytes.buffer)
-        if (data.getUint32(16) * data.getUint32(20) > 8_000_000) throw Error()
-      }
-      const image = new Image()
-      const url = URL.createObjectURL(f)
-      try {
-        image.src = url
-        await image.decode()
-        if (!image.naturalWidth || image.naturalWidth * image.naturalHeight > 8_000_000)
-          throw Error()
-      } finally {
-        URL.revokeObjectURL(url)
-      }
+      await validateScreenshot(f)
       if (current === request.current) {
+        setPair(null)
         setFile(f)
         update((n) => n + 1)
       }
     } catch {
       if (current === request.current)
         setError(
-          'Could not open this image. Check the image format or crop to under 8 megapixels. Your previous case is still open.',
+          'Could not open this image. Use a PNG or JPEG up to 4 MiB and 8 megapixels. Your previous case is still open.',
         )
     }
   }
@@ -201,6 +190,11 @@ export function Investigator() {
               <a className="ix-play" href="https://atharvdhiman.github.io/Mirage-Lens/demo/">
                 <Play /> Watch demo
               </a>
+              {!pair && (
+                <button className="ix-open-pair" onClick={() => setPair('choose')}>
+                  Compare screenshots
+                </button>
+              )}
               <input
                 ref={picker}
                 type="file"
@@ -224,7 +218,19 @@ export function Investigator() {
             {error}
           </p>
         )}
-        <Investigation key={serial} file={file} id={id} clear={() => show('receipt')} />
+        <Investigation
+          key={serial}
+          file={file}
+          id={id}
+          session={session}
+          pair={pair}
+          closePair={() => setPair(null)}
+          examplePair={() => {
+            show('transfer')
+            setPair('example')
+          }}
+          clear={() => show('receipt', true)}
+        />
         <div className="ix-foot">
           <span>
             <LockKeyhole /> Your image stays on this device. Upload only images you have permission
@@ -261,13 +267,30 @@ export function Investigator() {
           </p>
           <a href={repo}>Source code and setup ↗</a>
         </details>
+        <Feedback />
       </div>
     </main>
   )
 }
 
-type Job = 'scan' | 'full' | 'crop' | 'ask'
-function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => void }) {
+type Job = 'scan' | 'full' | 'crop' | 'ask' | 'scanB' | 'fullB'
+function Investigation({
+  file,
+  id,
+  clear,
+  session,
+  pair,
+  closePair,
+  examplePair,
+}: {
+  pair: 'choose' | 'example' | null
+  closePair: () => void
+  examplePair: () => void
+  file?: File
+  id: Id
+  clear: () => void
+  session: VisionSession
+}) {
   const [src, setSrc] = useState(file ? '' : gallery[id])
   const [source, select] = useState<Source>(file ? 'ocr' : 'saved')
   const [scan, setScan] = useState<Scan>(file ? { text: '', lines: [] } : locations[id])
@@ -284,13 +307,32 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
   const [query, write] = useState('')
   const [notes, record] = useState<Note[]>([])
   const [include, share] = useState(false)
-  const [warm, setWarm] = useState(false)
+  const [warm, setWarm] = useState(session.ready)
+  const [reviewed, confirmRead] = useState(false)
+  const [elapsed, setElapsed] = useState(0)
+  const [timing, setTiming] = useState('')
+  const responses = useRef(new Map<string, string>())
+  useEffect(() => {
+    if (!busy) return
+    const start = Date.now()
+    const clock = window.setInterval(
+      () => setElapsed(Math.floor((Date.now() - start) / 1000)),
+      1000,
+    )
+    return () => clearInterval(clock)
+  }, [busy])
   const [loaded, ready] = useState(false)
   const [recheck, setRecheck] = useState<Note>()
   const [consent, setConsent] = useState<Job>()
   const [compare, showCompare] = useState(false)
-  const modelRef = useRef<VisionSession | null>(null)
   const reader = useRef<AbortController | null>(null)
+  const imageB = useRef<HTMLImageElement>(null)
+  const [scanB, setScanB] = useState<Scan>({ text: '', lines: [] })
+  const [modelB, setModelB] = useState('')
+  function resetB() {
+    setScanB({ text: '', lines: [] })
+    setModelB('')
+  }
   const image = useRef<HTMLImageElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const gate = useRef<HTMLDialogElement>(null)
@@ -298,9 +340,36 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
   const oneScan = useRef(false)
   const focusPanel = useRef<HTMLDivElement>(null)
   const firstRead = source === 'saved' && !file ? saved[id] : source === 'model' ? model : scan.text
-  const original = audit(firstRead, {}, mode)
-  const result = audit(firstRead, edits, mode)
-  const scanResult = audit(scan.text, {}, result.kind)
+  const otherModel = source === 'ocr' ? model || (!file ? saved[id] : '') : scan.text
+  const {
+    original,
+    result,
+    ocr: scanResult,
+    rows: compareRows,
+    differences: different,
+    hold,
+    issues,
+    warnings: flags,
+  } = reviewCase(
+    firstRead,
+    otherModel,
+    edits,
+    mode,
+    scan,
+    reviewed,
+    quality.includes(qualityNotes.edge) || (!file && id === 'cropped'),
+    source === 'model' && !scan.text,
+  )
+  const warnings = [
+    ...quality,
+    ...flags,
+    ...(issues && reviewed
+      ? [
+          'Reviewer confirmed the selected fields against the image. Original reader differences are retained.',
+        ]
+      : []),
+  ]
+  const suggestion = Object.keys(edits).length ? undefined : layoutSuggestion(firstRead, original)
   const status = verdict(result)
   const findKey = (name: string) => result.fields.find((f) => f.key === name)
   const field = findKey(active) ?? findKey(lookup(result.kind)) ?? result.fields[0]
@@ -313,31 +382,12 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
       ? (image.current.naturalWidth * rect.width) / (image.current.naturalHeight * rect.height)
       : 6
   const conflicts = result.checks.filter((c) => c.status === 'different')
-  const otherModel = source === 'ocr' ? model || (!file ? saved[id] : '') : scan.text
-  const otherAudit = audit(otherModel, {}, result.kind)
-  const compareRows = original.fields.map((f) => {
-    const second = otherAudit.fields.find((v) => v.key === f.key)?.value ?? ''
-    return { ...f, second, diff: comparison(f.value, second) }
-  })
-  const different = otherModel ? compareRows.filter((row) => row.diff === 'Check') : []
-  const warnings = [
-    ...quality,
-    ...(otherModel &&
-    compareRows.some((row) => row.diff === 'Unresolved' && !!row.value !== !!row.second)
-      ? ['One reader missed a field. Compare the original readings before using these figures.']
-      : []),
-    ...different.map(
-      (row) =>
-        row.label + ' differs between readers. Inspect the image before drawing a conclusion.',
-    ),
-  ]
   const hasEdits = Object.keys(edits).length > 0
   useEffect(() => {
     const url = file ? URL.createObjectURL(file) : ''
     if (url) setSrc(url)
     return () => {
       reader.current?.abort()
-      modelRef.current?.dispose()
       if (url) URL.revokeObjectURL(url)
     }
   }, [file])
@@ -348,6 +398,7 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
     setRecheck(undefined)
   }
   function changeReader(s: Source) {
+    confirmRead(false)
     select(s)
     selectField('')
     edit({})
@@ -360,12 +411,12 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
     setBusy(null)
     tell('')
     setWarm(false)
-    modelRef.current?.dispose()
-    modelRef.current = null
+    session.dispose()
+    responses.current.clear()
   }
   function begin(job: Job) {
-    if (reader.current || !loaded || offline) return
-    if (job !== 'scan' && !warm) {
+    if (reader.current || (!loaded && job !== 'scanB') || offline) return
+    if (job !== 'scan' && job !== 'scanB' && !session.ready) {
       setConsent(job)
       gate.current?.showModal()
       return
@@ -373,19 +424,26 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
     void run(job)
   }
   async function run(job: Job) {
-    const img = image.current
+    const img = job === 'scanB' || job === 'fullB' ? imageB.current : image.current
     if (!img || reader.current || offline) return
     if (job === 'crop' && !rect) return
     const control = new AbortController()
     reader.current = control
+    setElapsed(0)
     setBusy(job)
     warn('')
-    tell(job === 'scan' ? 'Reading text…' : 'Checking this device…')
+    tell(job === 'scan' || job === 'scanB' ? 'Reading text…' : 'Checking this device…')
     const signal = control.signal
     try {
-      if (job === 'scan') {
+      if (job === 'scan' || job === 'scanB') {
         const text = await scanText(img, signal, tell)
         if (signal.aborted) return
+        if (job === 'scanB') {
+          setScanB(text)
+          if (!text.text.trim()) warn('No readable text in B. Try a clearer screenshot.')
+          return
+        }
+        confirmRead(false)
         setScan(text)
         if (!text.text.trim())
           warn('No readable text found. Try VisionPsy2 or crop to a clearer area.')
@@ -393,14 +451,31 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
       }
       const question = query.trim()
       const prompt =
-        job === 'full'
+        job === 'full' || job === 'fullB'
           ? fullPrompt
           : job === 'crop'
             ? cropPrompt(selectedLabel)
             : askPrompt(question)
-      const session = (modelRef.current ??= new VisionSession())
-      const output = await session.run(img, prompt, signal, tell, job === 'crop' ? rect : undefined)
+      const area = job === 'crop' ? rect : undefined
+      const cacheKey = JSON.stringify([prompt, area])
+      const cached = job === 'full' || job === 'fullB' ? undefined : responses.current.get(cacheKey)
+      const clock = performance.now()
+      const output = cached ?? (await session.run(img, prompt, signal, tell, area))
       if (signal.aborted) return
+      if (job === 'fullB') {
+        setModelB(output)
+        setWarm(true)
+        return
+      }
+      const duration = cached
+        ? 'Reused in this case'
+        : ((performance.now() - clock) / 1000).toFixed(1) + ' s'
+      if (job === 'full') setTiming(duration)
+      else if (!cached) {
+        if (responses.current.size >= 12)
+          responses.current.delete(responses.current.keys().next().value!)
+        responses.current.set(cacheKey, output)
+      }
       setWarm(true)
       if (job === 'full') {
         setModel(output)
@@ -417,13 +492,14 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                 region: rect,
               }
             : { title: question, text: output, author: sources.model }
+        note.caution = duration + ' · ' + checkResponse(output, result, hold)
         record((n) => [note, ...n])
         if (job === 'crop') setRecheck(note)
         if (job === 'ask') write('')
       }
     } catch (e) {
       if (signal.aborted) return
-      if (job !== 'scan') setWarm(false)
+      if (job !== 'scan' && job !== 'scanB') setWarm(false)
       warn(
         (e instanceof Error ? e.message : 'Reader unavailable.') +
           ' You can still review the figures or ask using the extracted text.',
@@ -437,7 +513,9 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
     }
   }
   function quick(question: string) {
-    const response = answer(result, question)
+    const response = hold
+      ? 'Needs review. Confirm missing or disputed figures against the image first.'
+      : answer(result, question)
     record((n) => [
       {
         title: question,
@@ -472,6 +550,24 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
   )
   return (
     <>
+      {pair && (
+        <PairPanel
+          a={{ result, source: sources[source], original, example: !file, edits }}
+          src={src}
+          example={pair === 'example'}
+          busy={!!busy || !loaded}
+          scan={scanB}
+          model={modelB}
+          image={imageB}
+          close={() => {
+            resetB()
+            closePair()
+          }}
+          tryPair={examplePair}
+          replace={resetB}
+          read={(useModel) => begin(useModel ? 'fullB' : 'scanB')}
+        />
+      )}
       <button
         className={'ix-summary ' + status.tone}
         disabled={pending}
@@ -672,10 +768,10 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                 <br />
                 <b>Focused read</b> {recheck.text}
                 <p>
-                  {comparison(recheck.original ?? '', recheck.text) === 'Same'
+                  {compareFieldValues(chosen, recheck.original ?? '', recheck.text) === 'Same'
                     ? 'Both readings agree.'
                     : 'Review this difference in the original image.'}{' '}
-                  No fields were changed.
+                  No fields were changed. {recheck.caution}
                 </p>
               </div>
             )}
@@ -696,6 +792,8 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
               value={mode ?? ''}
               disabled={!!busy}
               onChange={(e) => {
+                confirmRead(false)
+                edit({})
                 choose((e.target.value as Kind) || undefined)
                 selectField('')
               }}
@@ -719,6 +817,7 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
               )}
               {pending ? 'Reading your image…' : status.title}
             </h2>
+            {source === 'model' && timing && <small>VisionPsy2 · {timing} on this device</small>}
             {hasEdits && <small>Includes your edits</small>}
             {!pending &&
               (result.checks.length ? (
@@ -730,7 +829,9 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                         ? 'Matches'
                         : c.status === 'different'
                           ? 'Check this'
-                          : 'Incomplete'}
+                          : hold
+                            ? 'Review required'
+                            : 'Incomplete'}
                     </strong>
                     <p>{c.detail}</p>
                   </div>
@@ -745,6 +846,18 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
               <p className="ix-warning">
                 The right edge is missing. A second read can invent digits. Leave the total blank.
               </p>
+            )}
+            {issues && !pending && (
+              <button
+                disabled={!!busy}
+                className="ix-outline"
+                aria-pressed={reviewed}
+                onClick={() => confirmRead(!reviewed)}
+              >
+                {reviewed
+                  ? 'Undo visual confirmation'
+                  : 'I checked the selected figures against the image'}
+              </button>
             )}
             {warnings.map((w, i) => (
               <p className="ix-warning" key={i}>
@@ -764,6 +877,7 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                   {model ? 'Read again with VisionPsy2' : 'Read with VisionPsy2'}
                 </button>
                 <LayoutEvidence />
+                <Benchmark />
                 {warm && (
                   <button className="ix-link" onClick={stop} disabled={!!busy}>
                     Release model
@@ -840,12 +954,35 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
             )}
             {issue}
           </div>
+          {suggestion && (
+            <div className="ix-recheck">
+              <b>Check the layout</b>
+              <p>{suggestion.reason} Compare this possible reading with the screenshot.</p>
+              <p>{suggestion.summary}</p>
+              <button
+                disabled={!!busy}
+                onClick={() => {
+                  confirmRead(false)
+                  edit(suggestion.edits)
+                }}
+              >
+                Apply as my edits
+              </button>
+            </div>
+          )}
           {result.fields.length > 0 && (
             <div className="ix-fields">
               <div className="ix-bar">
                 <h3>Review the figures</h3>
                 {hasEdits && (
-                  <button disabled={!!busy} className="ix-link" onClick={() => edit({})}>
+                  <button
+                    disabled={!!busy}
+                    className="ix-link"
+                    onClick={() => {
+                      confirmRead(false)
+                      edit({})
+                    }}
+                  >
                     <RotateCcw /> Undo edits
                   </button>
                 )}
@@ -888,7 +1025,10 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                       onFocus={() => {
                         if (!custom) selectField(f.key)
                       }}
-                      onChange={(e) => edit((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                      onChange={(e) => {
+                        confirmRead(false)
+                        edit((prev) => ({ ...prev, [f.key]: e.target.value }))
+                      }}
                     />
                     <small>
                       {f.key in edits
@@ -943,8 +1083,7 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
       {busy && (
         <div className="ix-progress" role="status">
           <i />
-          {progress}
-          <button onClick={stop}>Stop</button>
+          {progress} · {elapsed}s<button onClick={stop}>Stop</button>
         </div>
       )}
       <div className="ix-bottom">
@@ -1002,9 +1141,7 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                 <small>{n.author}</small>
                 <h3>{n.title}</h3>
                 <p>{n.text}</p>
-                {n.author === sources.model && (
-                  <small>Unverified response. Check it against the image.</small>
-                )}
+                {n.author === sources.model && <small>{n.caution}</small>}
               </article>
             ))}
           </div>
@@ -1034,6 +1171,8 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
                 result,
                 original,
                 raw: firstRead,
+                peer: otherModel,
+                rows: compareRows,
                 notes,
                 warnings,
                 include,
@@ -1064,11 +1203,13 @@ function Investigation({ file, id, clear }: { file?: File; id: Id; clear: () => 
         <p>
           First use downloads about 810 MB of model weights from Hugging Face and 28 MB of runtime
           files. Downloads can repeat if storage is limited. Use a compatible WebGPU device with
-          enough memory.
+          enough memory. The first read can take several minutes. The text scan and saved examples
+          work without this download.
         </p>
         <p>
           The independent ONNX conversion runs locally. Images and questions stay here. Reuse the
-          loaded model for this case or release it at any time.
+          loaded model across images in this tab. Repeated questions and crops reuse the same answer
+          within this case. Release the model at any time.
         </p>
         {hasEdits && consent === 'full' && (
           <p className="ix-warning">A new reading resets your edits.</p>

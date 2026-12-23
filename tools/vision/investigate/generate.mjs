@@ -1,4 +1,4 @@
-// Four invented screenshots. Render from local fonts, without outside assets.
+// Fictional screenshots for four investigations and one comparison. Render from local fonts, without outside assets.
 import { chromium } from '@playwright/test'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -104,6 +104,22 @@ const examples = {
     ${line('Side', 'LONG')}${line('Entry price', '$125.00')}${line('Exit price', '$140.00')}
     ${line('Quantity', '8')}${line('Profit', '+$120.00')}${line('Return', '+18.00%')}
   `,
+  ],
+  statement: [
+    816,
+    508,
+    `
+    body{background:#f1f4f9;color:#222c47;padding:0 48px;border-top:9px solid #3a5794}
+    header{height:82px;color:#365391}
+    h1{font-size:40px;letter-spacing:-1px;padding:14px 0 30px;border-bottom:2px solid #6581b3}
+    section{height:92px;font-size:31px}
+    section:last-child{height:115px;border-top:2px dashed #8093bb;font-size:37px;color:#234383}
+    `,
+    `
+    <header>Bank statement<span>Fictional example</span></header>
+    <h1>Transfer details</h1>
+    ${line('Amount', '$250.00')}${line('Fee', '$3.25')}${line('Total debited', '$253.25')}
+    `,
   ],
   cropped: [
     636,

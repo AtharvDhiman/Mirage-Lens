@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { audit, answer } from '../apps/web/src/lens/audit'
+import { audit, answer, compareFieldValues } from '../apps/web/src/lens/audit'
 import locations from '../apps/web/src/lens/locations.json'
 import answers from '../tools/vision/investigate/answers.json'
 
@@ -191,4 +191,116 @@ test('answers scoped fee or amount queries without disclosing unrelated fields',
   expect(answer(r, 'What is the total amount debited?')).toBe('Total debited · $251.25 (line 5)')
   expect(answer(r, 'Who received this transfer?')).toContain('FictionalPerson')
   expect(answer(r, 'What is the amount from this screenshot?')).toBe('Amount · $250.00 (line 3)')
+})
+
+describe('separate amounts in the total', () => {
+  test.each([
+    ['Handling charge', 'handling'],
+    ['Handling fees', 'handling'],
+    ['Shipping charges', 'shipping'],
+    ['Delivery fee', 'shipping'],
+    ['Service charges', 'fee'],
+    ['Surcharge', 'surcharge'],
+    ['Tip', 'tip'],
+  ])('includes %s once in a receipt', (label, key) => {
+    const source = 'STORE RECEIPT\nSubtotal $100.00\nTax $8.00\n' + label + ' $3.00\nTotal '
+    const result = audit(source + '$111.00')
+    expect(result.checks[0]).toMatchObject({
+      status: 'match',
+      keys: ['subtotal', 'tax', key, 'total'],
+    })
+    expect(result.fields.find((f) => f.key === key)).toMatchObject({ value: '$3.00', line: 3 })
+    expect(audit(source + '$108.00').checks[0]).toMatchObject({
+      status: 'different',
+      detail: expect.stringContaining('Difference −$3.00.'),
+    })
+  })
+
+  test.each([
+    ['GST', 'tax'],
+    ['IGST', 'igst'],
+    ['Service tax', 'serviceTax'],
+    ['Tax (18%)', 'tax'],
+    ['GST on fee', 'tax'],
+    ['GST @ 18%', 'tax'],
+  ])('includes %s in a transfer without guessing a rate', (label, key) => {
+    const source = 'TRANSFER\nAmount $1000.00\nFee $10.00\n' + label + ' $1.80\nTotal debited '
+    const result = audit(source + '$1011.80')
+    expect(result.checks[0]).toMatchObject({
+      status: 'match',
+      keys: ['amount', 'fee', key, 'total'],
+    })
+    expect(result.checks[0].detail).toContain('$1000.00 + $10.00 + $1.80 = $1011.80')
+    expect(audit(source + '$1010.00').checks[0].status).toBe('different')
+    expect(audit(source + '$1010.00', { [key]: '' }).checks[0].status).toBe('unknown')
+  })
+
+  test('accounts for monetary split taxes and signed rounding', () => {
+    const source =
+      'Subtotal ₹100\nCGST (9%) ₹9\nSGST (9%) ₹9\nHandling ₹0.30\nRound-off −₹0.30\nTotal ₹118'
+    const result = audit(source)
+    expect(result.checks[0]).toMatchObject({
+      status: 'match',
+      keys: ['subtotal', 'cgst', 'sgst', 'handling', 'rounding', 'total'],
+    })
+    expect(result.checks[0].detail).toContain('₹100 + ₹9 + ₹9 + ₹0.30 − ₹0.30 = ₹118.00')
+    expect(audit('Subtotal 10.81\nRounding +0.19\nTotal 11').checks[0].status).toBe('match')
+  })
+
+  test.each([
+    'TRANSFER\nAmount $100\nFee $10\nGST $1\nFees include GST\nTotal debited $111',
+    'TRANSFER\nAmount $100\nFee $10\nTax $1\nTax included\nTotal debited $110',
+    'Subtotal 100\nVAT 9\nPrices inclusive of VAT\nTotal 109',
+    'Subtotal 100\nTotal fees $10\nHandling $2\nTotal 112',
+    'Subtotal 100\nTax 9\nPackaging levy $3\nTotal 109',
+    'Subtotal 100\nGift card −$4\nTotal 100',
+    'Subtotal 100\nTax 9\nOther $4\nTotal 109',
+    'Subtotal 100\nTax 9\nUnlisted charge\n$5\nTotal 109',
+    'Subtotal 100\nHandling charge ?\nTotal 100',
+    'Subtotal 100\nHandling fee 2\nHandling fee 2\nTotal 102',
+    'Subtotal 100\nGST 18\nCGST ₹9\nSGST ₹9\nTotal 118',
+    'Subtotal 100\nCGST ₹9\nTotal 109',
+    'Subtotal 100\nIGST ₹18\nSGST ₹9\nCGST ₹9\nTotal 118',
+    'Subtotal 100\nRound off −$20\nTotal 80',
+    'TRANSFER\nAmount $100\nFee $1\nGST 18%\nTotal debited $101',
+    'TRANSFER\nAmount $100\nFee $1\nCurrency levy $2\nTotal debited $101',
+    'Entry price $10\nExit price $12\nQuantity 2\nTax $1\nProfit $4\nReturn 20%',
+  ])('defers ambiguous or unaccounted adjustments in %s', (source) => {
+    const result = audit(source)
+    expect(result.checks.length).toBeGreaterThan(0)
+    for (const check of result.checks) expect(check.status).toBe('unknown')
+  })
+
+  test('allows product lines before the subtotal and wrapped charge values', () => {
+    const source =
+      'RECEIPT\nCoffee $6.00\nCake $4.00\nSubtotal $10\nShipping charges\n$1.50\nTotal $11.50'
+    expect(audit(source).checks[0].status).toBe('match')
+  })
+})
+
+test.each([
+  ['total', 'USD 1,000.00', '$1000', 'Same'],
+  ['total', '1,20', '120', 'Unresolved'],
+  ['amount', 'INR 1,23,456.00', '₹123456', 'Same'],
+  ['amount', 'USD 1,23,456.00', '$123456', 'Unresolved'],
+  ['amount', '$1.20', '₹1.20', 'Check'],
+  ['amount', '$1.20', '1.20', 'Unresolved'],
+  ['amount', '99999999999999999.99', '99999999999999999.98', 'Check'],
+  ['amount', '1.0.0', '1.0.0', 'Unresolved'],
+  ['return', '18', '18%', 'Unresolved'],
+  ['return', '−18.00%', '-18%', 'Same'],
+  ['quantity', '3.0', '3', 'Same'],
+  ['quantity', '$3', '3', 'Unresolved'],
+  ['igst', '1.80', '1.8', 'Same'],
+  ['status', 'Sent', 'Received', 'Check'],
+  ['status', 'Pending', '', 'Unresolved'],
+  ['merchant', '?', 'Market', 'Unresolved'],
+])('compares %s field values %s and %s as %s', (key, left, right, expected) => {
+  expect(compareFieldValues(key, left, right)).toBe(expected)
+})
+
+test('a named charge in a question takes precedence over the shorter field name', () => {
+  const charges = audit('Receipt\nSubtotal $30\nService tax $3\nFee $1\nHandling fee $2\nTotal $36')
+  expect(answer(charges, 'What was the handling fee?')).toBe('Handling · $2 (line 5)')
+  expect(answer(charges, 'What was the service tax?')).toBe('Service tax · $3 (line 3)')
 })

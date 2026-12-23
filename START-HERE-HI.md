@@ -1,6 +1,6 @@
 # Mirage Lens kaise use karein
 
-[Live Lens kholo](https://atharvdhiman.github.io/Mirage-Lens/) · [96-second demo dekho](https://atharvdhiman.github.io/Mirage-Lens/demo/)
+[Live Lens kholo](https://atharvdhiman.github.io/Mirage-Lens/) · [108-second demo dekho](https://atharvdhiman.github.io/Mirage-Lens/demo/)
 
 1. **Receipt** par $135.60 likha hai. Subtotal, tax aur discount se $129.60 banta hai. **Total** select karke image par wahi line dekho. **Compare readers** se VisionPsy2 aur OCR ka original output compare karo.
 2. **Cropped total** mein amount adhoora hai. **Where the model went wrong** mein AI ke galat answers dikhte hain. Missing digits ko khud se fill mat karo.
@@ -8,6 +8,10 @@
 4. Compatible device par **Read with VisionPsy2** chuno. Pehli baar lagbhag 810 MB model aur 28 MB runtime download hoga. Ismein kuch minute lag sakte hain. API key ya paid account nahi chahiye.
 5. **Select area** se ek line choose karke **Recheck with VisionPsy2** dabao. **Ask your screenshot** mein apna sawaal likho. **Use reviewed fields** se bina model download ke amounts ya calculation dekh sakte ho.
 6. **Download report** se HTML file milegi. Raw text aur questions include karne se pehle personal details check karo. **Clear image** upload ko hata deta hai.
+
+7. **Compare screenshots → Try example pair** se dono transfer dekho. Same record hone ka checkbox tick karo. Doosri image mein fee aur total dono $2 zyada hain. Apni do images ke liye pehle A upload karo, phir **Upload screenshot B** dabao. Reference aur date khud check karo. **Save comparison** se text report milegi.
+8. **Needs review** aaye toh original image se values milao. Missing digits ka guess mat lagao. **Apply as my edits** sirf tab dabao jab dikhaya gaya label aur amount image se match kare.
+9. **33-case results** mein desktop AI aur OCR ka test hai. Page ke end par **Try a 60-second challenge** se fictional receipt test kar sakte ho. Feedback save karna optional hai. File sirf tumhare device par rahegi.
 
 Matching numbers se kisi payment ya screenshot ka asli hona confirm nahi hota.
 

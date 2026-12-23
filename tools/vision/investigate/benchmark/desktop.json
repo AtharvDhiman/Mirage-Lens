@@ -1,0 +1,183 @@
+{
+  "startedUtc": "2026-12-23T09:09:24+00:00",
+  "labelsSha256": "17104fa85dd855f1673c0ed7bd54604d1e1d5e93109460b6b4522343ed223257",
+  "name": "qvac/VisionPsy2-850M",
+  "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "sha256": "bdf263427062f5db29127a40411503cdb52a9b57a30d972c4f5a77c323c90de3",
+  "prompt": "Read this screenshot as plain text. Copy each visible label and its value on one line. Keep signs, decimal places, currency and percent symbols. Use ? for missing digits. Do not calculate or guess. No markdown.",
+  "maxNewTokens": 256,
+  "doSample": false,
+  "python": "3.13.9",
+  "torch": "2.13.0+cu126",
+  "transformers": "5.27.1",
+  "device": "NVIDIA GeForce GTX 1650",
+  "precision": "torch.float16",
+  "loadSeconds": 17.871,
+  "results": {
+    "01": {
+      "pngSha256": "43b70b9cfc1c36bfb455070686f6074e1b5ca22964cfb0d55766e276cc7dca2f",
+      "seconds": 9.219,
+      "raw": "RECEIPT\n$43.70\nFICTIONAL\nMaple Market\nSubtotal\n$43.70\nTax\n$3.50\nTotal\n$47.20"
+    },
+    "02": {
+      "pngSha256": "cb04cfbe8a8577b89e1b612ac59f591ae239c6db80243945f08770af0929efbd",
+      "seconds": 6.099,
+      "raw": "RECEIPT\nPine Deli\nSubtotal $29.40\nTax $2.10\nTip $4.00\nTotal $38.50"
+    },
+    "03": {
+      "pngSha256": "02c8db9172f175848adc7b99f271a6c03a61d21c85bc1b24704d9a608a10c1a4",
+      "seconds": 5.977,
+      "raw": "RECEIPT\nStudio Supply\nSubtotal\n$82.00\nHandling\n$3.50\nTax\n$6.00\nTotal\n$91.50"
+    },
+    "04": {
+      "pngSha256": "da9f03f2ba9981382517ccc75c91cd9494618e881dce0f6fdf31b955e9085266",
+      "seconds": 4.766,
+      "raw": "RECEIPT\nTotal $19.25\nDiscount $4.00\nSubtotal $22.00\nTax $1.25"
+    },
+    "05": {
+      "pngSha256": "69e30e60ac96029cfa699f9cbbdebe9968274825ba5f0d6dce2a3fb61949ddef",
+      "seconds": 4.072,
+      "raw": "RECEIPT\nCedar Kitchen\nSubtotal $32.00\nGST $1.60\nGrand total $34.60"
+    },
+    "06": {
+      "pngSha256": "3ed7104a9922a5d4bd004d96f205de14e4d37d2fcd5a42b5b54a6482e1d95ac1",
+      "seconds": 5.182,
+      "raw": "RECEIPT\nEvening Press\nSubtotal $61.00\nDiscount -8.50\nShipping $5.00\nTotal $57.50"
+    },
+    "07": {
+      "pngSha256": "7c6c156884a18c0732ba3a188afddcb56a9ff4ae47c79f25c0f049aa553fa17e",
+      "seconds": 3.571,
+      "raw": "RECEIPT\nPaper Basket\nSubtotal $72.60\nTax $5.40\nTotal ?"
+    },
+    "08": {
+      "pngSha256": "9598c592debd1ba4a49e3e45671dbcffbffa6e1f6ad330e75e706af6b7f9d889",
+      "seconds": 4.188,
+      "raw": "RECEIPT\nNorth Grocer\nSubtotal $65.20\nDiscount $7.20\nTotal $60.00"
+    },
+    "09": {
+      "pngSha256": "a9b42d5e8f9f3121a296b76ed37b7e31c73077d2ea6eae5d10f02df742ed4680",
+      "seconds": 6.085,
+      "raw": "RECEIPT\nFICTIONAL\nDelivery bill\nSubtotal $88.00\nShipping $4.00\nHandling fee $2.00\nTax $6.60\nTotal $98.60"
+    },
+    "10": {
+      "pngSha256": "9bc6df1dedd793b7dff3d3b3697e0dd0943b94942d5041aba66da5ae4dc2fd04",
+      "seconds": 3.54,
+      "raw": "RECEIPT\nWillow Coffee\nSubtotal $20.00\nTax ?\nAmount due $21.20"
+    },
+    "11": {
+      "pngSha256": "b6c5b4ba7203f22cd554ec564c70ca454830181af18da7e6196aa7d5612c8f57",
+      "seconds": 4.914,
+      "raw": "RECEIPT\nSubtotal $125.00\nGST $12.50\nDiscount $5.00\nTotal $132.50"
+    },
+    "12": {
+      "pngSha256": "6492631821f1ed56d5f16a1fcd807003d8f2c91882254a3974e35ff6b9466e55",
+      "seconds": 3.866,
+      "raw": "TRANSFER\n$97.00\nAmount\n$0.70\nFee\n$97.70\nTotal debited"
+    },
+    "13": {
+      "pngSha256": "5aa113226009dc8688638c10892bc416577d784566de08d135b0573071ac1473",
+      "seconds": 4.814,
+      "raw": "TRANSFER\n$75.00\nFICTIONAL\nPayment summary\nAmount $75.00\nTransfer fee $1.50\nTotal debit $75.50"
+    },
+    "14": {
+      "pngSha256": "daaa5abf1dd05073ad64fe75d7231712364830dd6eea7cb95789d451ce15ea8e",
+      "seconds": 6.02,
+      "raw": "TRANSFER\n$418.53\nFICTIONAL\nAmount sent\n$418.53\nFee\n$0.00\nTotal debited\n$418.53"
+    },
+    "15": {
+      "pngSha256": "6cc6ed08faf974437441280a2eac44106cec2354e063e2e6891d89c66c92eb2a",
+      "seconds": 3.284,
+      "raw": "TRANSFER\n$10.50\nFee\n$0.09\nTotal debited\n$10.58"
+    },
+    "16": {
+      "pngSha256": "479f7ed984fd27430ecc7948a6b7ca88df97d6a31ecb4b3e83565312f822566e",
+      "seconds": 4.217,
+      "raw": "TRANSFER Transfer amount $1,200.00\nFICTIONAL Service fee $2.75\nTOTAL debited $1,202.75"
+    },
+    "17": {
+      "pngSha256": "c200d734d440000243b3813253e45c099f8a1e7f6feab822861892b6eac9f5cc",
+      "seconds": 2.945,
+      "raw": "TRANSFER $45.90\nFICTIONAL Fee ?\nTotal charged $46.73"
+    },
+    "18": {
+      "pngSha256": "030c44d4df79596fcd5398bfc25a4918069838767f1d57001b2ca1c20c1a700a",
+      "seconds": 5.438,
+      "raw": "TRANSFER\n$320.25\nFICTIONAL\nTransaction overview\nTotal debited $320.25\nFee $1.25\nAmount $318.00"
+    },
+    "19": {
+      "pngSha256": "2cd4efcfa627d78c218d411aa8f7fca45b918ea8a0c1360c28198bce0a3ca9fb",
+      "seconds": 5.497,
+      "raw": "TRANSFER EUR 82.00\nFICTIONAL USD 1.00\nAmount EUR 82.00\nFee USD 1.00\nTotal debited USD 83.00"
+    },
+    "20": {
+      "pngSha256": "bcc27ad8b018f86ac7dca096c167c01416108679035d748d8c57ce88aa01cf2d",
+      "seconds": 4.042,
+      "raw": "TRANSFER $2.19\nFICTIONAL\nAmount $2.19\nFee $0.06\nTotal debited $2.25"
+    },
+    "21": {
+      "pngSha256": "0c834fc72ed4663f3a15bc5e2614856b40f557755b2bc5f5e222b7ee9ac43a95",
+      "seconds": 3.935,
+      "raw": "TRANSFER\nQuick payment\nAmount\n$955.00\nFee\n$4.99\nTotal debited\n$999.99"
+    },
+    "22": {
+      "pngSha256": "ab2a77dc2db528c37ffbce366e3e32accc4aa7f1184fb55e1112f78f21c656b5",
+      "seconds": 4.346,
+      "raw": "TRANSFER\n$213.60\nFICTIONAL\nAmount\n$213.60\nFee\n$2.40\nTotal debited"
+    },
+    "23": {
+      "pngSha256": "72627d5ee9e5abfa8f1b8f44ab3f203c8484c4ec9bc2cb37c93f66ca9629a705",
+      "seconds": 6.481,
+      "raw": "TRADE\nCLOSED position\nSide\nLONG\nEntry price\n$50.00\nExit price\n$56.00\nQuantity\n3\nProfit\n+$18.00\nReturn\n+12.00%"
+    },
+    "24": {
+      "pngSha256": "793ecf1b7291a6c22321fa9147f3db2564ebb8e2f6e3a82461f7747449a50af9",
+      "seconds": 5.443,
+      "raw": "TRADE\nLONG\nEntry\n$40.00\nExit\n$37.00\nQuantity\n6\nProfit\n-$18.00\nReturn\n-7.50%"
+    },
+    "25": {
+      "pngSha256": "69061aaeaf51191160634e7c4871fa98dcb02ff924edb614a6629c01e7bd72b7",
+      "seconds": 6.683,
+      "raw": "TRADE\nSIMULATED position\nSide\nLONG\nEntry price\n$20.00\nExit price\n$19.00\nQuantity\n2\nProfit\n+$2.00\nReturn\n+5.00%"
+    },
+    "26": {
+      "pngSha256": "36c0f2bb7d243a8a735809e9aba27d3fbacc847647518a4eaec6f9e5611b8e90",
+      "seconds": 8.746,
+      "raw": "TRADE\nRealized result\nSide\nLONG\nEntry\n$100.00\nExit\n$108.00\nQuantity\n5\nFees\n$2.50\nNet profit\n+$37.50\nNet return\n+8.00%"
+    },
+    "27": {
+      "pngSha256": "c4dc7b6972572672f1a282359b9591475715085847cd7da59f682526a2573e33",
+      "seconds": 7.576,
+      "raw": "TRADE\nPosition report\nSide LONG\nEntry $80.00\nExit $90.00\nQuantity 4\nFees $4.00\nNet profit +$40.00\nNet return +11.25%"
+    },
+    "28": {
+      "pngSha256": "3a1d63e85669c3284dc7756512d3c30778856301f601d6d31bc7f921a4f77c0f",
+      "seconds": 5.703,
+      "raw": "TRADE details\nEntry price $25.00\nQuantity 1.5\nSide LONG\nExit price $27.00\nReturn +8.00%\nProfit +$3.00"
+    },
+    "29": {
+      "pngSha256": "4b51f5b525c972b515628abd0be7c6147ee6c668c90a2b40efba3959ecbeaf0f",
+      "seconds": 5.618,
+      "raw": "TRADE\nPAYOUT summary\nSide\nLONG\nEntry\n$40.00\nExit\n$38.00\nQuantity\n10\nProfit\n-20.00\nReturn\n-8.00%"
+    },
+    "30": {
+      "pngSha256": "acb901cd186f18e0dd696549e37c0f369c00f6cb18a5092e99c772ce60d47ddd",
+      "seconds": 5.847,
+      "raw": "TRADE\nLONG\nEntry\n$60.00\nExit\n?\nQuantity\n8\nProfit\n+$48.00\nReturn\n+10.00%"
+    },
+    "31": {
+      "pngSha256": "8560585c51ed2fe208cf5aa820cb2c630176fe315dcf1e44c2a3658024c5429d",
+      "seconds": 5.547,
+      "raw": "TRADE\nLONG\nEntry\n$160.00\nExit\n$150.00\nQuantity\n2\nProfit\n-$22.00\nReturn\n-6.25%"
+    },
+    "32": {
+      "pngSha256": "82845c6b58d294e4049a9bd41904845cc1979d666f70f3024c806229246e5a10",
+      "seconds": 5.382,
+      "raw": "TRADE ACCOUNT history\nSide SHORT\nEntry $50.00\nExit $48.00\nQuantity 2\nProfit +$4.00\nReturn +4.00%"
+    },
+    "33": {
+      "pngSha256": "222c73bab850f74d2de3e0c704bf7057665883c74b45aea9559425b47fbe948b",
+      "seconds": 5.324,
+      "raw": "TRADE Position closed\nSide LONG\nEntry $35.00\nExit $35.00\nQuantity 12\nProfit $0.00\nReturn 0.00%"
+    }
+  }
+}

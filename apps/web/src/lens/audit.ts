@@ -12,15 +12,25 @@ export type Audit = { kind: Kind; fields: Field[]; checks: Check[] }
 // Only labels, never a number's position or magnitude, establish its meaning.
 const definitions = {
   subtotal: ['Subtotal', /sub[\s-]?total|items? total|merchandise total/],
-  tax: ['Tax', /sales tax|total tax|tax amount|tax|vat|gst|cgst|sgst|igst/],
+  serviceTax: ['Service tax', /service tax(?: amount)?/],
+  cgst: ['CGST', /cgst(?: amount)?/],
+  sgst: ['SGST', /sgst(?: amount)?/],
+  igst: ['IGST', /igst(?: amount)?/],
+  tax: [
+    'Tax',
+    /(?:sales tax|total tax(?:es)?|tax(?:es)?|vat|gst)(?: amount| on (?:the )?(?:fees?|charges?))?/,
+  ],
   discount: ['Discount', /total discounts?|discounts?|coupon|promo discount/],
   tip: ['Tip', /tip|gratuity/],
-  shipping: ['Shipping', /shipping(?: cost| fee)?|delivery(?: charge| fee)?/],
+  shipping: ['Shipping', /(?:shipping|delivery)(?: costs?| fees?| charges?)?/],
+  handling: ['Handling', /handling(?: costs?| fees?| charges?)?/],
+  surcharge: ['Surcharge', /surcharges?/],
+  rounding: ['Rounding', /round[\s-]?off|rounding(?: adjustment)?/],
   entryFee: ['Entry fee', /entry fees?|opening fees?/],
   exitFee: ['Exit fee', /exit fees?|closing fees?/],
   fee: [
     'Fee',
-    /(?:total |transaction |service |transfer |processing |network |trading |convenience |platform |card |bank )?fees?|service charge|commission/,
+    /(?:total|transaction|service|transfer|processing|network|trading|convenience|platform|card|bank) (?:fees?|charges?)|fees?|commission/,
   ],
   total: [
     'Total',
@@ -74,13 +84,22 @@ const defaults: Record<Kind, Key[]> = {
   trade: ['entry', 'exit', 'quantity', 'fee', 'profit', 'return'],
   other: [],
 }
-const moneyFields = new Set<Key>([
-  'subtotal',
-  'tax',
+const taxKeys: Key[] = ['tax', 'serviceTax', 'cgst', 'sgst', 'igst']
+const receiptItems: Key[] = [
+  ...taxKeys,
   'discount',
   'tip',
   'shipping',
+  'handling',
   'fee',
+  'surcharge',
+  'rounding',
+]
+const transferItems: Key[] = ['fee', ...taxKeys, 'handling', 'surcharge', 'rounding']
+const adjustments = new Set<Key>([...receiptItems, 'entryFee', 'exitFee'])
+const moneyFields = new Set<Key>([
+  'subtotal',
+  ...receiptItems,
   'entryFee',
   'exitFee',
   'amount',
@@ -134,10 +153,32 @@ function decimal(value: string, key: Key): Decimal | null {
   }
 }
 
+// Compare the two readings using the same units, grouping and exact decimals
+// as the arithmetic. Never let matching OCR mistakes certify an invalid amount.
+export function compareFieldValues(
+  key: string,
+  left: string,
+  right: string,
+): 'Same' | 'Check' | 'Unresolved' {
+  const a = left.trim()
+  const b = right.trim()
+  if ([a, b].some((v) => /^(?:|unknown|unreadable|cropped|hidden|null|n\/a|[?…—]+)$/i.test(v)))
+    return 'Unresolved'
+  if (!numeric(key as Key)) return a === b ? 'Same' : 'Check'
+  const first = decimal(a, key as Key)
+  const second = decimal(b, key as Key)
+  if (!first || !second) return 'Unresolved'
+  if (first.n !== second.n) return 'Check'
+  if (first.currency === second.currency) return 'Same'
+  return first.currency && second.currency ? 'Check' : 'Unresolved'
+}
+
 type Source = { value: string; line: number; label: string }
 function readLines(text: string) {
   const found = new Map<Key, Source>()
   const conflicts = new Set<Key>()
+  let unsupported = false
+  let wrapped = -1
   const lines = text
     .split(/\r\n?|\n/)
     .map((line) => line.trim())
@@ -166,10 +207,24 @@ function readLines(text: string) {
     }
   }
   for (const [index, line] of lines.entries()) {
+    if (index === wrapped) continue
     // Separate adjacent key/value pairs, but keep a table's "Label | value" together.
     for (const segment of clean(line).split(splitLabels)) {
       const item = identify(segment)
-      if (!item) continue
+      if (!item) {
+        // A product before the subtotal normally contributes to it already.
+        // Inside the summary an unassigned amount could change the result.
+        const inSummary = (found.has('subtotal') || found.has('amount')) && !found.has('total')
+        const chargeLabel =
+          /\b(?:fees?|charges?|tax(?:es)?|[ics]?gst|vat|duty|levy|surcharges?|adjustments?|rebate|discounts?|credits?|gift card|voucher|rounding|delivery|gratuity|tips?|cashback|refunds?)\b/i.test(
+            segment,
+          )
+        const hasAmount =
+          /\d|[$€£₹¥?…]/.test(segment) ||
+          (lines[index + 1] && decimal(clean(lines[index + 1]), 'amount'))
+        if ((inSummary || chargeLabel) && hasAmount) unsupported = true
+        continue
+      }
       const { key, label } = item
       let value = item.value
       let at = index
@@ -177,7 +232,7 @@ function readLines(text: string) {
         const next = clean(lines[index + 1])
         if (!identify(next) && (!numeric(key) || decimal(next, key))) {
           value = next
-          at++
+          wrapped = ++at
         }
       }
       if (key === 'return' && (label.includes('%') || /^(?:\(%\)|%)/.test(value))) {
@@ -185,7 +240,10 @@ function readLines(text: string) {
         if (value && !value.endsWith('%')) value += '%'
       }
       if (key === 'quantity') value = value.replace(/\s+(?:shares?|units?)$/i, '')
-      if (key === 'tax') value = value.replace(/^\(\d+(?:\.\d+)?%\)\s+(?=.)/, '')
+      if (taxKeys.includes(key)) {
+        // An explicit rate is context. Only a separate amount may be added.
+        value = value.replace(/^(?:\(\d+(?:\.\d+)?%\)|@?\s*\d+(?:\.\d+)?%)[\s:|]+(?=.)/, '')
+      }
       if (/^(?:null|n\/a|unknown|unreadable|hidden|cropped|[+−-]?[$€£₹¥]?[?!]*|—)$/i.test(value))
         value = ''
       if (numeric(key) && /[?…]|\.{2,}/.test(value)) value = ''
@@ -194,8 +252,8 @@ function readLines(text: string) {
         // A fee and a commission (or two types of tax) can be separate
         // charges even if they display the exact same amount.
         if (
-          ['fee', 'tax', 'discount', 'profit'].includes(key) &&
-          previous.label.toLowerCase() !== label.toLowerCase()
+          adjustments.has(key) ||
+          (key === 'profit' && previous.label.toLowerCase() !== label.toLowerCase())
         ) {
           conflicts.add(key)
           continue
@@ -208,7 +266,7 @@ function readLines(text: string) {
       } else found.set(key, { value, line: at, label })
     }
   }
-  return { found, conflicts }
+  return { found, conflicts, unsupported }
 }
 function classify(text: string, source: Map<Key, Source>): Kind {
   const has = (...keys: Key[]) => keys.some((k) => source.has(k))
@@ -218,7 +276,7 @@ function classify(text: string, source: Map<Key, Source>): Kind {
     /\btrade (?:summary|confirmation|receipt)\b/i.test(text)
   const receipt =
     has('subtotal') ||
-    (has('tax', 'discount', 'tip', 'shipping') && has('total')) ||
+    (has(...taxKeys, 'discount', 'tip', 'shipping', 'handling') && has('total')) ||
     /\b(?:receipt|invoice)\b/i.test(text)
   const transfer =
     /\b(?:total (?:amount )?debit(?:ed)?|transfer|remittance|payment sent)\b/i.test(text) ||
@@ -247,10 +305,22 @@ function format(n: bigint, places: number, currency: string, plus = false) {
   return sign + (symbol || (currency ? currency + ' ' : '')) + figure
 }
 
+// Subtract only amounts that have the same unit, using the calculator's
+// fixed-point representation. No exchange rates or inferred currency.
+export function difference(key: string, left: string, right: string) {
+  if (!numeric(key as Key)) return
+  const a = decimal(left.trim(), key as Key),
+    b = decimal(right.trim(), key as Key)
+  if (!a || !b || a.currency !== b.currency || a.n === b.n) return
+  const places = Math.max(a.places, b.places, key === 'quantity' ? 0 : 2)
+  const units = (b.n - a.n) / 10n ** BigInt(8 - places)
+  return format(units, places, a.currency, true)
+}
+
 /** Check the transcription as supplied. Never replace an obscured figure with
  * the result of a calculation, even when only one term is missing. */
 export function audit(text: string, overrides: Record<string, string> = {}, kind?: Kind): Audit {
-  const { found, conflicts } = readLines(text)
+  const { found, conflicts, unsupported } = readLines(text)
   const mode = kind ?? classify(text, found)
   const present = (key: Key) => found.has(key) || !!overrides[key]?.trim()
   const label = (key: Key) =>
@@ -322,17 +392,36 @@ export function audit(text: string, overrides: Record<string, string> = {}, kind
     )
     if (units.size > 1)
       return fail('Mixed currencies. A conversion rate cannot be inferred from the amounts.')
-    if (
-      mode === 'receipt' &&
-      keys.includes('tax') &&
-      /\b(?:(?:incl(?:udes?|uding)?\.?|inclusive of)\s+(?:tax|vat|gst)|(?:tax|vat|gst)\s+(?:included|inclusive))\b/i.test(
-        text,
+    const allowed = mode === 'trade' ? ['fee', 'entryFee', 'exitFee'] : keys
+    if (unsupported || [...adjustments].some((k) => present(k) && !allowed.includes(k)))
+      return fail(
+        'An extra amount or charge is unclear. Check the full breakdown before comparing.',
       )
+    if (/\b(?:incl(?:udes?|uded|uding|usive)?|excl(?:udes?|uded|uding|usive)?)\b/i.test(text))
+      return fail('Check which charges are already included in the listed amounts.')
+    if (
+      /^total /i.test(found.get('fee')?.label ?? '') &&
+      (present('handling') || present('surcharge') || present('shipping'))
     )
-      return fail('Tax may be included in the listed price. Check which figures include tax.')
+      return fail('The total fee and individual charges may overlap. Check the breakdown.')
+    const split = present('cgst') || present('sgst')
+    if (
+      (split && (!present('cgst') || !present('sgst') || present('igst'))) ||
+      (present('tax') && (split || present('igst') || present('serviceTax')))
+    )
+      return fail('Tax components may overlap or be incomplete. Check the tax breakdown.')
+    if (
+      split &&
+      (['cgst', 'sgst'] as const).some((k) => !parsed.get(k)?.currency && !parsed.get(k)?.places)
+    )
+      return fail('Confirm each split tax amount with a currency or decimal point.')
+    if (present('rounding') && abs(n('rounding')) >= scale)
+      return fail(
+        'Check the rounding adjustment. Only amounts below one currency unit are supported.',
+      )
     if (keys.some((k) => ['quantity', 'entry'].includes(k) && n(k) <= 0n))
       return fail('Entry price and quantity must be positive.')
-    if (keys.some((k) => !['profit', 'return', 'discount'].includes(k) && n(k) < 0n))
+    if (keys.some((k) => !['profit', 'return', 'discount', 'rounding'].includes(k) && n(k) < 0n))
       return fail(
         'A negative charge, price or debit needs review. Check the sign convention on the original.',
       )
@@ -375,28 +464,29 @@ export function audit(text: string, overrides: Record<string, string> = {}, kind
   function n(key: Key) {
     return parsed.get(key)?.n ?? 0n
   }
-  if (mode === 'receipt') {
-    const extras: Key[] = ['tax', 'discount', 'tip', 'shipping', 'fee']
-    const items = extras.filter(present)
-    check('Receipt total', ['subtotal', ...items, 'total'], 'total', () => {
-      let numerator = n('subtotal')
-      let formula = 'Listed amounts only. ' + value('subtotal')
+  if (mode === 'receipt' || mode === 'transfer') {
+    const receipt = mode === 'receipt'
+    const base = receipt ? 'subtotal' : 'amount'
+    // Transfer fees must be explicit, even if zero. Other adjustments are
+    // counted only when listed. Clearing a listed item leaves it unresolved.
+    const items = receipt
+      ? receiptItems.filter(present)
+      : transferItems.filter((k) => k === 'fee' || present(k))
+    check(receipt ? 'Receipt total' : 'Total debited', [base, ...items, 'total'], 'total', () => {
+      let numerator = n(base)
+      let formula =
+        (!receipt && items.length === 1 ? 'Amount plus fee. ' : 'Listed amounts only. ') +
+        value(base)
       for (const key of items) {
-        const discount = key === 'discount'
-        numerator += discount ? -abs(n(key)) : n(key)
+        const subtract = key === 'discount' || n(key) < 0n
+        numerator += subtract ? -abs(n(key)) : n(key)
         const item = parsed.get(key)!
-        formula += discount
+        formula += subtract
           ? ' − ' + format(rounded(abs(item.n), scale, item.places), item.places, item.currency)
-          : ' + ' + value(key)
+          : ' + ' + value(key).replace(/^\+\s*/, '')
       }
       return { formula, numerator, denominator: scale }
     })
-  } else if (mode === 'transfer') {
-    check('Total debited', ['amount', 'fee', 'total'], 'total', () => ({
-      formula: 'Amount plus fee. ' + value('amount') + ' + ' + value('fee'),
-      numerator: n('amount') + n('fee'),
-      denominator: scale,
-    }))
   } else {
     const feeKeys: Key[] = ['fee', 'entryFee', 'exitFee']
     for (const target of ['profit', 'return'] as const) {
@@ -469,10 +559,18 @@ export function answer(result: Audit, question: string): string | null {
     }
     if (f.key === 'amount')
       return /\b(?:amount|principal|you sent|how much (?:was transferred|did i send))\b/.test(
-        q.replace(/\b(?:total amount|amount due)\b/g, ''),
+        q.replace(/\b(?:total amount|amount due|(?:tax|[ics]?gst|vat) amount)\b/g, ''),
       )
+    // A specific charge such as "handling fee" does not also request
+    // the separate "fee" field. Keep the rest of a multi-field question.
+    const query =
+      f.key === 'fee'
+        ? q.replace(/\b(?:handling|shipping|delivery|entry|exit|opening|closing) fees?\b/g, '')
+        : f.key === 'tax'
+          ? q.replace(/\bservice tax\b/g, '')
+          : q
     const pattern = definitions[f.key as Key]?.[1]
-    return pattern && new RegExp('\\b(?:' + pattern.source + ')\\b', 'i').test(q)
+    return pattern && new RegExp('\\b(?:' + pattern.source + ')\\b', 'i').test(query)
   })
   if (!targets.length) return null
   return targets

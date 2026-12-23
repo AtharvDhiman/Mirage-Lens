@@ -68,6 +68,9 @@ function pixelBounds(image: HTMLImageElement, region: Region): [number, number, 
 // Each investigator owns one lazy worker. It keeps only the model between
 // questions. A cancelled GPU operation must stop before a new one can start.
 export class VisionSession {
+  get ready() {
+    return !!this.worker && !this.cancel
+  }
   private worker?: Worker
   private cancel?: () => void
 
