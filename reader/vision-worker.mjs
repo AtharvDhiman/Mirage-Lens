@@ -181,7 +181,13 @@ async function read({ data }) {
     try {
       output = await model.generate({
         ...inputs,
-        max_new_tokens: question ? 256 : 96,
+        max_new_tokens: data.cropped
+          ? 32
+          : question.startsWith('Use only the visible screenshot.')
+            ? 80
+            : question
+              ? 256
+              : 96,
         do_sample: false,
       })
       tokens = output.slice(null, [inputs.input_ids.dims.at(-1), null])
