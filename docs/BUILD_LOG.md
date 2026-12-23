@@ -1,3 +1,5 @@
+> Historical record from the imported Mirage repository. See the [Lens retest](../tools/vision/EVALUATION.md) and [current release guide](DEPLOY.md) for this project.
+
 # Mirage build log
 
 Started 2026-12-19 07:54 UTC. D:\Mirage empty, no repository, no inherited local instructions found. Initialized main. Local Git identity preconfigured. Node 22.19.0 and npm 11.6.2 installed, no global Forge or FFmpeg. All work in this run is pre-existing relative to the supplied January 2027 window. The supplied two-strategy illustration predates implementation.

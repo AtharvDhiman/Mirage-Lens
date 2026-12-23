@@ -8,7 +8,8 @@ if not exist ".tmp\vision-model\f394118eec4441c9a3f3e282402778f550ca8241\model.s
 if errorlevel 1 pause
 exit /b
 :setup
+echo This launcher is for the optional desktop model.
 echo Complete the one-time setup in tools\vision\README.md first.
-echo For recorded examples and manual checks, open https://atharvdhiman.github.io/Mirage/
+echo For browser screenshot analysis, open https://atharvdhiman.github.io/Mirage-Lens/
 pause
 exit /b 1

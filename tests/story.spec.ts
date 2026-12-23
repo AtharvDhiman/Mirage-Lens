@@ -31,10 +31,10 @@ async function launch(page: Page, url: string) {
 }
 
 for (const [url, width, height, entry] of [
-  ['/', 1440, 900, 'Analyse screenshot'],
-  ['/#/', 320, 568, 'Analyse screenshot with Mirage Lens'],
+  ['/#/mirage', 1440, 900, 'Analyse screenshot'],
+  ['/#/mirage', 320, 568, 'Analyse screenshot with Mirage Lens'],
 ] as const) {
-  test(`The homepage at ${width}px opens Lens directly from the story`, async ({ page }) => {
+  test(`The 3D story at ${width}px opens Lens directly from the story`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await launch(page, url)

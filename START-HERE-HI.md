@@ -1,6 +1,6 @@
 # Mirage Lens kaise chalayein
 
-[Mirage ke 3D homepage](https://atharvdhiman.github.io/Mirage/) par **Analyse screenshot** dabaiye ya [seedha Lens kholiye](https://atharvdhiman.github.io/Mirage/#/lens). Ye Flash aur Harbor ke kalpanik scorecard ko simulator ke hisaab se milata hai. Website par launcher, wallet, API key ya payment ki zaroorat nahi hai.
+[Mirage Lens kholiye](https://atharvdhiman.github.io/Mirage-Lens/). Homepage par seedha screenshot reader khulta hai. Aap [Lens ka direct link](https://atharvdhiman.github.io/Mirage-Lens/#/lens) bhi share kar sakte hain. Ismein aap Flash aur Harbor ke kalpanik scorecard ka hisaab simulator se mila sakte hain. Website chalane ke liye launcher, wallet, API key ya payment ki zaroorat nahi hai.
 
 ## Apni screenshot
 
@@ -22,31 +22,31 @@ Ye comparison sirf simulation ka hisaab check karta hai. Isse screenshot ka asli
 
 ## Offline aur desktop ke vikalp
 
-- **Offline file.** Saat examples mein desktop VisionPsy2 ke pehle se save kiye gaye jawab hain. `dist/Mirage.html` mein nayi tasveer ke liye values khud bhariye.
-- **Local AI.** Pehli baar [VisionPsy2 setup](tools/vision/README.md) mein model download tak ke steps poore kijiye. Server shuru karne ke liye Windows par `Start-Lens.cmd` double-click kijiye. [Local Lens](http://127.0.0.1:4189/#/lens) mein **Choose image** aur phir **Read image** dabaiye. Model isi computer par chalega. Pehli reading mein thoda waqt lag sakta hai. Server band karne ke liye terminal mein Ctrl+C dabaiye.
+- **Offline file** mein saat scorecard aur unke liye desktop VisionPsy2 ke pehle se save kiye gaye jawab hain. `dist/Mirage.html` mein nayi tasveer ke liye values khud bhariye.
+- **Local AI** ke liye pehli baar [VisionPsy2 setup](tools/vision/README.md) mein model download tak ke steps poore kijiye. Server shuru karne ke liye Windows par `Start-Lens.cmd` double-click kijiye. [Local Lens](http://127.0.0.1:4189/#/lens) mein **Choose image** aur phir **Read image** dabaiye. Model isi computer par chalega. Pehli reading mein thoda waqt lag sakta hai. Server band karne ke liye terminal mein Ctrl+C dabaiye.
 
 Sirf aisi tasveerein use kijiye jinhe share karne ka haq aapke paas hai. Browser OCR ki report mein poora text save nahi hota. VisionPsy2 ki report share karne se pehle model ka jawab padh lijiye.
 
 ## Windows par website ka build
 
-PowerShell mein project folder kholiye. Is machine par Node 22.19.0 aur npm 11.6.2 the. Packages install karne ke liye pehli baar internet chahiye.
+[Mirage-Lens ka source code](https://github.com/AtharvDhiman/Mirage-Lens/tree/codex/visionpsy) `codex/visionpsy` branch mein hai. PowerShell mein usi project ka folder kholiye. Agar folder doosri jagah hai toh neeche uska path likhiye. Build ko Node 22.19.0 aur npm 11.6.2 ke saath test kiya gaya hai. Pehli baar packages install karne ke liye internet chahiye.
 
 ```powershell
-Set-Location -LiteralPath 'D:\Mirage'
+Set-Location -LiteralPath 'D:\Mirage-Lens'
 npm.cmd ci
 npm.cmd run build
 npm.cmd run demo
 ```
 
-[Local demo](http://127.0.0.1:5173/) kholiye. Agar terminal doosra port dikhaye toh wahi use kijiye. Offline demo ke liye `dist/Mirage.html` double-click kijiye. Dono mein pehle 3D homepage khulta hai. **Analyse screenshot** dabane par Lens khulega.
+[Local demo](http://127.0.0.1:5173/) kholiye. Agar terminal doosra port dikhaye toh wahi use kijiye. Offline demo ke liye `dist/Mirage.html` double-click kijiye. [Website publish karne ke steps](docs/DEPLOY.md) mein `codex/pages` branch aur live site ki jaanch ka tareeka diya hai.
 
 ## DoraHacks ki taiyari
 
-[VisionPsy Hackathon](https://dorahacks.io/hackathon/2527/detail) ke **Everyday Apps** track ke liye [submission checklist](submission/READINESS.md) dekhiye. Submission **11 January 2027 ko 5:30 PM IST** se shuru honge. Registration aur submission **17 January 2027 ko 9:30 PM IST** par band honge. December ka kaam pehle se bana hua hai. Event week mein jo naya kaam ho uska alag record rakhiye. Do minute tak ke public demo mein ek mushkil example bhi dikhaiye.
+[DoraHacks ke submission notes](submission/DORAHACKS.md) mein event ki details, demo ke steps aur pehle se bane kaam ka zikr hai.
 
 ## Story aur dashboard
 
-Lens se [Story](https://atharvdhiman.github.io/Mirage/#/mirage) ya seedha [Compare](https://atharvdhiman.github.io/Mirage/#/compare) kholiye. Story mein scroll karte waqt aankdon par click karne se Compare mein utne hi followers ka hisaab khulega.
+Lens se [Story](https://atharvdhiman.github.io/Mirage-Lens/#/mirage) ya seedha [Compare](https://atharvdhiman.github.io/Mirage-Lens/#/compare) kholiye. Story mein scroll karte waqt aankdon par click karne se Compare mein utne hi followers ka hisaab khulega.
 
 1. **The signal** mein ek follower se shuru kijiye. **Menu → Compare** se seedha Compare khulta hai.
 2. **Order book** mein daayein ya baayein drag karke price levels ghumaiye. Flash ke pehle aath log $100 par kharidte hain. Agle baarah ko $101 dene padte hain.

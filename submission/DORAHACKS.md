@@ -1,44 +1,41 @@
-# Mirage Lens · Check a scorecard screenshot
+# Mirage Lens · Can you trust the plus sign?
 
-**[VisionPsy Hackathon](https://dorahacks.io/hackathon/2527/detail) · Everyday Apps · Pre-event draft**
+**[VisionPsy Hackathon](https://dorahacks.io/hackathon/visionpsy/detail) · Everyday Apps · Pre-event draft**
 
-## Who it helps
+[Try it](https://atharvdhiman.github.io/Mirage-Lens/) · [Watch the prototype](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [Source](https://github.com/AtharvDhiman/Mirage-Lens) · [Results](../tools/vision/EVALUATION.md)
 
-People comparing results from a trading simulator often share screenshots. Copying four values is easy until someone misses a minus sign. Lens helps a reviewer check whether a fictional scorecard agrees with its underlying simulation.
+People comparing simulated trades often share screenshots. A single sign can turn a loss into a gain. Mirage Lens transcribes a scorecard, lets the reviewer correct it, replays the original queue and produces a report someone else can inspect. Missing values stay unknown. Everything in the demonstration uses fictional orders.
 
-## How it works
+## 1. Which model ran, where and how?
 
-[QVAC VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M) receives a scorecard and a transcription prompt without the expected results. It proposes a strategy, follower count, signed amount and filled orders. A reviewer checks its answer beside the image and clears unreadable values. A separate simulation uses the reviewed strategy and crowd size to compute the group net in cents and count the fills. Lens highlights disagreements and exports a printable report with the original response and corrections.
+The [desktop reader](../tools/vision/README.md#start-locally) uses [qvac/VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M/tree/f394118eec4441c9a3f3e282402778f550ca8241) on a GTX 1650 with CUDA FP16, Python 3.13.9, Transformers 5.27.1 and PyTorch 2.13.0+cu126. It receives one RGB image and this prompt.
 
-The [public site](https://atharvdhiman.github.io/Mirage/) starts with an interactive 3D replay. Choose **Analyse screenshot** for Lens. Its default reader is self-hosted Tesseract.js 7, which automatically reads English text on-device. To run VisionPsy2 in the browser, explicitly select that option on compatible WebGPU hardware. This downloads about 810 MB of weights from Hugging Face for the [independent ONNX conversion](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b). The public workflow needs no desktop launcher or paid API.
+> Transcribe the scoreboard. Return only a JSON object with keys strategy (name), net (signed dollar amount including the sign), filled (integer), total (total followers as an integer). Use null for any hidden or unreadable value. Do not guess.
 
-## Try it
+The model sees no reference answer or replay values. [The parser](../apps/web/src/lens/extraction.ts) validates the output. Quality checks flag image problems. The reviewer can correct a value or leave it blank. [The comparison](../apps/web/src/lens/review.ts) uses the strategy and follower count to replay the simulated orders and compare net and fills. The report records the original reading, review and verdict.
 
-1. [Open Lens](https://atharvdhiman.github.io/Mirage/#/lens). Select **Flipped sign** and expand **Raw answer**. The saved desktop model answer correctly transcribed a gain of $2.00. **Compare with replay** shows a loss of $2.00. A correct transcription can still reveal an incorrect claim.
-2. Choose **Cropped amount**. The model read only the plus sign and currency symbol. The numeric field stays blank. Confirm the review and export the incomplete comparison.
-3. Choose a new PNG or JPEG up to 4 MiB and 8 megapixels. Inspect the OCR suggestions for a Flash or Harbor card, or a summary of text and numbers for a general screenshot. Check the values against the image before comparing. The OCR report omits the full screenshot text.
-4. For a fresh reading, expand **VisionPsy2** and choose **Run VisionPsy2 on this device**. Alternatively, follow the [desktop setup](../tools/vision/README.md#start-locally) and load the [example images](../tools/vision/examples) from disk. The seven saved results below use the desktop reader.
+On the public site, samples open with saved QVAC readings. New uploads use Tesseract.js automatically. For a fresh browser model run, expand **Run VisionPsy2** to opt into the independent WebGPU conversion with its large initial download. The measured results below use the official desktop checkpoint exclusively.
 
-## Evaluation and limits
+## 2. What task did the user finish?
 
-[Results](../tools/vision/RESULTS.md) include seven controlled cases, expected and observed outputs, hardware, prompt, review decisions and research feedback. [Baseline answers](../tools/vision/results.json) and [additional layouts](../tools/vision/challenge-results.json) preserve the decoded text. A partial value such as a signed currency symbol should ideally be reported as missing. We would also like field-level uncertainty for hard-to-read signs. A match covers only the synthetic Flash and Harbor simulation with the original settings. It cannot authenticate an image or verify actual market performance.
+1. Choose **Flipped sign**. Check the original decoded response beside the screenshot. Run **Compare with replay**. The screenshot shows a gain while the queue produces a loss. Select **Download report** to retain both.
+2. Choose **Cropped amount**. Inspect the incomplete response, leave the amount blank, confirm and compare. The reviewer can report a missing value without certifying a number the image never showed.
+3. Select **All seven tests**. Filter by outcome, expand a card and select **Inspect in Lens**. Compare the raw answer with OCR on the same image, then return to the saved reading.
 
-## Build history and credits
+| Image and expected visual reading | Model output after parsing | Review and final result |
+| --- | --- | --- |
+| [Flash](../tools/vision/examples/flash.png) · −$2.00, 20 of 100 | Flash, −2.00, 20 of 100 | No edits. Both figures match. |
+| [Reversed](../tools/vision/examples/reversed.png) · Flash, +$2.00, 20 of 100 | Flash, +2.00, 20 of 100 | No edits. The replay gives −$2.00 and 20 fills. |
+| [Cropped](../tools/vision/examples/clipped.png) · Harbor, unreadable net, 37 of 37 | Harbor, missing, 37 of 37 | The reader returned `+$`. The parser left net blank. The replay gives +$7.40 and cannot establish what was cropped. |
 
-The simulator, 3D story, desktop and browser readers, example cards, quality checks, comparison UI and report described here were developed before the January event. QVAC provides VisionPsy2. The WebGPU option uses the conversion by cynthiateeters. OpenAI Codex helped with programming and verification. The [source repository](https://github.com/AtharvDhiman/Mirage/tree/codex/source) excludes VisionPsy2 weights.
+The [full raw responses](../tools/vision/pre-event-2026-12-23.json), [example images](../tools/vision/examples) and [reproduction steps](../tools/vision/EVALUATION.md) cover seven cases. The 26 visible fields match after formatting. Four claims match the simulation, one differs, and two cannot be resolved. The controlled sample is too small for claims about general screenshots.
 
-**Before submission** document new event-week work separately, link its commits and evaluation, list the contributors, confirm registration and check any reuse questions with the organizers. No January work is claimed in this draft.
+## 3. What was difficult and what should improve?
 
-## Final recording plan
+The covered card gave a useful `null`. The cropped card produced a currency prefix with no digits despite the explicit instruction to abstain. A partial answer is easy to mistake for a complete amount when imported into another tool. Explicit per-field uncertainty and consistent abstention on incomplete tokens would help. We also need to test less predictable layouts. A replay match cannot establish image authenticity.
 
-Use the event's **+ Video** field for a public clip of at most two minutes. Confirm the link plays while signed out.
+## Prior work and credits
 
-| Time | Action |
-| --- | --- |
-| 0–12 s | Show one screenshot and explain what the reader will check. |
-| 12–40 s | Choose the file on the local server, run VisionPsy2 and show the raw response. |
-| 40–60 s | Review the signed amount and compare against the order book. |
-| 60–95 s | Run a difficult image. Show an actual failure or abstention and what the reviewer does. |
-| 95–115 s | Demonstrate the change built during the event and point to the evidence. |
+The simulator, 3D story, reader integrations, quality checks, review form, report and first seven cards came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). The separate Lens homepage, reader comparison, evidence explorer, rerun and short demonstration were also built in December. OpenAI Codex assisted with implementation, evaluation and production. QVAC supplied the model. The optional browser conversion is by [cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX).
 
-The pre-event recording is for rehearsal only. A public final video and the submission receipt are pending.
+**Before filing**, add the actual event-week contribution and commit links, final team and roles, fresh results and updated video. Follow the [checklist](READINESS.md). No January development or submission is claimed here.

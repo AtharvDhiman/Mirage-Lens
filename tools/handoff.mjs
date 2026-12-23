@@ -22,8 +22,8 @@ const allow = [
     src/caseAura.ts src/caseInput.ts src/caseLens.ts src/Casebook.tsx
     src/casebook.css src/JournalBook.tsx src/ledger.css
   `),
-  ...group('apps/web/src/lens/', 'examples.ts extraction.ts ocr.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
-  ...group('tools/vision/', 'README.md RESULTS.md results.json vision-worker.mjs cards.mjs challenges.mjs challenge-results.json examples/blurred.png examples/clipped.png examples/ticket.png examples/reversed.png reader.py requirements.txt serve.py test_server.py test_reader.py examples/covered.png examples/flash.png examples/harbor.png'),
+  ...group('apps/web/src/lens/', 'Readers.tsx EvidenceTable.tsx evidence-table.css examples.ts extraction.ts ocr.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
+  ...group('tools/vision/', 'README.md EVALUATION.md evaluate.py score.mjs pre-event-2026-12-23.json RESULTS.md results.json vision-worker.mjs cards.mjs challenges.mjs challenge-results.json examples/blurred.png examples/clipped.png examples/ticket.png examples/reversed.png reader.py requirements.txt serve.py test_server.py test_reader.py examples/covered.png examples/flash.png examples/harbor.png'),
   ...group('apps/web/src/explore/', 'types.ts Explorer.tsx explore.css pages.css useChapterScroll.ts method.ts lab.ts receipt.ts history.ts'),
   ...group('apps/web/src/story/', `
     benchmark.ts compositor.ts market.ts story.css Story.tsx overlay.css
@@ -42,7 +42,7 @@ const allow = [
     local/evm.ts local/Rehearsal.sol
   `),
   ...group('tools/', 'benchmark.ts deck.ts doctor.mjs evidence.mjs handoff.mjs receipt.ts record.ts'),
-  ...group('tests/', 'labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
+  ...group('tests/', 'lens-home.spec.ts labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
   ...group('docs/', `
     ARCHITECTURE.md BUILD_LOG.md CHAIN.md COINGECKO.md DEPLOY.md ENABLE_EL1READ.md
     METHOD.md NOTICES.md PRODUCT.md RULES.md THREAT_MODEL.md VERIFICATION.md
@@ -52,9 +52,9 @@ const allow = [
     manifest.json mirage-agent.json mirage-flash-100.json mirage-harbor-100.json
     recording.json verification.json
   `),
-  ...group('submission/', 'DORAHACKS.md DEMO.md PITCH.md PITCH.html QA.md READINESS.md REHEARSAL.webm TAIKAI.md'),
+  ...group('submission/', 'README.md demo/index.html DORAHACKS.md DEMO.md PITCH.md PITCH.html QA.md READINESS.md REHEARSAL.webm TAIKAI.md'),
   ...group('submission/ASSETS/', `
-    comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
+    lens.png comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
     share.png favicon.svg logo.svg
   `),
 ].sort()

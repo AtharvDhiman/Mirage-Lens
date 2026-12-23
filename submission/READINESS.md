@@ -1,27 +1,22 @@
-# Mirage Lens · DoraHacks readiness
+# VisionPsy · Readiness and build history
 
-**December 2026 · Pre-event prototype.** Registration is unconfirmed. The project has not been submitted. The target is [VisionPsy Hackathon · Everyday Apps](https://dorahacks.io/hackathon/2527/detail).
+**December 23, 2026.** This is an early prototype for [Everyday Apps](https://dorahacks.io/hackathon/visionpsy/detail). Entry status is unconfirmed. The prototype is not a completed hackathon entry.
 
-## What a reviewer can try
+## Available for review
 
-| Task | Where to start | What to check |
-| --- | --- | --- |
-| Review an example | [Open Lens](https://atharvdhiman.github.io/Mirage/#/lens) | Choose one of seven scorecards, inspect the recorded desktop response and compare with the simulation. |
-| Check a fresh image | [Homepage](https://atharvdhiman.github.io/Mirage/) → **Analyse screenshot** | Choose a PNG or JPEG up to 4 MiB and 8 megapixels. Tesseract.js reads English text automatically in the browser. Check the suggested scorecard fields or the summary of text and numbers. |
-| Run VisionPsy2 | [Reader guide](../tools/vision/README.md) | Choose WebGPU on a compatible browser for the independent ONNX conversion (about 810 MB from Hugging Face), or use the desktop QVAC model. Record which path ran. |
-| Review a difficult case | [Examples and evaluation](../tools/vision/RESULTS.md) | Compare a flipped sign or a hidden amount. Record corrections and leave unreadable values blank. |
-| Inspect the result | **Download report** in Lens | Check the source, extracted fields, edits, warnings and replay. VisionPsy2 reports include the model response. OCR reports omit the full text. Open the HTML offline. |
+| Material | What to verify |
+| --- | --- |
+| [Website](https://atharvdhiman.github.io/Mirage-Lens/) | Try Flipped sign and Cropped amount. Compare both, export a report and switch between saved and OCR answers. |
+| [Source](https://github.com/AtharvDhiman/Mirage-Lens) | See the [reader guide](../tools/vision/README.md) for installation, model revision and device requirements. |
+| [Evaluation](../tools/vision/EVALUATION.md) | Seven fictional inputs, original responses, independent labels, named hardware, timings and repeatable scoring. |
+| [Walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [MP4](https://atharvdhiman.github.io/Mirage-Lens/demo/mirage-lens.mp4) | 89 seconds. Two fresh desktop cases and the saved evidence table. English captions. This is the December rehearsal. |
+| [Submission draft](DORAHACKS.md) | Answers about model setup, task results and difficult cases, with credits and prior work. |
 
-## Before submitting
+## Before and during January
 
-1. Confirm the team’s registration and review the [event requirements](../docs/RULES.md). Submissions open **11 January 2027 at 17:30 IST**. Registration and submissions close **17 January at 21:30 IST**.
-2. Save the last pre-event revision. Include all December work in the reuse disclosure, including the simulator, Lens UI, model integration, examples, quality checks, reports and rehearsal materials. Record actual January changes, commits, contributors and roles in the [submission draft](DORAHACKS.md).
-3. Re-run VisionPsy2 and the replay on the submitted revision. Document at least three examples with the input, expectation, raw answer, corrections and final outcome. Include a difficult image and explain what the model could improve. Track browser OCR, WebGPU and desktop results separately.
-4. Record the full task in **two minutes or less**. Show a fresh local reading, a challenging case, any edits and the resulting comparison. Attach the public link with **+ Video**. Check that signed-out viewers can play it.
-5. Link the reviewed repository with **+ GitHub Repo**, document the tested device, setup, prompt, model and tools, and link the measured results. Remove private information, review rights and credits, and test all links signed out. Save the submitted URL, exact revision and video.
-
-The [Windows guide](../START-HERE-HI.md) and [release procedure](../docs/DEPLOY.md) cover setup and handoff. A reviewer can use the static viewer without a paid service or account.
-
-## Historical rehearsal
-
-The [earlier simulator walkthrough](REHEARSAL.webm), its [recording metadata](../evidence/recording.json) and the [historical verification log](../docs/VERIFICATION.md) document previous work. The 176-second walkthrough exceeds this event’s limit. Use a new Lens video for DoraHacks.
+1. Confirm registration on the [event page](https://dorahacks.io/hackathon/visionpsy/detail), review the [rules](../docs/RULES.md) and verify the team and roles. The submission window runs from **11 January 2027 at 17:30 IST to 17 January at 21:30 IST**. Recheck the official schedule before filing.
+2. Keep the December baseline and identify any subsequent work before the event. The [import](https://github.com/AtharvDhiman/Mirage-Lens/commit/5f94a2bf6c9a9d0ce8ebb443f94b178d4d91d118) came from Mirage. The independent repository, homepage, reader comparison, evidence explorer, evaluation and demo also predate the event. A new repository alone does not meet the organizer’s requirement for meaningful work during the event.
+3. **Proposed event-week improvement.** Let a reviewer select a difficult field and ask VisionPsy2 to read just that region again. Keep both decoded responses. Show uncertainty when they disagree. Keep values unknown when the relevant digits are absent. Never insert a replay value into the evidence. This is planned work.
+4. During the event, compare the original flow with the new one on a separate set of unseen labeled cards. Include small signs, rotated receipts and actual missing digits. Measure readable-field accuracy, invented values on unreadable fields, corrections and time. Report regressions and failed attempts. Use at least three complete input-to-result examples, including a difficult one.
+5. Link the actual event-week commits, new test set, corrections, model feedback, credits and final setup in the draft. Update the recording with the new work. Keep the public end-to-end video under two minutes, include a hard case, verify playback while signed out and attach it through **+ Video** on the Build form.
+6. Check the live demo and links again before submission. Keep personal images and private information out of all evidence.

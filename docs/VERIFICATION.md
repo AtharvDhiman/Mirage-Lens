@@ -1,3 +1,5 @@
+> Historical record from the imported Mirage repository. See the [Lens retest](../tools/vision/EVALUATION.md) and [current release guide](DEPLOY.md) for this project.
+
 # Mirage Lens verification
 
 The [desktop VisionPsy2 evaluation](../tools/vision/RESULTS.md) records seven inputs, saved readings and independent comparisons. Follow the [reader instructions](../tools/vision/README.md) to run a fresh measurement. Keep separate results for desktop VisionPsy2, browser OCR and browser WebGPU.

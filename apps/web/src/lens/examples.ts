@@ -23,5 +23,5 @@ const readings: Record<string, unknown> = { ...baseline, ...extra }
 export const examples = cards.map(([id, title, image]) => {
   const reading = readings[id]
   if (!valid(reading)) throw Error('Invalid recorded example ' + id)
-  return { title, image, reading }
+  return { id, title, image, reading }
 })

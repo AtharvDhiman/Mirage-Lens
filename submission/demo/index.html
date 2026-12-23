@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Can you trust the plus sign? · Mirage Lens</title>
+    <meta
+      name="description"
+      content="Watch VisionPsy2 read two simulated scorecards. Check the claim against the queue and see how Lens handles an unreadable amount."
+    />
+    <meta name="theme-color" content="#1b1b1e" />
+    <link rel="icon" href="../mirage.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: radial-gradient(ellipse at 75% 0, #34373e, transparent 62%), #1b1b1e;
+        color: #f6f4f1;
+        margin: 0;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(1100px, 92%, max(850px, 137vh));
+        margin: auto;
+        padding: 1.2rem 0 4rem;
+      }
+      nav,
+      header,
+      footer,
+      .brand,
+      .cuts {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      nav,
+      footer {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #fff3;
+      }
+      a {
+        color: #b9e2f9;
+        text-underline-offset: 0.3em;
+      }
+      .brand {
+        text-decoration: none;
+        color: inherit;
+        letter-spacing: 0.2em;
+        font-weight: 600;
+        font-size: 0.86em;
+      }
+      header {
+        margin: 1.6em 0;
+        align-items: end;
+      }
+      small,
+      .cuts span {
+        font: 600 0.78rem/1.55 system-ui;
+        letter-spacing: 0.12em;
+        color: #ffca98;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(2rem, 5.4vw, 3.9rem);
+        font-weight: 450;
+        line-height: 1.06;
+        letter-spacing: -0.065em;
+        margin: 0.15em 0 0;
+      }
+      em {
+        font-style: normal;
+        color: #b9e2f9;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #111;
+        border-radius: 14px;
+        outline: 1px solid #ffffff36;
+      }
+      .cuts {
+        margin-top: 1rem;
+        gap: 0.5em;
+      }
+      .cuts button {
+        display: grid;
+        flex: 1 1 130px;
+        gap: 0.25em;
+        border: 1px solid #fff3;
+        border-radius: 10px;
+        background: #ffffff04;
+        color: inherit;
+        padding: 0.8em;
+        font: inherit;
+        font-size: 0.94em;
+        text-align: left;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-current='true'] {
+        background: #b9e2f916;
+        border-color: #b9e2f9;
+      }
+      :focus-visible {
+        outline: 3px solid #ffca98;
+        outline-offset: 4px;
+      }
+      p,
+      details {
+        max-width: 80ch;
+        color: #d8d7db;
+      }
+      summary {
+        cursor: pointer;
+        color: #b9e2f9;
+      }
+      footer {
+        border: 0;
+        border-top: 1px solid #fff3;
+        padding-top: 1.2rem;
+        margin-top: 1.8rem;
+      }
+      @media (max-width: 560px) {
+        main {
+          padding-top: 0.8em;
+        }
+        header {
+          margin: 1em 0;
+        }
+        p,
+        footer {
+          font-size: 0.94rem;
+        }
+        .cuts {
+          gap: 0.4rem;
+        }
+        .cuts button {
+          padding: 0.7em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Project">
+        <a class="brand" href="../"
+          ><img alt="" src="../mirage.svg" width="32" height="32" /> MIRAGE LENS</a
+        >
+        <a href="../">Try Lens ↗</a>
+      </nav>
+      <header>
+        <div>
+          <small>QVAC VisionPsy2 · Pre-event demo</small>
+          <h1>Can you trust the <em>plus sign?</em></h1>
+        </div>
+        <span>01:29 &nbsp;·&nbsp; Silent with captions</span>
+      </header>
+      <video
+        aria-label="Mirage Lens walkthrough"
+        controls
+        playsinline
+        preload="metadata"
+        poster="cover.jpg"
+      >
+        <source src="mirage-lens.mp4" type="video/mp4" />
+        <track kind="captions" src="mirage-lens.vtt" label="English" srclang="en" />
+        <a href="mirage-lens.mp4">Watch the video</a>
+      </video>
+      <div class="cuts" role="group" aria-label="Jump to a chapter" hidden>
+        <button data-time="0"><span>00:00</span>Read the card</button>
+        <button data-time="23"><span>00:23</span>Replay the queue</button>
+        <button data-time="42"><span>00:42</span>Missing digits</button>
+        <button data-time="67"><span>01:07</span>Seven results</button>
+      </div>
+      <p>
+        The first two examples use fresh local readings from QVAC VisionPsy2-850M. Waiting time is
+        shortened. The final table shows seven saved examples from December 2026.
+      </p>
+      <details>
+        <summary>Read the walkthrough</summary>
+        <p>
+          Flash shows a two-dollar gain and 20 fills for 100 followers. I open the image in the
+          desktop reader and check each number against the screenshot. VisionPsy2 copied the
+          positive sign correctly.
+        </p>
+        <p>
+          I replay Flash with 100 followers. All 20 fills agree, but the replay gives a two-dollar
+          loss. The downloaded report preserves the raw response and shows the discrepancy.
+        </p>
+        <p>
+          On the Harbor receipt, the right edge cuts off the digits. VisionPsy2 returns only a plus
+          sign and a dollar sign. I leave the amount blank and confirm the review. The replay gives
+          $7.40. The screenshot cannot confirm it.
+        </p>
+        <p>
+          Across seven saved cards, the model read all 26 fully visible fields correctly after
+          formatting. Four cards match, one differs, and two are incomplete. Matching figures alone
+          cannot establish authenticity.
+        </p>
+      </details>
+      <footer>
+        <a href="mirage-lens.mp4">Direct MP4 ↗</a>
+        <a
+          href="https://github.com/AtharvDhiman/Mirage-Lens/blob/codex/visionpsy/tools/vision/EVALUATION.md"
+          >Inspect the results ↗</a
+        >
+        <a href="https://github.com/AtharvDhiman/Mirage-Lens">Source ↗</a>
+      </footer>
+    </main>
+    <script>
+      const video = document.querySelector('video')
+      const cuts = document.querySelector('.cuts')
+      const buttons = [...cuts.querySelectorAll('button')]
+      cuts.hidden = false
+      for (const button of buttons) {
+        button.onclick = () => {
+          video.currentTime = Number(button.dataset.time)
+          video.play().catch(() => video.focus())
+        }
+      }
+      function markChapter() {
+        const current = buttons.filter((el) => Number(el.dataset.time) <= video.currentTime).pop()
+        for (const el of buttons) el.setAttribute('aria-current', String(el === current))
+      }
+      video.addEventListener('timeupdate', markChapter)
+      markChapter()
+    </script>
+  </body>
+</html>

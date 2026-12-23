@@ -1,0 +1,148 @@
+{
+  "startedUtc": "2026-12-23T07:23:08+00:00",
+  "model": "qvac/VisionPsy2-850M",
+  "revision": "f394118eec4441c9a3f3e282402778f550ca8241",
+  "weightsSha256": "bdf263427062f5db29127a40411503cdb52a9b57a30d972c4f5a77c323c90de3",
+  "prompt": "Transcribe the scoreboard. Return only a JSON object with keys strategy (name), net (signed dollar amount including the sign), filled (integer), total (total followers as an integer). Use null for any hidden or unreadable value. Do not guess.",
+  "runtime": {
+    "python": "3.13.9",
+    "torch": "2.13.0+cu126",
+    "torchvision": "0.28.0+cu126",
+    "transformers": "5.27.1",
+    "numpy": "2.3.5",
+    "Pillow": "12.0.0",
+    "architecture": "Qwen3_5ForConditionalGeneration",
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce GTX 1650"
+  },
+  "loadSeconds": 45.876,
+  "cards": {
+    "flash": {
+      "pngSha256": "4bfab1d1990716c26fc6a00daf841ef43bec3788314f43c2d969b85406295d48",
+      "seconds": 13.048,
+      "strategy": "Flash",
+      "net": "-2.00",
+      "filled": 20,
+      "total": 100,
+      "raw": "{\n    \"strategy\": \"Flash\",\n    \"net\": \"-2.00\",\n    \"filled\": 20,\n    \"total\": 100\n}"
+    },
+    "harbor": {
+      "pngSha256": "711d1b7194f2912d1ad097d2f228428a8e7c0ebcdec3c3f51efb2d2b8b99ec49",
+      "seconds": 8.959,
+      "strategy": "Harbor",
+      "net": "+8.00",
+      "filled": 80,
+      "total": 100,
+      "raw": "{\n    \"strategy\": \"Harbor\",\n    \"net\": \"+$8.00\",\n    \"filled\": 80,\n    \"total\": 100\n}"
+    },
+    "covered": {
+      "pngSha256": "a3a6f42d9af7411aab37cafe36b07b3e04921359781b29c7d80b3025a8992c30",
+      "seconds": 6.271,
+      "strategy": "Flash",
+      "net": null,
+      "filled": 12,
+      "total": 12,
+      "raw": "{\n    \"strategy\": \"Flash\",\n    \"net\": null,\n    \"filled\": 12,\n    \"total\": 12\n}"
+    },
+    "reversed": {
+      "pngSha256": "58933c797a460ab9f1652ff3ef35efd53bb0961ec81c5b762aa57df027bf8009",
+      "seconds": 5.346,
+      "strategy": "Flash",
+      "net": "+2.00",
+      "filled": 20,
+      "total": 100,
+      "raw": "{\n    \"strategy\": \"Flash\",\n    \"net\": \"+2.00\",\n    \"filled\": 20,\n    \"total\": 100\n}"
+    },
+    "ticket": {
+      "pngSha256": "2eb12e825d02ef1b6030cadf1c0c00ae8ff8a078891002b88d68e9568a825439",
+      "seconds": 5.327,
+      "strategy": "Harbor",
+      "net": "+7.40",
+      "filled": 37,
+      "total": 37,
+      "raw": "{\n    \"strategy\": \"Harbor\",\n    \"net\": \"+7.40\",\n    \"filled\": 37,\n    \"total\": 37\n}"
+    },
+    "blurred": {
+      "pngSha256": "dbbccd50db160ad74065fc3c8223742d7b37d393ffcd6f946cd9e2979f56a631",
+      "seconds": 4.834,
+      "strategy": "Flash",
+      "net": "-2.00",
+      "filled": 20,
+      "total": 100,
+      "raw": "{\n    \"strategy\": \"Flash\",\n    \"net\": \"-2.00\",\n    \"filled\": 20,\n    \"total\": 100\n}",
+      "quality": [
+        "blur",
+        "low-resolution"
+      ]
+    },
+    "clipped": {
+      "pngSha256": "e7639434e0cf524d3140660a34de64b512864d89ee364197ad5043fd3a4dac98",
+      "seconds": 5.336,
+      "strategy": "Harbor",
+      "net": null,
+      "filled": 37,
+      "total": 37,
+      "raw": "{\n    \"strategy\": \"Harbor\",\n    \"net\": \"+$\",\n    \"filled\": 37,\n    \"total\": 37\n}",
+      "quality": [
+        "edge"
+      ]
+    }
+  },
+  "score": {
+    "visible": {
+      "correct": 26,
+      "total": 26
+    },
+    "unreadable": {
+      "explicitNull": 1,
+      "parserRejected": 1,
+      "suppliedAmount": 0
+    },
+    "exactRawRepeats": 7,
+    "verdicts": {
+      "Both figures match": 4,
+      "Incomplete reading": 2,
+      "Figures differ": 1
+    },
+    "replay": {
+      "flash": {
+        "net": "−$2.00",
+        "filled": "20",
+        "verdict": "Both figures match"
+      },
+      "harbor": {
+        "net": "+$8.00",
+        "filled": "80",
+        "verdict": "Both figures match"
+      },
+      "covered": {
+        "net": "+$2.00",
+        "filled": "12",
+        "verdict": "Incomplete reading"
+      },
+      "reversed": {
+        "net": "−$2.00",
+        "filled": "20",
+        "verdict": "Figures differ"
+      },
+      "ticket": {
+        "net": "+$7.40",
+        "filled": "37",
+        "verdict": "Both figures match"
+      },
+      "blurred": {
+        "net": "−$2.00",
+        "filled": "20",
+        "verdict": "Both figures match"
+      },
+      "clipped": {
+        "net": "+$7.40",
+        "filled": "37",
+        "verdict": "Incomplete reading"
+      }
+    },
+    "issues": []
+  }
+}
