@@ -2,12 +2,14 @@ import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { zipSync, unzipSync } from 'fflate'
+import { lensHandoff, lensAdditions } from './lens-source.mjs'
 
 // Release files are listed explicitly. Adding a tracked file never publishes it
 // automatically. Update the list only after reviewing each new artifact.
 // The financial illustrations and scenes are generated locally.
 const group = (folder, names) => names.trim().split(/\s+/).map(name => folder + name)
 const allow = [
+  ...lensAdditions,
   ...group('', `
     README.md START-HERE-HI.md Start-Lens.cmd .env.example .gitattributes .gitignore .npmrc
     package.json package-lock.json eslint.config.js tsconfig.json
@@ -148,7 +150,7 @@ function inspect(name, data) {
   }
 }
 
-function releaseBlobs() {
+function releaseBlobs(names = allow) {
   const revision = git(['rev-parse','--verify','HEAD']).toString().trim()
   const listing = git(['ls-tree','-rz',revision]).toString().split('\0')
   const tracked = new Map()
@@ -156,15 +158,19 @@ function releaseBlobs() {
     const match = /^100(?:644|755) blob ([a-f0-9]+)\t(.+)$/.exec(row)
     if (match) tracked.set(match[2], match[1])
   }
-  const missing = allow.filter(name => !tracked.has(name))
+  const missing = names.filter(name => !tracked.has(name))
   ensure(!missing.length, 'Required files absent from the committed revision · ' + missing.join(', '))
-  try { git(['diff','--quiet','--no-ext-diff',revision,'--',...allow]) }
+  try {
+    // Keep commands below the Windows argument length limit as fixtures grow.
+    for (let i = 0; i < names.length; i += 100)
+      git(['diff','--quiet','--no-ext-diff',revision,'--',...names.slice(i, i + 100)])
+  }
   catch { throw new ReleaseIssue('Release files changed after the commit. Review and commit the intended revision first.') }
-  const ids = allow.map(name => tracked.get(name))
+  const ids = names.map(name => tracked.get(name))
   const raw = git(['cat-file','--batch'],{input:ids.join('\n')+'\n'})
   const files = new Map()
   let cursor = 0
-  for (const [i, name] of allow.entries()) {
+  for (const [i, name] of names.entries()) {
     const end = raw.indexOf(10,cursor)
     const [hash, type, count] = raw.toString('utf8',cursor,end).split(' ')
     const size = Number(count)
@@ -209,9 +215,9 @@ try {
   ensure(!allow.some(path => path.startsWith('apps/web/public/journal/') || path.startsWith('apps/web/public/north/')),
     'Original scene and journal media must stay outside the source handoff.')
   const option = process.argv[2]
-  ensure(process.argv.length <= 3 && (option === undefined || ['--review', '--3d', '--versioned'].includes(option)),
-    'Run npm run handoff with an optional -- --review, -- --versioned or -- --3d.')
-  if (option === '--review') {
+  if (option?.startsWith('--lens')) {
+    lensHandoff(process.argv.slice(2), { allow, ensure, git, releaseBlobs, inspect, build })
+  } else if (option === '--review' && process.argv.length === 3) {
     // An in-memory preflight for work in progress. No output file is written.
     const files = new Map()
     const missing = []
@@ -224,6 +230,8 @@ try {
     console.log('Preflight checked ' + files.size + ' working files. No archive written.')
     ensure(!missing.length,'Still missing · ' + missing.join(', '))
   } else {
+    ensure(process.argv.length <= 3 && (option === undefined || ['--3d', '--versioned'].includes(option)),
+      'Use --review, --versioned, --3d, --lens, --lens-review, --lens-working or --lens-verify [archive.zip].')
     const {files, revision, mtime} = releaseBlobs()
     const zip = build(files, mtime)
     const target = option === '--versioned'

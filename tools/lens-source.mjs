@@ -1,0 +1,257 @@
+import { createHash } from 'node:crypto'
+import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { basename, posix } from 'node:path'
+import { unzipSync } from 'fflate'
+
+// A reviewed, closed set. Never discover release content by walking a checkout,
+// consuming a model's output paths or globbing a directory of local captures.
+const group = (folder, names) =>
+  names
+    .trim()
+    .split(/\s+/)
+    .map((name) => folder + name)
+const refunds = 'tools/vision/investigate/refunds/'
+const development = [
+  'approval',
+  'copy',
+  'credit',
+  'cropped',
+  'order',
+  'payment',
+  'pending',
+  'posted',
+  'unrelated',
+  'packet-1a',
+  'packet-1b',
+  'packet-2a',
+  'packet-2b',
+  'packet-3a',
+  'packet-3b',
+]
+const evaluation = Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(3, '0'))
+const packetFiles = (root, folder, ids) => [
+  ...ids.map((id) => root + folder + '/' + id + '.png'),
+  ...['config', ...ids].map((id) => root + 'saved/' + folder + '/' + id + '.json'),
+]
+const sessions = [refunds, refunds + 'round2/']
+export const lensAdditions = [
+  'RESULTS.md',
+  ...group('submission/', 'refund-desktop.png refund-mobile.png'),
+  ...group('tools/', 'lens-source.mjs refund-site.mjs refund-preview.mjs'),
+  ...group(
+    'tests/',
+    'refund-browser.spec.ts refund-privacy.spec.ts refund-engine.test.ts refund-report.test.ts refund-legacy.test.ts refund-parse.test.ts',
+  ),
+  ...group(
+    'apps/web/src/lens/refund/',
+    'types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts session.ts examples.ts report.ts Refund.tsx Viewer.tsx refund.css',
+  ),
+  ...group(refunds, 'capture.mjs capture-v1.mjs score.test.mjs replay.mjs STUDY.md'),
+  ...sessions.flatMap((root) => [
+    ...group(
+      root,
+      'generate.mjs score.mjs index.json groups.json manifest.json freeze.json results.json',
+    ),
+    ...packetFiles(root, 'eval', evaluation),
+  ]),
+  ...packetFiles(refunds, 'dev', development),
+  ...group(refunds + 'saved/crops/', 'config.json pending.json posted.json cropped.json'),
+]
+
+const legacyOnly = new Set([
+  'submission/REHEARSAL.webm',
+  'submission/demo/index.html',
+  'submission/DEMO.md',
+  'tools/record.ts',
+  'tools/evidence.mjs',
+  'evidence/recording.json',
+  'evidence/manifest.json',
+  'evidence/verification.json',
+])
+const manifest = 'LENS-SOURCE.json'
+const limit = 192 * 1024 * 1024
+const sha = (data) => createHash('sha256').update(data).digest('hex')
+const readStat = (path) => lstatSync(path, { throwIfNoEntry: false })
+
+function checkLinks(files, ensure) {
+  for (const [name, data] of files) {
+    if (!name.endsWith('.md')) continue
+    for (const [, link] of data.toString().matchAll(/\]\((?!https?:|#)([^)\s]+)/gi)) {
+      const target = decodeURIComponent(link.split(/[?#]/)[0])
+      const path = posix.join(posix.dirname(name), target).replace(/\/$/, '')
+      ensure(
+        files.has(path) || [...files.keys()].some((p) => p.startsWith(path + '/')),
+        'Check relative links in ' + name + '. A linked file or directory is missing.',
+      )
+    }
+  }
+}
+
+function describe(files, source, ensure) {
+  const { version } = JSON.parse(files.get('package.json'))
+  ensure(/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version), 'Invalid release version.')
+  const revision = (s) => typeof s === 'string' && /^[a-f0-9]{40}$/.test(s)
+  const committed = source?.kind === 'git'
+  ensure(
+    committed
+      ? revision(source.revision)
+      : source?.kind === 'working-copy' &&
+          (source.baseRevision === null || revision(source.baseRevision)),
+    'Missing or malformed source identity.',
+  )
+  const record = {
+    schema: 'mirage-lens.source.v1',
+    version,
+    source: committed
+      ? { kind: 'git', revision: source.revision }
+      : { kind: 'working-copy', baseRevision: source.baseRevision },
+    files: [...files].map(([path, bytes]) => ({ path, bytes: bytes.length, sha256: sha(bytes) })),
+  }
+  return Buffer.from(JSON.stringify(record, null, 2) + '\n')
+}
+
+export function lensHandoff(args, { allow, ensure, git, releaseBlobs, inspect, build }) {
+  const [option, archive] = args
+  const verify = option === '--lens-verify'
+  ensure(
+    verify
+      ? args.length <= 2
+      : args.length === 1 && ['--lens-review', '--lens', '--lens-working'].includes(option),
+    'Use --lens-review, --lens, --lens-working or --lens-verify [archive.zip].',
+  )
+  const names = allow.filter((path) => !legacyOnly.has(path))
+  ensure(
+    new Set(names.map((n) => n.toLowerCase())).size === names.length,
+    'Conflicting release paths.',
+  )
+  for (const name of names) {
+    ensure(
+      /^[\w.-]+(?:\/[\w.-]+)*$/.test(name) &&
+        !/\/\.|(?:^|\/)(?:node_modules|dist|cache|__pycache__)(?:\/|$)/i.test(name) &&
+        (!name.startsWith('.') ||
+          ['.env.example', '.gitignore', '.gitattributes', '.npmrc'].includes(name)) &&
+        !/\.(?:webm|mp4|mov|vtt|srt|zip|bin|gguf|onnx(?:_data)?|safetensors|pem|key)$/i.test(name),
+      'Invalid Lens archive path.',
+    )
+  }
+  const workingFiles = (paths) => {
+    // A symlink or junction in any parent must not redirect a reviewed path.
+    const directories = new Set(paths.map((p) => posix.dirname(p)))
+    for (const folder of directories) {
+      for (let p = folder; p !== '.'; p = posix.dirname(p))
+        ensure(readStat(p)?.isDirectory(), 'Missing or unsafe directory ' + p + '.')
+    }
+    let size = 0
+    return new Map(
+      paths.map((name) => {
+        const stat = readStat(name)
+        ensure(
+          stat?.isFile() && (size += stat.size) <= limit,
+          'Missing or unsafe file ' + name + '.',
+        )
+        return [name, readFileSync(name)]
+      }),
+    )
+  }
+
+  function verifyArchive(path) {
+    const stat = readStat(path)
+    ensure(path.endsWith('.zip') && stat?.isFile() && stat.size <= limit, 'Invalid Lens archive.')
+    const zip = readFileSync(path)
+    const digest = sha(zip)
+    const sidecar = path + '.sha256'
+    const info = readStat(sidecar)
+    ensure(
+      info?.isFile() &&
+        info.size < 512 &&
+        readFileSync(sidecar, 'utf8') === digest + '  ' + basename(path) + '\n',
+      'Missing or incorrect archive SHA-256.',
+    )
+    const expected = [...names, manifest]
+    const remaining = new Set(expected.map((name) => 'mirage/' + name))
+    let size = 0
+    const content = unzipSync(zip, {
+      filter(file) {
+        ensure(
+          remaining.delete(file.name) && (size += file.originalSize) <= limit,
+          'Unexpected, repeated or oversized entry.',
+        )
+        return true
+      },
+    })
+    ensure(!remaining.size, 'Missing archive entries.')
+    console.log('SHA-256 ' + digest)
+    return new Map(expected.map((name) => [name, Buffer.from(content['mirage/' + name])]))
+  }
+
+  const committed = option === '--lens'
+  const snapshot = committed ? releaseBlobs(names) : undefined
+  const files =
+    snapshot?.files ??
+    (archive ? verifyArchive(archive) : workingFiles(verify ? [...names, manifest] : names))
+  const supplied = files.get(manifest)
+  files.delete(manifest)
+  for (const [name, data] of files) {
+    if (verify) inspect(name, data)
+    if (!name.endsWith('.png'))
+      ensure(
+        !/(?:file:\/\/\/|(?:^|[\s"'\x60(])(?:[a-z]:[\\/]+[\w.-]|\/(?:mnt|volumes|tmp|private\/var)\/))/im.test(
+          data.toString(),
+        ),
+        'Remove local paths from ' + name + '.',
+      )
+  }
+  checkLinks(files, ensure)
+  if (verify) {
+    ensure(
+      supplied?.equals(describe(files, JSON.parse(supplied).source, ensure)),
+      'Lens source differs from its manifest.',
+    )
+    console.log('Verified ' + files.size + ' source files against ' + manifest + '.')
+    return
+  }
+  let baseRevision = null
+  if (!committed) {
+    try {
+      if (!git(['rev-parse', '--show-prefix']).toString().trim())
+        baseRevision = git(['rev-parse', '--verify', 'HEAD']).toString().trim()
+    } catch {
+      /* An unpacked source tree may have no Git history. */
+    }
+  }
+  const source = committed
+    ? { kind: 'git', revision: snapshot.revision }
+    : { kind: 'working-copy', baseRevision }
+  const record = describe(files, source, ensure)
+  files.set(manifest, record)
+  // A working tree has no commit timestamp. Use the ZIP epoch for stable bytes.
+  const zip = build(files, snapshot?.mtime ?? new Date(1980, 0, 1))
+  ensure(zip.length <= limit, 'Lens archive exceeds its size budget.')
+  if (option === '--lens-review') {
+    console.log('Lens preflight checked ' + files.size + ' entries. No archive written.')
+    return
+  }
+  const id = committed ? snapshot.revision.slice(0, 12) : 'working-' + sha(record).slice(0, 12)
+  const filename = 'mirage-lens-v' + JSON.parse(record).version + '-' + id + '.zip'
+  for (const dir of ['.tmp', '.tmp/releases']) {
+    if (!readStat(dir)) mkdirSync(dir)
+    ensure(readStat(dir)?.isDirectory(), 'Unsafe output directory.')
+  }
+  const target = '.tmp/releases/' + filename
+  const save = (path, bytes) => {
+    const stat = readStat(path)
+    if (stat)
+      ensure(
+        stat.isFile() && stat.size === bytes.length && readFileSync(path).equals(bytes),
+        'A different ' + path + ' already exists. Preserve it separately.',
+      )
+    else writeFileSync(path, bytes, { flag: 'wx' })
+  }
+  save(target, zip)
+  save(target + '.sha256', Buffer.from(sha(zip) + '  ' + filename + '\n'))
+  const check = verifyArchive(target)
+  for (const [name, data] of files)
+    ensure(data.equals(check.get(name)), 'Archive readback differs for ' + name + '.')
+  console.log(target + ' · ' + files.size + ' entries · ' + zip.length + ' bytes')
+  console.log(committed ? 'Source revision ' + source.revision : 'Working copy · ' + sha(record))
+}

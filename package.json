@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:contracts": "tsx contracts/rehearse.ts",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm test && npm run test:contracts && npm run build && npm run test:e2e",
+    "check": "npm run typecheck && npm run lint && npm test && npm run refund:check && npm run test:contracts && npm run build && npm run test:e2e",
     "doctor": "node tools/doctor.mjs",
     "probe:elysium": "tsx contracts/probe.ts",
     "probe:coingecko": "tsx packages/sponsor/probe.ts",
@@ -31,7 +31,15 @@
     "deploy:dry-run": "tsx contracts/rehearse.ts --dry-run",
     "deploy:live": "tsx contracts/operator.ts deploy",
     "operator": "tsx contracts/operator.ts",
-    "handoff": "node tools/handoff.mjs"
+    "handoff": "node tools/handoff.mjs",
+    "handoff:lens": "node tools/handoff.mjs --lens",
+    "refund:fixtures": "node tools/vision/investigate/refunds/generate.mjs && node tools/vision/investigate/refunds/round2/generate.mjs",
+    "refund:capture": "node --import tsx tools/vision/investigate/refunds/capture.mjs",
+    "refund:replay": "node --import tsx tools/vision/investigate/refunds/replay.mjs",
+    "refund:check": "node --test tools/vision/investigate/refunds/score.test.mjs && npm run refund:replay && npm run refund:replay -- --round2",
+    "refund:site": "node tools/refund-site.mjs",
+    "refund:preview": "node tools/refund-preview.mjs",
+    "refund:smoke": "node tools/refund-preview.mjs --test"
   },
   "dependencies": {
     "@fontsource-variable/exo-2": "5.3.1",
