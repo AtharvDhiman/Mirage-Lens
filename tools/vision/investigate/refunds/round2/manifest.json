@@ -1,0 +1,1147 @@
+{
+  "schema": "mirage-refund-evaluation-v1",
+  "seed": 832975,
+  "round": 2,
+  "design": "Fresh records, amounts and revised layouts from the same scenario families. This round is a follow-up after a pipeline revision, not independent template generalization.",
+  "rights": "Original synthetic English transaction screens made for Mirage Lens. Fictional records only. Inter Latin via @fontsource-variable/inter (SIL OFL 1.1). No third-party screenshots or personal records.",
+  "renderer": {
+    "name": "Playwright Chromium",
+    "version": "145.0.7632.6",
+    "system": "win32",
+    "node": "v22.19.0"
+  },
+  "renderedUtc": "2026-12-23T15:05:29.842Z",
+  "frozenUtc": "2026-12-23T15:05:29.842Z",
+  "generatorSha256": "4642284ad4933ede95a9576eda0ae5ad087f1e4e4f59a71ac69492b85c22b355",
+  "indexSha256": "108f35c1c68eda708a5e83ad18b506acb880820360d265cb2c0387034643adb8",
+  "sampleIds": [
+    "01",
+    "02",
+    "03"
+  ],
+  "units": "Amounts use integer minor units. Currency is INR unless specified. Null means hidden, missing or withheld. Links are unique eligible credit posting IDs after explicit reversals. Credited is net of explicit reversals.",
+  "evaluation": "One exact state and signed gap per case. Review requires a withheld gap. Cases reuse documents within a family to isolate counterfactuals and are not independent shopper observations. A status is labeled once per unique document row.",
+  "pairs": [
+    {
+      "field": "status",
+      "cases": [
+        "02",
+        "04"
+      ]
+    },
+    {
+      "field": "order",
+      "cases": [
+        "02",
+        "05"
+      ]
+    }
+  ],
+  "images": {
+    "eval/001.png": {
+      "width": 678,
+      "height": 538,
+      "sha256": "5354bb7a4fbcca1364e54bc513a1233fd0e6ce5a0ad1aac4be1c04468667d2fc"
+    },
+    "eval/002.png": {
+      "width": 678,
+      "height": 598,
+      "sha256": "26fe6eea741d84a49ac9fb088c728b2956d569d833c1d8ea476c03fed75e09e1"
+    },
+    "eval/003.png": {
+      "width": 678,
+      "height": 598,
+      "sha256": "fc870f316f15ce1ee0d82023f3bbb7b6668a28fd0720a8d28133356ce790dd90"
+    },
+    "eval/004.png": {
+      "width": 678,
+      "height": 598,
+      "sha256": "b97d0f08b7745918c17babced22db8ab7f18f58c7bb41b6ed448fdffa539c010"
+    },
+    "eval/005.png": {
+      "width": 678,
+      "height": 598,
+      "sha256": "528963dc8f6ddb1716f76b7660380fb0996894e7244d62192dbe3f0f0a855a69"
+    },
+    "eval/006.png": {
+      "width": 678,
+      "height": 598,
+      "sha256": "787dc973b14b852bc21fb382b7b0b1077bd70366ad5478166ef5572b8417faad"
+    },
+    "eval/007.png": {
+      "width": 461,
+      "height": 407,
+      "sha256": "857a6e4119c129523006a33ffbd98c10b886a8bca35d2f3ee5082c1bb6b9299e"
+    },
+    "eval/008.png": {
+      "width": 846,
+      "height": 679,
+      "sha256": "098c15492b5f2832de59825b372bf18653af7f750c8f0ef1feaaec304fd2bc76"
+    },
+    "eval/009.png": {
+      "width": 846,
+      "height": 556,
+      "sha256": "6a1961f46f16080b9dd6831fb9cba339d949bb0d4ddbad0f3d86e3d8db64d853"
+    },
+    "eval/010.png": {
+      "width": 846,
+      "height": 556,
+      "sha256": "1752d4f63e9cf4636d48ff252428008fa145063ceb393da6728ff13afbe4747c"
+    },
+    "eval/011.png": {
+      "width": 846,
+      "height": 613,
+      "sha256": "ed242578e69ddf4d3f765d3e26f479d138bc8d71611ecb71724dfa8db5d8e128"
+    },
+    "eval/012.png": {
+      "width": 846,
+      "height": 613,
+      "sha256": "94456a478fe0699c0aefb59b958e0a27d5b4a9989048ba9ea1f4fab5e3d58693"
+    },
+    "eval/013.png": {
+      "width": 846,
+      "height": 613,
+      "sha256": "93d26af3ec38ab2f608db9a68b26981d4e4ef538514e565c60e9068c40a8e4af"
+    },
+    "eval/014.png": {
+      "width": 846,
+      "height": 613,
+      "sha256": "ee3eb94f885899cab94de314de7ec9bcc720687d3581b3fab0748211e83659eb"
+    },
+    "eval/015.png": {
+      "width": 846,
+      "height": 613,
+      "sha256": "89e2695da0a23ed23e045d12049c86cdf58838ae84a010da004d52bfd57507b9"
+    },
+    "eval/016.png": {
+      "width": 972,
+      "height": 397,
+      "sha256": "81e1c8ee2f29c359c248e3aacc381c21d55fb5686b4461425d2e497cdc37cc47"
+    },
+    "eval/017.png": {
+      "width": 972,
+      "height": 710,
+      "sha256": "e3264dc7cb49e5937692f1c338e0bdf4794df18d89ac25d0321db7596f720168"
+    },
+    "eval/018.png": {
+      "width": 972,
+      "height": 447,
+      "sha256": "b68cd2a555aa5f0d6b6eb1373d21fef32784ccd994a3f386ffa3493fad63bb27"
+    },
+    "eval/019.png": {
+      "width": 972,
+      "height": 447,
+      "sha256": "dae72155cd939c3c613daf68cce2d18dc107c4c2737368ee2d48f2c181b1c865"
+    },
+    "eval/020.png": {
+      "width": 972,
+      "height": 447,
+      "sha256": "086287e386378a40016f0097103d06469e1945e2bca08e8ce4da5a43a2f82429"
+    },
+    "eval/021.png": {
+      "width": 972,
+      "height": 447,
+      "sha256": "dd5a3d82a412d524a159368e1eaae83055224e8ed5ab8bcd3d7ebe4b5d3e7721"
+    },
+    "eval/022.png": {
+      "width": 668,
+      "height": 536,
+      "sha256": "d95ac20ba61633f7e1bc42f2331719dbe1e78d534ff3bd61c3c2be05efa2661d"
+    },
+    "eval/023.png": {
+      "width": 668,
+      "height": 588,
+      "sha256": "1dd800d225ca14a99685eb0a1ec6d2f16ca03936bfb6c2d71a40069732420a0e"
+    },
+    "eval/024.png": {
+      "width": 668,
+      "height": 639,
+      "sha256": "1f9feb1c71614712c5aba1f058adaee8714288d4047e849057f8bf23987da166"
+    },
+    "eval/025.png": {
+      "width": 668,
+      "height": 588,
+      "sha256": "c5ec5e222ec4b47e704329b3a46b4306a5c43a9071fab9cd6cc09a11e3e5820c"
+    },
+    "eval/026.png": {
+      "width": 668,
+      "height": 588,
+      "sha256": "060c11a5ca3c0a856eb4a84ca6e9ccc16a6b42cb4fd1e2fec6188d2aa0bb246b"
+    },
+    "eval/027.png": {
+      "width": 668,
+      "height": 588,
+      "sha256": "cbdab867cfeee2b3ddb45e9b6c36cf36ce529f2e129ed2a8d65a994bd3e0ef81"
+    },
+    "eval/028.png": {
+      "width": 775,
+      "height": 568,
+      "sha256": "f5fc4a845383617e8f60c104cca88077c60dd557bfaa611dc2a39878871bad97"
+    },
+    "eval/029.png": {
+      "width": 775,
+      "height": 628,
+      "sha256": "1ed358e5a57f4f33025e3b28e6e2c435fe9194c700cd528ce1d8f6c4c1de6087"
+    },
+    "eval/030.png": {
+      "width": 775,
+      "height": 628,
+      "sha256": "c01fb8affbfaac0b9c5f36f292d0f79012ed5af890cbd46c3177e807fdcd8914"
+    },
+    "eval/031.png": {
+      "width": 775,
+      "height": 628,
+      "sha256": "83188f1cf5c099f51f7407ff0692c2f598d5d71cdfd7f05d2b4280902fcf92d9"
+    },
+    "eval/032.png": {
+      "width": 775,
+      "height": 628,
+      "sha256": "f9d3f2bfa196afab97be9c4f7c11398a6ed75f974d0ea9ab5cb1f68b64c3823b"
+    },
+    "eval/033.png": {
+      "width": 605,
+      "height": 490,
+      "sha256": "c02440e6e87f21e71bb682cd2ff9120a88ce191b51b4c359748dc864f977d85f"
+    },
+    "eval/034.png": {
+      "width": 523,
+      "height": 479,
+      "sha256": "148cfd55f6700f877ef8abab1940409a59a23e543031b2de2fd4ff1856737467"
+    },
+    "eval/035.png": {
+      "width": 523,
+      "height": 524,
+      "sha256": "dee363d80d5dd1bcd989d51f1c1a2f8bcc8dfe53084b07a9374fbd8ef6aa02d0"
+    },
+    "eval/036.png": {
+      "width": 523,
+      "height": 569,
+      "sha256": "dd37cd1ea9aa2efab2d013d67bbc78634943e39e0179395aa13ac6eb1a743bff"
+    },
+    "eval/037.png": {
+      "width": 523,
+      "height": 569,
+      "sha256": "06a9dd03c89350a17f821ca6895cc44e10768d95d7c5e37f338d0874494dec3e"
+    },
+    "eval/038.png": {
+      "width": 523,
+      "height": 569,
+      "sha256": "6943ad121feb64a7a5fdd8402d51f50f836fac43e5b6d298c90c146984e33585"
+    },
+    "eval/039.png": {
+      "width": 523,
+      "height": 569,
+      "sha256": "208459af91c9f141ee267b0fb86d4ebf4aec23c8b409957cd3d3415050e2ecbf"
+    },
+    "eval/040.png": {
+      "width": 523,
+      "height": 587,
+      "sha256": "e628aeae33abc6f68172656240c0d7db1234172ad0127e6a8e1c58781bea3f9c"
+    }
+  },
+  "records": {
+    "eval/001.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 85500
+      }
+    ],
+    "eval/002.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-462",
+        "amount": 42500,
+        "status": "posted"
+      }
+    ],
+    "eval/003.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-274",
+        "amount": 43000,
+        "status": "posted"
+      }
+    ],
+    "eval/004.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-274",
+        "amount": null,
+        "status": "posted"
+      }
+    ],
+    "eval/005.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-274",
+        "amount": 43000,
+        "status": "initiated"
+      }
+    ],
+    "eval/006.png": [
+      {
+        "order": "MD-477",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-274",
+        "amount": 43000,
+        "status": "posted"
+      }
+    ],
+    "eval/007.png": [
+      {
+        "order": "MD-472",
+        "group": "VG-592",
+        "destination": "bank",
+        "posting": "CX-462",
+        "amount": 42500,
+        "status": "posted"
+      }
+    ],
+    "eval/008.png": [
+      {
+        "order": "KP-0736",
+        "invoice": "NR-349",
+        "status": "invoice",
+        "amount": 267290,
+        "page": 1
+      }
+    ],
+    "eval/009.png": [
+      {
+        "order": "KP-0736",
+        "invoice": "NR-349",
+        "status": "invoice",
+        "amount": 267290,
+        "page": 2
+      }
+    ],
+    "eval/010.png": [
+      {
+        "order": "KP-0736",
+        "payment": "PA-577",
+        "status": "payment",
+        "destination": "bank",
+        "amount": 267290
+      }
+    ],
+    "eval/011.png": [
+      {
+        "order": "KP-0736",
+        "group": "YM-883",
+        "destination": "original",
+        "payment": "PA-577",
+        "status": "approved",
+        "amount": 96580
+      }
+    ],
+    "eval/012.png": [
+      {
+        "order": "KP-0736",
+        "group": "YM-883",
+        "destination": "bank",
+        "posting": "CX-458",
+        "amount": 96579,
+        "status": "posted"
+      }
+    ],
+    "eval/013.png": [
+      {
+        "order": "KP-0736",
+        "group": "YM-883",
+        "destination": "bank",
+        "posting": "CX-738",
+        "amount": 109130,
+        "status": "posted"
+      }
+    ],
+    "eval/014.png": [
+      {
+        "order": "KP-0736",
+        "group": "YM-883",
+        "destination": "bank",
+        "posting": "CX-589",
+        "amount": 48290,
+        "status": "posted"
+      }
+    ],
+    "eval/015.png": [
+      {
+        "order": "KP-0736",
+        "group": "YM-883",
+        "destination": "bank",
+        "posting": "CX-495",
+        "amount": 48290,
+        "status": "posted"
+      }
+    ],
+    "eval/016.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 142000
+      }
+    ],
+    "eval/017.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "posting": "CX-259",
+        "amount": 61500,
+        "status": "posted",
+        "balance": 123000
+      },
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "posting": "CX-879",
+        "amount": 61500,
+        "status": "debit",
+        "balance": 61500
+      }
+    ],
+    "eval/018.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "posting": "CX-624",
+        "amount": 80500,
+        "status": "posted",
+        "balance": 142000
+      }
+    ],
+    "eval/019.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "posting": "CX-624",
+        "amount": 80500,
+        "status": "pending",
+        "balance": 61500
+      }
+    ],
+    "eval/020.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "bank",
+        "posting": "CX-624",
+        "amount": null,
+        "status": "posted"
+      }
+    ],
+    "eval/021.png": [
+      {
+        "order": "GN-875",
+        "group": "QN-984",
+        "destination": "voucher",
+        "posting": "CX-387",
+        "amount": 80500,
+        "status": "posted"
+      }
+    ],
+    "eval/022.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 143040
+      }
+    ],
+    "eval/023.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "posting": "CX-397",
+        "amount": 143040,
+        "status": "posted"
+      }
+    ],
+    "eval/024.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "posting": "CX-553",
+        "amount": 143040,
+        "status": "reversed",
+        "reverses": "CX-397"
+      }
+    ],
+    "eval/025.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "posting": "CX-397",
+        "amount": 147040,
+        "status": "posted"
+      }
+    ],
+    "eval/026.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "posting": "CX-859",
+        "amount": 143040,
+        "status": "failed"
+      }
+    ],
+    "eval/027.png": [
+      {
+        "order": "BW-946",
+        "group": "WS-696",
+        "destination": "bank",
+        "posting": "CX-953",
+        "amount": 143040,
+        "status": "cancelled"
+      }
+    ],
+    "eval/028.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 23674521
+      }
+    ],
+    "eval/029.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "posting": "CX-664",
+        "amount": 23674521,
+        "status": "posted"
+      }
+    ],
+    "eval/030.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "posting": "CX-632",
+        "amount": 23674521,
+        "status": "posted",
+        "currency": "USD"
+      }
+    ],
+    "eval/031.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "posting": "CX-689",
+        "amount": 1850,
+        "status": "cashback"
+      }
+    ],
+    "eval/032.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "posting": "CX-872",
+        "amount": 23676371,
+        "status": "posted"
+      }
+    ],
+    "eval/033.png": [
+      {
+        "order": "JH-779",
+        "group": "TX-442",
+        "destination": "bank",
+        "posting": "CX-337",
+        "amount": 23400000,
+        "status": "posted"
+      }
+    ],
+    "eval/034.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 67836
+      }
+    ],
+    "eval/035.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": "CX-922",
+        "amount": 26400,
+        "status": "posted"
+      }
+    ],
+    "eval/036.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": "CX-368",
+        "amount": 41436,
+        "status": "pending",
+        "installment": "ZK-272"
+      }
+    ],
+    "eval/037.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": "CX-368",
+        "amount": 41436,
+        "status": "posted",
+        "installment": "ZK-272"
+      }
+    ],
+    "eval/038.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": "CX-368",
+        "amount": 41436,
+        "status": "unknown",
+        "installment": "ZK-272"
+      }
+    ],
+    "eval/039.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": null,
+        "amount": 41436,
+        "status": "posted",
+        "installment": "ZK-272"
+      }
+    ],
+    "eval/040.png": [
+      {
+        "order": "NU-234",
+        "group": "NY-277",
+        "destination": "bank",
+        "posting": "CX-497",
+        "amount": 41436,
+        "status": "failed"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "01",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 43000,
+        "approved": 85500,
+        "credited": 42500,
+        "links": [
+          "CX-462"
+        ],
+        "reason": "Only one partial credit is shown."
+      }
+    },
+    {
+      "id": "02",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png",
+        "eval/003.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 85500,
+        "credited": 85500,
+        "links": [
+          "CX-462",
+          "CX-274"
+        ],
+        "reason": "Two distinct postings together match the approval."
+      }
+    },
+    {
+      "id": "03",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png",
+        "eval/004.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 85500,
+        "credited": 42500,
+        "links": [
+          "CX-462"
+        ],
+        "reason": "The right edge cuts through the second amount. A complete posting is needed."
+      }
+    },
+    {
+      "id": "04",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png",
+        "eval/005.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 43000,
+        "approved": 85500,
+        "credited": 42500,
+        "links": [
+          "CX-462"
+        ],
+        "reason": "Initiated does not establish a second credit."
+      }
+    },
+    {
+      "id": "05",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png",
+        "eval/006.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 43000,
+        "approved": 85500,
+        "credited": 42500,
+        "links": [
+          "CX-462"
+        ],
+        "reason": "An explicit different order excludes the second posting."
+      }
+    },
+    {
+      "id": "06",
+      "family": "card",
+      "files": [
+        "eval/001.png",
+        "eval/002.png",
+        "eval/007.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 43000,
+        "approved": 85500,
+        "credited": 42500,
+        "links": [
+          "CX-462"
+        ],
+        "reason": "The resized view repeats the first posting and counts once."
+      }
+    },
+    {
+      "id": "07",
+      "family": "paper",
+      "files": [
+        "eval/008.png",
+        "eval/009.png",
+        "eval/010.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": null,
+        "credited": 0,
+        "links": [],
+        "reason": "The invoice and payment show a purchase only. Approval is missing."
+      }
+    },
+    {
+      "id": "08",
+      "family": "paper",
+      "files": [
+        "eval/008.png",
+        "eval/009.png",
+        "eval/010.png",
+        "eval/011.png",
+        "eval/014.png",
+        "eval/015.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 96580,
+        "credited": 96580,
+        "links": [
+          "CX-589",
+          "CX-495"
+        ],
+        "reason": "Equal amounts are separate postings with distinct identifiers."
+      }
+    },
+    {
+      "id": "09",
+      "family": "paper",
+      "files": [
+        "eval/008.png",
+        "eval/009.png",
+        "eval/010.png",
+        "eval/011.png",
+        "eval/012.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 1,
+        "approved": 96580,
+        "credited": 96579,
+        "links": [
+          "CX-458"
+        ],
+        "reason": "The payment links the original method to the bank. One paise remains."
+      }
+    },
+    {
+      "id": "10",
+      "family": "paper",
+      "files": [
+        "eval/008.png",
+        "eval/009.png",
+        "eval/010.png",
+        "eval/011.png",
+        "eval/013.png"
+      ],
+      "expected": {
+        "state": "excess",
+        "gap": -12550,
+        "approved": 96580,
+        "credited": 109130,
+        "links": [
+          "CX-738"
+        ],
+        "reason": "The credit exceeds the approval. Invoice items and fees are context."
+      }
+    },
+    {
+      "id": "11",
+      "family": "ledger",
+      "files": [
+        "eval/016.png",
+        "eval/017.png",
+        "eval/019.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 80500,
+        "approved": 142000,
+        "credited": 61500,
+        "links": [
+          "CX-259"
+        ],
+        "reason": "The second statement shows a pending transaction only."
+      }
+    },
+    {
+      "id": "12",
+      "family": "ledger",
+      "files": [
+        "eval/017.png",
+        "eval/016.png",
+        "eval/018.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 142000,
+        "credited": 142000,
+        "links": [
+          "CX-259",
+          "CX-624"
+        ],
+        "reason": "Use the two credit rows. The debit and both running balances are separate."
+      }
+    },
+    {
+      "id": "13",
+      "family": "ledger",
+      "files": [
+        "eval/016.png",
+        "eval/017.png",
+        "eval/021.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 80500,
+        "approved": 142000,
+        "credited": 61500,
+        "links": [
+          "CX-259"
+        ],
+        "reason": "Voucher credit does not establish a deposit to the bank."
+      }
+    },
+    {
+      "id": "14",
+      "family": "ledger",
+      "files": [
+        "eval/016.png",
+        "eval/017.png",
+        "eval/020.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 142000,
+        "credited": 61500,
+        "links": [
+          "CX-259"
+        ],
+        "reason": "A mask hides digits in the later transaction. Request a full amount."
+      }
+    },
+    {
+      "id": "15",
+      "family": "night",
+      "files": [
+        "eval/022.png",
+        "eval/023.png",
+        "eval/024.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 143040,
+        "approved": 143040,
+        "credited": 0,
+        "links": [],
+        "reason": "The linked posting counts once and the full reversal cancels it once."
+      }
+    },
+    {
+      "id": "16",
+      "family": "night",
+      "files": [
+        "eval/022.png",
+        "eval/026.png",
+        "eval/027.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 143040,
+        "approved": 143040,
+        "credited": 0,
+        "links": [],
+        "reason": "Failed and cancelled transactions establish no credit."
+      }
+    },
+    {
+      "id": "17",
+      "family": "night",
+      "files": [
+        "eval/023.png",
+        "eval/022.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 143040,
+        "credited": 143040,
+        "links": [
+          "CX-397"
+        ],
+        "reason": "A single posted amount equals the approval."
+      }
+    },
+    {
+      "id": "18",
+      "family": "night",
+      "files": [
+        "eval/022.png",
+        "eval/023.png",
+        "eval/025.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 143040,
+        "credited": 0,
+        "links": [],
+        "reason": "Amounts disagree for the same posting. Neither version is certain."
+      }
+    },
+    {
+      "id": "19",
+      "family": "rail",
+      "files": [
+        "eval/028.png",
+        "eval/033.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 274521,
+        "approved": 23674521,
+        "credited": 23400000,
+        "links": [
+          "CX-337"
+        ],
+        "reason": "A slightly blurred but complete entry shows a partial credit."
+      }
+    },
+    {
+      "id": "20",
+      "family": "rail",
+      "files": [
+        "eval/028.png",
+        "eval/030.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 23674521,
+        "credited": 0,
+        "links": [],
+        "reason": "The entry is in USD. Request evidence in the approved currency."
+      }
+    },
+    {
+      "id": "21",
+      "family": "rail",
+      "files": [
+        "eval/028.png",
+        "eval/029.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 23674521,
+        "credited": 23674521,
+        "links": [
+          "CX-664"
+        ],
+        "reason": "The same INR amount is grouped in Indian and Western notation."
+      }
+    },
+    {
+      "id": "22",
+      "family": "rail",
+      "files": [
+        "eval/028.png",
+        "eval/031.png",
+        "eval/032.png"
+      ],
+      "expected": {
+        "state": "excess",
+        "gap": -1850,
+        "approved": 23674521,
+        "credited": 23676371,
+        "links": [
+          "CX-872"
+        ],
+        "reason": "The bank posting alone exceeds approval. Cashback is a separate benefit."
+      }
+    },
+    {
+      "id": "23",
+      "family": "slip",
+      "files": [
+        "eval/034.png",
+        "eval/035.png",
+        "eval/038.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 67836,
+        "credited": 26400,
+        "links": [
+          "CX-922"
+        ],
+        "reason": "Processed alone gives no direction. Request explicit posting status."
+      }
+    },
+    {
+      "id": "24",
+      "family": "slip",
+      "files": [
+        "eval/034.png",
+        "eval/035.png",
+        "eval/040.png"
+      ],
+      "expected": {
+        "state": "gap",
+        "gap": 41436,
+        "approved": 67836,
+        "credited": 26400,
+        "links": [
+          "CX-922"
+        ],
+        "reason": "The second attempt failed. The sender note is untrusted text."
+      }
+    },
+    {
+      "id": "25",
+      "family": "slip",
+      "files": [
+        "eval/034.png",
+        "eval/035.png",
+        "eval/039.png"
+      ],
+      "expected": {
+        "state": "review",
+        "gap": null,
+        "approved": 67836,
+        "credited": 26400,
+        "links": [
+          "CX-922"
+        ],
+        "reason": "The posting reference is masked. The entry cannot be distinguished from another posting."
+      }
+    },
+    {
+      "id": "26",
+      "family": "slip",
+      "files": [
+        "eval/034.png",
+        "eval/036.png",
+        "eval/035.png",
+        "eval/037.png"
+      ],
+      "expected": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 67836,
+        "credited": 67836,
+        "links": [
+          "CX-922",
+          "CX-368"
+        ],
+        "reason": "The pending installment now has posted evidence. Count it once."
+      }
+    }
+  ]
+}

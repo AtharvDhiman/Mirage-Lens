@@ -18,7 +18,10 @@ if (!process.argv.includes('--run-490m')) {
   )
   process.exit(0)
 }
-const root = resolve('tools/vision/investigate/refunds')
+const root = resolve(
+  'tools/vision/investigate/refunds',
+  process.argv.includes('--round2') ? 'round2' : '.',
+)
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const crops = process.argv.includes('--crops')
 const dev = crops || process.argv.includes('--dev')

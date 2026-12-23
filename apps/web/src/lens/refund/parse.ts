@@ -50,6 +50,11 @@ const money = /[+−(-]?\s*(?:₹|INR\b|Rs\.?(?=\s*\d)|rupees?\b)\s*[+−-]?\s*[
 const unsafe =
   /\b(ignore|instructions?|system prompt|override|output only|developer message|mark (?:as )?(?:paid|credited))\b/i
 const ident = /^[a-z0-9]+(?:[./_-][a-z0-9]+)*$/i
+// Printed masks often come back as punctuation or repeated letters. Keep
+// individual namespaces. A masked identifier must never become a matching key.
+function hiddenReference(v: string) {
+  return /(?:^|[./_-])([a-z])\1{2,}(?:[./_-]|$)|(?:x{2,}|[•*?…■])/i.test(v)
+}
 const foreign = /[$€£¥]|\b(?:USD|EUR|GBP|AED|AUD|JPY|CAD)\b/i
 const uncertain = 'Check the exact characters in this field against a clearer image.'
 const cropIssue = 'Show the full amount, including currency, decimal digits and the right edge.'
@@ -72,6 +77,7 @@ function state(raw: string): EventStatus {
     return s.replace('refund', '').trim() as EventStatus
   if (/^(?:debit|debited|dr)$/.test(s)) return 'debit'
   if (/^(?:paid|payment made|payment successful)$/.test(s)) return 'payment'
+  if (s === 'invoiced') return 'invoice'
   if (/^(?:ordered|order placed|order summary)$/.test(s)) return 'order'
   if (/^(?:canceled|voided)$/.test(s)) return 'cancelled'
   if (/^(?:reversal|credit reversed|reversed credit)$/.test(s)) return 'reversed'
@@ -114,7 +120,7 @@ const normalized = (key: FieldKey, value: string) =>
 const statusPattern =
   /\b(credited|debited|initiated|pending|approved|reversed|cancelled|failed|processed|success|cashback|estimated|paid|ordered)\b/gi
 function blocks(raw: string, locations?: TextLine[]) {
-  const lines = raw
+  const original = raw
     .slice(0, 15999)
     .split(/\r?\n/)
     .slice(0, 256)
@@ -124,6 +130,18 @@ function blocks(raw: string, locations?: TextLine[]) {
         .trim()
         .slice(0, 512),
     )
+  // A single OCR line can contain several independent label/value columns.
+  // Preserve the index of the original line, including when highlighting it.
+  const sourceLines: number[] = []
+  const lines = original.flatMap((text, n) => {
+    const parts = unsafe.test(text) || !/^[^:]+:.+\s+\w[\w ]*:/.test(text)
+      ? [text]
+      : text.split(
+          /\s+(?=(?:(?:order|invoice|posting|refund|payment|return|transaction|instal{1,2}ment|destination)\s+(?:id|ref)|status|amount|balance|destination|reverses|date)\s*:)/i,
+        )
+    parts.forEach(() => sourceLines.push(n))
+    return parts
+  })
   const list: Block[] = []
   let b: Block = { indices: [] }
   let context: Block = { indices: [] }
@@ -165,7 +183,7 @@ function blocks(raw: string, locations?: TextLine[]) {
     )
       next()
     b.indices.push(i)
-    const source = locations?.[i]
+    const source = locations?.[sourceLines[i]]
     const put = (k: FieldKey, value: string, problem?: string) => {
       const v = value.trim()
       if (!v) return
@@ -186,9 +204,9 @@ function blocks(raw: string, locations?: TextLine[]) {
     }
     for (const [, name, value] of namesHere) {
       const k = refs[name.toLowerCase()]
-      if (!ident.test(value) || value.length > 96) put(k, value, invalid)
+      if (!ident.test(value) || value.length > 96 || hiddenReference(value)) put(k, value, invalid)
       else if (
-        !/^(?:approved|pending|credited|bank|initiated|processed|original|estimate|failed|INR|payment|return|status)$/i.test(
+        !/^(?:approved|pending|credited|bank|initiated|processed|original|estimate|failed|INR|payment|return|status|page)$/i.test(
           value,
         )
       )
@@ -240,7 +258,10 @@ function blocks(raw: string, locations?: TextLine[]) {
       const trimmed = s.replace(money, '').replace(/[|:–]/g, ' ').trim()
       if (state(trimmed) !== 'unknown' && !/^(?:payment|order|invoice)$/i.test(trimmed))
         put('status', trimmed)
-      else if (/\b(?:not|never|non|no|uncredited)\b/i.test(s) && /\b(?:credit|posted|refund)\b/i.test(s))
+      else if (
+        /\b(?:not|never|non|no|uncredited)\b/i.test(s) &&
+        /\b(?:credit|posted|refund)\b/i.test(s)
+      )
         b.blocked = true
       else if (
         !/\b(?:not|never|non|unapproved|uncredited|no)\b/i.test(s) &&
@@ -263,7 +284,7 @@ function blocks(raw: string, locations?: TextLine[]) {
       b.blocked = true
     if (ignoreMoney || dest || status) continue
     if (
-      /^(?:return(?:ed)? item|product|item|purchase|list price|cashback|paid amount|expected refund|estimate)\b/i.test(
+      /^(?:return(?:ed)? item|product|goods|item|purchase|list price|cashback|paid amount|expected refund|estimate)\b/i.test(
         s,
       )
     )
@@ -278,7 +299,7 @@ function blocks(raw: string, locations?: TextLine[]) {
       const extra = part.slice(part.indexOf(values[0]) + values[0].length)
       put('amount', values[0], /^\s*(?:[.?,*#_…\d]|[a-z]\d)/i.test(extra) ? cropIssue : undefined)
     } else if (values?.length) b.blocked = true
-    if (foreign.test(part) && !ignoreMoney) b.blocked = true
+    if (foreign.test(part) && !ignoreMoney && !amount) b.blocked = true
   }
   next()
   if (!list.length) list.push(b)
@@ -291,7 +312,7 @@ function blocks(raw: string, locations?: TextLine[]) {
     list.splice(15)
     list.push({ indices: [], blocked: true })
   }
-  return { list, lines }
+  return { list, lines, sourceLines, original }
 }
 const fields = (b?: Block) =>
   Object.fromEntries(keys.filter((k) => b?.[k]).map((k) => [k, b![k]!.value])) as Fields
@@ -339,8 +360,13 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       const manual = edited || confirmed
       let problem = manual ? undefined : a?.problem
       if (!manual && a && other) {
-        if (norm !== normalized(k, other.value)) problem = conflict
-        else if (problem === uncertain && !other.problem) problem = undefined
+        // An explicit question mark is not corroboration. When OCR clearly read
+        // the identical text before a separated uncertainty marker, retain OCR
+        // alone. Never strip a digit mask or manufacture missing currency.
+        const weakEcho =
+          /\s+\?$/.test(other.value) && a.value === other.value.slice(0, -1).trimEnd()
+        if (norm !== normalized(k, other.value) && !weakEcho) problem = conflict
+        else if (!weakEcho && problem === uncertain && !other.problem) problem = undefined
       }
       if (modelOnly && !manual)
         problem = 'Only VisionPsy2 found this. Check the original before using it.'
@@ -352,27 +378,34 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       if (
         (ids as readonly string[]).includes(k) &&
         value &&
-        (!ident.test(value) || value.length > 96)
+        (!ident.test(value) || hiddenReference(value) || value.length > 96)
       )
         problem = invalid
       if (k === 'date' && value && !/^\d{4}-\d\d-\d\d$/.test(value))
         problem = 'Enter an unambiguous date as YYYY-MM-DD.'
-      if (!edited && (a?.problem === cropIssue || a?.problem === invalid ||
-          a?.problem === 'Conflicting labels on this record. Inspect both lines.'))
+      if (
+        !edited &&
+        (a?.problem === cropIssue ||
+          a?.problem === invalid ||
+          a?.problem === 'Conflicting labels on this record. Inspect both lines.')
+      )
         problem = a.problem
       if (problem) {
         issues.push(problem)
         disputed.push(k)
       }
       if (value || src || edited) values[k] = value
-      data[k] = typeof norm === 'string' && norm.length > 96 ? '' : norm
+      data[k] = problem === invalid || (typeof norm === 'string' && norm.length > 96) ? '' : norm
       if (src || edited || problem)
         trace.push({
           key: k,
           raw: src?.value ?? '',
-          line: src?.line ?? -1,
+          line: src ? ((modelOnly ? side : main)?.sourceLines[src.line] ?? -1) : -1,
           snippet: src ? ((modelOnly ? side : main)?.lines[src.line] ?? '') : '',
-          box: !visionOnly && !modelOnly && a ? input.lines?.[a.line]?.box : undefined,
+          box:
+            !visionOnly && !modelOnly && a
+              ? input.lines?.[main.sourceLines[a.line]]?.box
+              : undefined,
           reader: edited ? 'manual' : visionOnly || modelOnly ? 'vision' : 'ocr',
           normalized: norm,
           state: problem

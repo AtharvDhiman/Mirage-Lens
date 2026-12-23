@@ -4,7 +4,10 @@ import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
-import { extract, needsVision, cropFor } from '../../../../apps/web/src/lens/refund/parse.ts'
+const second = process.argv.includes('--round2')
+const { extract, needsVision, cropFor } = second
+  ? await import('../../../../apps/web/src/lens/refund/parse.ts')
+  : await import('../../../../apps/web/src/lens/refund/parse-v1.ts')
 import { caseSchema } from '../../../../apps/web/src/lens/refund/types.ts'
 import { reconcile } from '../../../../apps/web/src/lens/refund/reconcile.ts'
 import {
@@ -13,9 +16,10 @@ import {
   targeted,
   promptVersion,
 } from '../../../../apps/web/src/lens/refund/prompts.ts'
-import { compare } from './score.mjs'
+const { compare } = second ? await import('./round2/score.mjs') : await import('./score.mjs')
 
-const root = fileURLToPath(new URL('.', import.meta.url))
+const original = fileURLToPath(new URL('.', import.meta.url))
+const root = second ? resolve(original, 'round2') : original
 const text = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
 const read = (file) => JSON.parse(text(resolve(root, file)))
 const sha = (t) => createHash('sha256').update(t).digest('hex')
@@ -37,12 +41,21 @@ if (record)
   )
 for (const path of ['parse', 'money', 'types', 'reconcile', 'prompts']) {
   const relative = 'apps/web/src/lens/refund/' + path + '.ts'
-  signature[relative] = sha(text(relative))
+  signature[relative] = sha(
+    text(!second && path === 'parse' ? relative.replace('parse.ts', 'parse-v1.ts') : relative),
+  )
 }
 for (const path of ['capture.mjs', 'score.mjs', 'groups.json', 'index.json']) {
-  signature[path] = sha(text(resolve(root, path)))
+  signature[path] = sha(
+    text(
+      path === 'capture.mjs'
+        ? resolve(original, second ? path : 'capture-v1.mjs')
+        : resolve(root, path),
+    ),
+  )
 }
-for (const split of ['dev', 'crops', 'eval']) {
+if (second) signature.scorer = sha(text(resolve(original, 'score.mjs')))
+for (const split of second ? ['eval'] : ['dev', 'crops', 'eval']) {
   const load = (file) => {
     const key = 'saved/' + split + '/' + file + '.json'
     const raw = text(
@@ -175,7 +188,7 @@ if (record) {
 } else if (alternate) write(resolve(alternate, 'results-' + Date.now() + '.json'), report)
 else
   assert.deepEqual(
-    report,
+    JSON.parse(JSON.stringify(report)),
     read('results.json'),
     'Published report does not match the captured evidence',
   )
