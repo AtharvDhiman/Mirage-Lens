@@ -1,0 +1,93 @@
+{
+  "sha256": "0631eaba280a4d560a7bc5755453e1dd63ff5064f154beba877ca5d1221309a6",
+  "started": "2026-12-23T14:52:48.058Z",
+  "first": false,
+  "cached": true,
+  "raw": "Statement entry\nOrder ID: YM-248\nRefund ID: RF-553\nPosting ID: TX-352\nInstallment ID: LK-768\nDestination: Bank\nAmount: INR 350.00\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.16588314304902618,
+        "width": 0.4097677188802859,
+        "height": 0.0577568838146407
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: YM-248",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.3049026192075218,
+        "width": 0.3412745681953544,
+        "height": 0.03290799194089994
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RF-553",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.39019476158495636,
+        "width": 0.35259082787373436,
+        "height": 0.033579583613163155
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: TX-352",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.4748153122901276,
+        "width": 0.3627159023228112,
+        "height": 0.04298186702484891
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Installment ID: LK-768",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.5621222296843519,
+        "width": 0.42167957117331745,
+        "height": 0.032907991940899994
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.6474143720617864,
+        "width": 0.31447290053603333,
+        "height": 0.03223640026863672
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 350.00",
+      "box": {
+        "x": 0.05360333531864205,
+        "y": 0.7750167897918065,
+        "width": 0.46098868374032165,
+        "height": 0.040295500335795875
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.07623585467540203,
+        "y": 0.8938885157824042,
+        "width": 0.30077427039904703,
+        "height": 0.033579583613163266
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: YM-248  \nRefund ID: RF-553  \nPosting ID: TX-352  \nInstallment ID:LK-768  \nDestination: Bank  \nAmount: INR 350.00  \nStatus: Credited",
+  "ocrMs": 1676,
+  "visionMs": 12338,
+  "readyMs": 14
+}

@@ -1,0 +1,99 @@
+{
+  "sha256": "fa0833112970318b977a07ed43f57ffc32887ac5adb180bbf8781180db2a1ae0",
+  "started": "2026-12-23T14:53:25.314Z",
+  "first": false,
+  "cached": true,
+  "raw": "Statement entry\nOrder ID: AX-724\nRefund ID: RF-267\nPosting ID: TX-928\nInstallment ID: LK-486\nDestination: Bank\nAmount: INR 150.00\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.16588314304902618,
+        "width": 0.4097677188802859,
+        "height": 0.0577568838146407
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: AX-724",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.3049026192075218,
+        "width": 0.33293627159023226,
+        "height": 0.03290799194089994
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Refund ID: RF-267",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.39019476158495636,
+        "width": 0.3513996426444312,
+        "height": 0.033579583613163155
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: TX-928",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.4748153122901276,
+        "width": 0.3633114949374628,
+        "height": 0.04298186702484891
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Installment ID: LK-486",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.5621222296843519,
+        "width": 0.42167957117331745,
+        "height": 0.032907991940899994
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.6474143720617864,
+        "width": 0.31447290053603333,
+        "height": 0.03223640026863672
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 150.00",
+      "box": {
+        "x": 0.05360333531864205,
+        "y": 0.7750167897918065,
+        "width": 0.46098868374032165,
+        "height": 0.040295500335795875
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.07623585467540203,
+        "y": 0.8938885157824042,
+        "width": 0.30077427039904703,
+        "height": 0.033579583613163266
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Status: Credited",
+  "region": {
+    "x": 0.02860333531864205,
+    "y": 0.7500167897918065,
+    "width": 0.5109886837403217,
+    "height": 0.202451309603761
+  },
+  "ocrMs": 655,
+  "visionMs": 5622,
+  "readyMs": 10
+}

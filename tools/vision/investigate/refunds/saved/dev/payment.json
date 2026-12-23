@@ -1,0 +1,73 @@
+{
+  "sha256": "de69f23f6749235392e1d970a990fd12b6589eaa0165546ff9187f49205f7a64",
+  "started": "2026-12-23T14:49:49.912Z",
+  "first": false,
+  "cached": true,
+  "raw": "Payment receipt\nOrder ID: AX-724\nPayment ID: PY-538\nDestination: Bank\nAmount: INR 1,500.00\nStatus: Paid",
+  "lines": [
+    {
+      "text": "Payment receipt",
+      "box": {
+        "x": 0.05573770491803279,
+        "y": 0.19806403574087864,
+        "width": 0.412568306010929,
+        "height": 0.07222635889798959
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AX-724",
+      "box": {
+        "x": 0.0546448087431694,
+        "y": 0.3685778108711839,
+        "width": 0.3333333333333333,
+        "height": 0.03946388682055102
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PY-538",
+      "box": {
+        "x": 0.055191256830601096,
+        "y": 0.47282204020848845,
+        "width": 0.38469945355191254,
+        "height": 0.050632911392405056
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.055191256830601096,
+        "y": 0.573343261355175,
+        "width": 0.3147540983606557,
+        "height": 0.03946388682055102
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 1,500.00",
+      "box": {
+        "x": 0.053551912568306013,
+        "y": 0.7304542069992555,
+        "width": 0.5049180327868852,
+        "height": 0.06105733432613547
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Paid",
+      "box": {
+        "x": 0.07650273224043716,
+        "y": 0.8719285182427401,
+        "width": 0.2185792349726776,
+        "height": 0.04095309009679826
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: AX-724  \nPayment ID: PY-538  \nDestination: Bank  \nAmount: INR 1,500.00  \nStatus: Paid",
+  "ocrMs": 1733,
+  "visionMs": 11801,
+  "readyMs": 14
+}

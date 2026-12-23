@@ -1,0 +1,83 @@
+{
+  "sha256": "b5cb93bd7d9d541b696b34640ab1c61fea841323f10de1144f3738f5b211d399",
+  "started": "2026-12-23T14:50:03.477Z",
+  "first": false,
+  "cached": true,
+  "raw": "Return confirmation\nOrder ID: AX-724\nPayment ID: PY-538\nRefund ID: RF-267\nDestination: Original payment method\nAmount: INR 400.00\nStatus: Approved",
+  "lines": [
+    {
+      "text": "Return confirmation",
+      "box": {
+        "x": 0.055776892430278883,
+        "y": 0.1791988756148981,
+        "width": 0.5036994877632328,
+        "height": 0.05200281096275475
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: AX-724",
+      "box": {
+        "x": 0.05463858850313034,
+        "y": 0.3338018271257906,
+        "width": 0.33352305065452476,
+        "height": 0.03583977512297959
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Payment ID: PY-538",
+      "box": {
+        "x": 0.05520774046670461,
+        "y": 0.4279690794096978,
+        "width": 0.3847467273762094,
+        "height": 0.045678144764581874
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RF-267",
+      "box": {
+        "x": 0.05520774046670461,
+        "y": 0.5193253689388616,
+        "width": 0.35173591348890154,
+        "height": 0.037245256500351376
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Destination: Original payment method",
+      "box": {
+        "x": 0.05520774046670461,
+        "y": 0.6134926212227688,
+        "width": 0.6892430278884462,
+        "height": 0.045678144764581874
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Amount: INR 400.00",
+      "box": {
+        "x": 0.053500284575981785,
+        "y": 0.7540407589599438,
+        "width": 0.46101309049516226,
+        "height": 0.04356992269852422
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Status: Approved",
+      "box": {
+        "x": 0.07626636311895275,
+        "y": 0.8854532677442024,
+        "width": 0.32327831531018786,
+        "height": 0.04497540407589595
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: AX-724  \nPayment ID: PY-538  \nRefund ID: RF-267  \nDestination: Original payment method  \nAmount: INR 400.00  \nStatus: Approved",
+  "ocrMs": 2037,
+  "visionMs": 16535,
+  "readyMs": 32
+}

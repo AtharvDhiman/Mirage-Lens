@@ -1,0 +1,93 @@
+{
+  "sha256": "f3dd9aa75bedebfcad96d29559396119b935107af818dbeb12b16c91715380ba",
+  "started": "2026-12-23T14:51:17.897Z",
+  "first": false,
+  "cached": true,
+  "raw": "Statement entry\nOrder ID: AX-724\nRefund ID: RF-267\nPosting ID: TX-643\nInstallment ID: LK-753\nDestination: Bank\nAmount: INR 250.00\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.05460750853242321,
+        "y": 0.16640986132511557,
+        "width": 0.4095563139931741,
+        "height": 0.05855161787365176
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AX-724",
+      "box": {
+        "x": 0.05460750853242321,
+        "y": 0.30431432973805855,
+        "width": 0.33310580204778156,
+        "height": 0.03312788906009245
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RF-267",
+      "box": {
+        "x": 0.0552901023890785,
+        "y": 0.3898305084745763,
+        "width": 0.35221843003412967,
+        "height": 0.03389830508474573
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: TX-643",
+      "box": {
+        "x": 0.0552901023890785,
+        "y": 0.47534668721109397,
+        "width": 0.3631399317406143,
+        "height": 0.04314329738058553
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Installment ID: LK-753",
+      "box": {
+        "x": 0.0552901023890785,
+        "y": 0.5624036979969184,
+        "width": 0.42184300341296926,
+        "height": 0.03312788906009245
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.0552901023890785,
+        "y": 0.6479198767334361,
+        "width": 0.3146757679180887,
+        "height": 0.03235747303543912
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 250.00",
+      "box": {
+        "x": 0.05392491467576792,
+        "y": 0.7750385208012327,
+        "width": 0.46075085324232085,
+        "height": 0.04006163328197221
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.07713310580204778,
+        "y": 0.8952234206471494,
+        "width": 0.29965870307167236,
+        "height": 0.03312788906009245
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: AX-724  \nRefund ID: RF-267  \nPosting ID: TX-643  \nInstallment ID:LK-753  \nDestination: Bank  \nAmount: INR 250.00  \nStatus: Credited",
+  "ocrMs": 1578,
+  "visionMs": 12319,
+  "readyMs": 11
+}

@@ -1,0 +1,93 @@
+{
+  "sha256": "49f6646b02e6b806a3724927d607ffebd738eab271a14d5349be6f56000dff0e",
+  "started": "2026-12-23T14:51:56.913Z",
+  "first": false,
+  "cached": true,
+  "raw": "Statement entry\nOrder ID: HZ-934\nRefund ID: RF-382\nPosting ID: TX-534\nInstallment ID: LK-928\nDestination: Bank\nAmount: INR 710.00\nStatus: Credited",
+  "lines": [
+    {
+      "text": "Statement entry",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.16588314304902618,
+        "width": 0.4097677188802859,
+        "height": 0.0577568838146407
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Order ID: HZ-934",
+      "box": {
+        "x": 0.0547945205479452,
+        "y": 0.3049026192075218,
+        "width": 0.33114949374627756,
+        "height": 0.03290799194089994
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Refund ID: RF-382",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.39019476158495636,
+        "width": 0.3519952352590828,
+        "height": 0.033579583613163155
+      },
+      "confidence": 93
+    },
+    {
+      "text": "Posting ID: TX-534",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.4748153122901276,
+        "width": 0.36390708755211437,
+        "height": 0.04298186702484891
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Installment ID: LK-928",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.5621222296843519,
+        "width": 0.42167957117331745,
+        "height": 0.032907991940899994
+      },
+      "confidence": 91
+    },
+    {
+      "text": "Destination: Bank",
+      "box": {
+        "x": 0.05539011316259678,
+        "y": 0.6474143720617864,
+        "width": 0.31447290053603333,
+        "height": 0.03223640026863672
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Amount: INR 710.00",
+      "box": {
+        "x": 0.05360333531864205,
+        "y": 0.7750167897918065,
+        "width": 0.46098868374032165,
+        "height": 0.040295500335795875
+      },
+      "confidence": 94
+    },
+    {
+      "text": "Status: Credited",
+      "box": {
+        "x": 0.07623585467540203,
+        "y": 0.8938885157824042,
+        "width": 0.30077427039904703,
+        "height": 0.033579583613163266
+      },
+      "confidence": 96
+    }
+  ],
+  "vision": "Order ID: HZ-934 ? INR 710.00 ? Refund ID: RF-382 ? Posting ID: TX-534 ? Installment ID:LK-928 ? Destination: Bank ? Amount: INR 710.00 ? Status: Credited ?",
+  "ocrMs": 1678,
+  "visionMs": 12148,
+  "readyMs": 15
+}

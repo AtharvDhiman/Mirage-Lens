@@ -1,0 +1,63 @@
+{
+  "sha256": "cbd9954075079435f2e29e30aae0d997023253403269e72061d75129d1f29cd4",
+  "started": "2026-12-23T14:49:34.879Z",
+  "first": true,
+  "cached": true,
+  "raw": "Order summary\nOrder ID: AX-724\nInvoice ID: VN-345\nAmount: INR 1,500.00\nStatus: Ordered",
+  "lines": [
+    {
+      "text": "Order summary",
+      "box": {
+        "x": 0.0546448087431694,
+        "y": 0.22350993377483444,
+        "width": 0.3978142076502732,
+        "height": 0.07698675496688742
+      },
+      "confidence": 96
+    },
+    {
+      "text": "Order ID: AX-724",
+      "box": {
+        "x": 0.0546448087431694,
+        "y": 0.4097682119205298,
+        "width": 0.3333333333333333,
+        "height": 0.04387417218543044
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Invoice ID: VN-345",
+      "box": {
+        "x": 0.055191256830601096,
+        "y": 0.5240066225165563,
+        "width": 0.3628415300546448,
+        "height": 0.04552980132450335
+      },
+      "confidence": 92
+    },
+    {
+      "text": "Amount: INR 1,500.00",
+      "box": {
+        "x": 0.053551912568306013,
+        "y": 0.6978476821192053,
+        "width": 0.5049180327868852,
+        "height": 0.06788079470198671
+      },
+      "confidence": 95
+    },
+    {
+      "text": "Status: Ordered",
+      "box": {
+        "x": 0.07650273224043716,
+        "y": 0.859271523178808,
+        "width": 0.2923497267759563,
+        "height": 0.04387417218543044
+      },
+      "confidence": 95
+    }
+  ],
+  "vision": "Order ID: AX-724  \nInvoice ID: VN-345  \nAmount: INR 1,500.00  \nStatus: Ordered",
+  "ocrMs": 1638,
+  "visionMs": 13381,
+  "readyMs": 2123
+}
