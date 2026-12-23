@@ -6,21 +6,22 @@ import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 const second = process.argv.includes('--round2')
 const { extract, needsVision, cropFor } = second
-  ? await import('../../../../apps/web/src/lens/refund/parse.ts')
-  : await import('../../../../apps/web/src/lens/refund/parse-v1.ts')
-import { caseSchema } from '../../../../apps/web/src/lens/refund/types.ts'
-import { reconcile } from '../../../../apps/web/src/lens/refund/reconcile.ts'
+  ? await import('./legacy/lens/refund/parse.ts')
+  : await import('./legacy/lens/refund/parse-v1.ts')
+import { caseSchema } from './legacy/lens/refund/types.ts'
+import { reconcile } from './legacy/lens/refund/reconcile.ts'
 import {
   engines,
   transcript,
   targeted,
   promptVersion,
-} from '../../../../apps/web/src/lens/refund/prompts.ts'
+} from './legacy/lens/refund/prompts.ts'
 const { compare } = second ? await import('./round2/score.mjs') : await import('./score.mjs')
 
 const original = fileURLToPath(new URL('.', import.meta.url))
 const root = second ? resolve(original, 'round2') : original
-const text = (path) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+const source = path => path.startsWith('apps/web/src/lens/') ? resolve(original,'legacy/lens',path.slice('apps/web/src/lens/'.length)) : path
+const text = (path) => readFileSync(source(path), 'utf8').replaceAll('\r\n', '\n')
 const read = (file) => JSON.parse(text(resolve(root, file)))
 const sha = (t) => createHash('sha256').update(t).digest('hex')
 const write = (file, data) =>
