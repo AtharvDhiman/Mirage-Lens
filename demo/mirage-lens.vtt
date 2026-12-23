@@ -2,73 +2,81 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:04.000
-Can you trust a plus sign on a scoreboard?
+Could you spot six extra dollars on a receipt?
 
 2
-00:00:04.000 --> 00:00:09.000
-This fictional Flash card claims a two-dollar gain on 20 fills.
+00:00:04.000 --> 00:00:08.000
+Clay & Pine shows a total of $135.60.
 
 3
-00:00:09.000 --> 00:00:13.000
-I open the image in the local VisionPsy2 reader.
+00:00:08.000 --> 00:00:13.000
+This example opens with a saved VisionPsy2 desktop reading.
 
 4
-00:00:13.000 --> 00:00:18.000
-I check the reading against the image. The sign is positive.
+00:00:13.000 --> 00:00:17.000
+Here is the original text the model read from the image.
 
 5
-00:00:18.000 --> 00:00:23.000
-The raw answer shows 20 fills and 100 followers.
+00:00:17.000 --> 00:00:22.000
+I asked for the printed total. Both saved reads agree.
 
 6
-00:00:23.000 --> 00:00:28.000
-I replay Flash with the same 100 followers.
+00:00:22.000 --> 00:00:27.000
+I select Total to see the exact row on the receipt.
 
 7
-00:00:28.000 --> 00:00:33.000
-All 20 fills match. The replay shows a two-dollar loss.
+00:00:27.000 --> 00:00:31.000
+A saved OCR scan also reads $135.60.
 
 8
-00:00:33.000 --> 00:00:38.000
-The downloaded report puts the readings side by side.
+00:00:31.000 --> 00:00:36.000
+But subtotal plus tax, less the discount, gives $129.60.
 
 9
-00:00:38.000 --> 00:00:42.000
-It preserves the original model answer for review.
+00:00:36.000 --> 00:00:41.000
+I ask about the math. The local check flags a $6 gap.
 
 10
-00:00:42.000 --> 00:00:47.000
-Now try Harbor. The edge cuts off the amount.
+00:00:41.000 --> 00:00:46.000
+I save the figures and calculation without the screenshot.
 
 11
-00:00:47.000 --> 00:00:52.000
-The model returns a plus sign and a dollar sign. No digits.
+00:00:46.000 --> 00:00:51.000
+On a second receipt, the right edge cuts through the total.
 
 12
-00:00:52.000 --> 00:00:57.000
-Lens flags the crop. I leave the amount blank.
+00:00:51.000 --> 00:00:56.000
+The first reading ends in a question mark.
 
 13
-00:00:57.000 --> 00:01:01.000
-I confirm the review and run the replay.
+00:00:56.000 --> 00:01:02.000
+Asked directly, VisionPsy2 invents a total of $55.00.
 
 14
-00:01:01.000 --> 00:01:07.000
-The replay gives $7.40. The image cannot confirm it.
+00:01:02.000 --> 00:01:07.000
+The cropped row returns only $5. The digits are still missing.
 
 15
-00:01:07.000 --> 00:01:13.000
-In this saved run, all 26 fully visible fields were read correctly.
+00:01:07.000 --> 00:01:12.000
+Lens leaves the amount unresolved. I need the full receipt.
 
 16
-00:01:13.000 --> 00:01:18.000
-Four cards match, one differs and two are incomplete.
+00:01:12.000 --> 00:01:17.000
+On a transfer, $250 plus a $1.25 fee matches the debit.
 
 17
-00:01:18.000 --> 00:01:24.000
-You can inspect the evidence behind each result.
+00:01:17.000 --> 00:01:22.000
+The trade shows $120 profit and an 18% return.
 
 18
-00:01:24.000 --> 00:01:29.000
-A match checks the numbers. It cannot prove authenticity.
+00:01:22.000 --> 00:01:27.000
+The profit checks out. The simple return is only 12%.
+
+19
+00:01:27.000 --> 00:01:32.000
+I upload the first receipt. OCR runs in this browser.
+
+20
+00:01:32.000 --> 00:01:36.000
+Matching numbers alone cannot prove authenticity.
 
