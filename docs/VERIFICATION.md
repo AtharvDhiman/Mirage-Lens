@@ -1,6 +1,21 @@
 # Mirage Lens verification
 
-## 23 December 2026 · Refund Investigator
+## 23 December 2026 · Rupee recognition on live uploads
+
+The [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) update from [1f34207](https://github.com/AtharvDhiman/Mirage-Lens/commit/1f3420761192020ceea7aa0ad5fd21890be16bf7) went live in [2acb254](https://github.com/AtharvDhiman/Mirage-Lens/commit/2acb254a1c9a29a81822cefb6f2a8b3d323bbf18). The [Pages deployment](https://github.com/AtharvDhiman/Mirage-Lens/actions/runs/51377186868) succeeded. All 68 application files fetched from the public site matched the committed bytes. The existing demo tree was unchanged.
+
+**Fresh browser OCR on the previously tested set.** The [browser regression](../tools/refund-regression.mjs) verified the hashes of all 40 synthetic images and used the normal picker with neutral names for all 26 packets. It compared every signed gap and the approved and credited amounts in the downloaded JSON with the frozen answers after all uploads completed. No saved responses, manual edits or confirmations were used.
+
+- Chromium 145 and WebKit 26 on the public site each got **26/26** decisions right. Each browser resolved 19/19 readable cases and held 7/7 incomplete or conflicting ones. There were zero incorrect clearances, unexpected holds or subtotal mismatches.
+- Cases 19, 21 and 22 now show a ₹2,745.21 gap, a zero gap and an ₹18.50 excess respectively. Case 20 still requires review because its credit is denominated in US dollars. All four share the same [approval](../tools/vision/investigate/refunds/round2/eval/028.png).
+- The [currency check](../apps/web/src/lens/refund/currency.ts) uses the screenshot pixels. It requires two upper bars, a diagonal leg and separately aligned digits and punctuation. Weak text also needs a matching second OCR read of the row. The original transcript is retained in the viewer. The export flags a successful symbol check without embedding the source pixels or raw text.
+- Run `npm run build` and `npm run refund:regression` locally, or `npm run refund:regression -- --live` for the public site. The [independent controls](../tests/refund-currency.spec.ts) use separate synthetic images. The two control tests passed in each browser on the public site. A real yen symbol, JPY, CNY, USD, a masked digit and clipped decimals stayed unresolved. The tests used the same Chromium-rendered synthetic PNGs in both engines.
+
+The local release passed type checking, lint, 438 unit and property tests, six scorer tests, both archived replays, 20 in-memory contract checks, the production build and 114 browser tests. Desktop browser engines were used for this release. No physical phone or personal receipts were tested.
+
+These cases were known during development. General accuracy on unseen screenshots remains unmeasured. The 23/26 below remains the measurement before the change. The archived model comparisons and recorded OCR transcripts have not been rewritten.
+
+## 23 December 2026 · Initial Refund Investigator release
 
 The [Pages build](https://github.com/AtharvDhiman/Mirage-Lens/actions/runs/51370125935) published [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) from [80f8380](https://github.com/AtharvDhiman/Mirage-Lens/commit/80f8380da8213223bdffe6ba90d108ff9fbddc3f) in Pages commit [95dc6da](https://github.com/AtharvDhiman/Mirage-Lens/commit/95dc6da0ada6bf903225a172f3d31c74905d5102). All 68 public application files matched the committed bytes, including the model workers and OCR data. The remaining file in the stage is the `.nojekyll` marker. The existing `demo/` tree was unchanged.
 

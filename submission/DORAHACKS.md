@@ -12,7 +12,7 @@ I tested the official QVAC VisionPsy2-490M-GGUF revision `6cf5815fe06c87445e4870
 
 ### Results and reproducibility
 
-See [RESULTS.md](../RESULTS.md) in the project root. Run `npm ci`, `npm run refund:check` and `npm run dev -- --open /#/refund`. The [full study](../tools/vision/investigate/refunds/STUDY.md) includes images, raw answers, commands, measured runtime and both frozen comparisons. On the second 26 synthetic cases, OCR made 23 correct decisions, the model alone made 11 and assistance made 16, including seven necessary holds for each. Assistance completed nine of 19 readable packets. OCR remains the default. No corrections are counted as automatic successes.
+See [RESULTS.md](../RESULTS.md) in the project root. Run `npm ci`, `npm run refund:check` and `npm run dev -- --open /#/refund`. The [full study](../tools/vision/investigate/refunds/STUDY.md) includes images, raw answers, commands, measured runtime and both frozen comparisons. On the second 26 synthetic cases, OCR made 23 correct decisions, the model alone made 11 and assistance made 16, including seven necessary holds for each. Assistance completed nine of 19 readable packets. OCR remains the default. No manual corrections are counted as automatic successes. After the comparison, I added a pixel check for ₹ when OCR reports ¥. A [fresh public browser run](../docs/VERIFICATION.md) on the same known set returned 19 correct amounts and seven necessary reviews in each of Chromium and WebKit. This is a regression result for the OCR workflow. The original model scores still stand.
 
 ### Difficult case and research feedback
 

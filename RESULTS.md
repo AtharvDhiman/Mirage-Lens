@@ -12,6 +12,10 @@ All inputs are fictional. Each **reading** links the unedited `vision` answer, i
 
 The approval response appended uncertainty markers. Clear OCR text can remain evidence when the model echoes that text with a separate question mark. A missing digit or disagreement cannot be repaired by balancing the account.
 
+## Follow-up on the published app
+
+The [live upload check](docs/VERIFICATION.md) reran all 26 packets after adding image-based rupee recognition. Default OCR on both Chromium and WebKit now gives the correct 19 amounts and seven required reviews without a manual edit. The three recovered cases shared one screenshot. This regression result uses previously seen cases. The original comparison below is unchanged.
+
 ## Which reader helped?
 
 The first run caught a meaningful failure. [OCR misread a mask](tools/vision/investigate/refunds/saved/eval/039.json) as a valid posting ID. The model flagged the mask and assistance prevented an incorrect clearance. We preserved that result, hardened the parser and ran a fresh set of 40 images, using revised layouts in the same six families. **OCR won on the second set.** Assistance resolved fewer readable cases and added no correct decision over OCR on that set.

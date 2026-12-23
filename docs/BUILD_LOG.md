@@ -7,6 +7,8 @@ The Lens checkout began clean at `e921ddebf92c2175b5dab9a2aee4a0129e6e4108` on `
 - `a2126ee` integrated navigation, examples, uploads, source comparison, review, report and privacy flows. The previous receipt, transfer, simulation and study routes remain separate. See [the results](../RESULTS.md) for the measurements and [verification](VERIFICATION.md) for reproduction. The source manifest records the exact packaged revision.
 - The existing Tesseract pipeline, both VisionSession browser runtimes, image validation and static build are reused. The fictional screenshots, parser, deterministic ledger, independent scoring and refund workspace were made with OpenAI Codex assistance for the Lens repository. No volunteer or real financial record contributed to these experiments.
 
+- [1f34207](https://github.com/AtharvDhiman/Mirage-Lens/commit/1f3420761192020ceea7aa0ad5fd21890be16bf7) added a pixel check for uncertain rupee symbols, separate currency controls and the opt-in browser regression. The [Pages deployment](https://github.com/AtharvDhiman/Mirage-Lens/actions/runs/51377186868) published it to the same repository at [2acb254](https://github.com/AtharvDhiman/Mirage-Lens/commit/2acb254a1c9a29a81822cefb6f2a8b3d323bbf18). [Public verification](VERIFICATION.md) keeps the original OCR result separate from the post-fix run.
+
 ### Historical work
 
 > Historical record from the imported Mirage repository. See the [Lens retest](../tools/vision/EVALUATION.md) and [current release guide](DEPLOY.md) for this project.
