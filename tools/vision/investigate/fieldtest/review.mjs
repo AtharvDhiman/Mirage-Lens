@@ -24,13 +24,13 @@ for (const reviewed of [false, true]) {
       assert.equal(seen, expected, 'Incorrect definitive verdict for ' + spec.id)
       counts.correctDecisions++
     }
-    if (spec.id === '017') assert.equal(seen, 'unknown')
+    if (spec.id === '017' || spec.id === '052') assert.equal(seen, 'unknown')
   }
   assert.deepEqual(
     counts,
     reviewed
-      ? { correctDecisions: 78, neededHolds: 18, extraHolds: 12 }
-      : { correctDecisions: 60, neededHolds: 18, extraHolds: 30 },
+      ? { correctDecisions: 77, neededHolds: 18, extraHolds: 13 }
+      : { correctDecisions: 59, neededHolds: 18, extraHolds: 31 },
   )
   console.log(reviewed ? 'Simulated confirmation' : 'Before confirmation', counts)
 }

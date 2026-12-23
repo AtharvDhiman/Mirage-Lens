@@ -1,6 +1,6 @@
 # VisionPsy · Readiness and build history
 
-**23 December 2026.** This early prototype targets [Everyday Apps](https://dorahacks.io/hackathon/visionpsy/detail). Registration has not been verified and the project has not been submitted.
+**23 December 2026 · Pre-event prototype.** This project targets [VisionPsy · Everyday Apps](https://dorahacks.io/hackathon/visionpsy/detail). Registration and team details are unverified. The project has not been submitted. Meaningful work during the January build window is still required.
 
 | Material | What to inspect |
 | --- | --- |
@@ -9,23 +9,36 @@
 | [Experiment](../tools/vision/investigate/README.md) | Four inputs and four follow-ups. The cropped amount exposes two real model failures. |
 | [Additional layouts](../tools/vision/investigate/stress/README.md) | Three held-out synthetic layouts. Compare recovered label–value pairs and arithmetic decisions. |
 | [33-case benchmark](../tools/vision/investigate/benchmark/README.md) | Frozen labels, original images, both raw reader outputs, timings and uncorrected failures. |
+| [108-image study](../tools/vision/investigate/fieldtest/README.md) | Full OCR set, preselected 12-image 850M WebGPU comparison and automatic upload decisions. Keep simulated confirmations separate. |
+| [490M browser evidence](../tools/vision/investigate/fieldtest/mobile/README.md) | Live CPU inference in desktop Chrome with an Android profile, including the missing-cents failure. |
+| [Device checks](../docs/VERIFICATION.md) | The physical Android retest found a one-cent discrepancy after visual review. The iPhone profile was browser emulation. Physical iPhone upload, live inference and report verification remain untested. |
 | [Video](https://atharvdhiman.github.io/Mirage-Lens/demo/) · [MP4](https://atharvdhiman.github.io/Mirage-Lens/demo/mirage-lens.mp4?v=3) | 108-second December rehearsal with English captions. The demonstration includes a fresh browser model read, shortened wait, human confirmation, a cropped amount and the two-document export. |
 | [Build description](DORAHACKS.md) | Draft for reviewer questions with links, model critique and disclosure. |
 
-## Additional work before the event
+## Pre-event history and reused work
 
-The [108-image study](../tools/vision/investigate/fieldtest/README.md), local auto-read, manual review safeguards for tabular layouts and partial decimals, [review metrics](../docs/REVIEW-METRICS.md), [volunteer test](USABILITY.md) and one-cent demonstration all predate the event. Preserve the actual last pre-event source revision when measuring January changes. The 108-second video covers the earlier December build. It does not show these additions.
+The December audit used [source 0a12206d](https://github.com/AtharvDhiman/Mirage-Lens/tree/0a12206d865b1fd093538bb849fc4724ce5f8957) and [Pages 204c0b09](https://github.com/AtharvDhiman/Mirage-Lens/tree/204c0b094aeacbb2fda811edff6a943fc23a4562). That source is two commits past the field-study tag. The audit predates the latest receipt parsing, disputed-field review and mobile regression work. These changes also count as pre-event work.
 
-## January checklist
-
-1. Verify registration, team details and the [official rules](https://dorahacks.io/hackathon/visionpsy/detail). The published submission window runs from **11 January 2027 at 17:30 IST to 17 January at 21:30 IST**. Recheck it before filing.
-2. Preserve the [first independent version](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-2026-12-23) and the [investigator baseline](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-investigator-2026-12-23). The original simulator, new workspace, focused reads, question flow, benchmarks, website and video are all prior work. A separate repository alone does not satisfy the organizer's requirement for meaningful work during the event.
-3. [The two-image comparison](ASSETS/pair.png), reader safeguards, 33-case experiment, challenge and updated film are also December work. Preserve [this revision](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-reconciliation-2026-12-23). **Proposed event-week work** would link a multi-page bill to individual payments or refunds. Show which payments cover each line and keep partial, duplicate or ambiguous payments unresolved. This extension remains unbuilt.
-4. Test new event-week changes on a separate set of labeled images with consent. Include an ambiguous pair, a cropped receipt and a difficult layout. Record incorrect matches, correct abstentions, time, human corrections and limitations. Document the inputs, expected outputs, raw model responses and final results.
-5. Update [the draft](DORAHACKS.md) with actual commits, contributors, roles, credits, fresh evidence and feedback. Re-record the changed workflow, keep the video under two minutes and include the difficult case. Attach the public clip using **+ Video** and confirm signed-out playback.
-6. Check every link and review the final entry before submitting. Exclude private images, credentials and personal identifiers from public material.
-
+| Milestone | Reused material |
+| --- | --- |
+| [Original Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70) and [first independent Lens version](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-2026-12-23) | Simulator, scorecard reader, interface, reports, recorded cases, browser reading and site. |
+| [Investigation workspace](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-investigator-2026-12-23) | Fictional receipts, transfers and trades, calculator, crops, questions, evidence, reports and layout tests. |
+| [Reconciliation](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-reconciliation-2026-12-23) | [Two-document comparison](ASSETS/pair.png), reader disagreement checks, 33-image experiment, practice challenge and 108-second rehearsal. |
+| [Field study](https://github.com/AtharvDhiman/Mirage-Lens/tree/pre-event-field-study-2026-12-23) | 108 images, one-cent example, auto-read, review safeguards, device checks, [local review metrics](../docs/REVIEW-METRICS.md) and randomized volunteer exercise. |
+| [Mobile CPU release](https://github.com/AtharvDhiman/Mirage-Lens/tree/39a2ee40f2f2a2a9a031d414510cbe4e26fd3648) and [first parser fix](https://github.com/AtharvDhiman/Mirage-Lens/commit/0a12206d865b1fd093538bb849fc4724ce5f8957) | Opt-in QVAC VisionPsy2-490M GGUF with wllama and the one-line transfer correction. The December video predates the field study and these mobile changes. |
 
 ## Volunteer test protocol
 
-Invite willing testers to use the built-in fictional receipt on their own phones. Under **Try a 60-second challenge** ask them to time their first answer and record whether they opened the check. Have them optionally choose device type and clarity, then save the local feedback file. Ask separately before using any result. The site does not collect responses or private uploads. A familiar receipt can bias performance. Record prior exposure, use new examples for independent evaluation and distinguish physical devices from browser emulations. No volunteer outcomes are claimed here.
+No volunteer outcomes are available. Both [test procedures](USABILITY.md) are optional. Ask separately for permission to use anonymous results.
+
+- **Randomized text exercise.** Choose **Try a 60-second challenge → Volunteer test → Open first receipt**. Each run draws three distinct receipts from nine. The app times first answers and records optional use of **Show Lens check**. Device, prior exposure and clarity are optional. **Save feedback JSON** saves a local file. **Start challenge** reuses a familiar receipt for practice. The text exercise and practice challenge do not measure OCR or model quality.
+- **Full upload workflow.** Use unfamiliar fictional files and observe review, corrections, decisions and reopened exports under OCR and opt-in live VisionPsy2. Record physical devices separately from emulation and keep automated runs out of human results. The facilitator’s examples are already known to developers.
+
+## January checklist
+
+1. **Before the window**, verify registration on the intended account, contributors, team details and [official dates](https://dorahacks.io/hackathon/visionpsy/detail). The December schedule lists **11 January 2027 at 17:30 IST through 17 January at 21:30 IST** for submissions. Registration and Build submission are separate steps.
+2. **Immediately before event work starts**, mark the actual last pre-event source commit with a tag. Record the full commit ID, public link and corresponding deployed revision. Preserve earlier tags and include all intervening work in the prior-work disclosure. The final pre-event revision is still pending.
+3. **During the event**, build and document a meaningful change with dated commits. One unbuilt idea is to link a multi-page bill to payments and refunds while holding duplicate or unclear references.
+4. **Measure the change** on a newly frozen set of unfamiliar fictional images. Compare end-to-end OCR and VisionPsy2 outcomes, recording errors, holds, elapsed time, corrections and exports. For at least three examples show the input, expectation, unedited model response, final result and edits. Include a difficult or incomplete case and explain what the model could improve.
+5. **Update the [Build draft](DORAHACKS.md)** with the public source, setup, prompts, versions, hardware, actual changes, contributors, credits and test limitations. Answer the three Build questions. Record the new workflow and tricky case in two minutes or less. Attach the public clip with **+ Video** and test playback and repository access signed out.
+6. **Before filing**, check links and remove private details. With permission, optional Community Reach evidence can link to public feedback and the specific change it informed. Verify the entry on the intended account after submission.

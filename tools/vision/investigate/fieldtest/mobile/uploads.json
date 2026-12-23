@@ -1,0 +1,1570 @@
+{
+  "browser": "159.0.8154.112",
+  "method": "Uploaded 108 fictional benchmark images individually in signed-out Chrome at 390 CSS pixels via the file input, fresh OCR, automatic safeguards, without edits, manual review or a model download. No use of file names as hints.",
+  "result": {
+    "total": 108,
+    "correctDeterminate": 68,
+    "wrongDeterminate": [],
+    "expUnknownHeld": 18,
+    "additionalHolds": [
+      "017",
+      "022",
+      "025",
+      "020",
+      "023",
+      "021",
+      "027",
+      "063",
+      "076",
+      "079",
+      "074",
+      "077",
+      "075",
+      "081",
+      "091",
+      "097",
+      "095",
+      "098",
+      "093",
+      "096",
+      "106",
+      "105"
+    ],
+    "ext": [],
+    "errors": []
+  },
+  "cases": [
+    {
+      "id": "001",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "004",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "007",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "002",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "005",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "008",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "003",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "006",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "009",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "010",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "013",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "016",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "011",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "014",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "017",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "012",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "015",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "018",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "019",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "022",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "025",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "020",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "023",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "026",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "021",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "024",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "027",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "028",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "031",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "034",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "029",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "032",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "035",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "030",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "033",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "036",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "037",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "040",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "043",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "038",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "041",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "044",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "039",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "042",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "045",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "046",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "049",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "052",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "047",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "050",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "053",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "048",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "051",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "054",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "055",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "058",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "061",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "056",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "059",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "062",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "057",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "060",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "063",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "064",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "067",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "070",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "065",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "068",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "071",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "066",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "069",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "072",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "073",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "076",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "079",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "074",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "077",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "080",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "075",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "078",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "081",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "082",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "085",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "088",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "083",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "086",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "089",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "084",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "087",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "090",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "091",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "094",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "097",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "092",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "095",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "098",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "093",
+      "expected": "match",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "096",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "099",
+      "expected": "unknown",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "100",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "103",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "106",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "101",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    },
+    {
+      "id": "104",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "107",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "102",
+      "expected": "different",
+      "seen": "different",
+      "label": "Figures differ"
+    },
+    {
+      "id": "105",
+      "expected": "different",
+      "seen": "unknown",
+      "label": "Needs review"
+    },
+    {
+      "id": "108",
+      "expected": "match",
+      "seen": "match",
+      "label": "Figures agree"
+    }
+  ],
+  "simulatedConfirmation": [
+    {
+      "id": "001",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nSubtotal $17.83\nSales tax $0.89\nGratuity $2.75\nDiscount -$1.25\nGrand total $20.22\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "004",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nSub-total $20.62\nTax $1.03\nHandling $0.99\nDiscount -$2.50\nAmount due $19.85\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "007",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nHearth Market\nItems total $23.41\nVAT $1.17\nGratuity $2.75\nTotal paid C1]\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Low OCR confidence for Total."
+      ],
+      "clicked": true,
+      "after": "Needs review"
+    },
+    {
+      "id": "002",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nAmount sent $59.19\nFee $1.09\nTax on fee $0.20\nTotal debit $60.49\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "005",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nPrincipal $109.92\nBank fee $2.90\nGST $0.52\nTotal charged $113.\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Incomplete evidence for Total debited. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "008",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nHearth Payments\nAmount sent $160.65\nService fee $0.00\nTotal debited $160.65\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "003",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nEntry price $25.00\nExit price EUR 27.00\nShares 4\nTrading fee $0.04\nNet profit $7.96\nReturn 7.96%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "006",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nOpen price $100.00\nClose price $93.00\nQuantity 8\nTrading fee $0.08\nNet profit -$56.08\nROI -7.01%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "009",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nHearth Portfolio\nBuy price $200.00\nSell price $212.00\nUnits 10\nTrading fee $0.10\nNet profit $121.90\nReturn 6.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "010",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nItems total $26.20\nTax $1.57\nDelivery fee $4.99\nAmount due $32.47\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "013",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nSubtotal $28.99\nVAT $1.74\nSurcharge $1.55\nCoupon -$2.50\nTotal paid $29.78\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "016",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nClover Market\nSub-total $31.78\nSales tax $1.91\nDelivery fee $4.99\nCoupon -$3.75\nGrand total $34.93\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "011",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nTransfer amount $211.38\nBank fee $0.50\nGST $0.09\nTotal debited $211.97\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "014",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nYou sent $262.11\nService fee $1.75\nTax $0.32\nTotal debit $264.18\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "017",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nClover Payments\nTransfer amount $312.84\nTransfer fee $3.95\nTax on fee $0.7\nTotal charged $317.49\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy.",
+        "Tax has one decimal digit where the other amounts have two. In the Tax field, clear the amount and retype exactly what you see, even if unchanged. Leave it blank if unreadable."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "012",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nBuy price $50.00\nSell price $46.50\nQuantity 8\nNet profit -$28.00\nROI -7.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "015",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nEntry price $125.00\nExit price $132.50\nUnits 10\nNet profit $77.00\nReturn 6.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "018",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nClover Portfolio\nOpen price $25.00\nClose price $24.00\nShares 5\nNet profit -$5.00\nROI -4.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "019",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Sub-total $34.57\nMarket\nVAT $2.42\nHandling $0.99\nDiscount -$1.25\nTotal paid $36.\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Incomplete evidence for Total. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "022",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Items total $37.36\nMarket\nSales tax $2.62\nGratuity $2.75\nGrand total $42.73\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "025",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLantern Subtotal $40.15\nMarket\nTax $2.81\nHandling $0.99\nDiscount -$3.75\nAmount due $41.70\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "020",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Principal $363.57\nPayments\nService fee $2.90\nTax $0.52\nTotal charged $366.99\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "023",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Amount sent $414.30\nPayments\nTransfer fee $0.00\nTotal debited $414.29\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "026",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLantern Principal $465.03\nPayments\nFee $1.09\nGST $0.20\nTotal debit EUR 466.32\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "021",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Open price $100.00\nPortfolio\nClose price $106.00\nUnits 10\nTrading fee $0.10\nNet profit $61.90\nReturn 5.99%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "024",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Buy price $200.00\nPortfolio\nSell price I\nShares 5\nTrading fee $0.05\nNet profit -$40.05\nROI -4.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "027",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLantern Entry price $50.00\nPortfolio\nExit price $56.00\nQuantity 4\nTrading fee $0.04\nNet profit $23.96\nReturn 11.98%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A title shared the first row with a figure. Verify the opening amount and label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "028",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nGrand total $46.68\nSubtotal $42.94\nSales tax $3.44\nSurcharge $1.55\nCoupon -$1.25\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "031",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nAmount due $53.38\nSub-total $45.73\nTax $3.66\nDelivery fee $4.99\nCoupon -$2.50\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "034",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAcorn Market\nTotal paid $51.45\nItems total $48.52\nVAT $3.88\nSurcharge $1.55\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "029",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal debit $517.82\nYou sent $515.76\nTransfer fee $1.75\nTax on fee $0.32\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "032",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal charged $572.65\nTransfer amount $566.49\nFee $3.95\nGST $0.71\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "035",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAcorn Payments\nTotal debited $617.81\nYou sent $617.22\nBank fee $0.50\nTax $0.09\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "030",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nROI -3.00%\nEntry price $125.00\nExit price $120.00\nShares 5\nNet profit -$25.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "033",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nReturn 12.00%\nOpen price $25.00\nClose price $28.00\nQuantity 4\nNet profit $12.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "036",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAcorn Portfolio\nROI 4.00%\nBuy price $100.00\nSell price $103.00\nUnits 8\nNet profit $24.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "037",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nItems total $51.31\nTax $4.62\nGratuity $2.75\nAmount due $60.18\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "040",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nSubtotal $54.10\nVAT $4.87\nHandling $0.99\nDiscount -$2.50\nTotal paid EUR 57.46\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "043",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nPebble Market\nSub-total $56.89\nSales tax $5.12\nGratuity $2.75\nDiscount -$3.75\nGrand total $61.01\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "038",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nAmount sent $667.95\nFee $0.00\nTotal debited ]\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Low OCR confidence for Total debited."
+      ],
+      "clicked": true,
+      "after": "Needs review"
+    },
+    {
+      "id": "041",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nPrincipal $718.68\nBank fee $1.09\nTax $0.20\nTotal debit $719.97\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "044",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nPebble Payments\nAmount sent $769.41\nService fee $2.90\nTax on fee $0.52\nTotal charged $772.84\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "039",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nBuy price $200.00\nSell price $224.00\nQuantity 4\nTrading fee $0.04\nNet profit $95.96\nReturn 11.99%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "042",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nEntry price $50.00\nExit price $51.50\nUnits 8\nTrading fee $0.08\nNet profit $11.92\nROI 3.98%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "045",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nPebble Portfolio\nOpen price $125.00\nClose price $122.\nShares 10\nTrading fee $0.10\nNet profit -$25.10\nReturn -2.01%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Incomplete evidence for Exit price. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "046",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nTotal paid $66.40\nSub-total $59.68\nVAT $2.98\nDelivery fee $4.99\nCoupon -$1.25\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "049",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nGrand total $67.14\nItems total $62.47\nSales tax $3.12\nSurcharge $1.55\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "052",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAmount due $69.47\nSubtotal $65.26\nTax $3.26\nDelivery fee $4.99\nCoupon -$3.75\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "047",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nFinch Payments\nTotal charged $824.80\nTransfer amount $820.14\nBank fee $3.95\nTax $0.71\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "050",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nFinch Payments\nTotal debited $871.47\nYou sent $870.87\nService fee $0.50\nTax on fee $0.09\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "053",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nFinch Payments\nTotal debit $923.67\nTransfer amount $921.60\nTransfer fee $1.75\nGST $0.32\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "048",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nROI 4.00%\nOpen price $25.00\nClose price $25.75\nUnits 8\nNet profit $6.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "051",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nReturn -2.00%\nBuy price $100.00\nSell price $98.00\nShares 10\nNet profit -$20.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "054",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nFinch Portfolio\nROI 8.00%\nEntry price $200.00\nExit price $216.00\nQuantity 5\nNet profit $80.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "055",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nSubtotal $68.05\nSales tax $4.08\nHandling $0.99\nDiscount -$1.25\nGrand total $71.87\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "058",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nSub-total $70.84\nTax $4.25\nGratuity $2.75\nDiscount -$2.50\nAmount due $75.05\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "061",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nAtlas Market\nItems total []\nVAT $4.42\nHandling $0.99\nTotal paid $79.04\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "056",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nPrincipal $972.33\nService fee $1.09\nTax on fee $0.20\nTotal debit $973.63\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "059",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nAmount sent $1,023.\nTransfer fee $2.90\nGST $0.52\nTotal charged $1,026.48\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Incomplete evidence for Amount. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "062",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nAtlas Payments\nPrincipal $1,073.79\nFee $0.00\nTotal debited $1,073.79\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "057",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nEntry price $50.00\nExit price EUR 49.00\nShares 10\nTrading fee $0.10\nNet profit -$10.10\nReturn -2.02%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "060",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nOpen price $125.00\nClose price $135.00\nQuantity 5\nTrading fee $0.05\nNet profit $49.95\nROI 7.99%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "063",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nAtlas Portfolio\nBuy price $25.00\nSell price $23.25\nUnits 4\nTrading fee $0.04\nNet profit -$5.04\nReturn -7.04%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Low OCR confidence for Return."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "064",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nItems total $76.42\nTax $5.35\nSurcharge $1.55\nAmount due $83.03\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "067",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nSubtotal $79.21\nVAT $5.54\nDelivery fee $4.99\nCoupon -$2.50\nTotal paid $89.24\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "070",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nLarch Market\nSub-total $82.00\nSales tax $5.74\nSurcharge $1.55\nCoupon -$3.75\nGrand total $85.54\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "065",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nYou sent $1,124.52\nTransfer fee $0.50\nGST $0.09\nTotal debited $1,124.82\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "068",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nTransfer amount $1,175.25\nFee $1.75\nTax $0.32\nTotal debit $1,177.32\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "071",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nLarch Payments\nYou sent $1,225.98\nBank fee $3.95\nTax on fee $0.71\nTotal charged $1,230.63\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "066",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nBuy price $100.00\nSell price $108.00\nQuantity 5\nNet profit $40.00\nROI 8.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "069",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nEntry price $200.00\nExit price $186.00\nUnits 4\nNet profit -$54.00\nReturn -7.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "072",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nLarch Portfolio\nOpen price $50.00\nClose price $53.00\nShares 8\nNet profit $24.00\nROI 7.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Small image. Zoom in to check the numbers or choose a larger copy."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "073",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nSub-total VAT\n$84. $6.78\nGratuity Discount\n$2.75 -$1.25\nTotal paid\n$93.07\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "076",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nItems total Sales tax\n$87.58 $7.01\nHandling Grand total\n$0.99 $95.58\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "079",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nReed Market\nSubtotal Tax\n$90.37 $7.23\nGratuity Discount\n$2.75 -$3.75\nAmount due\n$98.10\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "074",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nAmount sent Fee\n$1,276.71 $2.90\nTax Total charged\n$0.52 $1,280.13\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "077",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nPrincipal Bank fee\n$1,327.44 $0.00\nTotal debited\n$1,327.43\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "080",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nReed Payments\nAmount sent Service fee\nEUR 1,378.17 $1.09\nGST Total debit\n$0.20 $1,379.46\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "075",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nOpen price Close price\n$125.00 $116.25\nUnits Trading fee\n4 $0.04\nNet profit Return\n-$33.04 -7.01%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "078",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nBuy price Sell price\n$25.00 a\nShares Trading fee\n8 $0.08\nNet profit ROI\n$11.92 5.96%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "081",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nReed Portfolio\nEntry price Exit price\n$100.00 $96.00\nQuantity Trading fee\n10 $0.10\nNet profit Return\n-$40.10 -4.01%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Paired two columns from left to right. Verify each amount under its label."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "082",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nSubtotal $93.16\nSales tax $8.38\nDelivery fee $4.99\nCoupon -$1.25\nGrand total $105.28\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "085",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nSub-total $95.95\nTax $8.64\nSurcharge $1.55\nCoupon -$2.50\nAmount due $105.14\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "088",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBrook Market\nItems total $98.74\nVAT $8.89\nDelivery fee $4.99\nTotal paid $112.62\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "083",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nTransfer amount $1,428.90\nBank fee $1.75\nTax on fee $0.32\nTotal debit $1,430.96\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "086",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nYou sent $1,479.63\nService fee $3.95\nGST $0.71\nTotal charged $1,484.29\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "089",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBrook Payments\nTransfer amount $1,530.36\nTransfer fee $0.50\nTax $0.09\nTotal debited $1,530.95\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "084",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nEntry price $200.00\nExit price $212.00\nShares 8\nNet profit $96.00\nROI 6.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "087",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nOpen price $50.00\nClose price $48.00\nQuantity 10\nNet profit -$20.00\nReturn -4.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "090",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBrook Portfolio\nBuy price $125.00\nSell price $140.00\nUnits 5\nNet profit $75.00\nROI 13.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "091",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nAmount due Items total $101.53\n$109.10 Tax $5.08\nHandling $0.99\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "094",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nTotal paid Subtotal EUR 104.32\n$109.79 VAT $5.22\nGratuity $2.75\nDiscount -$2.50\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "097",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nMint Market\nGrand total Sub-total $107.11\n$109.71 Sales tax $5.36\nHandling $0.99\nDiscount -$3.75\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "092",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal debited Principal C\n$1,581.09 Service fee $0.00\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "095",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal debit Amount sent $1,631.82\n$1,633.11 Transfer fee $1.09\nTax $0.20\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "098",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nMint Payments\nTotal charged Principal $1,682.55\n$1,685.98 Fee $2.90\nTax on fee $0.52\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "093",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nReturn Buy price $25.00\n-4.04% Sell price $24.00\nQuantity 10\nTrading fee $0.10\nNet profit -$10.10\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures agree"
+    },
+    {
+      "id": "096",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nROI Entry price $100.00\n12.99% Exit price $112.00\nUnits 5\nTrading fee $0.05\nNet profit $59.95\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "A summary sits beside itemized amounts. Check the summary and the first two rows."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "099",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nMint Portfolio\nReturn Open price $200.00\n3.00% Close price $206.\nShares 4\nTrading fee $0.04\nNet profit $23.96\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Incomplete evidence for Exit price. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "100",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBirch Market\nSub-total $109.90\nVAT $6.59\nSurcharge $1.55\nCoupon -$1.25\nTotal paid $114.29\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "103",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBirch Market\nItems total $112.69\nSales tax $6.76\nDelivery fee $4.99\nGrand total $124.44\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "106",
+      "raw": "RECEIPT FICTIONAL EXAMPLE\nBirch Market\nSubtotal $115.48\nTax $6.93\nSurcharge $1.55\nCoupon -$3.75\nAmount due $119.92\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits.",
+        "Low OCR confidence for Discount."
+      ],
+      "clicked": true,
+      "after": "Figures differ"
+    },
+    {
+      "id": "101",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBirch Payments\nYou sent $1,733.28\nTransfer fee $3.95\nTax $0.71\nTotal charged $1,737.94\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    },
+    {
+      "id": "104",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBirch Payments\nTransfer amount $1,784.01\nFee $0.50\nTax on fee $0.09\nTotal debited $1,784.61\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "107",
+      "raw": "TRANSFER FICTIONAL EXAMPLE\nBirch Payments\nYou sent $1,834.74\nBank fee $1.75\nGST $0.32\nTotal debit $1,836.52\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "102",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBirch Portfolio\nOpen price $50.00\nClose price $56.00\nUnits 5\nNet profit $30.00\nROI 13.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures differ"
+    },
+    {
+      "id": "105",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBirch Portfolio\nBuy price $125.00\nSell price $128.75\nShares a\nNet profit $15.01\nReturn 3.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Needs review"
+    },
+    {
+      "id": "108",
+      "raw": "CLOSED TRADE FICTIONAL EXAMPLE\nBirch Portfolio\nEntry price $25.00\nExit price $24.50\nQuantity 8\nNet profit -$4.00\nROI -2.00%\nACTIVITY DETAILS DEMO ONLY",
+      "warnings": [
+        "Soft edges. Check the sign, decimal point and individual digits."
+      ],
+      "clicked": false,
+      "after": "Figures agree"
+    }
+  ]
+}

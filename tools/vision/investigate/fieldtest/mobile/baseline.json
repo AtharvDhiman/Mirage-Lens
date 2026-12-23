@@ -1,0 +1,104 @@
+{
+  "results": [
+    {
+      "id": "001",
+      "expected": "match",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 17157,
+      "raw": "Receipt: Hearth Market  \nSubtotal: $17.83, Sales tax: $0.89, Gratuity: $2.75, Discount: -1.25, Grand total: $20.22, ACTIVITY DETAILS: DEMO ONLY"
+    },
+    {
+      "id": "017",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 13055,
+      "raw": "Transfer amount: $312.84, Transfer fee: $3.95, Tax on fee: $0.71, Total charged: $317.49 activity details: DEMO ONLY"
+    },
+    {
+      "id": "024",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 15069,
+      "raw": "Lantern Portfolio  \nBuy price: $200.00  \nSell price: [dark gray placeholder]  \nShares: 5.  \nTrading fee: $0.05  \nNet profit: -40.05  \nROI: -4.00%"
+    },
+    {
+      "id": "034",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 13022,
+      "raw": "Total paid: $51.45, Items total: $48.52, VAT: $3.88, Surcharge: $1.55, Activity details: DEMO ONLY"
+    },
+    {
+      "id": "038",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 12053,
+      "raw": "Amount sent: $667.95 decimal, Fee: $0.00 decimal, Total debited: None activity details: DEMO ONLY"
+    },
+    {
+      "id": "054",
+      "expected": "match",
+      "plain": "match",
+      "view": "unknown",
+      "ms": 12000,
+      "raw": "ROI: 8.00%  \nEntry price: $200.00  \nExit price: $216.00  \nQuantity: 5  \nNet profit: $80.00  \nACTIVITY DETAILS DEMO ONLY"
+    },
+    {
+      "id": "062",
+      "expected": "match",
+      "plain": "match",
+      "view": "match",
+      "ms": 12002,
+      "raw": "Principal $1,073.79  \nFee $0.00  \nTotal debited $1,073.79  \nActivity Details DEMO ONLY"
+    },
+    {
+      "id": "072",
+      "expected": "different",
+      "plain": "different",
+      "view": "different",
+      "ms": 10973,
+      "raw": "Larch Portfolio  \nOpen price $50.00  \nClose price $53.00  \nShares 8  \nNet profit $24.00  \nROI 7.00%  \nACTIVITY DETAILS DEMO ONLY"
+    },
+    {
+      "id": "080",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 12001,
+      "raw": "Reed Payments  \nAmount sent: EUR 1,378.17, 1.09, Service fee, $1.09, 0.20, 1,379.46,  decimal, GST,  %"
+    },
+    {
+      "id": "085",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 11009,
+      "raw": "Receipt: Brook Market Sub-total $95.95 Tax $8.64 Surcharge $1.55 Coupon -$2.50 Amount due $105.14 Activity Details DEMO ONLY"
+    },
+    {
+      "id": "099",
+      "expected": "unknown",
+      "plain": "match",
+      "view": "unknown",
+      "ms": 11008,
+      "raw": "Return 3.00%\nOpen price $200.00\nClose price $206.00\nShares 4\nTrading fee $0.04\nNet profit $23.96"
+    },
+    {
+      "id": "103",
+      "expected": "match",
+      "plain": "unknown",
+      "view": "unknown",
+      "ms": 12001,
+      "raw": "Receipt Items total $112.69  \nSales tax $6.76  \nDelivery fee $4.99  \nGrand total $124.44  \nActivity details activity only DEMO ONLY"
+    }
+  ],
+  "hosts": [
+    "127.0.0.1"
+  ],
+  "errors": []
+}

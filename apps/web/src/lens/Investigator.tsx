@@ -376,6 +376,7 @@ function Investigation({
   const startPoint = useRef<{ x: number; y: number } | null>(null)
   const oneScan = useRef(false)
   const focusPanel = useRef<HTMLDivElement>(null)
+  const fieldInputs = useRef(new Map<string, HTMLInputElement>())
   const firstRead = source === 'saved' && !file ? saved[id] : source === 'model' ? model : scan.text
   const otherModel = source === 'ocr' ? model || (!file ? saved[id] : '') : scan.text
   const {
@@ -386,6 +387,9 @@ function Investigation({
     differences: different,
     hold,
     issues,
+    required,
+    canConfirm,
+    corroborated,
     warnings: flags,
   } = reviewCase(
     firstRead,
@@ -400,20 +404,21 @@ function Investigation({
   const warnings = [
     ...quality,
     ...flags,
-    ...(issues && reviewed
+    ...(issues && reviewed && !hold
       ? [
           'Reviewer confirmed the selected fields against the image. Original reader differences are retained.',
         ]
       : []),
   ]
-  const suggestion = Object.keys(edits).length ? undefined : layoutSuggestion(firstRead, original)
+  const suggestion =
+    Object.keys(edits).length || required.length ? undefined : layoutSuggestion(firstRead, original)
   const status = verdict(result)
   const findKey = (name: string) => result.fields.find((f) => f.key === name)
   const field = findKey(active) ?? findKey(lookup(result.kind)) ?? result.fields[0]
   const chosen = field?.key ?? ''
   const selectedLabel = field?.label ?? 'selected area'
-  const { line } = evidence(scanResult, scan.lines, chosen)
-  const rect = manual ?? (line ? expand(line.box) : undefined)
+  const { line, box } = evidence(scanResult, scan.lines, chosen)
+  const rect = manual ?? (box ? expand(box) : undefined)
   const zoomRatio =
     image.current && rect && rect.height
       ? (image.current.naturalWidth * rect.width) / (image.current.naturalHeight * rect.height)
@@ -716,8 +721,8 @@ function Investigation({
                 />
                 {!custom &&
                   scanResult.fields.map((f) => {
-                    const l = scan.lines[f.line]
-                    if (!l || !findKey(f.key)) return null
+                    const { box: hitBox } = evidence(scanResult, scan.lines, f.key)
+                    if (!hitBox || !findKey(f.key)) return null
                     const target = conflicts.some((c) => c.keys.at(-1) === f.key)
                     return (
                       <button
@@ -731,7 +736,7 @@ function Investigation({
                         aria-pressed={f.key === chosen}
                         disabled={!!busy}
                         onClick={() => selectField(f.key)}
-                        style={regionStyle(expand(l.box, 0.016, 0.014))}
+                        style={regionStyle(expand(hitBox, 0.016, 0.014))}
                       />
                     )
                   })}
@@ -913,6 +918,9 @@ function Investigation({
               </small>
             )}
             {hasEdits && <small>Includes your edits</small>}
+            {corroborated && !hasEdits && !pending && (
+              <small>Both readers agree on the labeled figures.</small>
+            )}
             {!pending &&
               (result.checks.length ? (
                 result.checks.map((c) => (
@@ -941,7 +949,23 @@ function Investigation({
                 The right edge is missing. A second read can invent digits. Leave the total blank.
               </p>
             )}
-            {issues && !pending && (
+            {!pending &&
+              required.map((key) => (
+                <button
+                  key={key}
+                  className="ix-outline"
+                  disabled={!!busy}
+                  onClick={() => {
+                    selectField(key)
+                    const input = fieldInputs.current.get(key)
+                    input?.focus({ preventScroll: true })
+                    input?.scrollIntoView({ block: 'center' })
+                  }}
+                >
+                  Review {findKey(key)?.label} in the image
+                </button>
+              ))}
+            {canConfirm && !pending && (
               <button
                 disabled={!!busy}
                 className="ix-outline"
@@ -1086,7 +1110,9 @@ function Investigation({
               <p>Pick a label to locate it. Edit only what you can see.</p>
               {result.fields.map((f) => {
                 const l = evidence(scanResult, scan.lines, f.key).line
+                const needsEntry = required.includes(f.key)
                 const flagged =
+                  needsEntry ||
                   conflicts.some((c) => c.keys.at(-1) === f.key) ||
                   different.some((d) => d.key === f.key)
                 return (
@@ -1111,7 +1137,13 @@ function Investigation({
                       {f.label}
                     </button>
                     <input
+                      ref={(input) => {
+                        if (input) fieldInputs.current.set(f.key, input)
+                        else fieldInputs.current.delete(f.key)
+                      }}
                       aria-label={f.label}
+                      aria-invalid={needsEntry || undefined}
+                      aria-describedby={needsEntry ? 'ix-incomplete-' + f.key : undefined}
                       autoComplete="off"
                       spellCheck={false}
                       disabled={!!busy}
@@ -1126,18 +1158,20 @@ function Investigation({
                         edit((prev) => ({ ...prev, [f.key]: e.target.value }))
                       }}
                     />
-                    <small>
-                      {f.key in edits
-                        ? 'Edited'
-                        : !f.value
-                          ? 'Blank'
-                          : flagged
-                            ? 'Check'
-                            : l && l.confidence < 65
-                              ? 'Unclear'
-                              : l
-                                ? 'Row ' + (scan.lines.indexOf(l) + 1)
-                                : 'Unlocated'}
+                    <small id={'ix-incomplete-' + f.key}>
+                      {needsEntry
+                        ? 'Unclear'
+                        : f.key in edits
+                          ? 'Edited'
+                          : !f.value
+                            ? 'Blank'
+                            : flagged
+                              ? 'Check'
+                              : l && l.confidence < 65
+                                ? 'Unclear'
+                                : l
+                                  ? 'Row ' + (scan.lines.indexOf(l) + 1)
+                                  : 'Unlocated'}
                     </small>
                   </div>
                 )

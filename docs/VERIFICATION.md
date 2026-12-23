@@ -1,21 +1,41 @@
 # Mirage Lens verification
 
-## December 23, 2026 · Live VisionPsy2 on Android
+## December 23, 2026 · Audit baseline and later regression checks
 
-On [release 39a2ee40](https://github.com/AtharvDhiman/Mirage-Lens/tree/39a2ee40f2f2a2a9a031d414510cbe4e26fd3648), Android Chrome on a physical phone connected through Phone Link ran the official 490M model locally via WebAssembly. The previous WebGPU problem below relates to earlier builds. No phone identifier or personal screenshots were recorded.
+The audit covered [source 0a12206d](https://github.com/AtharvDhiman/Mirage-Lens/tree/0a12206d865b1fd093538bb849fc4724ce5f8957) and [Pages 204c0b09](https://github.com/AtharvDhiman/Mirage-Lens/tree/204c0b094aeacbb2fda811edff6a943fc23a4562). The figures below describe that December prototype, before the follow-up changes to receipt parsing and disputed digits. See the [mobile results and reproduction steps](../tools/vision/investigate/fieldtest/mobile/README.md) for the comparison with later code. All study inputs were fictional and known to the developers.
 
-1. Open the public site on Wi-Fi and choose **Auto-read with VisionPsy2 → Read and enable**. The fictional receipt changed from Saved to **Live 490M**. The first run including download took about 245 seconds. The receipt showed $135.60. The readings for subtotal, tax and discount gave $129.60 and a $6.00 difference.
-2. **Read again with VisionPsy2** returned the same figures in about 18 seconds with the model in memory.
-3. **108-image study → Scan this example** passed a different fictional image through the upload path. OCR took about 7 seconds and read the tax as $0.7. Automatic live AI took about 18 seconds and retained $0.71. The model put the four labeled values on one line and the old parser grouped them into one field. The verdict stayed unresolved.
-4. The new regression test uses the observed single-line format. Check that each labeled amount appears in its own field and that visual confirmation is still required. Verify the $0.71 printed tax against the transfer before confirming. The calculated $317.50 and printed $317.49 should differ by one cent.
+| Check at the audit baseline | Observation |
+| --- | --- |
+| Fresh public checkout | Installation, production build, typecheck, lint and five saved-result checks passed. The main checkout passed 216 unit tests, 96 browser tests and 20 in-memory simulator checks. |
+| Signed-out site | Chrome and WebKit completed 12/12 device checks and verified the $2 comparison export. An iPhone 13 browser profile selected the 358 MB reader. The checks canceled before model inference. No physical iPhone was tested. |
+| [Default uploads](../tools/vision/investigate/fieldtest/uploads.json) | Public OCR results matched all 108 saved outcomes. Of 90 readable records, 48 received the correct decision and 42 required review. All 18 ambiguous records required review. |
+| Live 490M in desktop Chrome with an Android profile | After warm-up, cached CPU weights ran on the local production build. On the same 12 study IDs, OCR alone correctly decided 4/8 readable images and OCR plus 490M decided 2/8. Both held all four ambiguous images with zero incorrect automatic decisions. Median upload time with AI was about 12 seconds on this PC, including OCR and the UI wait. |
 
-These are timings from a single device and network. The second example used the built-in file, without opening the personal gallery. The recorded 850M WebGPU evidence in the study is separate from mobile live readings.
+**A failure after confirmation.** A second live 490M run reproduced four of the recorded answers on the same PC. A script pressed the document-level confirmation without editing fields. [017](../tools/vision/investigate/fieldtest/images/017.png) correctly showed a one-cent difference. [034](../tools/vision/investigate/fieldtest/images/034.png) and [085](../tools/vision/investigate/fieldtest/images/085.png) remained unresolved despite readable amounts. On [099](../tools/vision/investigate/fieldtest/images/099.png) the image showed only `$206.` and the model supplied `$206.00`. The app changed from **Needs review** to an unsupported **Figures agree** only after the scripted approval.
+
+### What to verify after the audit
+
+On the updated build, open **108-image study** to try 017, 034 and 099 without using personal files. A scan replaces the current case. To compare with live 490M, first enable auto-read on a compatible mobile browser and confirm the **Live 490M** label. New OCR or model answers can vary. Use the archived readings for a repeatable regression check.
+
+- **099.** With the conflicting readings above, choose **Review Exit price in the image**. The hidden cents cannot be established, so leave the field empty. Check that a document-level acknowledgment cannot clear the disputed price. Open the downloaded HTML report and verify **Needs review**. Repeat with the detailed option on this fictional image and check both original transcripts.
+- **017 and [001](../tools/vision/investigate/fieldtest/images/001.png).** Check the visible tax on 017 before accepting the one-cent difference. On 001 the model's discount lacked a currency sign. Compare the originals and enter the complete visible discount `-$1.25` in the field.
+- **034 and 085.** Compare the separately labeled amounts with the original lines. On 034 the charges total $53.95 against $51.45 printed. On 085 the coupon and surcharge bring the sum to $103.64 against $105.14 printed. Check the [layout tests](../tests/phone-layout.test.ts) for the agreement and review conditions.
+
+## December 23, 2026 · Physical Android and the one-cent retest
+
+Chrome on one Android phone connected through Phone Link ran the official [QVAC 490M GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF/tree/6cf5815fe06c87445e4870523d0d27b4225416c9) locally in the [WebAssembly worker](../tools/vision/vision-worker-mobile.mjs). These observations came from the earlier handset session. The desktop audit did not repeat the phone test.
+
+1. **Before the parser change, [39a2ee40](https://github.com/AtharvDhiman/Mirage-Lens/tree/39a2ee40f2f2a2a9a031d414510cbe4e26fd3648).** On Wi-Fi, **Auto-read with VisionPsy2 → Read and enable** changed the fictional receipt from Saved to **Live 490M**. The first read took about 245 seconds including download. The receipt showed $135.60. Subtotal, tax and discount gave $129.60, a $6.00 difference. **Read again with VisionPsy2** returned the same figures in about 18 seconds.
+2. **Transfer failure.** **108-image study → Scan this example** sent the built-in [transfer 017](../tools/vision/investigate/fieldtest/images/017.png) through the upload path. OCR took about 7 seconds and read the tax as `$0.7`. Live 490M took about 18 seconds and retained `$0.71`. It put four labeled amounts on one line. Lens grouped them in one field and could not resolve the check.
+3. **After the [parser change in 0a12206d](https://github.com/AtharvDhiman/Mirage-Lens/commit/0a12206d865b1fd093538bb849fc4724ce5f8957).** The physical phone retest separated the amounts. After checking the tax against the image and confirming the figures, Lens showed **Figures differ**. The calculation was $312.84 + $3.95 + $0.71 = **$317.50**, one cent above the printed **$317.49**. The decision required visual confirmation.
+
+The timings describe one device and network. The phone test used fictional built-in images, with no camera, personal gallery, phone identifiers or volunteer data. It does not establish the behavior of later changes on a handset. The recorded 850M WebGPU study and the emulated 490M checks above are separate.
 
 ## December 23, 2026 · Live release 2fda7d0f
 
 - **Physical Android through Phone Link.** Opened the [public app](https://atharvdhiman.github.io/Mirage-Lens/) in Chrome and selected **108-image study → Scan this example**. The local text scan took 7.3 seconds. It returned $0.7 for the $0.71 tax. Lens showed **Needs review** and asked for the tax to be checked. Entering the missing digit showed **Figures differ**, calculated $317.50 and printed $317.49. This used a fictional image, no gallery and no volunteer data.
 - **Physical device suite.** On the same Android Chrome tab, **Check this device → Run checks** returned **12/12 passed**. The device page tests the local path and cancellation before a model download. It exercises the app with fictional file inputs in the browser and checks reports in memory. It does not test native gallery selection, saved files on disk or GPU inference.
-- **Phone inference remains unverified.** The phone selected compact mode by default. Running VisionPsy2 on the fictional receipt reached GPU preparation. Phone Link disconnected, and the reconnected tab showed a saved example with auto-read off. We could not establish the cause or verify a live mobile inference. Camera, gallery and personal files were not used.
+- **Earlier phone WebGPU attempt on 2fda7d0f.** The phone selected compact mode by default. Running VisionPsy2 on the fictional receipt reached GPU preparation. Phone Link disconnected, and the reconnected tab showed a saved example with auto-read off. The cause and inference outcome on that build were unknown. Camera, gallery and personal files were not used.
 - **Real compact model on desktop.** Ran the production build in Chrome with a touch viewport and previously downloaded model files. The first live read found the $6 receipt discrepancy in 56.5 seconds. The next upload automatically ran OCR (1.2 seconds) and the browser model (53.5 seconds). The model combined a transfer heading and Amount on one line. The calculator could not assign the amount confidently, so Lens requested review even though the number was in the raw text. Turning off auto-read released the model. The browser reported only local requests. These are single-run timings.
 - **Signed-out checks.** Verified published file contents against GitHub, ran the one-cent correction, two-image comparison, device checks (12/12 on Chromium and WebKit) and checked chapter playback with all 22 caption cues. The automated checks ran on desktop browsers, including mobile emulation.
 
@@ -88,7 +108,7 @@ Tax $6.40
 
 - Strict TypeScript, ESLint, 67 unit tests, 20 in-memory simulator checks and 15 Python reader and server tests passed. The in-memory checks made no external writes.
 - A full 56-test browser run passed. After the last mobile layout and OCR warning fixes, the 11 Lens tests passed on the release build, including a new regression test for confirming a cropped card after a second read.
-- Mobile Chromium and WebKit checks covered uploads, the cropped and blurred confirmation steps, switching readers, evidence and layout. Ten automated accessibility scans across these states found no violations. These are browser emulations. Physical phone testing remains unverified.
+- Mobile Chromium and WebKit checks covered uploads, the cropped and blurred confirmation steps, switching readers, evidence and layout. Ten automated accessibility scans across these states found no violations. These scorecard checks used browser emulation only.
 - Signed-out Chrome and mobile WebKit opened the deployed site, checked the flipped sign and incomplete example, read a fresh Flash PNG with Tesseract and opened Story and Compare. Chrome also downloaded the HTML report, loaded the [89-second walkthrough](https://github.com/AtharvDhiman/Mirage-Lens/blob/33b9cc174372d5225c2a0789874a5d4706c92193/demo/mirage-lens.mp4) at 1920 × 1080 and played the missing-digits chapter. The video has English captions and no audio.
 
 ## WebGPU check on the public site
@@ -108,7 +128,7 @@ The new browser reading produced **Figures differ**. The same 20 fills yielded �
 
 ## Reproducing the checks
 
-The [desktop VisionPsy2 evaluation](../tools/vision/RESULTS.md) records seven inputs, saved readings and independent comparisons. Follow the [reader instructions](../tools/vision/README.md) to run a fresh measurement. Keep separate results for desktop VisionPsy2, browser OCR and browser WebGPU.
+The [desktop VisionPsy2 evaluation](../tools/vision/RESULTS.md) records seven inputs, saved readings and independent comparisons. Follow the [reader instructions](../tools/vision/README.md) to run a fresh measurement. Record the model, build, runtime, device, cold or warm start and any corrections. Keep desktop 850M, browser OCR, browser WebGPU 850M and browser CPU 490M results separate. Record emulation, scripted confirmations and [volunteer observations](../submission/USABILITY.md) separately.
 
 For each release check the [browser workflow](../tests/labs.spec.ts) and [deployment checklist](DEPLOY.md#publish-the-static-site). Verify clean, flipped, masked, cropped and blurred inputs. Check that a reviewer can clear uncertain figures and that the downloaded report preserves their corrections alongside the original answer. A matching comparison checks the simulation’s figures only.
 

@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesColumn, X } from 'lucide-react'
 import image from '../../../../tools/vision/investigate/fieldtest/images/017.png'
+import receipt from '../../../../tools/vision/investigate/fieldtest/images/034.png'
+import obscured from '../../../../tools/vision/investigate/fieldtest/images/099.png'
 import evidence from '../../../../tools/vision/investigate/fieldtest/cent.json'
 import { audit } from './audit'
 import './field-study.css'
@@ -24,12 +26,12 @@ export function FieldStudy({ onScan, replace, busy, enabled }: Props) {
   const [loading, setLoading] = useState(false)
   const [failed, setFailed] = useState(false)
   const token = useRef(0)
-  async function scan() {
+  async function scan(input = image) {
     const id = ++token.current
     setLoading(true)
     setFailed(false)
     try {
-      const res = await fetch(image)
+      const res = await fetch(input)
       if (!res.ok) throw Error()
       const blob = await res.blob()
       if (id !== token.current || !dialog.current?.open) return
@@ -115,6 +117,34 @@ export function FieldStudy({ onScan, replace, busy, enabled }: Props) {
             </div>
           ))}
         </details>
+        <div className="ix-study-run">
+          <button
+            type="button"
+            className="ix-primary"
+            disabled={busy || loading}
+            onClick={() => void scan()}
+          >
+            {loading ? 'Opening…' : replace ? 'Replace case and scan' : 'Scan this example'}
+          </button>
+          <small>
+            {enabled ? 'Runs OCR and live AI.' : 'Runs OCR locally. AI stays optional.'}{' '}
+            {replace ? 'Each scan replaces both images and edits.' : ''}
+          </small>
+        </div>
+        <h3>Test two more screenshots</h3>
+        <p>
+          Look for a receipt with the total on top, then a closing price with its last digits
+          hidden. In a desktop test of the 490M mobile reader, VisionPsy2 filled in those digits.
+          Leave the price blank.
+        </p>
+        <div className="ix-study-options">
+          <button type="button" disabled={busy || loading} onClick={() => void scan(receipt)}>
+            {replace ? 'Replace with' : 'Scan'} receipt 034
+          </button>
+          <button type="button" disabled={busy || loading} onClick={() => void scan(obscured)}>
+            {replace ? 'Replace with' : 'Scan'} hidden price 099
+          </button>
+        </div>
         <h3>What happened across 108 images?</h3>
         <p>
           On 36 receipts, 36 transfers and 36 trades, OCR plus the original calculator correctly
@@ -130,20 +160,12 @@ export function FieldStudy({ onScan, replace, busy, enabled }: Props) {
         <a href={example} target="_blank" rel="noreferrer">
           See the inputs and scores <ArrowUpRight aria-hidden="true" />
         </a>
-        <div className="ix-study-run">
-          <button
-            type="button"
-            className="ix-primary"
-            disabled={busy || loading}
-            onClick={() => void scan()}
-          >
-            {loading ? 'Opening…' : replace ? 'Replace case and scan' : 'Scan this example'}
-          </button>
-          <small>
-            {enabled ? 'Runs OCR and live AI.' : 'Runs OCR locally. AI stays optional.'}{' '}
-            {replace ? 'Replaces both images and edits.' : ''}
-          </small>
-        </div>
+        <p>
+          Those results use the desktop browser model (850M).{' '}
+          <a href={example + '/mobile'} target="_blank" rel="noreferrer">
+            See the mobile 490M tests <ArrowUpRight aria-hidden="true" />
+          </a>
+        </p>
         {failed && <p role="alert">The image did not load. Reconnect and try again.</p>}
       </dialog>
     </>

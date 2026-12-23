@@ -47,9 +47,11 @@ VisionPsy2 recovered the missing cent on [017](images/017.png) and the $124.44 t
 
 ## Regression after examining the errors
 
-Run `node --import tsx tools/vision/investigate/fieldtest/review.mjs` to replay the archived OCR text with the current safeguards and **without** OCR line confidence. This resolves 60/90 readable examples and holds all 18 ambiguous ones. Unlike the original calculator, it holds 017 for re-entry. Simulating confirmation of each proposed layout without changing any numbers resolves 78/90 and still holds all 18. Neither replay gave a wrong definite verdict. The simulated confirmations are a software test. No user approved these values. This is a regression set, so the results cannot estimate accuracy on new images.
+Run `node --import tsx tools/vision/investigate/fieldtest/review.mjs` to replay the archived OCR text with the current safeguards and **without** OCR line confidence. This resolves 59/90 readable examples and holds all 18 ambiguous ones. The earlier 60/90 count included 052, where the OCR read a dollar sign as 8 in a discount. A missing unit now requires re-entry. Unlike the original calculator, it holds 017 for re-entry. Simulating confirmation of each proposed layout without changing any numbers resolves 77/90 and still holds all 18. Neither replay gave a wrong definite verdict. The simulated confirmations are a software test. No user approved these values. This is a regression set, so the results cannot estimate accuracy on new images.
 
-## What someone uploading an image would see
+## Earlier file-input benchmark and current results
+
+See [the new upload and mobile results](mobile/README.md) for a repeated run of all 108 uploads, separate 490M measurements and limitations. The archived numbers below are from the earlier build.
 
 [The file-input test](upload.mjs) opened each PNG separately at 390 CSS pixels in desktop Chrome with touch emulation. Every upload had the same filename. It used a fresh local OCR read including confidence, waited for the final on-screen verdict, then cleared the case. No edits, model load or human confirmation. It found **48 correct decisions, 0 wrong decisions, 18 required holds and 42 additional holds**. [All 108 on-screen results](uploads.json) are available. Page monitoring saw no outside HTTP requests, non-GET requests or page errors. The extra holds are important. The app leaves many readable cases for a person to review. These synthetic examples are not an independent user study.
 

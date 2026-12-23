@@ -163,6 +163,24 @@ export function assess(v: Values, reading: Reading, source: LensReport['source']
   }
 }
 
+// A solid sidebar or full-width banner can touch two edges. Ignore a
+// transition only if it stays constant from one sampled edge to the other.
+// Even one interrupted stripe may contain a cut glyph.
+function solidBand(gray: Uint8Array, first: number, step: number, across: number, length: number) {
+  if (length < 32) return false
+  const start = first + step
+  for (let n = 2; n < length - 1; n++) {
+    const i = first + n * step
+    if (
+      gray[i - across] !== gray[start - across] ||
+      gray[i] !== gray[start] ||
+      gray[i + across] !== gray[start + across]
+    )
+      return false
+  }
+  return true
+}
+
 // A small in-memory preview check is also available in manual, offline mode.
 // Heuristics are prompts for review, never a confidence score or an OCR answer.
 export function checkPreview(img: HTMLImageElement): Quality[] {
@@ -180,7 +198,8 @@ export function checkPreview(img: HTMLImageElement): Quality[] {
   let lo = 255,
     hi = 0,
     detail = 0,
-    edge = 0
+    edge = 0,
+    interrupted = false
   for (let i = 0; i < gray.length; i++) {
     const value = (gray[i] = (rgba[4 * i] * 3 + rgba[4 * i + 1] * 6 + rgba[4 * i + 2]) / 10)
     lo = Math.min(lo, value)
@@ -196,20 +215,24 @@ export function checkPreview(img: HTMLImageElement): Quality[] {
         y > 10 &&
         y < h - 11 &&
         Math.abs(gray[i - w] - gray[i + w]) > 40
-      )
+      ) {
         edge++
+        interrupted ||= !solidBand(gray, y * w, 1, w, w)
+      }
       if (
         (y === 1 || y === h - 2) &&
         x > 10 &&
         x < w - 11 &&
         Math.abs(gray[i - 1] - gray[i + 1]) > 40
-      )
+      ) {
         edge++
+        interrupted ||= !solidBand(gray, x, w, 1, h)
+      }
     }
   const warnings: Quality[] = []
   if (detail / (w * h) < 65) warnings.push('blur')
   if (w < 400 || h < 200) warnings.push('low-resolution')
-  if (edge >= 3) warnings.push('edge')
+  if (edge >= 3 && interrupted) warnings.push('edge')
   if (hi - lo < 65) warnings.push('low-contrast')
   return warnings
 }

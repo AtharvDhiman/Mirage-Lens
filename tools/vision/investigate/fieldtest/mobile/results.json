@@ -1,0 +1,222 @@
+{
+  "started": "2026-12-23T12:46:51.073Z",
+  "model": "qvac/VisionPsy2-490M-GGUF",
+  "revision": "6cf5815fe06c87445e4870523d0d27b4225416c9",
+  "prompt": "Read this screenshot as plain text. Copy each visible label and its value on one line. Keep signs, decimal places, currency and percent symbols. Use ? for missing digits. Do not calculate or guess. No markdown.",
+  "workerSha256": "4f8e5adc3acf32246f0827b0ab08b2951d604f4555c82a9395c20e8602ea5bef",
+  "browser": "159.0.8154.112",
+  "profile": "Android emulation in desktop Chrome, 390 by 844, cached session after a receipt warm-up",
+  "results": [
+    {
+      "id": "001",
+      "expected": "match",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Receipt: Hearth Market  \nSubtotal: $17.83, Sales tax: $0.89, Gratuity: $2.75, Discount: -1.25, Grand total: $20.22, ACTIVITY DETAILS: DEMO ONLY",
+      "ms": 14047,
+      "fields": {
+        "Subtotal": "$17.83",
+        "Tax": "$0.89",
+        "Discount": "",
+        "Tip": "$2.75",
+        "Total": "$20.22"
+      },
+      "barred": [
+        "Discount"
+      ],
+      "canConfirm": false
+    },
+    {
+      "id": "017",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Transfer amount: $312.84, Transfer fee: $3.95, Tax on fee: $0.71, Total charged: $317.49 activity details: DEMO ONLY",
+      "ms": 13019,
+      "fields": {
+        "Tax": "$0.71",
+        "Fee": "$3.95",
+        "Total debited": "$317.49",
+        "Amount": "$312.84"
+      },
+      "barred": [],
+      "canConfirm": true,
+      "scripted": "Figures differ"
+    },
+    {
+      "id": "024",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Lantern Portfolio  \nBuy price: $200.00  \nSell price: [dark gray placeholder]  \nShares: 5.  \nTrading fee: $0.05  \nNet profit: -40.05  \nROI: -4.00%",
+      "ms": 17099,
+      "fields": {
+        "Fees": "$0.05",
+        "Entry price": "$200.00",
+        "Exit price": "",
+        "Quantity": "",
+        "Return": "-4.00%",
+        "Profit": ""
+      },
+      "barred": [
+        "Exit price",
+        "Quantity",
+        "Profit"
+      ],
+      "canConfirm": false
+    },
+    {
+      "id": "034",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "different",
+      "raw": "Total paid: $51.45, Items total: $48.52, VAT: $3.88, Surcharge: $1.55, Activity details: DEMO ONLY",
+      "ms": 15060,
+      "fields": {
+        "Subtotal": "$48.52",
+        "Tax": "$3.88",
+        "Discount": "",
+        "Surcharge": "$1.55",
+        "Total": "$51.45"
+      },
+      "barred": [],
+      "canConfirm": false
+    },
+    {
+      "id": "038",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Amount sent: $667.95 decimal, Fee: $0.00 decimal, Total debited: None activity details: DEMO ONLY",
+      "ms": 13024,
+      "fields": {
+        "Fee": "",
+        "Total debited": "",
+        "Amount": "$667.95 decimal, Fee: $0.00 decimal, Total debited: None activity details: DEMO ONLY"
+      },
+      "barred": [],
+      "canConfirm": true
+    },
+    {
+      "id": "054",
+      "expected": "match",
+      "plain": "match",
+      "view": "match",
+      "raw": "ROI: 8.00%  \nEntry price: $200.00  \nExit price: $216.00  \nQuantity: 5  \nNet profit: $80.00  \nACTIVITY DETAILS DEMO ONLY",
+      "ms": 16080,
+      "fields": {
+        "Fees": "",
+        "Entry price": "$200.00",
+        "Exit price": "$216.00",
+        "Quantity": "5",
+        "Return": "8.00%",
+        "Profit": "$80.00"
+      },
+      "barred": [],
+      "canConfirm": false
+    },
+    {
+      "id": "062",
+      "expected": "match",
+      "plain": "match",
+      "view": "match",
+      "raw": "Principal $1,073.79  \nFee $0.00  \nTotal debited $1,073.79  \nActivity Details DEMO ONLY",
+      "ms": 13043,
+      "fields": {
+        "Fee": "$0.00",
+        "Total debited": "$1,073.79",
+        "Amount": "$1,073.79"
+      },
+      "barred": [],
+      "canConfirm": false
+    },
+    {
+      "id": "072",
+      "expected": "different",
+      "plain": "different",
+      "view": "different",
+      "raw": "Larch Portfolio  \nOpen price $50.00  \nClose price $53.00  \nShares 8  \nNet profit $24.00  \nROI 7.00%  \nACTIVITY DETAILS DEMO ONLY",
+      "ms": 11989,
+      "fields": {
+        "Fees": "",
+        "Entry price": "$50.00",
+        "Exit price": "$53.00",
+        "Quantity": "8",
+        "Return": "7.00%",
+        "Profit": "$24.00"
+      },
+      "barred": [],
+      "canConfirm": false
+    },
+    {
+      "id": "080",
+      "expected": "unknown",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Reed Payments  \nAmount sent: EUR 1,378.17, 1.09, Service fee, $1.09, 0.20, 1,379.46,  decimal, GST,  %",
+      "ms": 13033,
+      "fields": {
+        "Amount": "EUR 1,378.17, 1.09, Service fee, $1.09, 0.20, 1,379.46,  decimal, GST,  %",
+        "Tax": "",
+        "Fee": "",
+        "Total debited": ""
+      },
+      "barred": [],
+      "canConfirm": true
+    },
+    {
+      "id": "085",
+      "expected": "different",
+      "plain": "unknown",
+      "view": "different",
+      "raw": "Receipt: Brook Market Sub-total $95.95 Tax $8.64 Surcharge $1.55 Coupon -$2.50 Amount due $105.14 Activity Details DEMO ONLY",
+      "ms": 14057,
+      "fields": {
+        "Subtotal": "$95.95",
+        "Tax": "$8.64",
+        "Discount": "-$2.50",
+        "Surcharge": "$1.55",
+        "Total": "$105.14"
+      },
+      "barred": [],
+      "canConfirm": false
+    },
+    {
+      "id": "099",
+      "expected": "unknown",
+      "plain": "match",
+      "view": "unknown",
+      "raw": "Return 3.00%\nOpen price $200.00\nClose price $206.00\nShares 4\nTrading fee $0.04\nNet profit $23.96",
+      "ms": 17105,
+      "fields": {
+        "Fees": "$0.04",
+        "Entry price": "$200.00",
+        "Exit price": "",
+        "Quantity": "4",
+        "Return": "3.00%",
+        "Profit": "$23.96"
+      },
+      "barred": [
+        "Exit price"
+      ],
+      "canConfirm": false
+    },
+    {
+      "id": "103",
+      "expected": "match",
+      "plain": "unknown",
+      "view": "unknown",
+      "raw": "Receipt Items total $112.69  \nSales tax $6.76  \nDelivery fee $4.99  \nGrand total $124.44  \nActivity details activity only DEMO ONLY",
+      "ms": 17220,
+      "fields": {
+        "Subtotal": "$112.69",
+        "Tax": "$6.76",
+        "Discount": "",
+        "Shipping": "$4.99",
+        "Total": "$124.44"
+      },
+      "barred": [],
+      "canConfirm": true
+    }
+  ]
+}

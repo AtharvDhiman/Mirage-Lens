@@ -2,6 +2,7 @@ import { chromium, expect } from '@playwright/test'
 import { readFile, writeFile } from 'node:fs/promises'
 const base = process.argv[2] || 'http://127.0.0.1:4272/'
 const output = process.argv[3] || '.tmp/ui-108.json'
+const rehearse = process.argv[4] === '--rehearse'
 if (!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(base)) throw new Error('Use a local preview URL')
 const folder = 'tools/vision/investigate/fieldtest/'
 const manifest = JSON.parse(await readFile(folder + 'cases.json', 'utf-8'))
@@ -15,7 +16,8 @@ const tab = await browser.newPage({
 })
 const ext = [],
   errors = [],
-  cases = []
+  cases = [],
+  review = []
 tab.on('request', (r) => {
   if (
     /^https?:/.test(r.url()) &&
@@ -55,6 +57,22 @@ try {
         ? 'different'
         : 'unknown'
     cases.push({ id, expected, seen, label })
+    // Freeze the untouched verdict first. The second measurement deliberately
+    // exercises the generic confirmation on synthetic inputs. No field edits.
+    if (rehearse) {
+      const raw = await tab.locator('.ix-raw pre').first().textContent()
+      const warnings = await tab.locator('.ix-verdict .ix-warning').allTextContents()
+      const button = tab.getByRole('button', {
+        name: 'I checked the selected figures against the image',
+        exact: true,
+      })
+      const clicked = await button.isVisible()
+      if (clicked) await button.click()
+      const after = (await tab.locator('.ix-verdict h2').innerText()).trim()
+      if (!['Needs review', 'Figures agree', 'Figures differ'].includes(after))
+        throw Error('Incomplete review measurement')
+      review.push({ id, raw, warnings, clicked, after })
+    }
     await tab.getByRole('button', { name: 'Clear image' }).click()
     await expect(tab.locator('.ix-right > .ix-bar > .ix-kicker')).toContainText('Saved')
   }
@@ -82,6 +100,7 @@ try {
           'Uploaded 108 fictional benchmark images individually in signed-out Chrome at 390 CSS pixels via the file input, fresh OCR, automatic safeguards, without edits, manual review or a model download. No use of file names as hints.',
         result,
         cases,
+        ...(rehearse ? { simulatedConfirmation: review } : {}),
       },
       null,
       2,

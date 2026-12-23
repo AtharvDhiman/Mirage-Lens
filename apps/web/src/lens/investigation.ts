@@ -58,7 +58,21 @@ export function regionStyle(r: Region) {
 export function evidence(scanned: Audit, lines: TextLine[], key: string) {
   const field = scanned.fields.find((f) => f.key === key)
   const line = field && field.line >= 0 ? lines[field.line] : undefined
-  return { line, field }
+  // Keep the original row for captions and exports. Zoom to a word only
+  // when each field on the row has exactly one distinct, verbatim match.
+  let box = line?.box
+  if (field && line?.amounts && line.amounts.length > 1) {
+    const boxes = new Map(line.amounts.map((a) => [a.text, a.box]))
+    const values = scanned.fields.filter((f) => f.line === field.line).map((f) => f.value)
+    if (
+      boxes.size === line.amounts.length &&
+      values.length === boxes.size &&
+      new Set(values).size === values.length &&
+      values.every((v) => boxes.has(v))
+    )
+      box = boxes.get(field.value) ?? box
+  }
+  return { line, field, box }
 }
 
 function decimal(value: string) {

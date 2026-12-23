@@ -22,8 +22,9 @@ const allow = [
     src/caseAura.ts src/caseInput.ts src/caseLens.ts src/Casebook.tsx
     src/casebook.css src/JournalBook.tsx src/ledger.css
   `),
-  ...group('apps/web/src/lens/', 'Investigator.tsx ReaderBar.tsx FieldStudy.tsx ReviewLog.tsx field-study.css reader-bar.css volunteer.css PairPanel.tsx Feedback.tsx Benchmark.tsx benchmark.css feedback.css pair.css file.ts safety.ts pair.ts LayoutEvidence.tsx investigation.ts investigator.css audit.ts locations.json Readers.tsx EvidenceTable.tsx evidence-table.css examples.ts extraction.ts ocr.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
+  ...group('apps/web/src/lens/', 'Investigator.tsx ReaderBar.tsx FieldStudy.tsx ReviewLog.tsx field-study.css reader-bar.css volunteer.css PairPanel.tsx Feedback.tsx Benchmark.tsx benchmark.css feedback.css pair.css file.ts safety.ts pair.ts LayoutEvidence.tsx investigation.ts investigator.css audit.ts locations.json Readers.tsx EvidenceTable.tsx evidence-table.css examples.ts extraction.ts ocr.ts ocrPixels.ts Lens.tsx lens.css Optics.tsx review.ts report.ts'),
   ...group('tools/vision/investigate/', 'answers.json run.json capture-browser.mjs capture.py check.mjs generate.mjs README.md receipt.png statement.png transfer.png cropped.png trade.png'),
+  ...group('tools/vision/investigate/fieldtest/mobile/', 'baseline.json capture.mjs check.mjs README.md results.json uploads.json'),
   ...group('tools/vision/investigate/fieldtest/', 'README.md cases.json manifest.json erratum.json generate.mjs scan.mjs check.mjs review.mjs upload.mjs uploads.json cent.json ocr.json results.json browser.json combined.json'),
   ...Array.from({length:108}, (_,i)=>'tools/vision/investigate/fieldtest/images/'+String(i+1).padStart(3,'0')+'.png'),
   ...group('tools/vision/investigate/benchmark/', 'README.md cases.json manifest.json generate.mjs scan.mjs capture.py check.mjs desktop.json ocr.json results.json'),
@@ -48,7 +49,7 @@ const allow = [
     local/evm.ts local/Rehearsal.sol
   `),
   ...group('tools/', 'benchmark.ts deck.ts doctor.mjs evidence.mjs handoff.mjs receipt.ts record.ts'),
-  ...group('tests/', 'investigator.spec.ts auto-read.spec.ts field-study.spec.ts review-log.spec.ts volunteer.spec.ts benchmark.spec.ts charges.spec.ts feedback.spec.ts pair.spec.ts safety.test.ts lens-session.test.ts lens-audit.test.ts lens-home.spec.ts labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
+  ...group('tests/', 'lens-ocr-quality.test.ts phone-layout.test.ts investigator.spec.ts auto-read.spec.ts field-study.spec.ts review-log.spec.ts volunteer.spec.ts benchmark.spec.ts charges.spec.ts feedback.spec.ts pair.spec.ts safety.test.ts lens-session.test.ts lens-audit.test.ts lens-home.spec.ts labs.spec.ts lens-extraction.test.ts lens-report.test.ts lens-review.test.ts touch.spec.ts casebook.spec.ts depth.spec.ts explore.spec.ts journey.spec.ts motion.spec.ts story.spec.ts'),
   ...group('docs/', `
     ARCHITECTURE.md BUILD_LOG.md CHAIN.md COINGECKO.md DEPLOY.md ENABLE_EL1READ.md
     METHOD.md NOTICES.md REVIEW-METRICS.md PRODUCT.md RULES.md THREAT_MODEL.md VERIFICATION.md

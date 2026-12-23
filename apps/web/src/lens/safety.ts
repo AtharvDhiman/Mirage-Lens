@@ -3,6 +3,8 @@ import {
   compareFieldValues,
   reviewLayout,
   completeLayoutUnits,
+  isMoneyField,
+  labelKey,
   shortDecimal,
   type Audit,
   type Kind,
@@ -28,18 +30,27 @@ export function aligned(a: Audit, b: Audit) {
   })
 }
 
-// Keep the original transcriptions available for comparison. The projected
-// values are provisional, and confirmation is required even if both projected
-// tables agree. A clipped image must not be repaired from a partial layout.
+// An explicit label on an inline amount is stronger than an inferred column.
+// Never reconstruct a layout at a clipped edge.
 function reading(text: string, mode: Kind | undefined, clipped: boolean) {
   const plain = audit(text, {}, mode)
   const layout =
-    !clipped && plain.checks.some((c) => c.status === 'unknown') ? reviewLayout(text) : undefined
+    !clipped &&
+    (plain.checks.some((c) => c.status === 'unknown') || (!mode && plain.kind === 'other'))
+      ? reviewLayout(text)
+      : undefined
   if (layout) {
     const candidate = audit(layout.text, {}, mode)
+    const inline = 'inline' in layout && !!layout.inline
+    const needsUnit =
+      'needsUnit' in layout && layout.needsUnit === 'discount' ? 'discount' : undefined
     if (
-      candidate.kind === plain.kind &&
-      completeLayoutUnits(candidate) &&
+      (candidate.kind === plain.kind ||
+        (inline &&
+          !mode &&
+          plain.kind === 'other' &&
+          ['receipt', 'transfer'].includes(candidate.kind))) &&
+      completeLayoutUnits(candidate, needsUnit) &&
       candidate.checks.length &&
       candidate.checks.every((c) => c.status !== 'unknown')
     ) {
@@ -51,7 +62,9 @@ function reading(text: string, mode: Kind | undefined, clipped: boolean) {
       // Inline values have explicit labels in the original text. Show these
       // verbatim tokens in the comparison, never the entire line as Amount.
       return {
-        plain: 'inline' in layout ? first : plain,
+        plain: inline ? first : plain,
+        inline,
+        needsUnit,
         first,
         reason: layout.reason,
         apply: (edits: Record<string, string>) => locate(audit(layout.text, edits, mode)),
@@ -61,9 +74,64 @@ function reading(text: string, mode: Kind | undefined, clipped: boolean) {
   return {
     plain,
     first: plain,
+    inline: false,
+    needsUnit: undefined,
     reason: '',
     apply: (edits: Record<string, string>) => audit(text, edits, mode),
   }
+}
+
+// Scan each original transcript too. A partial number can be hidden from the
+// regular parser by a preceding column (for example "3.00% Close price $206.").
+// Only an explicit adjacent label can identify which field is affected.
+function obscuredKeys(text: string, first: Audit) {
+  const keys = new Set<string>()
+  const partial =
+    /(?:\d[.,](?!\d)(?=\s*(?:%|$|[|;]))|\.{2,}|[?…*█▉■□]|\b(?:hidden|obscured|masked|cropped|redacted|unreadable|placeholder|unknown|illegible)\b)/i
+  const numeric = (key: string) => isMoneyField(key) || key === 'quantity' || key === 'return'
+  for (const f of first.fields) {
+    if (numeric(f.key) && partial.test(f.value)) keys.add(f.key)
+  }
+  let prior = ''
+  for (const line of text.split(/[\r\n|;]+/)) {
+    const clean = line
+      .normalize('NFKC')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .trim()
+    const last = prior
+    prior = clean
+    const index = clean.search(partial)
+    if (index < 0) continue
+    // The closest label wins, including a label following a previous value.
+    // Preserve "tax on fee" and "total paid" as complete labels.
+    let prefix =
+      clean
+        .slice(0, index)
+        .split(/(?:\d[%)]?|,)\s+(?=[A-Za-z])/)
+        .at(-1) ?? ''
+    if (!/[a-z]/i.test(prefix) && !/\d/.test(last)) prefix = last
+    const words = prefix.trim().split(/\s+/).slice(-10)
+    while (words.length) {
+      const key = labelKey(words.join(' ') + ' ')
+      if (key && numeric(key)) {
+        keys.add(key)
+        break
+      }
+      words.shift()
+    }
+  }
+  return keys
+}
+
+// A dropped or misread currency sign can turn a short discount into a much
+// larger one. Do not infer the unit or remove a leading digit by arithmetic.
+function missingUnits(doc: Audit) {
+  const amounts = doc.fields.filter(
+    (f) => isMoneyField(f.key) && compareFieldValues(f.key, f.value, f.value) === 'Same',
+  )
+  const explicit = (f: (typeof amounts)[number]) => /[a-z$€£₹¥]/i.test(f.value)
+  if (amounts.filter(explicit).length < 2) return []
+  return amounts.filter((f) => !explicit(f)).map((f) => f.key)
 }
 
 export function reviewCase(
@@ -95,6 +163,42 @@ export function reviewCase(
     (f) => !privateKeys.has(f.key) && f.value && (scan.lines[f.line]?.confidence ?? 100) < 65,
   )
   const warnings: string[] = []
+  const hidden = new Set([
+    ...obscuredKeys(raw, original),
+    ...obscuredKeys(peer, other),
+    ...missingUnits(original),
+    ...missingUnits(other),
+  ])
+  const relevant = [...selected.fields, ...other.fields]
+  const required = [...hidden].filter((key) => {
+    const field = relevant.find((f) => f.key === key)
+    return (
+      field &&
+      (!Object.hasOwn(edits, key) ||
+        compareFieldValues(key, field.value, field.value) !== 'Same' ||
+        (isMoneyField(key) && !completeLayoutUnits(selected)))
+    )
+  })
+  const missingLabels = required.map((key) => relevant.find((f) => f.key === key)!.label).join(', ')
+  // Independent agreement may corroborate a fully labeled inline response.
+  // Never use the calculated total to decide which transcription to accept.
+  const corroborated =
+    !!peer &&
+    !clipped &&
+    !visionOnly &&
+    !required.length &&
+    original.kind === other.kind &&
+    primary.inline !== secondary.inline &&
+    !(primary.inline ? secondary.reason : primary.reason) &&
+    !disputed.length &&
+    !weak.length &&
+    [original, other].every(
+      (read) =>
+        read.checks.length > 0 &&
+        read.checks.every((c) => c.status !== 'unknown') &&
+        !shortDecimal(read) &&
+        completeLayoutUnits(read),
+    )
   const firstShort = shortDecimal(original)
   const short =
     firstShort && !Object.hasOwn(edits, firstShort.key) ? firstShort : shortDecimal(selected)
@@ -108,8 +212,8 @@ export function reviewCase(
         ' field, clear the amount and retype exactly what you see, even if unchanged. Leave it blank if unreadable.'
       : ''
   if (missingDigit) warnings.push(missingDigit)
-  if (primary.reason) warnings.push(primary.reason)
-  if (secondary.reason && primary.reason !== secondary.reason)
+  if (primary.reason && !corroborated) warnings.push(primary.reason)
+  if (secondary.reason && !corroborated && primary.reason !== secondary.reason)
     warnings.push('Other reader used a different layout. ' + secondary.reason)
   if (disputed.length)
     warnings.push(
@@ -133,31 +237,61 @@ export function reviewCase(
   // The generic confirmation control only clears visual review issues.
   // For a precision-only warning, offer a single action in the field itself.
   const issues = warnings.length > (missingDigit ? 1 : 0)
-  const hold = issues && !reviewed
+  if (missingLabels)
+    warnings.unshift(
+      'Incomplete evidence for ' +
+        missingLabels +
+        '. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden.',
+    )
+  const hold = !!missingLabels || !!missingDigit || (issues && !reviewed)
+  const canConfirm =
+    issues &&
+    !missingDigit &&
+    !required.some((key) => relevant.some((f) => f.key === key && !!f.value))
   const fields = [
     ...selected.fields,
     ...rows.filter((r) => !selected.fields.some((f) => f.key === r.key)),
   ]
   const result: Audit = {
     ...selected,
-    fields,
-    checks: missingDigit
+    fields: fields.map((f) =>
+      required.includes(f.key) && !Object.hasOwn(edits, f.key) ? { ...f, value: '' } : f,
+    ),
+    checks: missingLabels
       ? selected.checks.map((c) => ({
           ...c,
           status: 'unknown',
-          detail: 'Re-enter ' + short!.label + ' from the image to check this calculation.',
+          detail: 'Cannot verify ' + missingLabels + ' from the supplied readings.',
         }))
-      : hold
+      : missingDigit
         ? selected.checks.map((c) => ({
             ...c,
             status: 'unknown',
-            detail:
-              'Pending visual review. ' +
-              (c.status === 'unknown' ? c.detail : 'Provisional calculation only. ' + c.detail),
+            detail: 'Re-enter ' + short!.label + ' from the image to check this calculation.',
           }))
-        : selected.checks,
+        : hold
+          ? selected.checks.map((c) => ({
+              ...c,
+              status: 'unknown',
+              detail:
+                'Pending visual review. ' +
+                (c.status === 'unknown' ? c.detail : 'Provisional calculation only. ' + c.detail),
+            }))
+          : selected.checks,
   }
-  return { original, result, ocr, rows, differences, hold, warnings, issues }
+  return {
+    original,
+    result,
+    ocr,
+    rows,
+    differences,
+    hold,
+    warnings,
+    issues,
+    required,
+    corroborated,
+    canConfirm,
+  }
 }
 
 export function checkResponse(output: string, result: Audit, hold: boolean) {

@@ -8,6 +8,12 @@
 
 Lens helps someone reviewing a receipt, transfer confirmation or closed trade check what a screenshot actually says. QVAC VisionPsy2 reads the pixels. A second pass can read just one area or answer a question. An independent calculator shows which figures agree, which differ and which remain unreadable.
 
+## When should the reader stop?
+
+On the [new upload and mobile checks](tools/vision/investigate/fieldtest/mobile/README.md), Lens automatically resolved 68 of 90 readable uploads, up from 48. It held all 18 ambiguous inputs. On a separate 12-image subset, the opt-in mobile model plus reviewer resolved 5 of 8 readable cases, up from 2. The updated text scan alone resolved 7 of those 8. The model is particularly useful when you need to inspect a disputed line. These are pre-event regression tests on familiar fictional examples, with the mobile model running on a PC under an Android browser profile.
+
+In **108-image study**, try **Scan hidden price 099**. A masked amount must remain unresolved even when the reader fills in plausible cents. Only re-enter an amount from a complete original. On **Scan receipt 034**, compare the four separately labeled figures, even when the model places them on one line.
+
 ## Can a missing cent hide a discrepancy?
 
 Open **108-image study**. On the [same fictional transfer](tools/vision/investigate/fieldtest/images/017.png), OCR copied $0.71 as $0.7. The independent WebGPU conversion of VisionPsy2 read $0.71. That changes the expected total from $317.49 to $317.50. The app now asks for the short amount to be re-entered before it can clear a check. Inspect both original outputs or select **Scan this example** to run OCR again. Results can vary by device.

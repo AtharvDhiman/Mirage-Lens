@@ -12,11 +12,20 @@ The [desktop experiment](../tools/vision/investigate/README.md) uses [qvac/Visio
 
 > Read this screenshot as plain text. Copy each visible label and its value on one line. Keep signs, decimal places, currency and percent symbols. Use ? for missing digits. Do not calculate or guess. No markdown.
 
-The live site displays the recorded desktop response for each built-in example. Uploads start with a local Tesseract scan for fast text and bounding boxes. **Read with VisionPsy2** explicitly loads a pinned independent WebGPU conversion. **Recheck with VisionPsy2** sends a selected crop to the in-browser model. **Ask VisionPsy2** sends the image and question to the same local worker in a fresh context.
+The gallery starts with saved desktop answers. A new upload starts with local Tesseract.js OCR for text and line positions. **Read with VisionPsy2** runs the model on demand. **Auto-read with VisionPsy2 → Read and enable** reads the current image, then runs OCR followed by VisionPsy2 on new uploads. The first download depends on the device.
+
+| Live reader | Model and execution |
+| --- | --- |
+| **Live 490M** on mobile | The [mobile worker](../tools/vision/vision-worker-mobile.mjs) runs the official [qvac/VisionPsy2-490M-GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF/tree/6cf5815fe06c87445e4870523d0d27b4225416c9) with Q4_K_M-imat weights and the Q8_0 vision projector. Single-threaded CPU WebAssembly via wllama 4.1.0 and llama.cpp. About 358 MB of model files plus up to 17 MB of runtime files. |
+| **Live 850M** on desktop | The [WebGPU worker](../tools/vision/vision-worker.mjs) runs the [independent ONNX conversion by cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b) with Transformers.js and ONNX Runtime Web. Requires shader-f16. About 810 MB of weights plus 28 MB of runtime files. |
+
+The browser fetches weights from Hugging Face on opt-in. **Recheck with VisionPsy2** uses a selected crop. **Ask VisionPsy2** uses the image and question. Both run in the local worker using [separate prompts](../apps/web/src/lens/investigation.ts). See [setup and hardware](../README.md#reproduce) and [third-party notices](../docs/NOTICES.md#screenshot-reading).
 
 The [calculator](../apps/web/src/lens/audit.ts) separately checks labeled amounts using fixed-point arithmetic. A user can correct fields with the source in view. The app preserves original readings. A model answer to a follow-up question never silently overwrites the evidence.
 
 ## 2. What task did the person complete?
+
+This December walkthrough uses fictional records. It demonstrates the review steps. Independent volunteer completion has yet to be measured.
 
 1. Open **Receipt**, inspect the original response, and compare VisionPsy2 with OCR. Select **Total** and inspect that row on the image. Both readers read $135.60. The listed subtotal, tax and discount add up to $129.60.
 2. Choose **Does the math add up?** to inspect the calculation from reviewed fields. Download a report with the original amount, calculation and any edits. Include raw output only after checking for private information.
@@ -31,7 +40,7 @@ The [calculator](../apps/web/src/lens/audit.ts) separately checks labeled amount
 
 **A second task.** Two individual transfers show the same $250.00 amount. The first fee is $1.25 and the second is $3.25. Each calculation is internally consistent. Once the user confirms the fictional records correspond, Lens shows a $2.00 change in both the fee and debit. [See the comparison](ASSETS/pair.png) and [watch the export](https://atharvdhiman.github.io/Mirage-Lens/demo/#pair). If one reader misses a financial field, Lens asks for review. It never averages amounts.
 
-The [33-image comparison](../tools/vision/investigate/benchmark/README.md) covers 11 receipts, 11 transfers and 11 trades. With the same calculator, the desktop model gave 29 correct outcomes versus 27 for Tesseract. Both withheld a verdict in all seven deliberately ambiguous cases. Of 26 solvable images the model resolved 22 and OCR resolved 20. [An independent browser run](../docs/VERIFICATION.md) documents a fresh two-column upload, 308.4 seconds including the initial download and manual review. The video shortens the waiting time.
+The [33-image comparison](../tools/vision/investigate/benchmark/README.md) covers 11 receipts, 11 transfers and 11 trades. With the same calculator, the desktop model gave 29 correct outcomes versus 27 for Tesseract. Both withheld a verdict in all seven deliberately ambiguous cases. Of 26 solvable images the model resolved 22 and OCR resolved 20. [A separate browser run](../docs/VERIFICATION.md) on a two-column upload took 308.4 seconds including the first model download. The reviewer then confirmed the figures without edits. The video shortens the waiting time.
 
 The [original outputs](../tools/vision/investigate/answers.json) preserve all four cases. No manual corrections were made in scoring. The desktop run recovered all 16 fully visible target values on these controlled examples. All five expected decisions were reproduced, including the unknown result. [Separate layout tests](../tools/vision/investigate/stress/README.md) compare the readers on additional inputs.
 
@@ -43,14 +52,18 @@ The app checks arithmetic on a limited set of English labels. A screenshot canno
 
 ## Additional pre-event evidence
 
-[108 fictional images](../tools/vision/investigate/fieldtest/README.md) span 12 layouts. We froze a 12-image subset for the browser VisionPsy2 comparison. In [one transfer](../tools/vision/investigate/fieldtest/images/017.png), a lost tax digit turned a one-cent discrepancy into a false match. The [unedited readings](../tools/vision/investigate/fieldtest/cent.json) show the model retaining the digit. Lens now requires a field-level correction or re-entry for this ambiguity. The revised safety check was developed after we saw the failure. Treat the replay as a regression test.
+**The missing cent.** On [transfer 017](../tools/vision/investigate/fieldtest/images/017.png), OCR copied `$0.71` as `$0.7`. That made a $317.49 charge look right in the raw calculation. The [850M WebGPU reading](../tools/vision/investigate/fieldtest/cent.json) retained the digit. [Live 490M on a physical Android phone](../docs/VERIFICATION.md) also retained it, but Lens initially grouped four amounts into one field. After the parser change and visual confirmation on the phone, the calculated **$317.50** differed from the printed **$317.49** by one cent.
 
-On those same 12 images, VisionPsy2 paired 44/51 values with the right label and OCR paired 41/51. The original calculator returned 9/12 correct verdicts with the browser model and 10/12 with OCR. OCR made one false match. Both readers held all four ambiguous examples. In a [separate fresh upload test](../tools/vision/investigate/fieldtest/uploads.json) with the revised safeguards, Lens made 48 correct automatic decisions and asked for review on the other 60 images, including 42 readable ones. Results apply to these synthetic fixtures only.
+**What the model added and missed.** The [108-image study](../tools/vision/investigate/fieldtest/README.md) used fictional English documents in 12 layouts. On 12 preselected examples the WebGPU 850M model paired 44/51 visible values correctly and OCR paired 41/51. With the same calculator and no human edits, the model gave 9/12 correct document decisions and OCR gave 10/12, including four appropriate holds each. OCR made one false match.
 
-The one-cent comparison, upload automation, 108-image study, compact phone setting, [volunteer exercise](USABILITY.md) and [local review metrics](../docs/REVIEW-METRICS.md) were all developed before January. No volunteer results are included.
+**Automatic decisions before review.** At the [December audit baseline 0a12206d](https://github.com/AtharvDhiman/Mirage-Lens/tree/0a12206d865b1fd093538bb849fc4724ce5f8957), [default uploads](../tools/vision/investigate/fieldtest/uploads.json) yielded 48 correct decisions and 60 holds, including 42 readable images. On the same 12 study IDs, OCR alone correctly resolved 4/8 readable records. With live 490M on a PC emulating Android, Lens resolved 2/8. Both paths held all four ambiguous images. Neither made a wrong automatic decision on this subset.
+
+**A mistaken confirmation.** On [099](../tools/vision/investigate/fieldtest/images/099.png) only `$206.` was visible. The 490M model guessed the cents. At the audit baseline, a scripted document-level confirmation changed a hold into an unsupported match. This exposed the need to check the disputed field separately. The [mobile study](../tools/vision/investigate/fieldtest/mobile/README.md) distinguishes the original runs from later regression checks on these known images.
 
 ## Prior work and credits
 
-The simulator, scorecard reader, initial UI and report came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). The separate Lens repository, investigation workflow, two-document comparison, usability challenge, example images, benchmarks, WebGPU worker, local calculator, reports and demo all predate January. QVAC supplied the model. The browser version uses the conversion by [cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX). OpenAI Codex assisted with code, design, evaluation and video production.
+The simulator, scorecard reader, initial UI and report came from [Mirage](https://github.com/AtharvDhiman/Mirage/tree/e5714591dbdb0dc70ba89e6c495dc369e90edf70). Pre-event Lens work includes the investigation workspace, calculator, questions, crops, two-document comparison, OCR, both model workers, automatic reads, parsing and review safeguards, reports, fixtures, studies, [volunteer protocols](USABILITY.md), [local review metrics](../docs/REVIEW-METRICS.md), website and December video. The 108-second rehearsal predates the 108-image study and mobile release.
+
+Tether AI Research supplied the QVAC models. The desktop browser conversion is by cynthiateeters. The mobile browser uses [wllama](https://github.com/ngxson/wllama) and [llama.cpp](https://github.com/ggml-org/llama.cpp). OpenAI Codex assisted with code, design, evaluation and video production.
 
 **Before filing**, document the actual event-week changes, source links, contributors and roles, fresh results and final video. See [the January checklist](READINESS.md).

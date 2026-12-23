@@ -333,6 +333,7 @@ export function PairPanel({
                       <td>
                         <input
                           aria-label={'B ' + r.label}
+                          aria-invalid={report.required.includes(r.key) || undefined}
                           spellCheck={false}
                           autoComplete="off"
                           disabled={busy}
@@ -357,15 +358,15 @@ export function PairPanel({
                   B · {text}
                 </p>
               ))}
-              {report.issues && (
+              {report.canConfirm && (
                 <button
                   disabled={busy}
                   onClick={() => {
                     confirm('')
-                    check(report.hold ? snapshot : '')
+                    check(checked === snapshot ? '' : snapshot)
                   }}
                 >
-                  {report.hold ? 'I checked the figures in B' : 'Undo B confirmation'}
+                  {checked === snapshot ? 'Undo B confirmation' : 'I checked the figures in B'}
                 </button>
               )}
               <details>

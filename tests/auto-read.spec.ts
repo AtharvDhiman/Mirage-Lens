@@ -109,6 +109,47 @@ test.describe('mobile CPU reader', () => {
     hasTouch: true,
     viewport: { width: 360, height: 780 },
   })
+  test('a hidden suffix cannot be confirmed or exported as a match after mobile inference', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const response =
+      'Return 3.00%\nOpen price $200.00\nClose price $206.00\nShares 4\nTrading fee $0.04\nNet profit $23.96'
+    await page.route('**/reader/vision-worker-mobile.mjs', (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        body: `self.onmessage = ({data}) => {
+        if(!data.bitmap) return self.postMessage({type:'disposed'})
+        data.bitmap.close()
+        self.postMessage({type:'done',raw:${JSON.stringify(response)}})
+      }`,
+      }),
+    )
+    await button(page, '108-image study').click()
+    await button(page, 'Scan hidden price 099').click()
+    await expect(page.locator('.ix-right > .ix-bar')).toContainText('Text scan', { timeout: 30000 })
+    await button(page, 'Read with VisionPsy2').click()
+    await button(page, 'Load and run').click()
+    await expect(page.locator('.ix-right > .ix-bar')).toContainText('Live 490M')
+    await expect(page.locator('.ix-verdict h2')).toHaveText('Needs review')
+    await expect(button(page, 'I checked the selected figures against the image')).toHaveCount(0)
+    await button(page, 'Review Exit price in the image').click()
+    const exit = page.getByRole('textbox', { name: 'Exit price', exact: true })
+    await expect(exit).toBeFocused()
+    await expect(exit).toHaveValue('')
+    await expect(exit).toHaveAttribute('aria-invalid', 'true')
+    const event = page.waitForEvent('download')
+    await button(page, 'Download report').click()
+    const body = await (
+      await import('node:fs/promises')
+    ).readFile(await (await event).path(), 'utf8')
+    expect(body).toContain('Cannot verify Exit price')
+    expect(body).not.toContain('Figures agree')
+    await button(page, '108-image study').click()
+    await button(page, 'Replace with receipt 034').click()
+    await expect(page.locator('.ix-right > .ix-bar')).toContainText('Text scan', { timeout: 30000 })
+    await expect(page.locator('.ix-verdict')).toContainText('53.95', { timeout: 30000 })
+  })
   test('a phone sees the smaller download before consent and no GPU work', async ({ page }) => {
     let calls = 0
     const requests: string[] = []

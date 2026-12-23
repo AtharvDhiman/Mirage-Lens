@@ -11,6 +11,73 @@ const tip = receipt + '\nTip $3.00'
 const read = (raw: string, peer: string, approved = false, edits = {}) =>
   reviewCase(raw, peer, edits, undefined, { text: raw, lines: [] }, approved)
 const transfer = 'Transfer\nAmount $50.00\nFee $3.00\nTotal debited $53.00'
+describe('Obscured fields stay unresolved across readers', () => {
+  const guessed =
+    'Return 3.00%\nOpen price $200.00\nClose price $206.00\nShares 4\nTrading fee $0.04\nNet profit $23.96'
+  const clipped =
+    'Return Open price $200.00\n3.00% Close price $206.\nShares 4\nTrading fee $0.04\nNet profit $23.96'
+  it('blocks case 099 even after overall approval and through exports, questions and pairs', () => {
+    expect(verdict(audit(guessed)).tone).toBe('match')
+    const r = read(guessed, clipped, true)
+    expect(r.required).toEqual(['exit'])
+    expect(r.original.fields.find((f) => f.key === 'exit')?.value).toBe('$206.00')
+    expect(r.result.fields.find((f) => f.key === 'exit')?.value).toBe('')
+    expect(r.canConfirm).toBe(false)
+    expect(r.hold).toBe(true)
+    expect(verdict(r.result).tone).toBe('unknown')
+    expect(checkResponse('$206.00', r.result, r.hold)).toContain('Incomplete evidence')
+    expect(reconcile(audit(guessed), r.result, true).unknown).toBe(true)
+    const report = reportHTML({
+      ...r,
+      scan: r.ocr,
+      raw: guessed,
+      peer: clipped,
+      source: 'Test',
+      include: false,
+      edited: {},
+      notes: [],
+      example: false,
+      lines: [],
+    })
+    expect(report).toContain('Needs review')
+    expect(report).toContain('Cannot verify Exit price')
+    expect(report).not.toContain('Figures agree')
+    for (const exit of ['', '$206.', 'EUR 206.00', '$206.?']) {
+      expect(verdict(read(guessed, clipped, true, { exit }).result).tone).toBe('unknown')
+    }
+    const repaired = read(guessed, clipped, true, { exit: '$207.00' })
+    expect(verdict(repaired.result).tone).toBe('different')
+    expect(verdict(read(guessed, clipped, true, { profit: '$23.96' }).result).tone).toBe('unknown')
+  })
+  it.each(['$11.', '$11…', '$1?', 'hidden', '***', '□', 'unreadable', '\n$11.'])(
+    'holds %s on either side',
+    (value) => {
+      const unclear = receipt.replace('$11.00', value)
+      for (const [a, b] of [
+        [receipt, unclear],
+        [unclear, receipt],
+      ]) {
+        const r = read(a, b, true)
+        expect(r.required).toContain('total')
+        expect(verdict(r.result).tone).toBe('unknown')
+      }
+    },
+  )
+  it('requires re-entry when the discount alone lost its currency', () => {
+    const raw = receipt + '\nCoupon -83.75'
+    expect(read(raw, '', true).required).toEqual(['discount'])
+    expect(verdict(read(raw, '', true, { discount: '-3.75' }).result).tone).toBe('unknown')
+    expect(verdict(read(raw, '', true, { discount: '-$3.75' }).result).tone).toBe('different')
+  })
+  it('uses complete agreement as independent support for a labeled inline row only', () => {
+    const inline = 'Subtotal: $10.00, Tax: $1.00, Total: $11.00'
+    expect(read(inline, receipt).corroborated).toBe(true)
+    expect(read(inline, receipt).hold).toBe(false)
+    expect(read(inline, inline).hold).toBe(true)
+    expect(read(inline, receipt.replace('$11.00', '$10.00')).hold).toBe(true)
+    expect(read(inline, receipt.replace('Tax $1.00', 'Tax $1.0')).hold).toBe(true)
+  })
+})
 describe('Reader disputes', () => {
   it.each([
     [receipt, tip],
@@ -227,6 +294,17 @@ it.each([
       const pending = read(text, '')
       const reviewed = read(text, '', true)
       const prior = scores[reader].detail[id]
+      // The historical raw calculator accepted these two negative values.
+      // The reviewer now requires the omitted currency to be entered as seen.
+      if (reader === 'desktop' && (id === '06' || id === '29')) {
+        const key = id === '06' ? 'discount' : 'profit'
+        expect(pending.required).toEqual([key])
+        expect(verdict(pending.result).tone).toBe('unknown')
+        expect(verdict(reviewed.result).tone).toBe('unknown')
+        const edit = { [key]: id === '06' ? '-$8.50' : '-$20.00' }
+        expect(verdict(read(text, '', true, edit).result).tone).toBe(prior.expected)
+        continue
+      }
       expect(verdict(pending.result).tone).toBe(prior.observed)
       const actual = verdict(reviewed.result).tone
       if (actual !== prior.observed) {

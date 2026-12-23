@@ -110,6 +110,14 @@ const moneyFields = new Set<Key>([
 ])
 const numeric = (key: Key) => moneyFields.has(key) || key === 'return' || key === 'quantity'
 
+export function isMoneyField(key: string): boolean {
+  return moneyFields.has(key as Key)
+}
+
+export function labelKey(segment: string): Key | undefined {
+  return labels.find(({ pattern }) => pattern.test(segment))?.key
+}
+
 // Eight decimal places cover fractional quantities and prices. Do not round
 // operands before multiplication, or convert source values through Number.
 const scale = 100000000n
@@ -587,6 +595,107 @@ export function answer(result: Audit, question: string): string | null {
     .join(' · ')
 }
 
+// Commas inside numbers stay with the amount. A space can end a value
+// after a digit, a closing parenthesis or an explicit currency suffix.
+const inlineBreak = new RegExp(
+  '(?:[,;]\\s*|(?<=[\\d)]|' + unit + ')\\s+)(?!(?:' + unit + ')\\b)(?=[a-z])',
+  'i',
+)
+const inlineFooter =
+  /(?:^|[,;]\s*|\s+)((?:activity details|status|note)(?:\s*:\s*|\s+)(?:demo only|example only|completed|success))$/i
+
+function neutralTitle(word: string) {
+  return (
+    /^[A-Z][a-z]{2,30}$/.test(word) &&
+    !labelKey(word) &&
+    !/^(?:previous|prior|old|new|estimated|pending|opening|closing|adjusted|partial|refund|refunded|refunds|reversed|cashback|balance|gross|net|unpaid|paid|original|hidden|missing|unknown|cropped|short|obscured|unreadable|void|cancelled|canceled|masked|redacted)$/i.test(
+      word,
+    )
+  )
+}
+
+function unitlessDiscount(key: string, value: string, amount: Decimal) {
+  return key === 'discount' && !amount.currency && amount.places === 2 && /^[-−]/.test(value)
+}
+
+// Require the entire breakdown, including any title and status caption,
+// to be accounted for. A summary can precede or follow the itemized rows.
+function inlineLayout(lines: string[]) {
+  if (lines.length > 18 || lines.some((s) => s.length > 800)) return
+  const rows: string[] = []
+  const source: number[] = []
+  const append = (s: string, i: number) => {
+    rows.push(s)
+    source.push(i)
+  }
+  const seen = new Set<Key>()
+  let currency = ''
+  let needsUnit: 'discount' | undefined
+  let separated = false
+  let heading: Kind | undefined
+  for (const [i, line] of lines.entries()) {
+    let body = line
+    if (!i && !labelKey(body)) {
+      const title = /^(receipt|invoice|transfer)(?:\s*:\s*|\s+|$)/i.exec(body)
+      if (!title) return
+      heading = title[1].toLowerCase() === 'transfer' ? 'transfer' : 'receipt'
+      body = body.slice(title[0].length)
+      // A named merchant may follow "Receipt:". Never skip a financial
+      // label or a qualifier to find a more convenient starting point.
+      if (title[0].includes(':')) {
+        for (let n = 0; n < 4 && body && !labelKey(body); n++) {
+          const word = /^\S+/.exec(body)![0]
+          if (!neutralTitle(word)) return
+          body = body.slice(word.length).trimStart()
+        }
+      }
+      append(line.slice(0, line.length - body.length).trim(), i)
+      if (!body) continue
+      separated = true
+    }
+    const footer = i === lines.length - 1 && inlineFooter.exec(body)
+    if (footer) {
+      body = body.slice(0, footer.index).trimEnd()
+      separated ||= !!body
+    }
+    const parts = body ? body.split(inlineBreak) : []
+    separated ||= parts.length > 1
+    for (const part of parts) {
+      const label = labels.find(({ pattern }) => pattern.test(part))
+      if (!label || seen.has(label.key) || !moneyFields.has(label.key)) return
+      const value = part.replace(label.pattern, '').replace(/^\s*:?\s*/, '')
+      const amount = decimal(value, label.key)
+      if (!amount || amount.places !== 2) return
+      if (!amount.currency) {
+        // Preserve an explicitly negative discount exactly as seen. Its
+        // unit must be entered by the reviewer before the result can clear.
+        if (!unitlessDiscount(label.key, value, amount)) return
+        needsUnit = 'discount'
+      } else if (currency && amount.currency !== currency) return
+      else currency = amount.currency
+      seen.add(label.key)
+      append(part, i)
+    }
+    if (footer) append(footer[1], i)
+  }
+  if (!separated || seen.size < 3 || seen.size > 16 || !seen.has('total')) return
+  const kind = seen.has('subtotal') ? 'receipt' : 'transfer'
+  if (heading && heading !== kind) return
+  if (kind === 'transfer' && (!seen.has('amount') || !seen.has('fee'))) return
+  const base = kind === 'receipt' ? 'subtotal' : 'amount'
+  const allowed = kind === 'receipt' ? receiptItems : transferItems
+  for (const key of seen) {
+    if (key !== base && key !== 'total' && !allowed.includes(key)) return
+  }
+  return {
+    inline: true,
+    needsUnit,
+    text: rows.join('\n'),
+    source,
+    reason: 'Separated labeled amounts on one line. Verify each figure against the image.',
+  }
+}
+
 // Reconstruct only complete, unambiguous text layouts for visual review.
 // audit() remains the plain-text calculator used by archived benchmarks.
 // Keep line indices anchored to the original OCR value row, even when two
@@ -597,44 +706,8 @@ export function reviewLayout(text: string) {
     .split(/\r\n?|\n/)
     .map((s) => s.trim())
     .filter(Boolean)
-  // A mobile transcription can put an entire labeled breakdown on one
-  // line. Split only at separators before explicit labels. Decimal commas
-  // and thousands separators are never treated as column breaks.
-  if (lines.length === 1 && lines[0].length <= 800) {
-    const parts = lines[0].split(/[,;]\s+(?=[a-z])/i)
-    if (parts.length < 3 || parts.length > 16) return
-    // A non-financial status footer may follow the last amount. Keep it
-    // in the source and reject arbitrary trailing text or extra amounts.
-    const footer =
-      /\s+((?:activity details|status|note):\s*(?:demo only|example only|completed|success))$/i.exec(
-        parts.at(-1)!,
-      )
-    if (footer) parts[parts.length - 1] = parts.at(-1)!.slice(0, footer.index)
-    const seen = new Set<Key>()
-    let currency = ''
-    let charges: Key[] = []
-    for (const [i, part] of parts.entries()) {
-      const pair = /^([^:]{1,40}):\s*(.+)$/.exec(part)
-      if (!pair) return
-      const key = exactLabel(pair[1])
-      if (!key || seen.has(key)) return
-      if (i === 0) {
-        if (key !== 'amount' && key !== 'subtotal') return
-        charges = key === 'amount' ? transferItems : receiptItems
-      } else if (i === parts.length - 1 ? key !== 'total' : !charges.includes(key)) return
-      const amount = decimal(pair[2], key)
-      if (!amount?.currency || amount.places !== 2 || (i && currency !== amount.currency)) return
-      currency = amount.currency
-      seen.add(key)
-    }
-    if (footer) parts.push(footer[1])
-    return {
-      inline: true,
-      text: parts.join('\n'),
-      source: parts.map(() => 0),
-      reason: 'Separated labeled amounts on one line. Verify each figure against the image.',
-    }
-  }
+  const inline = inlineLayout(lines)
+  if (inline) return inline
   if (lines.length < 3 || lines.length > 80) return
   const first = lines.findIndex((s) => /[\d$€£₹¥]/.test(s))
   if (first < 0) return
@@ -684,12 +757,15 @@ export function reviewLayout(text: string) {
     }
     return line
   })
-  if (separated)
+  if (separated) {
+    const keys = split.map(labelKey).filter((key) => key && numeric(key))
+    if (new Set(keys).size !== keys.length) return
     return {
       text: split.join('\n'),
       source,
       reason: 'A heading shared a line with an amount. Verify the label and amount on each row.',
     }
+  }
   function labelRow(line: string, count: number) {
     if (count === 1) return exactLabel(line) ? [line] : undefined
     if (count !== 2 || line.length > 96) return
@@ -760,12 +836,6 @@ export function reviewLayout(text: string) {
   // Keep the two title words, require a compatible next item and keep
   // numeric, private, or charge-like prefixes out of this rule.
   if (clearPrefix && first > 0 && lead.length >= 3 && next?.length === 1 && lines[first + 2]) {
-    const neutralTitle = (word: string) =>
-      /^[A-Z][a-z]{2,30}$/.test(word) &&
-      !labels.some((l) => l.pattern.test(word)) &&
-      !/^(?:previous|prior|old|new|estimated|pending|opening|closing|adjusted|partial|refund|refunded|refunds|reversed|cashback|balance|gross|net|unpaid|paid|original|hidden|missing|unknown|cropped|short)$/i.test(
-        word,
-      )
     const name = lead.slice(1, -1).join(' ')
     const base = exactLabel(name)
     const after = lines[first + 2].split(/\s+/)
@@ -853,13 +923,17 @@ export function shortDecimal(result: Audit) {
   if (at >= 0 && places.every((n, i) => i === at || n === 2)) return amounts[at]
 }
 
-// In a reconstructed layout, a bare OCR digit among currency-labelled
-// amounts may represent a clipped figure. Never accept a partial unit set.
-export function completeLayoutUnits(result: Audit) {
-  const units = new Set(
-    result.fields
-      .filter((f) => moneyFields.has(f.key as Key) && f.value)
-      .map((f) => decimal(f.value, f.key as Key)?.currency),
-  )
-  return units.size === 1 && !units.has(undefined)
+// A bare OCR digit among currency-labelled amounts may be clipped.
+// Only the provisional discount can lack a unit. The final edited
+// result must pass this check without an exception.
+export function completeLayoutUnits(result: Audit, needsUnit?: 'discount') {
+  const units = new Set<string>()
+  for (const { key, value } of result.fields) {
+    if (!isMoneyField(key) || !value) continue
+    const amount = decimal(value, key as Key)
+    if (!amount) return false
+    if (key === needsUnit && unitlessDiscount(key, value, amount)) continue
+    units.add(amount.currency)
+  }
+  return units.size === 1 && (!needsUnit || !units.has(''))
 }

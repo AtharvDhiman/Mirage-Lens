@@ -1,18 +1,25 @@
-import { createWorker, OEM, PSM } from 'tesseract.js'
+import { createWorker, OEM, PSM, type Line } from 'tesseract.js'
+import { prepareOcrPixels } from './ocrPixels'
 
 const base = new URL('./reader/', document.baseURI).href
 export type Region = { x: number; y: number; width: number; height: number }
-export type TextLine = { text: string; box: Region; confidence: number }
+export type TextLine = {
+  text: string
+  box: Region
+  confidence: number
+  amounts?: { text: string; box: Region }[]
+}
 type TextScan = { text: string; lines: TextLine[] }
 type Progress = (message: string) => void
 
 // Work from the displayed pixels, flatten transparency against the preview and
 // remove faint grid lines. Cap the temporary bitmap on small-memory devices.
-function forText(image: HTMLImageElement) {
-  const canvas = document.createElement('canvas')
+function forText(image: HTMLImageElement, adaptive: boolean, reuse?: HTMLCanvasElement) {
+  const canvas = reuse ?? document.createElement('canvas')
   const { naturalWidth: w, naturalHeight: h } = image
   if (!w || !h) throw Error('Invalid screenshot.')
-  const scale = Math.min(2.5, 2048 / Math.max(w, h), Math.sqrt(2_500_000 / (w * h)))
+  const scale =
+    Math.min(2.5, 2048 / Math.max(w, h), Math.sqrt(2_500_000 / (w * h))) * (reuse ? 0.8 : 1)
   canvas.width = Math.max(1, Math.round(w * scale))
   canvas.height = Math.max(1, Math.round(h * scale))
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -22,19 +29,58 @@ function forText(image: HTMLImageElement) {
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
   const frame = ctx.getImageData(0, 0, canvas.width, canvas.height)
-  const p = frame.data
-  let sum = 0
-  for (let i = 0; i < p.length; i += 4) {
-    p[i] = (3 * p[i] + 6 * p[i + 1] + p[i + 2]) / 10
-    sum += p[i]
-  }
-  const invert = sum < 128 * (p.length / 4)
-  for (let i = 0; i < p.length; i += 4) {
-    const lum = invert ? 255 - p[i] : p[i]
-    p[i] = p[i + 1] = p[i + 2] = (lum - 128) * 2.1 + 128
-  }
+  prepareOcrPixels(frame.data, canvas.width, scale, adaptive)
   ctx.putImageData(frame, 0, 0)
   return canvas
+}
+
+// Strong labels can hide a weak number in Tesseract's row average.
+function numberConfidence(line: Line) {
+  let score: number | undefined
+  for (const word of line.words ?? [])
+    if (/\d|^[$€£₹¥%+−-]$/.test(word.text))
+      score = Math.min(score ?? 100, Math.max(0, word.confidence || 0))
+  return score
+}
+
+// Keep only complete, separate amount words on a shared row. Never infer
+// a digit's position from the length of the text or split off its sign.
+function amountBoxes(line: Line, text: string, canvas: HTMLCanvasElement) {
+  if (!line.words || line.words.map((w) => w.text).join(' ') !== text) return
+  const values = line.words.filter((w) => /[\d$€£₹¥%+−-]/.test(w.text))
+  if (values.length < 2) return
+  const amounts = []
+  let right = line.bbox.x0
+  for (const word of values) {
+    if (!/^[+−-]?[$€£₹¥]?\d+(?:,\d{3})*(?:\.\d+)?%?$/.test(word.text) || !word.bbox) return
+    const { x0, x1, y0, y1 } = word.bbox
+    if (
+      !(
+        x0 >= right &&
+        x1 > x0 &&
+        x1 <= line.bbox.x1 &&
+        y0 >= line.bbox.y0 &&
+        y1 > y0 &&
+        y1 <= line.bbox.y1 &&
+        x0 >= 0 &&
+        y0 >= 0 &&
+        x1 <= canvas.width &&
+        y1 <= canvas.height
+      )
+    )
+      return
+    right = x1
+    amounts.push({
+      text: word.text,
+      box: {
+        x: x0 / canvas.width,
+        y: y0 / canvas.height,
+        width: (x1 - x0) / canvas.width,
+        height: (y1 - y0) / canvas.height,
+      },
+    })
+  }
+  return amounts
 }
 
 const cancelled = 'Analysis cancelled.'
@@ -231,6 +277,7 @@ function recognize(
   return new Promise((resolve, reject) => {
     let stop = () => {}
     let ended = false
+    let fallback: TextScan | undefined
     const finish = (result?: TextScan, message?: string) => {
       if (ended) return
       ended = true
@@ -246,7 +293,7 @@ function recognize(
         )
     }
     const cancel = () => finish(undefined, cancelled)
-    const timer = window.setTimeout(() => finish(undefined, timedOut), 75000)
+    const timer = window.setTimeout(() => finish(fallback, timedOut), 75000)
     signal.addEventListener('abort', cancel, { once: true })
     if (signal.aborted) return cancel()
     if (!validSize(image)) return finish(undefined, 'Choose a readable image up to 8 megapixels.')
@@ -258,7 +305,7 @@ function recognize(
         corePath: folder,
         langPath: folder,
         cacheMethod: 'none',
-        errorHandler: () => finish(),
+        errorHandler: () => finish(fallback),
         logger: ({ status, progress: value }) => {
           if (!ended && status === 'recognizing text')
             progress('Reading English text · ' + Math.round(value * 100) + '%')
@@ -270,13 +317,14 @@ function recognize(
       if (ended) return stop()
       await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK })
       if (ended) return
-      const canvas = forText(image)
+      const canvas = forText(image, locations)
       const { data } = await worker.recognize(canvas, {}, { text: true, blocks: locations })
       if (ended) return
       if (!locations) return finish({ text: data.text.trim().slice(0, 15999), lines: [] })
       // Build the transcript from the same lines used for highlights, so
       // paragraph separators and blank OCR rows can never shift their index.
       const lines: TextLine[] = []
+      const weak = new Map<TextLine, number>()
       const unit = (n: number) => Math.max(0, Math.min(1, n))
       for (const block of data.blocks ?? [])
         for (const paragraph of block.paragraphs)
@@ -290,19 +338,52 @@ function recognize(
             const confidence = Math.max(0, Math.min(100, line.confidence || 0))
             for (const value of line.text.split(/\r?\n/)) {
               const text = value.trim()
-              if (text) lines.push({ text, box: { x, y, width, height }, confidence })
+              if (!text) continue
+              const row: TextLine = { text, box: { x, y, width, height }, confidence }
+              const amounts = amountBoxes(line, text, canvas)
+              if (amounts) row.amounts = amounts
+              const score = numberConfidence(line)
+              if (confidence >= 65 && score !== undefined && score < 65) {
+                weak.set(row, confidence)
+                row.confidence = score
+              }
+              lines.push(row)
             }
           }
       // If Tesseract has no valid layout, keep the transcript available for
       // manual review without inventing any evidence coordinates.
-      finish({
+      const scan = {
         text: lines.length
           ? lines.map((line) => line.text).join('\n')
           : data.text.trim().slice(0, 15999),
         lines,
-      })
+      }
+      // Recheck only a weak number masked by a confident row. One smaller
+      // raster of the same image reuses the canvas and worker. Never replace
+      // text, coordinates or a low row score with a second guess.
+      if (weak.size && lines.length <= 80) {
+        fallback = scan
+        progress('Rechecking unclear figures')
+        if (ended) return
+        const repeat = await worker.recognize(forText(image, true, canvas), {}, { blocks: true })
+        if (ended) return
+        const rows = repeat.data.blocks?.flatMap((b) => b.paragraphs.flatMap((p) => p.lines))
+        if (
+          rows?.length === lines.length &&
+          rows.every((r, i) => r.text.trim() === lines[i].text)
+        ) {
+          for (const [i, row] of lines.entries()) {
+            const first = weak.get(row)
+            const second = rows[i]
+            const score = numberConfidence(second) ?? 0
+            if (first && second.confidence >= 65 && score >= 65)
+              row.confidence = Math.min(first, second.confidence, score)
+          }
+        }
+      }
+      finish(scan)
     }
-    run().catch(() => finish())
+    run().catch(() => finish(fallback))
   })
 }
 
