@@ -2,17 +2,25 @@
 
 ## Distribution
 
-Keep this document with the static web build and source archive. The application uses locally packaged fonts, icons and libraries. The notices below cover those third-party works. They grant no license to the original Mirage code, brand, submitted materials or third-party market data. The repository is private by default. The owner must confirm publication and reuse rights before release.
+The [Mirage Lens source](https://github.com/AtharvDhiman/Mirage-Lens) is public. Keep this document with the source archive and the generated `NOTICES.md` with the static web build. The build appends license texts and credits for the browser runtimes and other bundled assets. These notices cover third-party works only. They grant no license to the original Mirage code, brand, submitted materials or third-party market data.
 
 The production browser bundle uses the React runtime, Lucide icons, Zod, abitype, viem and @noble/hashes, plus Vite's module preload helper. The source archive contains the dependency manifest and lockfile. It excludes installed dependencies, browser binaries, compilers and tool caches. Two command-line utilities are also acknowledged below. See package-lock.json for exact transitive versions and each installed package's own notices for any further distribution of those packages.
 
 ## Screenshot reading
 
-The hosted viewer uses Tesseract.js 7, tesseract.js-core and English trained data from `@tesseract.js-data/eng` for on-device text recognition. The optional WebGPU reader uses Transformers.js and ONNX Runtime Web. The seven saved example responses were generated with [QVAC VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M/tree/f394118eec4441c9a3f3e282402778f550ca8241). The browser downloads the [independent ONNX conversion by cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b) from Hugging Face on request. VisionPsy2 weights are distributed separately from the site.
+The default text scan uses [Tesseract.js](https://github.com/naptha/tesseract.js) and tesseract.js-core 7.0.0 with English trained data (`4.0.0_best_int`) from `@tesseract.js-data/eng` 1.0.0. The browser runs these components locally.
+
+QVAC VisionPsy2 is by Tether AI Research (Tether Data, S.A. de C.V.). The site includes saved readings and locally packaged browser runtimes. The optional live readers download their model files separately from Hugging Face after the user opts in.
+
+- **Recorded desktop readings.** The saved gallery and scorecard examples use [QVAC VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M/tree/f394118eec4441c9a3f3e282402778f550ca8241).
+- **Desktop browser.** The WebGPU reader uses the [independent VisionPsy2-850M ONNX conversion by cynthiateeters](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b), Hugging Face Transformers.js 4.3.2 and Microsoft ONNX Runtime Web. The build removes unused Mistral 3 registration and exports from the packaged Transformers.js browser file.
+- **Mobile browser.** The CPU reader uses the official [qvac/VisionPsy2-490M-GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF/tree/6cf5815fe06c87445e4870523d0d27b4225416c9) release. The [model card](https://huggingface.co/qvac/VisionPsy2-490M-GGUF/blob/6cf5815fe06c87445e4870523d0d27b4225416c9/README.md) credits [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) as the base and lists Apache 2.0. The two files are `VisionPsy2-490M-q4_k_m-imat.gguf` (Q4_K_M-imat language weights) and `mmproj-VisionPsy2-490M-q8.gguf` (Q8_0 vision encoder and projector), about 358 MB together.
+
+The mobile runtime packages [`@wllama/wllama` and `@wllama/wllama-compat` 4.1.0](https://github.com/ngxson/wllama) by Xuan Son NGUYEN run [llama.cpp](https://github.com/ggml-org/llama.cpp) by the ggml authors in single-threaded WebAssembly. The generated notices include their MIT credits and license text.
 
 ## Rendering and scrolling
 
-Mirage generates the market scenes, casebook diagrams and dashboard animation in the browser. The optional sound uses Web Audio. The current build contains no external scene illustrations, 3D model files, video clips or recorded soundtrack.
+Mirage generates the market scenes, casebook diagrams and dashboard animation in the browser. The optional sound uses Web Audio. The Vite application bundle contains no external scene illustrations, 3D model files, video clips or recorded soundtrack. The captioned walkthrough and its audio are published separately under `demo/`.
 
 Three.js 0.160.0 renders the WebGL scenes. Lenis 1.1.13 handles scrolling. The build appends the Three.js and Lenis MIT notices from the installed packages.
 
