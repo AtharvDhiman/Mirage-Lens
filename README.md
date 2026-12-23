@@ -51,4 +51,4 @@ This independent repository is a **pre-event prototype** for [VisionPsy Hackatho
 
 The Lens homepage, guided review, reader comparison, evidence explorer, repeatable evaluation and demo also predate the event. A substantive event-week improvement is still required. See the [January plan and disclosure](submission/READINESS.md) and [event rules](docs/RULES.md).
 
-[Model and prompt](tools/vision/RESULTS.md) · [Replay method](docs/METHOD.md) · [Publish this site](docs/DEPLOY.md) · [Third-party notices](docs/NOTICES.md)
+[Mobile view](submission/ASSETS/lens-mobile.png) · [Release checks](docs/VERIFICATION.md) · [Model and prompt](tools/vision/RESULTS.md) · [Replay method](docs/METHOD.md) · [Publish this site](docs/DEPLOY.md) · [Third-party notices](docs/NOTICES.md)

@@ -54,7 +54,7 @@ const allow = [
   `),
   ...group('submission/', 'README.md demo/index.html DORAHACKS.md DEMO.md PITCH.md PITCH.html QA.md READINESS.md REHEARSAL.webm TAIKAI.md'),
   ...group('submission/ASSETS/', `
-    lens.png comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
+    lens.png lens-mobile.png comparison.png desktop.png mobile.png mobile-100.png rank-9.png stress.png
     share.png favicon.svg logo.svg
   `),
 ].sort()

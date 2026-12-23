@@ -16,6 +16,8 @@ The flipped-sign example tests two separate jobs. The reader copied the visible 
 
 The two unreadable amounts are scored separately. VisionPsy2 returned an explicit `null` for the covered amount and the incomplete prefix `"+$"` for the crop. The parser discarded the fragment. **Only one of the two raw answers followed the instruction to abstain.** Both amounts stayed blank during comparison. No reviewer edited a field.
 
+A [separate WebGPU check](../../docs/VERIFICATION.md#webgpu-check-on-the-public-site) on the deployed site also read the reversed card from a fresh upload.
+
 ## Reproduce
 
 Run from the repository root with Node dependencies installed. This first command requires Python 3.11+ and the local Node packages. It checks the PNG hashes, reparses the raw text, and recomputes the saved scores through the app's comparison function without loading a model.

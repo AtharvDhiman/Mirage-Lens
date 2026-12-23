@@ -14,7 +14,7 @@ The [desktop reader](../tools/vision/README.md#start-locally) uses [qvac/VisionP
 
 The model sees no reference answer or replay values. [The parser](../apps/web/src/lens/extraction.ts) validates the output. Quality checks flag image problems. The reviewer can correct a value or leave it blank. [The comparison](../apps/web/src/lens/review.ts) uses the strategy and follower count to replay the simulated orders and compare net and fills. The report records the original reading, review and verdict.
 
-On the public site, samples open with saved QVAC readings. New uploads use Tesseract.js automatically. For a fresh browser model run, expand **Run VisionPsy2** to opt into the independent WebGPU conversion with its large initial download. The measured results below use the official desktop checkpoint exclusively.
+On the public site, samples open with saved QVAC readings. New uploads use Tesseract.js automatically. For a fresh browser model run, expand **Run VisionPsy2** to opt into the independent WebGPU conversion with its large initial download. A [separate live WebGPU check](../docs/VERIFICATION.md#webgpu-check-on-the-public-site) reproduced the flipped-sign result on Chrome. The seven-card evaluation below uses the official desktop checkpoint exclusively.
 
 ## 2. What task did the user finish?
 

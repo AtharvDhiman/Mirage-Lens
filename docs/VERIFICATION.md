@@ -1,10 +1,34 @@
-> Historical record from the imported Mirage repository. See the [Lens retest](../tools/vision/EVALUATION.md) and [current release guide](DEPLOY.md) for this project.
-
 # Mirage Lens verification
+
+## December 23, 2026 · Prototype release
+
+[Source build 375883b](https://github.com/AtharvDhiman/Mirage-Lens/commit/375883bf609abfc8ef77a854d09cc7d658f347fb) · [Pages release 33b9cc1](https://github.com/AtharvDhiman/Mirage-Lens/commit/33b9cc174372d5225c2a0789874a5d4706c92193) · [Site](https://atharvdhiman.github.io/Mirage-Lens/) · [Desktop retest](../tools/vision/EVALUATION.md)
+
+- Strict TypeScript, ESLint, 67 unit tests, 20 in-memory simulator checks and 15 Python reader and server tests passed. The in-memory checks made no external writes.
+- A full 56-test browser run passed. After the last mobile layout and OCR warning fixes, the 11 Lens tests passed on the release build, including a new regression test for confirming a cropped card after a second read.
+- Mobile Chromium and WebKit checks covered uploads, the cropped and blurred confirmation steps, switching readers, evidence and layout. Ten automated accessibility scans across these states found no violations. These are browser emulations. Physical phone testing remains unverified.
+- Signed-out Chrome and mobile WebKit opened the deployed site, checked the flipped sign and incomplete example, read a fresh Flash PNG with Tesseract and opened Story and Compare. Chrome also downloaded the HTML report, loaded the [89-second walkthrough](https://atharvdhiman.github.io/Mirage-Lens/demo/) at 1920 × 1080 and played the missing-digits chapter. The video has English captions and no audio.
+
+## WebGPU check on the public site
+
+In a fresh Chrome 159.0.8154.112 session, the browser reported an AMD WebGPU adapter supporting shader-f16. I uploaded the bytes of [the reversed card](../tools/vision/examples/reversed.png) as a new PNG. Tesseract suggested +2.00. I then explicitly chose **Run VisionPsy2 on this device**. The [pinned worker](../tools/vision/vision-worker.mjs) fetched the independent ONNX conversion from Hugging Face and its CDN. The test observed no outgoing requests with an image body. The four decoded values were as follows.
+
+```json
+{
+    "strategy": "Flash",
+    "net": "+2.00",
+    "filled": 20,
+    "total": 100
+}
+```
+
+The new browser reading produced **Figures differ**. The same 20 fills yielded −$2.00 in replay. This is one separate WebGPU check on a controlled image. It is excluded from the seven-card desktop score.
+
+## Reproducing the checks
 
 The [desktop VisionPsy2 evaluation](../tools/vision/RESULTS.md) records seven inputs, saved readings and independent comparisons. Follow the [reader instructions](../tools/vision/README.md) to run a fresh measurement. Keep separate results for desktop VisionPsy2, browser OCR and browser WebGPU.
 
-For each release check the [browser workflow](../tests/labs.spec.ts) and [deployment checklist](DEPLOY.md#github-pages-release). Verify clean, flipped, masked, cropped and blurred inputs. Check that a reviewer can clear uncertain figures and that the downloaded report preserves their corrections alongside the original answer. A matching comparison checks the simulation’s figures only.
+For each release check the [browser workflow](../tests/labs.spec.ts) and [deployment checklist](DEPLOY.md#publish-the-static-site). Verify clean, flipped, masked, cropped and blurred inputs. Check that a reviewer can clear uncertain figures and that the downloaded report preserves their corrections alongside the original answer. A matching comparison checks the simulation’s figures only.
 
 ## Browser readers
 
@@ -15,7 +39,7 @@ All four fields agreed with the card. This was one browser check. The seven-card
 evaluation uses a different runtime. Chrome reported insufficient cache space for part of
 the model, so later runs can need another download.
 
-1. From [home](https://atharvdhiman.github.io/Mirage/) choose **Analyse screenshot**. Refresh [Lens](https://atharvdhiman.github.io/Mirage/#/lens) and select a fresh English PNG or JPEG. Check that Tesseract.js starts automatically, its assets load from the site and the screenshot stays on-device. Test files beyond the 4 MiB and 8 megapixel limits separately.
+1. Open [Lens](https://atharvdhiman.github.io/Mirage-Lens/), refresh it and select a fresh English PNG or JPEG. Check that Tesseract.js starts automatically, its assets load from the site and the screenshot stays on-device. Test files beyond the 4 MiB and 8 megapixel limits separately.
 2. Try a Flash or Harbor card and an unrelated screenshot with text and numbers. Inspect the suggested fields or summary. Correct a count and confirm the review. Check that the simulation uses the reviewed count and that the downloaded OCR report omits unrelated text.
 3. Check that the page only requests VisionPsy2 weights after a user selects that option. With a compatible device and sufficient data allowance, run the pinned WebGPU model. Record device, browser, raw answer and outcome. If the model cannot run, record that limitation. Verify that manual review is still possible.
 4. Disconnect and open `dist/Mirage.html`. Test a recorded example and manual review of a new screenshot. Compare each report’s source label with the path actually used.
@@ -76,7 +100,7 @@ The Compare to Run lab change first appeared at 89 ms, down from 105 ms. Its sin
 
 **Integrated models.** [Five browser tests](../tests/explore.spec.ts) check natural scroll in both directions, drag, keyboard control, the shared URL, edited caps, invalid inputs, imported signals, filtered scenarios and reduced motion. A 320×568 touch check keeps the canvas above the scrolling content. The [queue tests](../tests/depth.spec.ts) cover the two 100-place boards alongside the graph and cards. The controls keep the selected comparison unchanged until the viewer applies a preview count.
 
-**Public site.** See [previous releases](DEPLOY.md#previous-releases) for the deployed revisions and signed-out checks.
+**Public site.** See [previous releases](https://github.com/AtharvDhiman/Mirage-Lens/blob/5f94a2bf6c9a9d0ce8ebb443f94b178d4d91d118/docs/DEPLOY.md#previous-releases) for the deployed revisions and signed-out checks.
 
 **Before the mobile changes.** [Mirage](https://atharvdhiman.github.io/Mirage/) opened in fresh signed-out Chromium profiles at 1366×820 and an emulated 390×844. Both profiles reached all four animated landing chapters in WebGL 2 and opened Compare. All five dashboard routes showed the relevant scene immediately, reached their final step and returned to the initial state with reverse scrolling. Hard reload preserved the route. Casebook advanced to Case 08 and opened its replay. With animation enabled, each of the 200 rank buttons was the hit target at its center on both layouts. Both grids opened rank 9 by click or tap and rank 10 by keyboard. All 20 prior public file hashes matched the build. The previous 26-second local preview uses a stepped browser clock and passed playback and twelve seek checks. A separate desktop check covered the crossover, Case 09, ranks 9 and 21, a shared URL opened in a second context and a receipt download. The original matched on import and a copy with changed quantity was rejected.
 
