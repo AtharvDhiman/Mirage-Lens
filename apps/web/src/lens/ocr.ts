@@ -65,9 +65,25 @@ function pixelBounds(image: HTMLImageElement, region: Region): [number, number, 
   return [left, top, right - left, bottom - top]
 }
 
+// Freeze the engine at session creation. Resizing or attaching a keyboard must
+// never change the download a user was shown, or relabel an earlier reading.
+export function mobileVision() {
+  if (typeof navigator === 'undefined') return false
+  const client = navigator as Navigator & { userAgentData?: { mobile?: boolean } }
+  return (
+    client.userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(client.userAgent ?? '') ||
+    (client.platform === 'MacIntel' && client.maxTouchPoints > 1)
+  )
+}
+
 // Each investigator owns one lazy worker. It keeps only the model between
 // questions. A cancelled GPU operation must stop before a new one can start.
 export class VisionSession {
+  readonly mobile = mobileVision()
+  get label() {
+    return this.mobile ? 'VisionPsy2 · Live 490M' : 'VisionPsy2 · Live 850M'
+  }
   // Limit the AI copy only. Original pixels, independent OCR and saved
   // evidence stay full size, and the caller can opt back into full resolution.
   compact =
@@ -113,10 +129,13 @@ export class VisionSession {
       if (!validSize(image)) return reject(Error('Choose a readable image up to 8 megapixels.'))
       const bounds = region && pixelBounds(image, region)
 
-      const worker = (this.worker ??= new Worker(base + 'vision-worker.mjs', { type: 'module' }))
+      const filename = this.mobile ? 'vision-worker-mobile.mjs' : 'vision-worker.mjs'
+      const worker = (this.worker ??= new Worker(base + filename, { type: 'module' }))
+      let screen: WakeLockSentinel | undefined
       const finish = (text?: string, error?: string) => {
         if (this.cancel !== cancel) return
         this.cancel = undefined
+        void screen?.release().catch(() => {})
         window.clearTimeout(timer)
         signal.removeEventListener('abort', cancel)
         worker.onmessage = worker.onerror = worker.onmessageerror = null
@@ -131,6 +150,17 @@ export class VisionSession {
       }
       const cancel = () => finish(undefined, cancelled)
       this.cancel = cancel
+      // A sleeping phone may suspend a long inference. Hold the screen only
+      // for an explicit live read, then release on stop, failure or success.
+      if (this.mobile && document.visibilityState === 'visible' && navigator.wakeLock) {
+        void navigator.wakeLock
+          .request('screen')
+          .then((lock) => {
+            if (this.cancel === cancel) screen = lock
+            else void lock.release().catch(() => {})
+          })
+          .catch(() => {})
+      }
       // Large downloads on Wi-Fi may outlive a fixed ten-minute timer.
       // Extend only for a new progress event and always cap the lifetime.
       const started = Date.now()
@@ -163,9 +193,11 @@ export class VisionSession {
         // Crops already contain just the selected evidence. Keep them at
         // native resolution rather than discarding tiny fractional digits.
         const factor =
-          this.compact && !bounds
-            ? Math.min(1, 480 / Math.max(width, height), Math.sqrt(96000 / (width * height)))
-            : 1
+          this.mobile && !bounds
+            ? Math.min(1, 1024 / Math.max(width, height), Math.sqrt(640000 / (width * height)))
+            : this.compact && !bounds
+              ? Math.min(1, 480 / Math.max(width, height), Math.sqrt(96000 / (width * height)))
+              : 1
         const bitmap = await (bounds
           ? createImageBitmap(image, ...bounds)
           : factor < 1

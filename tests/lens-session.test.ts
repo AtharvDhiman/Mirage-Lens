@@ -59,6 +59,43 @@ afterEach(() => {
 })
 
 describe('VisionPsy2 session', () => {
+  it('uses the local 490M reader on Android even with a wide screen, releasing the display on completion', async () => {
+    const release = vi.fn(async () => {})
+    const keepAwake = vi.fn(async () => ({ release }))
+    vi.stubGlobal('navigator', {
+      userAgent: 'Mozilla/5.0 (Linux; Android 14)',
+      wakeLock: { request: keepAwake },
+    })
+    Object.assign(document, { visibilityState: 'visible' })
+    const session = new api.VisionSession()
+    expect(session.label).toContain('490M')
+    const pending = session.run(image, 'read', request.signal, progress)
+    await Promise.resolve()
+    expect(workers[0].url).toBe(base + 'reader/vision-worker-mobile.mjs')
+    expect(keepAwake).toHaveBeenCalledWith('screen')
+    workers[0].send({ type: 'done', raw: 'Phone' })
+    await expect(pending).resolves.toBe('Phone')
+    expect(release).toHaveBeenCalledOnce()
+  })
+
+  it('handles iPad desktop user agents and a wake lock arriving after cancellation', async () => {
+    const release = vi.fn(async () => {})
+    vi.stubGlobal('navigator', {
+      platform: 'MacIntel',
+      maxTouchPoints: 5,
+      wakeLock: { request: async () => ({ release }) },
+    })
+    Object.assign(document, { visibilityState: 'visible' })
+    const session = new api.VisionSession()
+    expect(session.mobile).toBe(true)
+    const pending = session.run(image, 'read', request.signal, progress)
+    request.abort()
+    await expect(pending).rejects.toThrow('cancelled')
+    expect(release).toHaveBeenCalledOnce()
+    expect(workers[0].terminate).toHaveBeenCalledOnce()
+    expect(session.ready).toBe(false)
+  })
+
   it('reuses a warm worker and transfers only the selected pixels and current question', async () => {
     const session = new api.VisionSession()
     expect(workers).toHaveLength(0)

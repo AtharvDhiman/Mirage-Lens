@@ -7,6 +7,7 @@ type Props = {
   original: Audit
   result: Audit
   edits: Record<string, string>
+  liveLabel: string
   source: Source
   reviewed: boolean
   busy: boolean
@@ -59,7 +60,17 @@ function useReviewTime(busy: boolean) {
 const measuredMs = (ms?: number) =>
   ms !== undefined && Number.isFinite(ms) && ms >= 0 ? Math.round(ms) : null
 
-export function ReviewLog({ original, result, edits, source, reviewed, busy, ocrMs, aiMs }: Props) {
+export function ReviewLog({
+  liveLabel,
+  original,
+  result,
+  edits,
+  source,
+  reviewed,
+  busy,
+  ocrMs,
+  aiMs,
+}: Props) {
   const totalMs = useReviewTime(busy)
   const correctedFields = Object.keys(edits).filter((key) => {
     const field = result.fields.find((f) => f.key === key)
@@ -74,6 +85,7 @@ export function ReviewLog({ original, result, edits, source, reviewed, busy, ocr
     const metrics = {
       schema: 'mirage-review-v1',
       source,
+      ...(source === 'model' ? { reader: liveLabel } : {}),
       documentType: result.kind,
       resolution: status.tone,
       reviewed,
@@ -100,7 +112,7 @@ export function ReviewLog({ original, result, edits, source, reviewed, busy, ocr
         Review metrics · A only <ChevronDown aria-hidden="true" />
       </summary>
       <p>
-        {sources[source]} · {correctedFields}{' '}
+        {source === 'model' ? liveLabel : sources[source]} · {correctedFields}{' '}
         {correctedFields === 1 ? 'field changed' : 'fields changed'}
         {' · '}
         {resolvedChecks} of {result.checks.length} checks resolved. Restoring a field to its

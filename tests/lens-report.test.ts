@@ -99,6 +99,22 @@ test('WebGPU reports identify the browser conversion and preserve the model answ
   expect(page).not.toMatch(/<script|Tesseract|Browser OCR|local desktop reader|Saved answer/)
 })
 
+test('mobile reports keep the live CPU model separate from saved and WebGPU evidence', () => {
+  const page = renderReport({
+    ...sample,
+    source: 'mobile',
+    raw: '{"strategy":"Flash</pre><img src=x>"}',
+  })
+  expect(page).toContain('On-device CPU reading')
+  expect(page).toContain('QVAC VisionPsy2-490M')
+  expect(page).toContain('qvac/VisionPsy2-490M-GGUF')
+  expect(page).toContain('Q4_K_M-imat and Q8 vision projector')
+  expect(page).toContain('WebAssembly')
+  expect(page).toContain('Transcribe the scoreboard')
+  expect(page).toContain('Flash&lt;/pre&gt;&lt;img src=x&gt;')
+  expect(page).not.toMatch(/850M|WebGPU|ONNX|Tesseract|Saved answer|<img|<script|https?:\/\//)
+})
+
 test('manual entry omits stale raw text and model values', () => {
   const page = renderReport({ ...sample, source: 'manual', raw: 'private data' })
   expect(page).toContain('Manual entry')

@@ -17,11 +17,11 @@ import {
   Github,
   FileSearch,
 } from 'lucide-react'
-import { browserRead } from './ocr'
+import { browserRead, mobileVision } from './ocr'
 import { highlights, parseText, parseVision } from './extraction'
 import { examples } from './examples'
 import { EvidenceTable } from './EvidenceTable'
-import { Readers, type AnswerBook, type Reader } from './Readers'
+import { Readers, readerNames, type AnswerBook, type Reader } from './Readers'
 import { Optics } from './Optics'
 import { downloadReport, type LensReport } from './report'
 import {
@@ -84,7 +84,7 @@ function Comparison({ result, edited }: { result: Result; edited: boolean }) {
         <thead>
           <tr>
             <th>Field</th>
-            {source !== 'manual' && <th>Model</th>}
+            {source !== 'manual' && <th>{source === 'browser' ? 'OCR' : 'Model'}</th>}
             <th>Reviewed</th>
             <th>Replay</th>
             <th>Check</th>
@@ -189,7 +189,7 @@ function Review({ reading, source }: { reading: Reading; source: LensReport['sou
   const [result, setResult] = useState<Result | null>(null)
   const edited = keys.some((k) => values[k] !== original[k])
   const warnings = reading.quality ?? []
-  const isBrowser = source === 'browser' || source === 'webgpu'
+  const isBrowser = source === 'browser' || source === 'webgpu' || source === 'mobile'
   const count = keys.filter((k) => original[k]).length
   const ratio =
     reading.total && reading.filled !== null ? (reading.filled / reading.total) * 100 : null
@@ -334,6 +334,7 @@ function Review({ reading, source }: { reading: Reading; source: LensReport['sou
 
 type LocalPreview = { file: File; url: string }
 export function Lens() {
+  const mobile = browser && mobileVision()
   const [index, choose] = useState(3)
   const [answers, setAnswers] = useState<AnswerBook>({})
   const [previewId, newPreview] = useState(0)
@@ -345,7 +346,7 @@ export function Lens() {
   const [loaded, ready] = useState(false)
   const [error, warn] = useState('')
   const [manual, setManual] = useState(offline)
-  const [engine, setEngine] = useState<'browser' | 'webgpu' | 'local'>(local ? 'local' : 'browser')
+  const [engine, setEngine] = useState<Exclude<Reader, 'example'>>(local ? 'local' : 'browser')
   const [progress, describe] = useState('')
   const [readingId, nextReading] = useState(0)
   const [asCard, setAsCard] = useState(false)
@@ -449,7 +450,8 @@ export function Lens() {
     controller.current = request
     waiting(true)
     warn('')
-    describe(vision ? 'Checking WebGPU…' : 'Preparing the on-device reader…')
+    const deviceCheck = mobile ? 'Preparing VisionPsy2-490M…' : 'Checking WebGPU…'
+    describe(vision ? deviceCheck : 'Preparing the on-device reader…')
     try {
       if (upload) {
         const head = new Uint8Array(await upload.file.slice(0, 8).arrayBuffer())
@@ -462,10 +464,16 @@ export function Lens() {
           return
         }
       }
+      // A change of device mode must never silently switch the agreed download.
+      if (vision && mobile !== mobileVision()) {
+        warn('The reader changed. Check the new download size before starting again.')
+        return
+      }
       const raw = await browserRead(img, vision, request.signal, describe)
       if (request.signal.aborted) return
       const result = vision ? parseVision(raw) : parseText(raw)
-      applyReading(vision ? 'webgpu' : 'browser', { ...result, quality: flags })
+      const aiReader = mobile ? 'mobile' : 'webgpu'
+      applyReading(vision ? aiReader : 'browser', { ...result, quality: flags })
       if (vision && !keys.some((k) => result[k] !== null))
         warn(
           'VisionPsy2 could not identify any scorecard fields. Try a closer crop or use the text reader.',
@@ -775,9 +783,9 @@ export function Lens() {
                 ) : (
                   <p className="ml-note" role="status">
                     {live
-                      ? engine === 'webgpu'
-                        ? 'VisionPsy2 · WebGPU'
-                        : 'Tesseract · Browser AI'
+                      ? engine === 'browser'
+                        ? 'Tesseract · Browser AI'
+                        : readerNames[engine]
                       : upload
                         ? 'Manual review'
                         : loaded
@@ -800,10 +808,11 @@ export function Lens() {
                         Run VisionPsy2 <ChevronDown />
                       </summary>
                       <p className="ml-note">
-                        The independent WebGPU conversion runs here. First use downloads about 810
-                        MB of weights from Hugging Face plus 28 MB of runtime files. Downloads can
-                        repeat if browser storage is limited. Requires a compatible GPU. A new
-                        reading replaces edits.
+                        {mobile
+                          ? 'VisionPsy2-490M runs on this device’s CPU using WebAssembly. First use downloads about 358 MB of GGUF weights from Hugging Face plus up to 17 MB of runtime files. Use Wi-Fi and keep this tab open.'
+                          : 'The independent WebGPU conversion runs here. First use downloads about 810 MB of weights from Hugging Face plus 28 MB of runtime files. Requires a compatible GPU.'}{' '}
+                        Downloads can repeat if browser storage is limited. A new reading replaces
+                        edits.
                       </p>
                       <button
                         className="ml-repeat"
@@ -929,7 +938,10 @@ export function Lens() {
           </summary>
           <p>
             {browser
-              ? 'Lens uses Tesseract to read English text in your browser, then looks for the labels Strategy, Total followers, Group net and Filled. A signed amount needs two decimal places. You can also run the independent WebGPU conversion of VisionPsy2 on a compatible device.'
+              ? 'Lens uses Tesseract to read English text in your browser, then looks for the labels Strategy, Total followers, Group net and Filled. A signed amount needs two decimal places. ' +
+                (mobile
+                  ? 'You can also run QVAC VisionPsy2-490M locally in your browser with the Q4_K_M-imat weights and Q8 vision projector.'
+                  : 'You can also run the independent WebGPU conversion of VisionPsy2 on a compatible device.')
               : local
                 ? 'VisionPsy2 reads the card on your local server.'
                 : 'Enter the numbers manually in this offline copy.'}{' '}

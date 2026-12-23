@@ -1,5 +1,5 @@
 export type LensReport = {
-  source: 'browser' | 'webgpu' | 'local' | 'example' | 'manual'
+  source: 'browser' | 'webgpu' | 'mobile' | 'local' | 'example' | 'manual'
   raw: string
   warnings: string[]
   verdict: string
@@ -10,6 +10,7 @@ export type LensReport = {
 const sources = {
   browser: 'Browser OCR',
   webgpu: 'Browser WebGPU reading',
+  mobile: 'On-device CPU reading',
   local: 'Local model reading',
   example: 'Recorded example',
   manual: 'Manual entry',
@@ -20,6 +21,8 @@ const visionSources = {
   example: 'Saved answer from an example card.',
   webgpu:
     'Processed in this browser using WebGPU and the independent cynthiateeters/VisionPsy2-850M-ONNX conversion (q4f16/fp16).',
+  mobile:
+    'Processed in this browser using WebAssembly on the CPU with qvac/VisionPsy2-490M-GGUF (Q4_K_M-imat and Q8 vision projector).',
 }
 
 // Data from the reader, including unstructured replies, is always inert text.
@@ -93,7 +96,7 @@ function readerEvidence({ source, raw }: LensReport) {
     </section>`
   return `<section>
       <h2>Model evidence</h2>
-      <p><strong>QVAC VisionPsy2-850M</strong> · ${visionSources[source]}</p>
+      <p><strong>QVAC VisionPsy2-${source === 'mobile' ? '490M' : '850M'}</strong> · ${visionSources[source]}</p>
       <p><strong>Prompt</strong> · Transcribe the scoreboard. Return only a JSON object with keys strategy (name), net (signed dollar amount including the sign), filled (integer), total (total followers as an integer). Use null for any hidden or unreadable value. Do not guess.</p>
       <h2>Original model answer</h2>
       <pre>${text(raw) || 'Empty response'}</pre>

@@ -35,7 +35,7 @@ import {
   exportReport,
   regionStyle,
   verdict,
-  sources,
+  sources as baseSources,
   kinds,
   cropPrompt,
   askPrompt,
@@ -311,6 +311,7 @@ function Investigation({
   automatic: boolean
   setAutomatic: (on: boolean) => void
 }) {
+  const sources = { ...baseSources, model: session.label }
   const [src, setSrc] = useState(file ? '' : gallery[id])
   const [source, select] = useState<Source>(file ? 'ocr' : 'saved')
   const [scan, setScan] = useState<Scan>(file ? { text: '', lines: [] } : locations[id])
@@ -630,6 +631,7 @@ function Investigation({
       )}
       {pair && (
         <PairPanel
+          liveLabel={session.label}
           a={{ result, source: sources[source], original, example: !file, edits }}
           src={src}
           example={pair === 'example'}
@@ -648,6 +650,7 @@ function Investigation({
           read={(useModel, fresh) => begin(useModel ? 'fullB' : 'scanB', fresh)}
         />
       )}
+      {session.mobile && issue}
       <button
         className={'ix-summary ' + status.tone}
         disabled={pending}
@@ -898,7 +901,10 @@ function Investigation({
               {pending ? 'Reading your image…' : status.title}
             </h2>
             {source === 'model' && aiMs !== undefined && (
-              <small>VisionPsy2 · {(aiMs / 1000).toFixed(1)} s on this device</small>
+              <small>
+                {session.mobile ? 'VisionPsy2-490M · CPU' : 'VisionPsy2-850M · GPU'} ·{' '}
+                {(aiMs / 1000).toFixed(1)} s on this device
+              </small>
             )}
             {file && ocrMs !== undefined && (
               <small>
@@ -1042,7 +1048,7 @@ function Investigation({
                 Switching readers or running a full read resets your edits.
               </p>
             )}
-            {issue}
+            {!session.mobile && issue}
           </div>
           {suggestion && (
             <div className="ix-recheck">
@@ -1272,6 +1278,7 @@ function Investigation({
           </button>
           <p className="ix-caption">A math check cannot prove authenticity or confirm a payment.</p>
           <ReviewLog
+            liveLabel={session.label}
             original={original}
             result={result}
             edits={edits}
@@ -1292,7 +1299,7 @@ function Investigation({
           <X />
         </button>
         <div className="ix-kicker">
-          <ScanLine /> VisionPsy2 · WebGPU
+          <ScanLine /> {session.mobile ? 'VisionPsy2-490M · CPU' : 'VisionPsy2 · WebGPU'}
         </div>
         <h2 id="ix-ask-first">
           {consent === 'auto' ? 'Read uploads automatically?' : 'Run on this device?'}
@@ -1307,13 +1314,22 @@ function Investigation({
         <p>
           {warm
             ? 'The model is already loaded in this tab.'
-            : 'First use downloads about 810 MB of weights from Hugging Face and 28 MB of runtime files. Use Wi-Fi. Loading can take several minutes and downloads may repeat if storage is limited.'}
+            : session.mobile
+              ? 'First use downloads about 358 MB of model files from Hugging Face and up to 17 MB of runtime files. Use Wi-Fi. Your browser can reuse the model files if storage allows.'
+              : 'First use downloads about 810 MB of weights from Hugging Face and 28 MB of runtime files. Use Wi-Fi. Loading can take several minutes and downloads may repeat if storage is limited.'}
         </p>
         <p>
-          Images and questions stay here. The independent ONNX model runs on your GPU. Text scans
-          and saved examples also work without it.
+          {session.mobile
+            ? 'The QVAC model runs on this phone using WebAssembly. Images and questions stay here. Lens tries to keep the screen awake during each read. Stay on this tab.'
+            : 'Images and questions stay here. The independent ONNX model runs on your GPU. Text scans and saved examples also work without it.'}
         </p>
-        {!warm && (
+        {session.mobile && !warm && (
+          <p className="ix-auto-note">
+            Lens uses a smaller copy for AI. Check fine print against the original. Cancel to keep
+            using text scan only.
+          </p>
+        )}
+        {!session.mobile && !warm && (
           <>
             <label className="ix-compact">
               <input

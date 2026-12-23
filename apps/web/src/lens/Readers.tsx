@@ -5,8 +5,9 @@ import type { LensReport } from './report'
 
 export type Reader = Exclude<LensReport['source'], 'manual'>
 export const readerNames = {
-  example: 'VisionPsy2 · Saved',
+  example: 'VisionPsy2 · Saved 850M',
   webgpu: 'VisionPsy2 · WebGPU',
+  mobile: 'VisionPsy2 · 490M CPU',
   local: 'VisionPsy2 · Desktop',
   browser: 'Tesseract · OCR',
 }

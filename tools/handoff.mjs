@@ -29,7 +29,7 @@ const allow = [
   ...group('tools/vision/investigate/benchmark/', 'README.md cases.json manifest.json generate.mjs scan.mjs capture.py check.mjs desktop.json ocr.json results.json'),
   ...Array.from({length:33}, (_,i)=>'tools/vision/investigate/benchmark/images/'+String(i+1).padStart(2,'0')+'.png'),
   ...group('tools/vision/investigate/stress/', 'tilted.png compact.png columns.png targets.json desktop.json ocr.json generate.mjs capture.py scan.mjs check.mjs README.md'),
-  ...group('tools/vision/', 'README.md EVALUATION.md evaluate.py score.mjs pre-event-2026-12-23.json RESULTS.md results.json vision-worker.mjs cards.mjs challenges.mjs challenge-results.json examples/blurred.png examples/clipped.png examples/ticket.png examples/reversed.png reader.py requirements.txt serve.py test_server.py test_reader.py examples/covered.png examples/flash.png examples/harbor.png'),
+  ...group('tools/vision/', 'README.md EVALUATION.md evaluate.py score.mjs pre-event-2026-12-23.json RESULTS.md results.json vision-worker.mjs vision-worker-mobile.mjs cards.mjs challenges.mjs challenge-results.json examples/blurred.png examples/clipped.png examples/ticket.png examples/reversed.png reader.py requirements.txt serve.py test_server.py test_reader.py examples/covered.png examples/flash.png examples/harbor.png'),
   ...group('apps/web/src/explore/', 'types.ts Explorer.tsx explore.css pages.css useChapterScroll.ts method.ts lab.ts receipt.ts history.ts'),
   ...group('apps/web/src/story/', `
     benchmark.ts compositor.ts market.ts story.css Story.tsx overlay.css

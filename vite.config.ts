@@ -21,6 +21,8 @@ try {
 const readerAssets = new Map(
   [
     'tools/vision/vision-worker.mjs',
+    'tools/vision/vision-worker-mobile.mjs',
+    'node_modules/@wllama/wllama/esm/wasm/wllama.wasm',
     'node_modules/@huggingface/transformers/dist/transformers.min.js',
     'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.mjs',
     'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.asyncify.wasm',
@@ -31,6 +33,9 @@ const readerAssets = new Map(
     'node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz',
   ].map((source) => ['reader/' + basename(source), source] as const),
 )
+
+readerAssets.set('reader/wllama-compat.wasm', 'node_modules/@wllama/wllama-compat/wasm/wllama.wasm')
+readerAssets.set('reader/wllama.mjs', 'node_modules/@wllama/wllama/esm/index.min.js')
 
 // Lens only loads Qwen3.5. Exclude the unrelated Mistral 3 auto-registration
 // and exports which GitHub classifies as a credential in the npm browser build.
@@ -68,6 +73,9 @@ function readerNotices() {
     'zlib.js — Copyright (c) 2012 imaya',
     'is-url and regenerator-runtime',
     notice('regenerator-runtime/LICENSE'),
+    '### wllama, wllama-compat and llama.cpp · local mobile inference',
+    notice('@wllama/wllama/LICENCE'),
+    'llama.cpp · Copyright (c) 2023-2026 The ggml authors. Distributed under the MIT license above.',
     '### Tesseract.js bundled worker credits',
     notice('tesseract.js/dist/worker.min.js.LICENSE.txt'),
     // The prebuilt worker includes ieee754, but the npm package only ships its credit.

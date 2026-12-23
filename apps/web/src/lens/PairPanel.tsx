@@ -10,6 +10,7 @@ import type { Kind } from './audit'
 import './pair.css'
 
 type Props = {
+  liveLabel: string
   a: PairInfo
   src: string
   example: boolean
@@ -26,6 +27,7 @@ type Props = {
 }
 
 export function PairPanel({
+  liveLabel,
   a,
   src,
   example,
@@ -91,7 +93,7 @@ export function PairPanel({
   const b: PairInfo = {
     result: report.result,
     original: report.original,
-    source: ai ? sources.model : sources.ocr,
+    source: ai ? liveLabel : sources.ocr,
     edits,
     example: !file,
   }

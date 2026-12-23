@@ -138,7 +138,7 @@ async function run(frame) {
       'Cancel before AI download',
       async () => {
         await hit('Read with VisionPsy2')
-        await until(() => get('.ix-gate[open]') && contains('dialog[open]', '810 MB'))
+        await until(() => get('.ix-gate[open]') && (contains('dialog[open]', '810 MB') || contains('dialog[open]', '358 MB')))
         await hit('Cancel', 'dialog[open]')
         await until(() => !get('dialog[open]'))
       },

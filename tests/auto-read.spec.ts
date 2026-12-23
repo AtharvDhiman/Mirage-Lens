@@ -101,3 +101,45 @@ test('device advice and upload controls fit at phone width and expose readable c
   const results = await new AxeBuilder({ page }).include('dialog[open]').analyze()
   expect(results.violations).toEqual([])
 })
+
+test.describe('mobile CPU reader', () => {
+  test.use({
+    userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Mobile Safari/537.36',
+    isMobile: true,
+    hasTouch: true,
+    viewport: { width: 360, height: 780 },
+  })
+  test('a phone sees the smaller download before consent and no GPU work', async ({ page }) => {
+    let calls = 0
+    const requests: string[] = []
+    page.on('request', (r) => {
+      if (r.url().includes('/reader/') || r.url().includes('huggingface.co')) requests.push(r.url())
+    })
+    await page.route('**/reader/vision-worker-mobile.mjs', (route) => {
+      calls++
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: `self.onmessage = ({data}) => {
+        if (data.type === 'dispose') return self.postMessage({type:'disposed'})
+        data.bitmap.close()
+        self.postMessage({type:'done', raw:'Receipt\\nSubtotal $128.00\\nTax $9.60\\nDiscount $8.00\\nTotal $135.60'})
+      }`,
+      })
+    })
+    await page.goto('/')
+    await button(page, 'Auto-read with VisionPsy2').click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toContainText('490M')
+    await expect(dialog).toContainText('358 MB')
+    await expect(dialog).not.toContainText('810 MB')
+    await button(page, 'Cancel').click()
+    expect(requests).toEqual([])
+    await enable(page)
+    await expect(page.locator('.ix-summary')).toContainText('Live 490M')
+    await expect(page.locator('.ix-verdict')).toContainText('129.60')
+    expect(calls).toBe(1)
+    expect(requests).toHaveLength(1)
+    await button(page, 'Turn off auto-read').click()
+    await expect(button(page, 'Auto-read with VisionPsy2')).toHaveAttribute('aria-pressed', 'false')
+  })
+})
