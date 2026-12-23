@@ -240,8 +240,8 @@ function blocks(raw: string, locations?: TextLine[]) {
       const trimmed = s.replace(money, '').replace(/[|:–]/g, ' ').trim()
       if (state(trimmed) !== 'unknown' && !/^(?:payment|order|invoice)$/i.test(trimmed))
         put('status', trimmed)
-      else if (/^(?:credit|debit)\b/i.test(s) && !/\bcard\b/i.test(s))
-        put('status', s.split(/[\s:]/)[0])
+      else if (/\b(?:not|never|non|no|uncredited)\b/i.test(s) && /\b(?:credit|posted|refund)\b/i.test(s))
+        b.blocked = true
       else if (
         !/\b(?:not|never|non|unapproved|uncredited|no)\b/i.test(s) &&
         !/\b(?:merchant|cashback|estimated)\b/i.test(s)
@@ -357,7 +357,8 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
         problem = invalid
       if (k === 'date' && value && !/^\d{4}-\d\d-\d\d$/.test(value))
         problem = 'Enter an unambiguous date as YYYY-MM-DD.'
-      if (!edited && a?.problem === 'Conflicting labels on this record. Inspect both lines.')
+      if (!edited && (a?.problem === cropIssue || a?.problem === invalid ||
+          a?.problem === 'Conflicting labels on this record. Inspect both lines.'))
         problem = a.problem
       if (problem) {
         issues.push(problem)
