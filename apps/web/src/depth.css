@@ -1,0 +1,226 @@
+@property --unfold {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --exit {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --pitch {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --yaw {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.ledger {
+  overflow-x: clip;
+  --reveal: 1;
+  --travel: 0.5;
+}
+.depth-field {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #0009, #0001 18%, #0000 38% 62%, #0001 82%, #0008);
+  will-change: transform;
+  opacity: 0.8;
+}
+.ledger[data-page='Compare'] .depth-field {
+  mask-image: linear-gradient(to right, #000a, #0002 11%, #0000 33% 67%, #0002 89%, #000a);
+}
+.scroll-line {
+  position: fixed;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--flash), #fff, var(--harbor));
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 4;
+}
+.ledger main .panel {
+  position: relative;
+  isolation: isolate;
+  --light-x: 50%;
+  --light-y: 50%;
+  --shine: var(--accent, var(--harbor));
+}
+.ledger main .panel::after,
+.ledger main .panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ledger main .panel::before {
+  background:
+    linear-gradient(125deg, #ffffff06, transparent 39%, #0c0c0e16),
+    linear-gradient(to top, #18181bf0, #2a2a2ec4);
+  box-shadow:
+    0 2px 0 #141418,
+    0 8px 24px -14px #070709aa,
+    inset 0 -1px #ffffff13;
+}
+.ledger main .panel::after {
+  background:
+    linear-gradient(
+        to right,
+        transparent,
+        color-mix(in srgb, var(--shine) 70%, transparent),
+        transparent
+      )
+      no-repeat 20% 0 / 42% 1px,
+    radial-gradient(ellipse at 50% 0%, #ddebff0a, transparent 64%);
+  opacity: 0.68;
+}
+.ledger main .reading .panel {
+  padding: clamp(16px, 2vw, 26px);
+}
+.ledger .depth-end {
+  display: flex;
+  gap: 20px;
+  min-height: clamp(230px, 36svh, 510px);
+  padding: 0 0 26px;
+  align-items: flex-end;
+}
+.depth-end img {
+  width: 38px;
+  height: 42px;
+}
+.depth-end span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #fff8, #fff2);
+  margin-bottom: 20px;
+}
+.depth-end button {
+  background: #1b1a1dd9;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  gap: 14px;
+}
+.ledger[data-page='Compare'] .depth-end {
+  min-height: 84px;
+}
+.ledger:not([data-depth-motion='running']) .depth-end {
+  min-height: 92px;
+}
+@media (max-width: 740px) {
+  .depth-field {
+    opacity: 0.44;
+  }
+  .ledger .depth-end {
+    gap: 12px;
+  }
+  .ledger main .reading .panel {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ledger[data-depth-motion='running'] {
+    .panel {
+      transform-origin: 50% 25%;
+      transform: perspective(1250px)
+        translate3d(
+          0,
+          calc(22px * var(--unfold, 0)),
+          calc(-64px * var(--unfold, 0) - 38px * var(--exit, 0))
+        )
+        rotateX(calc(14deg * var(--unfold, 0) - 7deg * var(--exit, 0) + var(--pitch, 0deg)))
+        rotateY(var(--yaw, 0deg));
+    }
+    .panel.chart,
+    .panel.controls {
+      transform: translateY(calc(22px * var(--unfold, 0)));
+    }
+    .panel::before {
+      transition:
+        box-shadow 0.45s,
+        opacity 0.42s;
+    }
+  }
+  @media (pointer: fine) {
+    .ledger[data-depth-motion='running'] .panel:hover::after {
+      background:
+        linear-gradient(to right, transparent, var(--shine), transparent) no-repeat var(--light-x)
+          0 / 52% 1px,
+        radial-gradient(
+          ellipse 50% 72% at var(--light-x) var(--light-y),
+          color-mix(in srgb, var(--shine) 10%, transparent),
+          transparent
+        );
+    }
+    .ledger[data-depth-motion='running'] .panel:hover::before {
+      box-shadow:
+        0 3px 0 #131315,
+        0 13px 36px -14px #08080ace,
+        inset 0 -1px #ffffff26;
+    }
+    .ledger[data-depth-motion='running'] .panel:not(.chart, .controls) {
+      transition:
+        --pitch 0.42s cubic-bezier(0.18, 0.72, 0.2, 1),
+        --yaw 0.42s cubic-bezier(0.18, 0.72, 0.2, 1),
+        border-color 0.32s,
+        translate 0.38s;
+    }
+    .ledger[data-depth-motion='running']
+      .panel:not(.chart, .controls):hover:not(
+        :focus-within,
+        :has(input:hover, button:hover, .marks:hover)
+      ) {
+      --pitch: var(--lean-x, 0deg);
+      --yaw: var(--lean-y, 0deg);
+      translate: 0 -2px;
+    }
+  }
+}
+.ledger .lab-links {
+  display: flex;
+  gap: 16px;
+  order: 0;
+}
+.depth-end img {
+  order: -1;
+}
+.ledger .lab-links a {
+  color: #f6caaa;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 42px;
+  text-decoration: none;
+}
+.ledger .lab-links a:last-child {
+  color: #c5deed;
+}
+.ledger .lab-links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 400px) {
+  .ledger .depth-end img {
+    display: none;
+  }
+  .ledger .depth-end {
+    gap: 8px;
+  }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .ledger[data-depth-motion='running'] .scene-story[data-pinned] > .scene-stage,
+  .ledger[data-depth-motion='running'] .panel[data-in-view] {
+    will-change: transform;
+  }
+}
