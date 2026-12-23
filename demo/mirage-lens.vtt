@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Can you trust a plus sign on a scoreboard?
+
+2
+00:00:04.000 --> 00:00:09.000
+This fictional Flash card claims a two-dollar gain on 20 fills.
+
+3
+00:00:09.000 --> 00:00:13.000
+I open the image in the local VisionPsy2 reader.
+
+4
+00:00:13.000 --> 00:00:18.000
+I check the reading against the image. The sign is positive.
+
+5
+00:00:18.000 --> 00:00:23.000
+The raw answer shows 20 fills and 100 followers.
+
+6
+00:00:23.000 --> 00:00:28.000
+I replay Flash with the same 100 followers.
+
+7
+00:00:28.000 --> 00:00:33.000
+All 20 fills match. The replay shows a two-dollar loss.
+
+8
+00:00:33.000 --> 00:00:38.000
+The downloaded report puts the readings side by side.
+
+9
+00:00:38.000 --> 00:00:42.000
+It preserves the original model answer for review.
+
+10
+00:00:42.000 --> 00:00:47.000
+Now try Harbor. The edge cuts off the amount.
+
+11
+00:00:47.000 --> 00:00:52.000
+The model returns a plus sign and a dollar sign. No digits.
+
+12
+00:00:52.000 --> 00:00:57.000
+Lens flags the crop. I leave the amount blank.
+
+13
+00:00:57.000 --> 00:01:01.000
+I confirm the review and run the replay.
+
+14
+00:01:01.000 --> 00:01:07.000
+The replay gives $7.40. The image cannot confirm it.
+
+15
+00:01:07.000 --> 00:01:13.000
+In this saved run, all 26 fully visible fields were read correctly.
+
+16
+00:01:13.000 --> 00:01:18.000
+Four cards match, one differs and two are incomplete.
+
+17
+00:01:18.000 --> 00:01:24.000
+You can inspect the evidence behind each result.
+
+18
+00:01:24.000 --> 00:01:29.000
+A match checks the numbers. It cannot prove authenticity.
+
