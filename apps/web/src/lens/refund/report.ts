@@ -18,6 +18,7 @@ export type ReportReading = {
   reader: Source
   version: string
   saved?: boolean
+  currencyChecked?: boolean
   changed?: FieldKey[]
   confirmed?: FieldKey[]
   previous?: { amount?: number | null; status?: EventStatus; destination?: Destination }
@@ -70,6 +71,9 @@ function provenance(input?: ReportReading) {
     reader,
     version: input && versions.includes(input.version) ? input.version : 'unspecified',
     saved: input?.saved === true,
+    ...(input?.currencyChecked === true && (reader === 'ocr' || reader === 'assisted')
+      ? { currencyChecked: true }
+      : {}),
     prompt: model ? promptVersion : null,
     changed,
     confirmed: selected(input?.confirmed),
@@ -227,6 +231,7 @@ export function report(
         r.saved && 'Saved model response',
         sourceLabels[r.reader],
         r.version,
+        r.currencyChecked && 'Currency checked against the image',
         r.prompt,
       ]
         .filter(Boolean)

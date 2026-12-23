@@ -37,14 +37,14 @@ const sessions = [refunds, refunds + 'round2/']
 export const lensAdditions = [
   'RESULTS.md',
   ...group('submission/', 'refund-desktop.png refund-mobile.png'),
-  ...group('tools/', 'lens-source.mjs refund-site.mjs refund-preview.mjs'),
+  ...group('tools/', 'lens-source.mjs refund-site.mjs refund-preview.mjs refund-regression.mjs'),
   ...group(
     'tests/',
-    'refund-browser.spec.ts refund-privacy.spec.ts refund-engine.test.ts refund-report.test.ts refund-legacy.test.ts refund-parse.test.ts',
+    'refund-browser.spec.ts refund-currency.spec.ts refund-privacy.spec.ts refund-engine.test.ts refund-report.test.ts refund-legacy.test.ts refund-parse.test.ts',
   ),
   ...group(
     'apps/web/src/lens/refund/',
-    'types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts session.ts examples.ts report.ts Refund.tsx Viewer.tsx refund.css',
+    'types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts currency.ts session.ts examples.ts report.ts Refund.tsx Viewer.tsx refund.css',
   ),
   ...group(refunds, 'capture.mjs capture-v1.mjs score.test.mjs replay.mjs STUDY.md'),
   ...sessions.flatMap((root) => [

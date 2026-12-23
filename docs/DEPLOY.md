@@ -11,6 +11,7 @@ Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if 
 ```sh
 npx playwright install chromium
 npm run check
+npm run refund:regression
 npm run refund:site
 npm run refund:smoke -- --device
 npm run refund:preview
@@ -64,6 +65,8 @@ Open the local URL printed by Vite. Check both a recorded example and a fresh sc
 The [Vite configuration](../vite.config.ts) uses relative paths so scripts, images and reader files load under `/Mirage-Lens/`. The separate `dist/Mirage.html` file is an offline copy for recorded examples and manual review.
 
 ## Verify the release
+
+Run `npm run refund:regression -- --live` against the public GitHub Pages route. This opt-in test uses 40 fictional images, no wallet and no model download. It reads the expected results only after all 26 fresh browser uploads and report downloads finish. The local version, `npm run refund:regression`, starts a temporary production preview on port 4397. Add `-- --webkit` for a local WebKit run or `-- --live --webkit` for the public site. The archived `refund:check` replay remains separate and reproduces the original text-only readings.
 
 - Open the homepage in a fresh tab. Load the links above directly, then refresh each one. Check that **GitHub source** leads to `AtharvDhiman/Mirage-Lens`.
 - Select **Receipt** and verify the $6 discrepancy in Lens. Open **Why VisionPsy2?** and check the three layouts. Check the question and export flow. In **Scorecards**, select **Flipped sign** and choose **Compare with replay**. The example shows +$2.00, while the simulated group net is −$2.00. Confirm that the result reads **Figures differ** and that the report downloads.

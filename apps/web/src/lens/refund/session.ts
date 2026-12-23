@@ -2,8 +2,9 @@ import { validateScreenshot } from '../file'
 import { scanText, VisionSession, type Region } from '../ocr'
 import { compatibility } from '../ReaderBar'
 import { engines, promptVersion, targeted, transcript, inspect } from './prompts'
-import { extract, needsVision, cropFor } from './parse'
-import type { Input, Source } from './types'
+import { checkCurrency, extractReading, type Reading } from './currency'
+import { needsVision, cropFor } from './parse'
+import type { Source } from './types'
 export type Evidence = {
   id: string
   url: string
@@ -11,14 +12,14 @@ export type Evidence = {
   size: number
   sample?: string
   saved?: boolean
-  read: Input
+  read: Reading
   error?: string
   identical?: boolean
   ready?: boolean
 }
 export const maxDocs = 12
 const maxBytes = 32 * 1024 * 1024
-export const manual: Input = { source: 'manual', raw: '', version: 'manual' }
+export const manual: Reading = { source: 'manual', raw: '', version: 'manual' }
 export const modes: Record<Source, string> = {
   ocr: 'OCR only',
   assisted: 'Assisted review',
@@ -38,7 +39,8 @@ export function download(body: string, format: 'html' | 'json', name = 'refund-s
 }
 type Options = { mode: Source; region?: Region; force?: boolean; focusOnly?: boolean }
 type Progress = (message: string) => void
-type Response = Awaited<ReturnType<typeof scanText>> | string
+type Scan = Awaited<ReturnType<typeof scanText>> & Pick<Reading, 'rupeeLines'>
+type Response = Scan | string
 
 export class LocalCase {
   private jobs = new AbortController()
@@ -151,17 +153,27 @@ export class LocalCase {
       )
     }
     const fresh = { ...doc, saved: false, error: undefined, ready: true }
-    let read: Input = { ...manual }
+    let read: Reading = { ...manual }
     if (!focusOnly && mode !== 'vision') {
       const scan = await this.cached(
         doc.digest + '-tesseract7',
         signal,
-        () => scanText(image, signal, progress),
+        async () => {
+          const result = await scanText(image, signal, progress)
+          signal.throwIfAborted()
+          return { ...result, rupeeLines: await checkCurrency(image, result, signal, progress) }
+        },
         progress,
         force,
       )
       signal.throwIfAborted()
-      read = { raw: scan.text, lines: scan.lines, source: 'ocr', version: 'Tesseract 7' }
+      read = {
+        raw: scan.text,
+        lines: scan.lines,
+        rupeeLines: scan.rupeeLines,
+        source: 'ocr',
+        version: 'Tesseract 7',
+      }
       const done = {
         ...fresh,
         read,
@@ -170,7 +182,7 @@ export class LocalCase {
           : undefined,
       }
       partial(done)
-      if (mode === 'ocr' || (!force && !needsVision(extract(doc.id, read)))) return done
+      if (mode === 'ocr' || (!force && !needsVision(extractReading(doc.id, read)))) return done
     }
     if (!this.mobile) {
       const message = await compatibility()
@@ -189,7 +201,7 @@ export class LocalCase {
     read = { ...read, vision: await full(transcript), version, source: mode }
     signal.throwIfAborted()
     if (mode === 'assisted') {
-      const disputed = extract(doc.id, read).find((r) =>
+      const disputed = extractReading(doc.id, read).find((r) =>
         r.disputed.some((k) => k === 'status' || k === 'amount'),
       )
       const region = disputed && cropFor(disputed)

@@ -116,7 +116,10 @@ export function Viewer({
   )
   const approvals = shortlist.filter((r) => r.event.status === 'approved')
   const sourceName = doc.saved ? 'Saved model response' : modes[original.source]
-  const line = item?.snippet
+  const checked =
+    field === 'amount' && item && original.rupeeLines?.find((c) => c.line === item.line)
+  const line = checked ? original.lines?.[item.line]?.text : item?.snippet
+  const ocrValue = checked ? line?.match(/[¥￥]\s*[\d,.]+/)?.[0] : row.ocr[field]
   const inquiry = crop ?? guided
   return (
     <section className="rf-view" aria-label="Source viewer">
@@ -174,7 +177,17 @@ export function Viewer({
         {line && <blockquote>{line}</blockquote>}
         {original.source !== 'vision' && original.source !== 'manual' && (
           <div>
-            OCR saw <b>{row.ocr[field] || 'no clear value'}</b>
+            OCR saw <b>{ocrValue || 'no clear value'}</b>
+          </div>
+        )}
+        {checked && (
+          <div>
+            Currency checked against the image · <b>{row.ocr.amount}</b>
+            {checked.repeat && (
+              <div>
+                <small>Second OCR reading · {checked.repeat.text}</small>
+              </div>
+            )}
           </div>
         )}
         {original.vision && (
@@ -191,7 +204,7 @@ export function Viewer({
           <small>
             {item?.reason
               ? 'Check the source before counting this field.'
-              : row.ocr[field] === row.vision[field]
+              : ocrValue === row.vision[field]
                 ? 'Both readers give the same text.'
                 : 'The original wording differs. Inspect both readings.'}
           </small>

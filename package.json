@@ -37,6 +37,7 @@
     "refund:capture": "node --import tsx tools/vision/investigate/refunds/capture.mjs",
     "refund:replay": "node --import tsx tools/vision/investigate/refunds/replay.mjs",
     "refund:check": "node --test tools/vision/investigate/refunds/score.test.mjs && npm run refund:replay && npm run refund:replay -- --round2",
+    "refund:regression": "node tools/refund-regression.mjs",
     "refund:site": "node tools/refund-site.mjs",
     "refund:preview": "node tools/refund-preview.mjs",
     "refund:smoke": "node tools/refund-preview.mjs --test"
