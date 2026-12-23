@@ -1,3 +1,11 @@
+# Refund Investigator · Private volunteer exercise
+
+Open the local build at `#/refund`. A volunteer should choose **Try volunteer exercise** without being told the expected result. A random pair of fictional documents opens. Find the approval, check the credit against its source and indicate whether the credit is short, exact, higher or unclear. Correct any reading only from the original. A facilitator can observe whether the participant locates both sources unaided. Do not supply real screenshots.
+
+Record the choice once. Time runs from opening the packet through the final choice. Optional structured feedback avoids identifying free text. Download anonymous task only if the participant agrees. The JSON includes completion, elapsed seconds, selected result, current reader decision, number of review actions and feedback category. There is no automatic transmission. A reload loses unsaved data. Do not treat the app’s own answer as independent ground truth. Compare to the visible numbers separately. Report attempted and completed tasks, time, corrections and unassisted agreement separately from the model study. No independent results were collected in this release.
+
+## Previous exercises
+
 # Mirage Lens volunteer test
 
 **Protocols only. No volunteer sessions or results are reported here.** The first exercise tests whether a person can check a text receipt. The second covers file upload, reading, review and export. Keep the results separate. Both use fictional documents. Neither can verify a payment.

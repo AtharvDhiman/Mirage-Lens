@@ -1,5 +1,26 @@
 # Mirage Lens verification
 
+## 23 December 2026 · Refund Investigator
+
+Local development and evidence only. Start from the [history](BUILD_LOG.md) and [published-in-source results](../RESULTS.md). The web reader could not reopen the [event page](https://dorahacks.io/hackathon/visionpsy/detail) during this pass. Dates below follow [the existing rules check](RULES.md). No January improvement has been claimed.
+
+- Windows, Node 22.19.0, npm 11.6.2. Original Lens base `e921dde`. First comparison `e602fa5`, second parser `c1ede8b`, integrated flow `a2126ee`, follow-up captures `4830b4a`. Source checks include 438 unit/property tests, six scorer tests, 20 in-memory contract checks with zero external writes, the Vite build and 112 Playwright tests. Re-run with `npm run check`. The initial integrated run exposed a low-contrast homepage link. A more specific foreground style restored dark text against its blue background. The home and receipt-comparison axe scan was repeated. See [the two browser suites](../tests/refund-browser.spec.ts) and [privacy controls](../tests/refund-privacy.spec.ts).
+- The new routes cover 320, 390, 768, 1024 and 1440 CSS pixels, a 200% style zoom check, keyboard and axe checks. Real PNG uploads, mixed valid/invalid input, corrections, conflicting order evidence, an explicit clearer copy, interrupted and cancelled reads, offline report readback, navigation, replacement and source removal were exercised. Worker doubles cover fault paths only. The volunteer flow test is scripted. There were no independent testers for this release.
+- Chromium 145 and WebKit 26 exercised nested static routes, reload and standalone saved and manual cases. WebKit blocks local files with its native offline switch, so local file navigation used HTTP and socket interception. Chromium ran natively offline. The local device page returned 12/12 on Chromium. The previous physical phone evidence belongs to the older Lens build.
+- On the same nine synthetic edge-case receipts, two isolated builds read identical browser OCR text. The original made 3/9 correct decisions and the patched legacy receipt check made 9/9. [Regression inputs](../tests/refund-legacy.test.ts) include incomplete charges and masked or clipped digits. The old comparison workflow remains distinct from the typed refund ledger.
+- The six existing investigation commands were re-run unchanged. The 33-image benchmark retains 29/33 for the model and 27/33 for OCR. The older 108-image OCR study retains 68/90 readable decisions and 18/18 required holds. The 12-image phone-emulation study retains 5/8 readable decisions with the mobile model compared to 7/8 for OCR. Those are archived readings. The [two refund runs](../tools/vision/investigate/refunds/STUDY.md) and additional production Chrome check used fresh 490M inference on synthetic inputs.
+
+To verify a release, follow [the clean build procedure](DEPLOY.md) and run these unchanged checks at its root.
+
+```sh
+node --import tsx tools/vision/investigate/check.mjs
+node --import tsx tools/vision/investigate/stress/check.mjs
+node --import tsx tools/vision/investigate/benchmark/check.mjs
+node --import tsx tools/vision/investigate/fieldtest/check.mjs
+node --import tsx tools/vision/investigate/fieldtest/review.mjs
+node --import tsx tools/vision/investigate/fieldtest/mobile/check.mjs
+```
+
 ## December 23, 2026 · Audit baseline and later regression checks
 
 The audit covered [source 0a12206d](https://github.com/AtharvDhiman/Mirage-Lens/tree/0a12206d865b1fd093538bb849fc4724ce5f8957) and [Pages 204c0b09](https://github.com/AtharvDhiman/Mirage-Lens/tree/204c0b094aeacbb2fda811edff6a943fc23a4562). The figures below describe that December prototype, before the follow-up changes to receipt parsing and disputed digits. See the [mobile results and reproduction steps](../tools/vision/investigate/fieldtest/mobile/README.md) for the comparison with later code. All study inputs were fictional and known to the developers.
@@ -150,7 +171,7 @@ the model, so later runs can need another download.
 
 The measurements below refer to earlier builds. The [DoraHacks checklist](../submission/READINESS.md) covers the current project and its pending January evaluation.
 
-**20 December 2026 UTC · Mirage.** Local checks finished at 05:17:58. The [machine report](../evidence/verification.json) records commands, exit codes and elapsed times. The [manifest](../evidence/manifest.json) binds 17 artifacts to source revision `c78b0dc0`. The [captioned walkthrough](../submission/REHEARSAL.webm) starts at `#/casebook/07`, opens a replay and lasts [176.36 seconds](../evidence/recording.json). All scenarios use synthetic data. The demo runs without a viewer account, payment or live trade. The owner’s GitHub account hosted the static site.
+**20 December 2026 UTC · Mirage.** Local checks finished at 05:17:58. The [machine report](https://github.com/AtharvDhiman/Mirage-Lens/blob/e921ddebf92c2175b5dab9a2aee4a0129e6e4108/evidence/verification.json) records commands, exit codes and elapsed times. The [manifest](https://github.com/AtharvDhiman/Mirage-Lens/blob/e921ddebf92c2175b5dab9a2aee4a0129e6e4108/evidence/manifest.json) binds 17 artifacts to source revision `c78b0dc0`. The [captioned walkthrough](https://github.com/AtharvDhiman/Mirage-Lens/blob/e921ddebf92c2175b5dab9a2aee4a0129e6e4108/submission/REHEARSAL.webm) starts at `#/casebook/07`, opens a replay and lasts [176.36 seconds](https://github.com/AtharvDhiman/Mirage-Lens/blob/e921ddebf92c2175b5dab9a2aee4a0129e6e4108/evidence/recording.json). All scenarios use synthetic data. The demo runs without a viewer account, payment or live trade. The owner’s GitHub account hosted the static site.
 
 Windows x64, 12 logical cores, Node 22.19.0, npm 11.6.2, TypeScript 5.9.3, Vite 7.3.1, React 19.2.4, viem 2.47.5, Vitest 3.2.6, fast-check 4.5.3, Hardhat 2.26.3, solc 0.8.30, Playwright 1.58.2 and Chromium 145.0.7632.6. The [lockfile](../package-lock.json) pins the tree. npm reported deprecation notices for inflight, glob 8, uuid 8 and ESLint 9.39.2 during install. This was a functional verification, with no security audit or certification.
 

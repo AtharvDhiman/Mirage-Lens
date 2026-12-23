@@ -1,3 +1,13 @@
+# Refund Investigator boundaries
+
+The case stays in tab memory. The reader accepts decoded PNG/JPEG bytes, retains originals only for the session, and caches bounded reader results by content, model, settings, region and prompt. Removing or replacing a page cancels pending reads, removes dependent review links and revokes the original's URL. A tab exit or clear disposes the worker. The model and OCR runtime caches can survive. Network requests may reveal the browser’s IP address and runtime choice to asset hosts.
+
+Text, model output and filenames are untrusted. React renders text, the parser bounds responses and a typed schema validates the events. Neither OCR confidence nor a model response proves a financial fact. Cropped amounts, duplicate identities, reversals, misread digits, spoofed screenshots, hidden columns and manual mistakes remain risks. A manual association cannot repair missing money or override a conflicting identity. Use one clear entry per image for unfamiliar layouts. Never infer an actual bank settlement.
+
+The HTML and JSON exports use case-local aliases, fixed labels and bounded fields. Reports contain amounts and may remain sensitive. The printable file has a restrictive content policy and needs no network. Voluntary clipboard copies and downloads leave the app's memory boundary. Do not share originals. No analytics or reporting endpoint is used.
+
+## Earlier Lens and simulator boundaries
+
 # What could make a Mirage result misleading?
 
 Mirage measures a hypothetical queue against two snapshots. A trustworthy report preserves the exact inputs, identifies how they were obtained and shows failures alongside successful rounds. The product has no funding step, exchange credentials, order submission or custody. This is an engineering review. No independent audit has been performed.

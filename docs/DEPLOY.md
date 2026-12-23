@@ -1,5 +1,23 @@
 # Run and publish Mirage Lens
 
+### Refund Investigator local release
+
+The public links below describe earlier work. Receipt and scorecard URLs have not changed. There is no published refund route in this handoff. Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. From an unpacked source archive, check `node tools/handoff.mjs --lens-verify` before and after installation. Use Node 22.19.0 and npm 11.6.2 for this release.
+
+```sh
+npx playwright install chromium
+npm run check
+npm run refund:site
+npm run refund:smoke -- --device
+npm run refund:preview
+```
+
+The preview serves [the nested local route](http://127.0.0.1:4198/Mirage-Lens/#/refund). The site command stages an immutable folder under `.tmp/site-…/Mirage-Lens/` from the current build, with a sibling integrity manifest. It includes `.nojekyll`, checks, relative reader assets, licenses and example PNGs. It excludes the inlined standalone file and the existing media subtree. Open `dist/Mirage.html` directly and choose Check a refund for offline practice or manual entry. After changes rebuild and stage again. Smoke tests require the matching staged build. WebKit runs if installed.
+
+To prepare a new source package, review `node tools/handoff.mjs --lens-review`, commit the intended files, then use `npm run handoff:lens` once. It reads the checked-out source revision and refuses existing destinations. Check the sidecar, per-file manifest and ZIP via `node tools/handoff.mjs --lens-verify path/to/archive.zip` from the source tree. Distribute only the reviewed archive. It intentionally omits recording-dependent files and cached weights. Legacy release scripts remain in the full repository.
+
+### Existing public routes
+
 [Mirage Lens](https://atharvdhiman.github.io/Mirage-Lens/) opens the screenshot reader. Both the [source](https://github.com/AtharvDhiman/Mirage-Lens/tree/codex/visionpsy) and the [published files](https://github.com/AtharvDhiman/Mirage-Lens/tree/codex/pages) belong to `AtharvDhiman/Mirage-Lens`. This is a separate GitHub Pages project.
 
 | Destination | Link |
@@ -34,7 +52,7 @@ Open the local URL printed by Vite. Check both a recorded example and a fresh sc
 
 1. Use a clean checkout of `codex/visionpsy`. Check that the repository is `AtharvDhiman/Mirage-Lens` and that the source commit you intend to publish is on that branch. Run `npm run build` for a fresh `dist/`.
 2. In a separate clean checkout of the **same repository**, prepare `codex/pages` as the static branch. For a first release, start that branch with an empty tree. Check the branch and repository again before staging.
-3. Copy the contents of `dist/` to the branch root, excluding `Mirage.html`. Include `index.html`, `assets/`, `reader/`, `check/`, `mirage.svg`, `NOTICES.md`, `Inter-LICENSE.txt` and `Manrope-LICENSE.txt`. Copy `submission/demo/index.html` to `demo/` with the approved `mirage-lens.mp4`, `mirage-lens.vtt` and `cover.jpg` from the [public demo folder](https://github.com/AtharvDhiman/Mirage-Lens/tree/codex/pages/demo) or a reviewed new recording. Keep an empty `.nojekyll` at the root. Keep local models, reports, sample uploads and build tools out of the published tree.
+3. Only with authorization for this same repository, update the static application files from the verified stage. Leave the entire existing `demo/` subtree untouched. Do not mirror or replace the branch root. Keep `.nojekyll` and exclude `Mirage.html`.
 4. Review the staged paths. Check that the entry script and stylesheet in `index.html` exist and use relative URLs. Record the source commit in the release message and push the static commit to `codex/pages`.
 5. In this repository's **Settings → Pages**, choose **Deploy from a branch**, select `codex/pages` and `/ (root)`, and save. Check the [Pages build](https://github.com/AtharvDhiman/Mirage-Lens/actions).
 

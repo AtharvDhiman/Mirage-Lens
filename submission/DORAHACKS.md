@@ -1,3 +1,29 @@
+# Mirage Lens · Refund Investigator
+
+**Everyday Apps · Owner review draft · 23 December 2026.** These answers describe the local pre-event release. Include the actual event-week improvement and updated measurements before filing. No new public deployment, registration or submission is asserted.
+
+### What it does
+
+I built a local screenshot investigator for shoppers trying to match a refund promise to their statement. Mirage Lens separates an approval from actual credits, follows individual installments, flags missing evidence and explains every excluded row. A shopper can review the original source, correct the reader and save a redacted summary or copy a question for the merchant. The app cannot verify settlement.
+
+### Model and setup
+
+I tested the official QVAC VisionPsy2-490M-GGUF revision `6cf5815fe06c87445e4870523d0d27b4225416c9` with Q4_K_M-imat weights and a Q8_0 projector. Chrome 159 on Windows used Android browser emulation on a Ryzen 5 5600H, wllama 4.1.0 and single-threaded CPU WebAssembly. Tesseract.js 7 provided an independent baseline. The [worker](../tools/vision/vision-worker-mobile.mjs) sends the image first with a [literal transcription prompt](../apps/web/src/lens/refund/prompts.ts). OCR, model-only and assisted outputs go through the same typed parser and exact paise calculation. The optional desktop browser path uses a separate independent 850M WebGPU conversion. These refund scores correspond to 490M.
+
+### Results and reproducibility
+
+See [RESULTS.md](../RESULTS.md) in the project root. Run `npm ci`, `npm run refund:check` and `npm run dev -- --open /#/refund`. The [full study](../tools/vision/investigate/refunds/STUDY.md) includes images, raw answers, commands, measured runtime and both frozen comparisons. On the second 26 synthetic cases, OCR made 23 correct decisions, the model alone made 11 and assistance made 16, including seven necessary holds for each. Assistance completed nine of 19 readable packets. OCR remains the default. No corrections are counted as automatic successes.
+
+### Difficult case and research feedback
+
+In the first study OCR accepted a masked posting ID and incorrectly closed a refund. VisionPsy2 preserved the mask and the assisted workflow stopped that clearance. I then added a general placeholder check. On a fresh cropped entry the model supplied full digits and repeated an amount even though the right edge was missing. The app withheld the result. I would like row-level outputs with preserved identifiers, explicit truncation markers and a single grounded value per visible transaction.
+
+### Credits and history
+
+The source project is maintained under [AtharvDhiman](https://github.com/AtharvDhiman/Mirage-Lens). OpenAI Codex assisted with implementation, review, testing and documentation. Tether AI Research provided the QVAC checkpoints, cynthiateeters contributed the independent browser conversion and the runtime uses open-source OCR, wllama and llama.cpp. See [credits](../docs/NOTICES.md), [history](../docs/BUILD_LOG.md), [desktop](refund-desktop.png) and [mobile emulation](refund-mobile.png). This prototype reused the earlier Lens workers, static build and screenshot tools. Its multi-image ledger, comparison sets, privacy exports and tests were built in December. The owner will supply final public links and contributor confirmation.
+
+## Earlier receipt-only draft and supporting evidence
+
 # Mirage Lens · Spot the extra $6
 
 **[VisionPsy Hackathon](https://dorahacks.io/hackathon/visionpsy/detail) · Everyday Apps · Pre-event draft**

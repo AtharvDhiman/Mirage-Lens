@@ -1,3 +1,15 @@
+# Refund Investigator · Local release checklist
+
+The [three required examples](../RESULTS.md), [reproduction guide](../tools/vision/investigate/refunds/STUDY.md), [submission answers](DORAHACKS.md), [fictional volunteer task](USABILITY.md) and [staging procedure](../docs/DEPLOY.md) are available locally. No public release of this update, independent user study, registration or entry is claimed. The current date check fell back to [the December rules record](../docs/RULES.md) because DoraHacks was unavailable to the web reader.
+
+### Next work in the published window
+
+1. Recheck [the official brief](https://dorahacks.io/hackathon/visionpsy/detail) and confirm the organizer's current dates, track, account and team details. The recorded submission window is January 11 at 12:00 UTC through January 17 at 16:00 UTC, 2027. Preserve the actual last pre-event revision and disclose all December work.
+2. Build and measure reference-preserving row reads for multi-row statements during the event. In December's second run three readable ledger cases remained unresolved in assisted mode. A useful improvement would segment individual statement rows, show the complete posting ID and debit/credit columns side by side and align the amount with its own row before arithmetic. Preserve the whole screenshot as context. Test on a new, independently frozen set and report any new false clearances as well as completions. Record actual dates and commits.
+3. Update the results and submission answers with that work. Confirm contributors, publication authority and public access to the exact repository and hosted revision. Only the owner supplies the final video URL. Keep account and submission actions outside the development workflow. A real device and independent feedback would add evidence, neither was used for this release.
+
+### Earlier December material
+
 # VisionPsy · Readiness and build history
 
 **23 December 2026 · Pre-event prototype.** This project targets [VisionPsy · Everyday Apps](https://dorahacks.io/hackathon/visionpsy/detail). Registration and team details are unverified. The project has not been submitted. Meaningful work during the January build window is still required.

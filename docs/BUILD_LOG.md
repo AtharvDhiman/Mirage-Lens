@@ -1,8 +1,19 @@
+# 23 December 2026 · Refund Investigator pre-event build
+
+The Lens checkout began clean at `e921ddebf92c2175b5dab9a2aee4a0129e6e4108` on `codex/visionpsy`. The existing December review tag and prior history remain intact. Same-repository Pages was on `96f85461f248ab009770a296565c8115b66ce4e6`. No remote publication is implied by a local commit. The official page could not be retrieved by the web reader at release time. [Rules recorded earlier on December 23](RULES.md) place all this work before January 11–17, 2027. Recheck before filing.
+
+- `95a127b` introduced fictional INR packets and original local model outputs. `0e09909` protected the older receipt check against missed postage, packaging and partly hidden charges. `a2404f4` introduced separately typed identities, event matching, reversal handling and exact arithmetic. `8eb0cca` added negative controls and review tests.
+- `e602fa5` preserved the first full comparison and reports. OCR incorrectly accepted a mask as a posting ID. `c1ede8b` preserved the previous parser and the new, separately frozen images. The new policy checks repeated placeholder letters, separates multiple labeled columns, distinguishes invoice context, keeps uncertainty separate from explicit financial disagreement and preserves original row coordinates. All 40 new images were read again with the same worker, version and prompts. The second study revises the same six layout families. Do not interpret differences as an isolated causal estimate.
+- `a2126ee` integrated navigation, examples, uploads, source comparison, review, report and privacy flows. The previous receipt, transfer, simulation and study routes remain separate. See [the results](../RESULTS.md) for the measurements and [verification](VERIFICATION.md) for reproduction. The source manifest records the exact packaged revision.
+- The existing Tesseract pipeline, both VisionSession browser runtimes, image validation and static build are reused. The fictional screenshots, parser, deterministic ledger, independent scoring and refund workspace were made with OpenAI Codex assistance for the Lens repository. No volunteer or real financial record contributed to these experiments.
+
+### Historical work
+
 > Historical record from the imported Mirage repository. See the [Lens retest](../tools/vision/EVALUATION.md) and [current release guide](DEPLOY.md) for this project.
 
 # Mirage build log
 
-Started 2026-12-19 07:54 UTC. D:\Mirage empty, no repository, no inherited local instructions found. Initialized main. Local Git identity preconfigured. Node 22.19.0 and npm 11.6.2 installed, no global Forge or FFmpeg. All work in this run is pre-existing relative to the supplied January 2027 window. The supplied two-strategy illustration predates implementation.
+Started 2026-12-19 07:54 UTC. Initial workspace empty, no repository, no inherited local instructions found. Initialized main. Local Git identity preconfigured. Node 22.19.0 and npm 11.6.2 installed, no global Forge or FFmpeg. All work in this run is pre-existing relative to the supplied January 2027 window. The supplied two-strategy illustration predates implementation.
 
 - [x] Read brief, inspect workspace and budget
 - [x] Check external references and access
