@@ -6,7 +6,7 @@ export type Check = {
   detail: string
   keys: string[]
 }
-export type Audit = { kind: Kind; fields: Field[]; checks: Check[] }
+export type Audit = { kind: Kind; fields: Field[]; checks: Check[]; unassignedAmount?: true }
 
 // The order matters. Longer labels such as "Total debited" precede "Total".
 // Only labels, never a number's position or magnitude, establish its meaning.
@@ -21,8 +21,10 @@ const definitions = {
     /(?:sales tax|total tax(?:es)?|tax(?:es)?|vat|gst)(?: amount| on (?:the )?(?:fees?|charges?))?/,
   ],
   discount: ['Discount', /total discounts?|discounts?|coupon|promo discount/],
-  tip: ['Tip', /tip|gratuity/],
+  tip: ['Tip', /(?:additional )?(?:tip|gratuity)/],
   shipping: ['Shipping', /(?:shipping|delivery)(?: costs?| fees?| charges?)?/],
+  postage: ['Postage', /postage(?: costs?| fees?| charges?)?/],
+  packaging: ['Packaging', /(?:packaging|packing)(?: costs?| fees?| charges?)?/],
   handling: ['Handling', /handling(?: costs?| fees?| charges?)?/],
   surcharge: ['Surcharge', /surcharges?/],
   rounding: ['Rounding', /round[\s-]?off|rounding(?: adjustment)?/],
@@ -90,6 +92,8 @@ const receiptItems: Key[] = [
   'discount',
   'tip',
   'shipping',
+  'postage',
+  'packaging',
   'handling',
   'fee',
   'surcharge',
@@ -117,6 +121,11 @@ export function isMoneyField(key: string): boolean {
 export function labelKey(segment: string): Key | undefined {
   return labels.find(({ pattern }) => pattern.test(segment))?.key
 }
+
+// Preserve markers even if the amount parser cannot recover a usable value.
+// In particular, a masked charge may have no visible digits or currency.
+export const incompleteFigure =
+  /(?:\d[.,](?!\d)(?=\s*(?:%|$|[|;]))|\.{2,}|[?…*█▉■□]|(?:\b|(?<=\d))x+(?=\d|\b)|\b(?:hidden|obscured|masked|cropped|clipped|blurred|redacted|unreadable|placeholder|unknown|illegible|covered|cut off|missing)\b)/i
 
 // Eight decimal places cover fractional quantities and prices. Do not round
 // operands before multiplication, or convert source values through Number.
@@ -220,17 +229,23 @@ function readLines(text: string) {
     for (const segment of clean(line).split(splitLabels)) {
       const item = identify(segment)
       if (!item) {
-        // A product before the subtotal normally contributes to it already.
-        // Inside the summary an unassigned amount could change the result.
-        const inSummary = (found.has('subtotal') || found.has('amount')) && !found.has('total')
+        // A summary can start with its total. A later monetary row is still
+        // evidence, even when the listed subtotal already matches that total.
+        const inSummary = found.has('subtotal') || found.has('amount') || found.has('total')
         const chargeLabel =
-          /\b(?:fees?|charges?|tax(?:es)?|[ics]?gst|vat|duty|levy|surcharges?|adjustments?|rebate|discounts?|credits?|gift card|voucher|rounding|delivery|gratuity|tips?|cashback|refunds?)\b/i.test(
+          /\b(?:fees?|charges?|tax(?:es)?|[ics]?gst|vat|duty|levy|surcharges?|adjustments?|rebate|discounts?|credits?|gift card|voucher|rounding|delivery|shipping|handling|postage|packaging|packing|gratuity|tips?|cashback|refunds?|other|extras?|costs?|misc(?:ellaneous)?)\b/i.test(
             segment,
           )
-        const hasAmount =
-          /\d|[$€£₹¥?…]/.test(segment) ||
-          (lines[index + 1] && decimal(clean(lines[index + 1]), 'amount'))
-        if ((inSummary || chargeLabel) && hasAmount) unsupported = true
+        const next = clean(lines[index + 1] ?? '')
+        const amount =
+          /[$€£₹¥]|\d[.,]\d|(?:^|\s)[-+−]?\d+(?:\s*[A-Z]{3})?$/.test(segment) ||
+          decimal(next, 'amount') ||
+          incompleteFigure.test(segment)
+        if (
+          (inSummary && (amount || (!found.has('total') && /\d/.test(segment)))) ||
+          (chargeLabel && (amount || /\d/.test(segment) || incompleteFigure.test(next)))
+        )
+          unsupported = true
         continue
       }
       const { key, label } = item
@@ -284,7 +299,7 @@ function classify(text: string, source: Map<Key, Source>): Kind {
     /\btrade (?:summary|confirmation|receipt)\b/i.test(text)
   const receipt =
     has('subtotal') ||
-    (has(...taxKeys, 'discount', 'tip', 'shipping', 'handling') && has('total')) ||
+    (has(...taxKeys, 'discount', 'tip', 'shipping', 'handling', 'postage', 'packaging') && has('total')) ||
     /\b(?:receipt|invoice)\b/i.test(text)
   const transfer =
     /\b(?:total (?:amount )?debit(?:ed)?|transfer|remittance|payment sent)\b/i.test(text) ||
@@ -352,7 +367,8 @@ export function audit(text: string, overrides: Record<string, string> = {}, kind
       return { key, label: label(key), value, line }
     })
   const checks: Check[] = []
-  const result = { kind: mode, fields, checks }
+  const result: Audit = { kind: mode, fields, checks }
+  if (unsupported) result.unassignedAmount = true
   if (mode === 'other') return result
   const value = (key: Key) => fields.find((f) => f.key === key)?.value ?? ''
   const parsed = new Map<Key, Decimal>()
@@ -409,7 +425,7 @@ export function audit(text: string, overrides: Record<string, string> = {}, kind
       return fail('Check which charges are already included in the listed amounts.')
     if (
       /^total /i.test(found.get('fee')?.label ?? '') &&
-      (present('handling') || present('surcharge') || present('shipping'))
+      (present('handling') || present('surcharge') || present('shipping') || present('postage') || present('packaging'))
     )
       return fail('The total fee and individual charges may overlap. Check the breakdown.')
     const split = present('cgst') || present('sgst')
@@ -573,7 +589,7 @@ export function answer(result: Audit, question: string): string | null {
     // the separate "fee" field. Keep the rest of a multi-field question.
     const query =
       f.key === 'fee'
-        ? q.replace(/\b(?:handling|shipping|delivery|entry|exit|opening|closing) fees?\b/g, '')
+        ? q.replace(/\b(?:handling|shipping|delivery|postage|packaging|packing|entry|exit|opening|closing) fees?\b/g, '')
         : f.key === 'tax'
           ? q.replace(/\bservice tax\b/g, '')
           : q
@@ -921,6 +937,22 @@ export function shortDecimal(result: Audit) {
   const places = amounts.map((f) => decimal(f.value, f.key as Key)?.places)
   const at = places.indexOf(1)
   if (at >= 0 && places.every((n, i) => i === at || n === 2)) return amounts[at]
+}
+
+// A conflicting prefix or an apparently padded zero needs field re-entry.
+// Only a longer reading that visibly adds a distinct last digit can be
+// offered for direct visual inspection. Never choose based on the total.
+export function checkPrecision(key: string, selected: string, peer: string) {
+  if (!isMoneyField(key)) return
+  const a = decimal(selected, key as Key)
+  const b = decimal(peer, key as Key)
+  if (!a || !b) return
+  if (a.places === 1 && b.places === 2) return 'retype'
+  if (a.places !== 2 || b.places !== 1) return
+  const tenth = scale / 10n
+  return a.currency && a.currency === b.currency && a.n !== b.n && a.n / tenth === b.n / tenth
+    ? 'inspect'
+    : 'retype'
 }
 
 // A bare OCR digit among currency-labelled amounts may be clipped.

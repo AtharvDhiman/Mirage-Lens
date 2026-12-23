@@ -3,6 +3,8 @@ import {
   compareFieldValues,
   reviewLayout,
   completeLayoutUnits,
+  checkPrecision,
+  incompleteFigure,
   isMoneyField,
   labelKey,
   shortDecimal,
@@ -86,11 +88,9 @@ function reading(text: string, mode: Kind | undefined, clipped: boolean) {
 // Only an explicit adjacent label can identify which field is affected.
 function obscuredKeys(text: string, first: Audit) {
   const keys = new Set<string>()
-  const partial =
-    /(?:\d[.,](?!\d)(?=\s*(?:%|$|[|;]))|\.{2,}|[?…*█▉■□]|\b(?:hidden|obscured|masked|cropped|redacted|unreadable|placeholder|unknown|illegible)\b)/i
   const numeric = (key: string) => isMoneyField(key) || key === 'quantity' || key === 'return'
   for (const f of first.fields) {
-    if (numeric(f.key) && partial.test(f.value)) keys.add(f.key)
+    if (numeric(f.key) && incompleteFigure.test(f.value)) keys.add(f.key)
   }
   let prior = ''
   for (const line of text.split(/[\r\n|;]+/)) {
@@ -100,7 +100,7 @@ function obscuredKeys(text: string, first: Audit) {
       .trim()
     const last = prior
     prior = clean
-    const index = clean.search(partial)
+    const index = clean.search(incompleteFigure)
     if (index < 0) continue
     // The closest label wins, including a label following a previous value.
     // Preserve "tax on fee" and "total paid" as complete labels.
@@ -169,6 +169,30 @@ export function reviewCase(
     ...missingUnits(original),
     ...missingUnits(other),
   ])
+  // Field comparison intentionally treats $2.0 and $2.00 as equal in
+  // arithmetic. They are not equivalent evidence of which digits were visible.
+  if (peer) {
+    for (const field of other.fields) {
+      const selectedValue = original.fields.find((f) => f.key === field.key)?.value ?? ''
+      const precision = checkPrecision(field.key, selectedValue, field.value)
+      const inspect =
+        precision === 'inspect' &&
+        !clipped &&
+        original.kind === other.kind &&
+        disputed.length === 1 &&
+        disputed[0].key === field.key &&
+        [original, other].every(
+          (read) =>
+            read.checks.length > 0 &&
+            read.checks.every((check) => check.status !== 'unknown') &&
+            completeLayoutUnits(read),
+        )
+      if (precision && !inspect) hidden.add(field.key)
+      // A separately listed charge on the second reader may change the sum.
+      // Make the reviewer supply its value instead of approving its omission.
+      if (isMoneyField(field.key) && !selectedValue && field.value) hidden.add(field.key)
+    }
+  }
   const relevant = [...selected.fields, ...other.fields]
   const required = [...hidden].filter((key) => {
     const field = relevant.find((f) => f.key === key)
@@ -231,7 +255,10 @@ export function reviewCase(
   )
     warnings.push('Only one reader could complete this check.')
   if (visionOnly) warnings.push('No independent text scan. Check every figure against the image.')
-  if (clipped) warnings.push('Possible missing digits. Leave unreadable values blank.')
+  if (clipped) warnings.push('Possible missing digits. Use a complete image with every edge visible.')
+  const unassigned = original.unassignedAmount || other.unassignedAmount
+  if (unassigned)
+    warnings.push('A reader found an unassigned amount. Check a clearer image of the full breakdown.')
   if (weak.length)
     warnings.push('Low OCR confidence for ' + weak.map((f) => f.label).join(', ') + '.')
   // The generic confirmation control only clears visual review issues.
@@ -243,11 +270,9 @@ export function reviewCase(
         missingLabels +
         '. Enter the full figure and its unit from a readable original. Leave it blank if any part is hidden.',
     )
-  const hold = !!missingLabels || !!missingDigit || (issues && !reviewed)
-  const canConfirm =
-    issues &&
-    !missingDigit &&
-    !required.some((key) => relevant.some((f) => f.key === key && !!f.value))
+  const incomplete = !!missingLabels || !!missingDigit || clipped || !!unassigned
+  const hold = incomplete || (issues && !reviewed)
+  const canConfirm = issues && !incomplete
   const fields = [
     ...selected.fields,
     ...rows.filter((r) => !selected.fields.some((f) => f.key === r.key)),
