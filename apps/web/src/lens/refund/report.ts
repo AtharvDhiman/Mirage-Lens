@@ -1,4 +1,5 @@
 import { formatMoney } from './money'
+import { rowVersion } from './routing'
 import { engines, promptVersion } from './prompts'
 import { reconcile } from './reconcile'
 import {
@@ -19,6 +20,9 @@ export type ReportReading = {
   version: string
   saved?: boolean
   currencyChecked?: boolean
+  targeted?: boolean
+  cached?: boolean
+  interrupted?: boolean
   changed?: FieldKey[]
   confirmed?: FieldKey[]
   previous?: { amount?: number | null; status?: EventStatus; destination?: Destination }
@@ -74,7 +78,9 @@ function provenance(input?: ReportReading) {
     ...(input?.currencyChecked === true && (reader === 'ocr' || reader === 'assisted')
       ? { currencyChecked: true }
       : {}),
-    prompt: model ? promptVersion : null,
+    prompt: model ? (input?.targeted === true ? rowVersion : promptVersion) : null,
+    ...(input?.cached === true ? { cached: true } : {}),
+    ...(input?.interrupted === true ? { interrupted: true } : {}),
     changed,
     confirmed: selected(input?.confirmed),
     previous,

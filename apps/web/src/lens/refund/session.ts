@@ -2,8 +2,8 @@ import { validateScreenshot } from '../file'
 import { scanText, VisionSession, type Region } from '../ocr'
 import { compatibility } from '../ReaderBar'
 import { engines, promptVersion, targeted, transcript, inspect } from './prompts'
-import { checkCurrency, extractReading, type Reading } from './currency'
-import { needsVision, cropFor } from './parse'
+import { checkMasks, checkCurrency, extractReading, type Reading } from './currency'
+import { bound, plan, questions, rowVersion, emptyStats, type Stats, type Route } from './routing'
 import type { Source } from './types'
 export type Evidence = {
   id: string
@@ -16,6 +16,10 @@ export type Evidence = {
   error?: string
   identical?: boolean
   ready?: boolean
+  stats?: Stats
+  ocrCached?: boolean
+  fullCached?: boolean
+  previous?: Reading
 }
 export const maxDocs = 12
 const maxBytes = 32 * 1024 * 1024
@@ -37,9 +41,16 @@ export function download(body: string, format: 'html' | 'json', name = 'refund-s
   a.click()
   window.setTimeout(() => URL.revokeObjectURL(url), 4000)
 }
-type Options = { mode: Source; region?: Region; force?: boolean; focusOnly?: boolean }
+type Options = {
+  mode: Source
+  region?: Region
+  force?: boolean
+  focusOnly?: boolean
+  identity?: string
+  routes?: Route[]
+}
 type Progress = (message: string) => void
-type Scan = Awaited<ReturnType<typeof scanText>> & Pick<Reading, 'rupeeLines'>
+type Scan = Awaited<ReturnType<typeof scanText>> & Pick<Reading, 'rupeeLines' | 'maskedLines'>
 type Response = Scan | string
 
 export class LocalCase {
@@ -126,7 +137,7 @@ export class LocalCase {
     signal: AbortSignal,
     progress: Progress,
     partial: (doc: Evidence) => void,
-  ) {
+  ): Promise<Evidence> {
     signal.throwIfAborted()
     const { mode, force, focusOnly } = options
     if (offline || mode === 'manual') return { ...doc, read: manual, ready: true }
@@ -135,90 +146,172 @@ export class LocalCase {
     await image.decode()
     signal.throwIfAborted()
     const version = this.mobile ? engines.mobile : engines.desktop
-    const full = (prompt: string, region?: Region) => {
+    const stats =
+      mode === 'assisted' || focusOnly ? structuredClone(doc.stats ?? emptyStats()) : emptyStats()
+    const fresh = {
+      ...doc,
+      saved: false,
+      error: undefined,
+      ready: true,
+      stats,
+      previous: undefined,
+      fullCached: undefined,
+      ocrCached: mode === 'assisted' ? doc.ocrCached : undefined,
+    }
+    const full = async (prompt: string, region?: Region) => {
       const key = JSON.stringify([
         doc.digest,
         region,
-        promptVersion,
+        region ? rowVersion : promptVersion,
         prompt,
         version,
+        this.mobile ? 'wasm-gguf' : 'webgpu-f16',
         this.model.compact,
+        'bitmap-v1',
       ])
-      return this.cached(
-        key,
-        signal,
-        () => this.model.run(image, prompt, signal, progress, region),
-        progress,
-        force,
-      )
+      const cached = !force && this.cache.has(key)
+      if (!cached && !this.mobile) {
+        const message = await compatibility()
+        signal.throwIfAborted()
+        if (!message.startsWith('WebGPU checks passed')) throw Error('gpu')
+      }
+      const start = performance.now()
+      if (cached) stats.hits++
+      else stats.calls++
+      try {
+        const raw = await this.cached(
+          key,
+          signal,
+          () => this.model.run(image, prompt, signal, progress, region),
+          progress,
+          force,
+        )
+        return {
+          raw,
+          cached,
+          prompt,
+          version: version + ' ' + rowVersion,
+          elapsedMs: Math.round(performance.now() - start),
+        }
+      } finally {
+        if (!cached) stats.modelMs += Math.round(performance.now() - start)
+      }
     }
-    const fresh = { ...doc, saved: false, error: undefined, ready: true }
-    let read: Reading = { ...manual }
-    if (!focusOnly && mode !== 'vision') {
+    if (!focusOnly && mode === 'ocr') {
+      const start = performance.now()
+      const key = doc.digest + '-tesseract7-words-masks-1'
+      const cached = !force && this.cache.has(key)
       const scan = await this.cached(
-        doc.digest + '-tesseract7',
+        key,
         signal,
         async () => {
           const result = await scanText(image, signal, progress)
           signal.throwIfAborted()
-          return { ...result, rupeeLines: await checkCurrency(image, result, signal, progress) }
+          return {
+            ...result,
+            maskedLines: checkMasks(image, result.lines),
+            rupeeLines: await checkCurrency(image, result, signal, progress),
+          }
         },
         progress,
         force,
       )
+      stats.ocrMs = Math.round(performance.now() - start)
       signal.throwIfAborted()
-      read = {
+      if (!scan.text && doc.read.raw) throw Error('empty')
+      const read: Reading = {
         raw: scan.text,
         lines: scan.lines,
         rupeeLines: scan.rupeeLines,
+        maskedLines: scan.maskedLines,
         source: 'ocr',
         version: 'Tesseract 7',
       }
-      const done = {
+      return {
         ...fresh,
         read,
+        ocrCached: cached,
         error: !scan.text
           ? 'No readable text. Add a clearer screenshot or enter the fields.'
           : undefined,
       }
-      partial(done)
-      if (mode === 'ocr' || (!force && !needsVision(extractReading(doc.id, read)))) return done
     }
-    if (!this.mobile) {
-      const message = await compatibility()
-      signal.throwIfAborted()
-      if (!message.startsWith('WebGPU checks passed')) throw Error('gpu')
-    }
-    if (focusOnly) {
-      const focus = await full(options.region ? targeted : inspect, options.region)
-      return {
-        ...doc,
-        read: { ...doc.read, region: options.region, focus },
-        error: undefined,
-        ready: true,
-      }
-    }
-    read = { ...read, vision: await full(transcript), version, source: mode }
-    signal.throwIfAborted()
-    if (mode === 'assisted') {
-      const disputed = extractReading(doc.id, read).find((r) =>
-        r.disputed.some((k) => k === 'status' || k === 'amount'),
-      )
-      const region = disputed && cropFor(disputed)
-      if (region) {
-        partial({ ...fresh, read })
-        try {
-          read = { ...read, region, focus: await full(targeted, region) }
-        } catch {
-          signal.throwIfAborted()
-          return {
-            ...fresh,
-            read,
-            error: 'The close-up failed. Both original readings remain available.',
-          }
+    let read = { ...doc.read, incomplete: focusOnly ? doc.read.incomplete : undefined } as Reading
+    try {
+      if (!focusOnly && mode === 'vision') {
+        const { raw, cached } = await full(transcript)
+        return {
+          ...fresh,
+          read: { ...manual, vision: raw, source: mode, version },
+          fullCached: cached,
         }
       }
+      const rows = extractReading(doc.id, read)
+      if (focusOnly) {
+        const area = options.region
+        const selected = rows.find((r) => r.identity === options.identity)
+        const direct =
+          area && selected && read.raw && bound(selected, rows, area)
+            ? plan(rows, read).find((a) => a.identity === selected.identity)
+            : undefined
+        const answer = await full(direct ? questions[direct.kind] : area ? targeted : inspect, area)
+        if (direct && area) {
+          read = {
+            ...read,
+            source: 'assisted',
+            version,
+            visual: [
+              ...(read.visual ?? []),
+              { ...answer, region: area, identity: direct.identity, kind: direct.kind },
+            ],
+          }
+        }
+        return {
+          ...doc,
+          stats,
+          read: { ...read, region: area, focus: answer.raw },
+          error: undefined,
+          ready: true,
+        }
+      }
+      if (!options.routes) throw Error('Missing visual plan')
+      stats.routes = options.routes.map((route) => ({
+        ...route,
+        state: route.priority ? 'queued' : 'skipped',
+      }))
+      for (const route of stats.routes) {
+        if (!route.priority || !route.region) continue
+        const { region, identity, kind } = route
+        progress('Checking ' + kind + ' on the original row')
+        const answer = await full(questions[kind], region)
+        signal.throwIfAborted()
+        route.state = answer.cached ? 'cached' : 'fresh'
+        read = {
+          ...read,
+          source: 'assisted',
+          version,
+          visual: [...(read.visual ?? []), { ...answer, region, identity, kind }],
+        }
+        partial({ ...fresh, stats: structuredClone(stats), read })
+      }
+      return { ...fresh, read }
+    } catch (err) {
+      signal.throwIfAborted()
+      const error =
+        err instanceof Error && err.message === 'gpu'
+          ? 'WebGPU is unavailable. Use OCR only or enter the fields.'
+          : 'Reader unavailable or interrupted. Retry or use OCR only.'
+      const queued = stats.routes.filter((r) => r.state === 'queued')
+      for (const [i, r] of queued.entries()) {
+        r.state = i ? 'skipped' : 'failed'
+        if (i) r.reason = 'Reader interrupted'
+      }
+      return {
+        ...doc,
+        stats,
+        read: { ...read, incomplete: 'Read interrupted. Retry this page before matching.' },
+        error,
+      }
     }
-    return { ...fresh, read }
   }
 }

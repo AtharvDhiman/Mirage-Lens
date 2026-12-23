@@ -710,3 +710,42 @@
     max-width: 72%;
   }
 }
+.rf-why {
+  border: 1px solid var(--stroke);
+  padding: 8px 16px;
+  border-radius: 16px;
+  margin: 12px 0;
+  background: #202024;
+}
+.rf-why summary {
+  color: var(--accent);
+  line-height: 1.5;
+  padding: 10px 0;
+}
+.rf-why b {
+  color: var(--peach);
+}
+.rf-cut {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--sheet);
+}
+.rf-cut img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.rf-why samp {
+  display: block;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 14px/1.5 monospace;
+}
+.rf-provisional {
+  border-inline-start: 3px solid var(--peach);
+  padding: 4px 16px;
+}

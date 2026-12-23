@@ -1,0 +1,77 @@
+.rf .rf-exercise {
+  width: min(760px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(16px, 4vw, 30px);
+  background: var(--sheet);
+  color: inherit;
+  border: 1px solid #64646c;
+  border-radius: 20px;
+  overscroll-behavior: contain;
+}
+.rf .rf-exercise::backdrop {
+  background: rgb(10 10 13 / 78%);
+}
+.rf .rf-exercise h2 {
+  margin: 18px 0 12px;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.18;
+}
+.rf .rf-exercise h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+.rf .rf-exercise p,
+.rf .rf-exercise label,
+.rf .rf-exercise .rf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  gap: 10px;
+  align-items: center;
+}
+.rf .rf-exercise p {
+  display: block;
+}
+.rf .rf-exercise label.rx-check {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+}
+.rf .rf-exercise .rx-check input {
+  accent-color: var(--accent);
+  margin: 2px 0;
+  min-height: 20px;
+  width: 20px;
+  height: 20px;
+}
+.rf .rf-exercise .rx-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.rf .rf-exercise section {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: #1d1d20;
+  margin-top: 10px;
+}
+.rf .rf-exercise img {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 8px;
+}
+.rf .rf-exercise pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.rf .rf-exercise .rx-answer {
+  margin-top: 14px;
+  color: var(--accent);
+}
+.rf .rf-exercise .rx-warning {
+  color: var(--peach);
+}

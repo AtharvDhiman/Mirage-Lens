@@ -18,19 +18,14 @@ import {
 import { DeviceAdvice } from '../ReaderBar'
 import type { Region } from '../ocr'
 import { example, packet, startExamples } from './examples'
-import {
-  caseSchema,
-  type Changes,
-  type Correction,
-  type FieldKey,
-  type Row,
-  type Source,
-} from './types'
+import { type Changes, type Correction, type FieldKey, type Row, type Source } from './types'
 import { extractReading } from './currency'
 import { reconcile } from './reconcile'
-import { report, type ReportReading } from './report'
+import { evaluate } from './evaluate'
 import { LocalCase, download, maxDocs, modes, offline, type Evidence } from './session'
 import { Viewer, amountLabel, statusName } from './Viewer'
+import { Exercise } from './Exercise'
+import { plan, callLimit } from './routing'
 import './refund.css'
 type Frame = { docs: Evidence[]; changes: Changes }
 const blank = (): Frame => ({ docs: [], changes: {} })
@@ -62,35 +57,40 @@ export function Refund() {
   const { docs, changes } = frame
   const ai = mode === 'assisted' || mode === 'vision'
   const allowed = !ai || consent
-  const viewed = useMemo(() => {
-    const rows = docs.flatMap((d, p) => extractReading(d.id, d.read, changes, p))
-    const events = caseSchema.parse({
-      schema: 'mirage-refund-v1',
-      events: rows.map((r) => r.event),
-    }).events
-    const result = reconcile(events)
-    const readings: Record<string, ReportReading> = {}
-    for (const [i, d] of docs.entries()) {
-      for (const r of extractReading(d.id, d.read, {}, i)) {
-        const c = changes[r.event.id]
-        readings[r.event.id] = {
-          version: d.read.version,
-          reader: d.read.source,
-          saved: d.saved,
-          currencyChecked: r.trace.some(
-            (t) => t.key === 'amount' && d.read.rupeeLines?.some((c) => c.line === t.line),
-          ),
-          changed: Object.keys(c?.edits ?? {}) as FieldKey[],
-          confirmed: c?.confirmed,
-          previous: c
-            ? { amount: r.event.amount, status: r.event.status, destination: r.event.destination }
-            : undefined,
-        }
-      }
-    }
-    return { rows, result, summary: report(events, result, Object.keys(changes), readings) }
-  }, [docs, changes])
+  const viewed = useMemo(() => evaluate(docs, changes), [docs, changes])
   const { rows, result, summary } = viewed
+  const baseline = useMemo(() => {
+    if (!docs.length || docs.some((d) => !d.read.raw) || !docs.some((d) => d.read.visual?.length))
+      return
+    return reconcile(
+      docs.flatMap((d, i) =>
+        extractReading(
+          d.id,
+          {
+            ...d.read,
+            vision: undefined,
+            visual: undefined,
+            focus: undefined,
+            incomplete: undefined,
+            source: 'ocr',
+          },
+          {},
+          i,
+        ).map((r) => r.event),
+      ),
+    )
+  }, [docs])
+  const compare = (ledger: typeof result) =>
+    ledger.groups
+      .map(
+        (g) =>
+          g.state +
+          ' · ' +
+          amountLabel(g.credited) +
+          ' counted · ' +
+          (g.gap === null ? 'gap withheld' : amountLabel(g.gap) + ' gap'),
+      )
+      .join(' / ') || 'Approval needed'
   const row = rows.find((r) => r.event.id === chosen) ?? rows[0]
   const doc = docs.find((d) => d.id === row?.event.docId)
   const pos = doc ? docs.indexOf(doc) : -1
@@ -124,7 +124,7 @@ export function Refund() {
   function undo() {
     const prev = frames.current.pop()
     if (!prev) return
-    for (const d of docs) if (!prev.docs.includes(d)) work.forget(d)
+    for (const d of docs) if (!prev.docs.some((old) => old.url === d.url)) work.forget(d)
     work.invalidate()
     reading('')
     show(prev)
@@ -189,6 +189,40 @@ export function Refund() {
   function replaceDoc(d: Evidence) {
     show({ ...now.current, docs: now.current.docs.map((x) => (x.id === d.id ? d : x)) })
   }
+  // Only re-use corrections when the same image still yields the same rows.
+  // Retain the complete previous frame for Undo, including its original reads.
+  function commitRead(next: Evidence, base: Evidence) {
+    const prior = extractReading(base.id, base.read)
+    const after = extractReading(next.id, next.read)
+    const same =
+      base.digest === next.digest &&
+      after.length === prior.length &&
+      after.every(
+        (r, i) =>
+          !!r.identity &&
+          r.identity === prior[i].identity &&
+          JSON.stringify(r.fields) === JSON.stringify(prior[i].fields) &&
+          JSON.stringify(r.disputed) === JSON.stringify(prior[i].disputed),
+      )
+    const affected = Object.entries(now.current.changes).some(([key, c]) =>
+      [key, c.manualGroup, c.duplicateOf].some((v) => v?.startsWith(base.id + '-')),
+    )
+    if (!same && affected) {
+      const warning =
+        'The source rows changed. Review your edits again or use Undo to restore them.'
+      next = {
+        ...next,
+        previous: base.read,
+        error: next.error ?? warning,
+        read: { ...next.read, incomplete: warning },
+      }
+      show({
+        docs: now.current.docs.map((d) => (d.id === next.id ? next : d)),
+        changes: without([next.id]),
+      })
+      tell(warning)
+    } else replaceDoc(next)
+  }
   async function scan(
     items: Evidence[],
     signal: AbortSignal,
@@ -197,54 +231,117 @@ export function Refund() {
     region?: Region,
   ) {
     if (!allowed) return
+    const assisted = mode === 'assisted' && !focusOnly
+    const waiting = 'Check interrupted. Retry this page before matching.'
+    const pending = (d: Evidence) => ({ ...d, read: { ...d.read, incomplete: waiting } })
     let failed = false
-    for (const [i, item] of items.entries()) {
+    const scans: Evidence[] = []
+    show({
+      ...now.current,
+      docs: now.current.docs.map((d) => (items.includes(d) ? pending(d) : d)),
+    })
+    const progress = (item: Evidence) => (m: string) => {
+      if (!signal.aborted)
+        reading(
+          'Page ' +
+            (now.current.docs.findIndex((d) => d.id === item.id) + 1) +
+            ' of ' +
+            now.current.docs.length +
+            ' · ' +
+            m,
+        )
+    }
+    const failure = (item: Evidence) => {
+      failed = true
+      replaceDoc({
+        ...pending(item),
+        error: 'Reader unavailable or interrupted. Retry or use OCR only.',
+      })
+    }
+    for (const item of items) {
       if (signal.aborted) return
-      const progress = (m: string) => {
-        if (!signal.aborted) reading('Page ' + (i + 1) + ' of ' + items.length + ' · ' + m)
-      }
-      progress('Preparing local reader')
+      progress(item)('Preparing local reader')
       try {
         const next = await work.read(
           item,
-          { mode, force, region, focusOnly },
+          { mode: assisted ? 'ocr' : mode, force, region, focusOnly, identity: row?.identity },
           signal,
-          progress,
-          (x) => {
-            if (!signal.aborted) replaceDoc(x)
-          },
+          progress(item),
+          () => {},
         )
         if (signal.aborted) return
-        replaceDoc(next)
-      } catch (err) {
+        if (assisted && !next.error) {
+          scans.push(next)
+          // While waiting, do not apply corrections to a different extraction.
+          if (!force) replaceDoc(pending(next))
+        } else {
+          if (next.error) failed = true
+          commitRead(next, item)
+        }
+      } catch {
         if (signal.aborted) return
-        const live = now.current.docs.find((d) => d.id === item.id)
-        if (live)
-          replaceDoc({
-            ...live,
-            error:
-              err instanceof Error && err.message === 'gpu'
-                ? 'WebGPU is unavailable. Use OCR only or enter the fields.'
-                : 'Reader unavailable or interrupted. Retry or use OCR only.',
-          })
-        failed = true
-        if (ai) break
+        failure(item)
+      }
+    }
+    if (assisted && !signal.aborted) {
+      const pages = scans.map((d) => ({ d, routes: plan(extractReading(d.id, d.read), d.read) }))
+      const checks = pages.flatMap((p) => p.routes).sort((a, b) => b.priority - a.priority)
+      const prior = now.current.docs.filter((d) => !items.some((i) => i.id === d.id))
+      let remaining = callLimit - prior.reduce((n, d) => n + (d.stats?.calls ?? 0), 0)
+      let sampled = false
+      for (const r of checks) {
+        if (!r.priority) continue
+        const skip =
+          remaining <= 0
+            ? 'Case limit reached. Use a manual close-up.'
+            : r.priority === 1 && sampled
+              ? 'Another clear posting was sampled.'
+              : ''
+        if (skip) {
+          r.reason = skip
+          r.priority = 0
+        } else {
+          remaining--
+          if (r.priority === 1) sampled = true
+        }
+      }
+      for (const { d, routes } of pages.sort(
+        (a, b) =>
+          Math.max(0, ...b.routes.map((r) => r.priority)) -
+          Math.max(0, ...a.routes.map((r) => r.priority)),
+      )) {
+        if (signal.aborted) return
+        const original = items.find((i) => i.id === d.id)!
+        try {
+          const next = await work.read(
+            d,
+            { mode: 'assisted', routes, force },
+            signal,
+            progress(d),
+            (part) => {
+              if (!signal.aborted && !force) replaceDoc(pending(part))
+            },
+          )
+          if (signal.aborted) return
+          if (next.error) {
+            failed = true
+            next.previous = original.read
+          }
+          commitRead(next, original)
+        } catch {
+          if (signal.aborted) return
+          failure({ ...d, previous: original.read })
+        }
       }
     }
     if (!signal.aborted) {
       reading('')
-      if (failed)
-        tell(
-          'Reading stopped. Check the selected page and retry. OCR and manual review remain available.',
-        )
+      if (failed) tell('Some pages need review. Retry the reader or check them manually.')
     }
   }
   function reread(items: Evidence[], focusOnly = false, region?: Region) {
     if (!allowed || !items.length || busy) return
-    if (!focusOnly) {
-      const ids = items.map((d) => d.id)
-      save({ ...frame, changes: without(ids) }, false)
-    }
+    frames.current = [...frames.current.slice(-19), now.current]
     tell('')
     void scan(items, work.start(), true, focusOnly, region)
   }
@@ -503,6 +600,16 @@ export function Refund() {
             <div className="rf-message" role="status">
               {busy || notice}
             </div>
+            {busy && docs.some((d) => d.ready && d.read.raw) && (
+              <p className="rf-provisional">
+                Preliminary · {docs.filter((d) => d.ready).length} of {docs.length} pages read.{' '}
+                {rows
+                  .filter((r) => r.event.status === 'approved' && r.event.amount !== null)
+                  .map((r) => amountLabel(r.event.amount) + ' approval found. ')
+                  .join('')}{' '}
+                Checking the evidence before calculating a final gap.
+              </p>
+            )}
             {busy && (
               <button className="rf-cancel" onClick={cancel}>
                 Cancel reading
@@ -667,6 +774,31 @@ export function Refund() {
                 )}
               </section>
             )}
+            {!busy && docs.some((d) => d.stats?.routes.length) && (
+              <details className="rf-mode">
+                <summary>
+                  Compare reads · {docs.reduce((n, d) => n + (d.stats?.calls ?? 0), 0)} model calls
+                  · {docs.reduce((n, d) => n + (d.stats?.hits ?? 0), 0)} cached
+                </summary>
+                {baseline && (
+                  <>
+                    <p>OCR only, before edits · {compare(baseline)}</p>
+                    <p>
+                      Current review{Object.keys(changes).length ? ' including edits' : ''} ·{' '}
+                      {compare(result)}
+                    </p>
+                  </>
+                )}
+                {docs.flatMap(
+                  (d, i) =>
+                    d.stats?.routes.map((r, j) => (
+                      <p key={i + '-' + j}>
+                        Page {i + 1} · {r.kind} · {r.state} · {r.reason}
+                      </p>
+                    )) ?? [],
+                )}
+              </details>
+            )}
             <details className="rf-mode" id="rf-reader" open={!sample || ai || undefined}>
               <summary>
                 <ScanLine />
@@ -704,7 +836,7 @@ export function Refund() {
                       </p>
                       <p>
                         {mode === 'assisted'
-                          ? 'OCR runs first. The model checks approvals, transactions and unclear records. A disputed amount or status may get one close-up.'
+                          ? 'All pages get OCR first. VisionPsy2 checks selected rows against the original pixels. Up to four automatic close-ups per case. You can request another check.'
                           : 'Evaluation mode. Reads the whole image without OCR or automatic crops.'}
                       </p>
                       {!work.mobile && <DeviceAdvice />}
@@ -728,8 +860,8 @@ export function Refund() {
                   {!!docs.length && mode !== 'manual' && (
                     <>
                       <p>
-                        Re-reading replaces corrections on the selected pages. It can take several
-                        minutes.
+                        Re-reading keeps edits on unchanged rows. If the source changes, review it
+                        again or use Undo.
                       </p>
                       <button disabled={!!busy || !allowed} onClick={() => reread(docs)}>
                         Read all pages
@@ -802,7 +934,10 @@ export function Refund() {
                                 Page {(e.page ?? 0) + 1} · {statusName(dec.disposition)}
                                 {changes[e.id] ? ' · Reviewed' : ''}
                               </small>
-                              <b>{statusName(e.status)}</b>
+                              <b>
+                                {statusName(e.status)}
+                                {e.posting ? ' · ' + e.posting : ''}
+                              </b>
                             </span>
                             <strong>{amountLabel(e.amount)}</strong>
                             <ChevronRight />
@@ -906,6 +1041,7 @@ export function Refund() {
         )}
         <footer className="rf-between">
           <small>Mirage Lens · On-device review</small>
+          <Exercise disabled={!!busy} />
           <button className="rf-flat" onClick={() => reset(packet(), true)}>
             Try volunteer exercise ↗
           </button>

@@ -12,6 +12,7 @@ import {
 import { keys, labels, cropFor } from './parse'
 import { modes, offline, type Evidence } from './session'
 import { formatMoney } from './money'
+import { plan } from './routing'
 import { promptVersion } from './prompts'
 
 export function statusName(value: string) {
@@ -120,7 +121,13 @@ export function Viewer({
     field === 'amount' && item && original.rupeeLines?.find((c) => c.line === item.line)
   const line = checked ? original.lines?.[item.line]?.text : item?.snippet
   const ocrValue = checked ? line?.match(/[¥￥]\s*[\d,.]+/)?.[0] : row.ocr[field]
-  const inquiry = crop ?? guided
+  const siblings = rows.filter((r) => r.event.docId === doc.id)
+  const planned = plan(siblings, original).find((a) => a.identity === row.identity)
+  const checks = original.visual?.filter((a) => a.identity === row.identity) ?? []
+  const route = doc.stats?.routes.find((a) => a.identity === row.identity)
+  const inquiry = crop ?? planned?.region ?? guided
+  const area = checks.at(-1)?.region ?? planned?.region ?? row.box
+  const [ratio, setRatio] = useState(1)
   return (
     <section className="rf-view" aria-label="Source viewer">
       <div className="rf-between">
@@ -168,7 +175,115 @@ export function Viewer({
         <b>{statusName(decision.disposition)}</b> · {decision.reason}{' '}
         {e.manualGroup && 'You linked this row manually.'}
       </p>
-      {doc.error && <p className="rf-warn">{doc.error}</p>}
+      {(doc.error || original.incomplete) && (
+        <p className="rf-warn">{doc.error ?? original.incomplete}</p>
+      )}
+      <details className="rf-why">
+        <summary>Why this row?</summary>
+        {area && (
+          <div
+            className="rf-cut"
+            style={{ aspectRatio: String((ratio * area.width) / area.height) }}
+          >
+            <img
+              src={doc.url}
+              alt={
+                checks.length
+                  ? 'Source area sent for the last visual check'
+                  : 'Source area for this transaction'
+              }
+              onLoad={(ev) =>
+                setRatio(ev.currentTarget.naturalWidth / ev.currentTarget.naturalHeight)
+              }
+              style={{
+                width: percent(1 / area.width),
+                left: percent(-area.x / area.width),
+                top: percent(-area.y / area.height),
+              }}
+            />
+          </div>
+        )}
+        <p>
+          {row.layout?.header && (
+            <>
+              Header · {row.layout.header}
+              <br />
+            </>
+          )}
+          Posting · <b>{e.posting || 'Not visible'}</b> ·{' '}
+          {row.layout?.direction ?? 'Unknown direction'}
+          <br />
+          {row.layout?.amountColumn || 'Transaction'} · {amountLabel(e.amount)} ·{' '}
+          {statusName(e.status)}
+        </p>
+        {row.layout?.balance && <p>Excluded balance · {row.layout.balance}</p>}
+        {row.layout?.excluded?.map((v, i) => (
+          <p key={i}>{v}</p>
+        ))}
+        {e.issues.map((v) => (
+          <p className="rf-warn" key={v}>
+            {v}
+          </p>
+        ))}
+        {decision.disposition === 'review' && (
+          <p>
+            Check the printed reference and status. Replace this page with a clearer original if any
+            characters are hidden.
+          </p>
+        )}
+        {original.raw && (
+          <>
+            <small>
+              {doc.saved ? 'Recorded' : doc.ocrCached ? 'Cached' : 'Local'} OCR · selected row
+            </small>
+            <samp>{row.lines.join('\n') || original.raw}</samp>
+          </>
+        )}
+        {route && (
+          <p>
+            Visual check · {route.state} · {route.reason}
+          </p>
+        )}
+        {!checks.length && !original.vision && !route && <p>No visual answer for this row.</p>}
+        {checks.map((v, i) => (
+          <div key={i}>
+            <small>
+              VisionPsy2 · {v.cached ? 'Cached' : 'Fresh'} · {v.kind}
+            </small>
+            <p>{v.prompt}</p>
+            <samp>{v.raw}</samp>
+            <small>{v.version}</small>
+          </div>
+        ))}
+        {original.vision && (
+          <>
+            <small>
+              VisionPsy2 · {doc.saved ? 'Recorded' : doc.fullCached ? 'Cached' : 'Fresh'} · full
+              page
+            </small>
+            <samp>{original.vision}</samp>
+          </>
+        )}
+        {Object.entries(c.edits).map(([k, v]) => (
+          <p key={k}>
+            Edited {k} · {row.ocr[k as FieldKey] ?? row.vision[k as FieldKey] ?? 'Unknown'} → {v}
+          </p>
+        ))}
+        {doc.previous && (
+          <>
+            <small>Previous page reading</small>
+            <samp>
+              {[
+                doc.previous.raw,
+                doc.previous.vision,
+                ...(doc.previous.visual ?? []).map((v) => v.raw),
+              ]
+                .filter(Boolean)
+                .join('\n')}
+            </samp>
+          </>
+        )}
+      </details>
       <div className="rf-reading">
         <div className="rf-between">
           <strong>{labels[field]}</strong>
@@ -245,9 +360,13 @@ export function Viewer({
       </details>
       {original.focus && (
         <div className="rf-reading">
-          <strong>Live VisionPsy2 · {original.region ? 'Close-up' : 'Evidence read'}</strong>
+          <strong>VisionPsy2 · {original.region ? 'Close-up' : 'Evidence read'}</strong>
           <pre>{original.focus}</pre>
-          <p>This second read is a clue. Check the original before editing.</p>
+          <p>
+            {checks.some((v) => v.raw === original.focus)
+              ? 'Compared with the selected row. Verify the visible wording.'
+              : 'Unbound selection. For inspection only.'}
+          </p>
         </div>
       )}
       <form
