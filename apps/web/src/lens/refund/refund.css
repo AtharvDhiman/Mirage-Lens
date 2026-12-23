@@ -1,4 +1,4 @@
-.mirage-lens .refund-home {
+.mirage-lens.ix .ml-intro a.refund-home {
   display: inline-flex;
   align-items: center;
   gap: 18px;
@@ -11,7 +11,7 @@
   margin-top: 17px;
   text-decoration: none;
 }
-.mirage-lens .refund-home:hover {
+.mirage-lens.ix .ml-intro a.refund-home:hover {
   background: #ffdcba;
   color: #19191c;
 }

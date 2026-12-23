@@ -210,7 +210,7 @@ describe('Default redacted summary', () => {
     const hostile = {
       ...credit,
       id: attack,
-      docId: 'C:\\SECRET\\user.jpg',
+      docId: ['C:', 'SECRET', 'user.jpg'].join('\\'),
       posting: attack,
       payment: 'SECRET',
       issues: [attack],
