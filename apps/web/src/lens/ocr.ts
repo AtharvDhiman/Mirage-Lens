@@ -430,12 +430,15 @@ export async function scanText(
 ): Promise<TextScan> {
   // Restart a stalled OCR worker once within the original 75-second budget.
   // Never retry cancellations or replace an existing low-confidence reading.
+  const deadline = Date.now() + 75000
   try {
     return await recognize(image, signal, progress, true, 15000)
   } catch (error) {
     if (signal.aborted || !(error instanceof Error) || error.message !== timedOut) throw error
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) throw error
     progress('Text reader stalled. Retrying once')
-    return recognize(image, signal, progress, true, 60000)
+    return recognize(image, signal, progress, true, Math.min(60000, remaining))
   }
 }
 
