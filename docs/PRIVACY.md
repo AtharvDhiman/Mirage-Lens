@@ -1,0 +1,19 @@
+# Local refund checks
+
+Lens compares the supplied English INR documents. Only the issuer can establish settlement. Use fictional examples for testing. Before adding personal screenshots, conceal unrelated details while keeping the complete relevant reference and amount visible.
+
+## What leaves the device
+
+- Browser OCR loads code, fonts, a language file and workers from the app origin. The hosting service can observe ordinary page and asset requests.
+- After explicit consent, the chosen local VisionPsy2 worker may request public model assets from Hugging Face and its delivery hosts. They receive network metadata such as IP address and requested files. The reader passes screenshot pixels directly to local workers. It has no inference endpoint. The browser can cache public weights and runtime files.
+- The refund flow has no account, analytics or upload step. The reader retains object URLs, crops, fields, transient observation keys, corrections, previous frames and per-case cache in memory. Names stay out of prompts, reports and URLs. Cancel interrupts active work. Clear the case or leave the route to release the session. Browsers and operating systems control physical memory reclamation.
+
+## What you can share
+
+The local exports use image and record aliases. They omit raw text, account details, reference IDs, pixels, filenames, digests and the model response. They still show amounts, currency, payment category and status. Review the exported files, copyable note and clipboard before sharing. Clearing a case cannot remove prior downloads or clipboard entries. The HTML works offline and prohibits external assets and scripts.
+
+The [exercise](../submission/USABILITY.md) is voluntary. Its separate, opt-in JSON contains fictional task responses, familiarity, timing and edit counts. No automatic submission occurs. No one was contacted. Practice data stays separate from participant data.
+
+## Research boundary
+
+The [test harness](../tools/vision/investigate/refunds/round3/capture.mjs) intentionally saves raw model outputs, OCR geometry and transaction IDs for hash-checked fictional fixtures only. It has a dedicated browser profile and a restricted network policy. It observes the shipping app through Playwright. No test recorder is included in the static deployment. Keep the source archive, logs and study directory outside Pages.

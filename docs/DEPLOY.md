@@ -2,22 +2,24 @@
 
 ### Refund Investigator on GitHub Pages
 
-Open [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) directly or use **Check a refund** on the homepage. The [verification log](VERIFICATION.md) identifies the published source and Pages commits. Receipt and scorecard URLs have not changed.
+The [public prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund) uses earlier source `1f34207` on Pages commit `2acb254`. The row review release was prepared locally. No remote branch, account or hosted media changed. See the [verification log](VERIFICATION.md) for tested revisions.
 
 ### Local verification
 
 Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. Verify the ZIP in an installed source tree. In the fresh extraction run `npm ci` first so the checksum verifier can import its ZIP library, then run `node tools/handoff.mjs --lens-verify`. Use Node 22.19.0 and npm 11.6.2 for this release.
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run check
 npm run refund:regression
+npm run refund:regression -- --webkit
+npm run refund:v3:browser
 npm run refund:site
 npm run refund:smoke -- --device
 npm run refund:preview
 ```
 
-The preview serves [the nested local route](http://127.0.0.1:4198/Mirage-Lens/#/refund). The site command stages an immutable folder under `.tmp/site-…/Mirage-Lens/` from the current build, with a sibling integrity manifest. It includes `.nojekyll`, checks, relative reader assets, licenses and example PNGs. It excludes the inlined standalone file and the existing media subtree. Open `dist/Mirage.html` directly and choose Check a refund for offline practice or manual entry. After changes rebuild and stage again. Smoke tests require the matching staged build. WebKit runs if installed.
+The preview serves [the nested local route](http://127.0.0.1:4199/Mirage-Lens/#/refund). Set `LENS_PREVIEW_PORT` to another unoccupied port if required. The site command stages an immutable folder under `.tmp/site-…/Mirage-Lens/` from the current build, with a sibling integrity manifest. It includes `.nojekyll`, checks, relative reader assets, licenses and example PNGs. It excludes the inlined standalone file and the existing media subtree. Open `dist/Mirage.html` directly and choose Check a refund for offline practice or manual entry. After changes rebuild and stage again. Smoke tests require the matching staged build. WebKit runs if installed.
 
 To prepare a new source package, review `node tools/handoff.mjs --lens-review`, commit the intended files, then use `npm run handoff:lens` once. It reads the checked-out source revision and refuses existing destinations. Check the sidecar, per-file manifest and ZIP via `node tools/handoff.mjs --lens-verify path/to/archive.zip` from the source tree. Distribute only the reviewed archive. It intentionally omits recording-dependent files and cached weights. Legacy release scripts remain in the full repository.
 

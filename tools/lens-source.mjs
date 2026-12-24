@@ -34,19 +34,51 @@ const packetFiles = (root, folder, ids) => [
   ...['config', ...ids].map((id) => root + 'saved/' + folder + '/' + id + '.json'),
 ]
 const sessions = [refunds, refunds + 'round2/']
+const round3 = refunds + 'round3/'
+// Fixed reviewed inputs. Keep these lists independent of the JSON indexes
+// and the contents of local inference or usability output folders.
+const round3Evaluation = group(
+  round3 + 'eval/',
+  `801441.png 432570.png 994593.png 366450.png 128609.png 249882.png 166744.png 541392.png
+   845427.png 766189.png 589971.png 589014.png 247267.png 965849.png 454089.png 202706.png
+   867579.png 994896.png 797724.png 494257.png 180596.png 405520.png 365983.png 267184.png
+   502147.png 991068.png 570124.png 700365.png 916588.png 907697.png 641755.png 356909.png
+   735544.png 872124.png 637901.png 908088.png 992750.png 186642.png 977602.png 590495.png`,
+)
+const round3Development = group(
+  round3 + 'dev/',
+  `625736.png 194370.png 128877.png 795364.png 602907.png 462903.png 417771.png
+   310880.png 789779.png 962426.png 854327.png 571561.png 290885.png 707869.png`,
+)
+const round3Captures = (arm, count) =>
+  Array.from(
+    { length: count },
+    (_, i) => round3 + 'captures/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
+  )
 export const lensAdditions = [
   'RESULTS.md',
-  ...group('submission/', 'refund-desktop.png refund-mobile.png'),
+  'docs/PRIVACY.md',
+  ...group('submission/', 'refund-desktop.png refund-mobile.png row-review-desktop.png row-review-mobile.png'),
   ...group('tools/', 'lens-source.mjs refund-site.mjs refund-preview.mjs refund-regression.mjs'),
   ...group(
     'tests/',
-    'refund-browser.spec.ts refund-currency.spec.ts refund-privacy.spec.ts refund-engine.test.ts refund-report.test.ts refund-legacy.test.ts refund-parse.test.ts',
+    `refund-browser.spec.ts refund-currency.spec.ts refund-privacy.spec.ts
+     refund-selective.spec.ts refund-exercise.spec.ts refund-pixels.spec.ts refund-engine.test.ts
+     refund-report.test.ts refund-legacy.test.ts refund-parse.test.ts
+     refund-rows.test.ts refund-safety.test.ts`,
   ),
   ...group(
     'apps/web/src/lens/refund/',
-    'types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts currency.ts session.ts examples.ts report.ts Refund.tsx Viewer.tsx refund.css',
+    `types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts currency.ts
+     session.ts examples.ts report.ts Refund.tsx Viewer.tsx refund.css
+     clauses.ts evaluate.ts layout.ts routing.ts safety.ts Exercise.tsx exercise.css`,
   ),
-  ...group(refunds, 'capture.mjs capture-v1.mjs score.test.mjs replay.mjs STUDY.md'),
+  ...group(refunds, 'capture.mjs capture-v1.mjs score.test.mjs replay.mjs integrity.mjs STUDY.md'),
+  ...group(refunds + 'legacy/lens/', 'ocr.ts ocrPixels.ts'),
+  ...group(
+    refunds + 'legacy/lens/refund/',
+    'types.ts prompts.ts money.ts reconcile.ts parse.ts parse-v1.ts currency.ts report.ts',
+  ),
   ...sessions.flatMap((root) => [
     ...group(
       root,
@@ -56,6 +88,25 @@ export const lensAdditions = [
   ]),
   ...packetFiles(refunds, 'dev', development),
   ...group(refunds + 'saved/crops/', 'config.json pending.json posted.json cropped.json'),
+  ...group(
+    round3,
+    `acquisition.json renamed.json renamed.mjs aggregate.mjs browser.mjs capture-view.txt capture-refund.css capture.mjs development.mjs fixture-kit.mjs fixtures.freeze.json generate.mjs
+     groups.json index.json manifest.json pipeline.json prompt-trial.json prompts.mjs
+     regressions.mjs replay.mjs schedule.json score.mjs scoring.mjs scoring.test.mjs
+     freeze.json summary.json RESULTS.md REGRESSIONS.md`,
+  ),
+  ...group(round3 + 'dev/', 'groups.json index.json manifest.json schedule.json'),
+  ...round3Development,
+  ...group(
+    round3 + 'development-captures/',
+    'ocr-05.json ocr-06.json ocr-07.json assisted-05.json assisted-06.json assisted-07.json',
+  ),
+  ...round3Evaluation,
+  ...round3Captures('ocr', 30),
+  ...round3Captures('assisted', 30),
+  ...round3Captures('vision', 30),
+  ...round3Captures('gpu', 3),
+  ...round3Captures('baseline', 6),
 ]
 
 const legacyOnly = new Set([

@@ -1,5 +1,49 @@
 # Refund Investigator studies
 
+## Round 3 · Production picker and row inspection
+
+Start with the [new scorecard](round3/RESULTS.md), [case diagnostics](round3/summary.json), [seven repaired regressions](round3/REGRESSIONS.md) and [raw packets](round3/captures/). The earlier rounds below are historical. Replaying them uses the original algorithm snapshots, never the latest parser. They do not include the new pixel checks or actual UI timings.
+
+### Repeat the checks
+
+From the repository root, use the pinned lockfile, Node 22.19.0 and npm 11.6.2. Chrome is needed for the optional real runs. No GPU, Internet or weights are needed for saved checks after installing dependencies.
+
+```sh
+npm ci
+npx playwright install chromium webkit
+npm run refund:check
+npm run build
+npm run refund:v3:browser
+npm run refund:v3:fixtures
+```
+
+The browser exercise uses Chromium and WebKit against the build at loopback port 4484. The generator creates new fictional images under a unique temporary directory. Frozen bytes remain authoritative because browser font rendering and compression may differ. The [development split](round3/dev/groups.json) has 13 packets over 14 unique images. Inspect the [question comparison](round3/prompt-trial.json) before drawing conclusions about short answers. A short heading prompt misread the transaction as a debit. A structured response preserved its ID, credit and balance separately. A status prompt read a faint badge as “Credits”. Asking for the exact words returned “CREDITED”. We selected that question on development screens. [Six recorded development passes](round3/development-captures/) cover pending, credited and masked cases. These ran on the development UI before final safety checks, separately from the final 30. The same events and summaries replay on current code.
+
+### Fresh capture
+
+Each invocation writes a new directory below `.tmp`. For the selected local model only, it can download public weights. Use unmetered Internet with consent. The GPU command requires WebGPU with shader-f16 and starts a separate profile. Run sequentially on constrained machines.
+
+```sh
+npm run refund:v3:prompts -- --run-490m
+npm run refund:v3:capture -- --run-490m --arms=assisted,vision,ocr
+npm run refund:v3:capture -- --run-850m --port=4398
+npm run refund:v3:capture -- --renamed --port=4486 --profile=rename-check
+npm run refund:v3:renamed -- .tmp/renamed-ocr
+npm run refund:v3:score -- --captures .tmp/combined --out .tmp/fresh-results
+```
+
+Replace `.tmp/renamed-ocr` with the new renamed capture directory printed above. Combine only the arm files from the desired runs in a new directory such as `.tmp/combined`. Keep the acquisition files separately. Retain one file per arm and packet. Unmeasured arms remain missing. Use `--ids=01,02,03` to repeat the predeclared first three (partial, statement, clipped amount). For a new timed historical comparison, build a separate checkout of `9d894f98aaf4502fde701f1aac9d645207e3eec6` with its own lockfile, then from this checkout run `npm run refund:v3:capture -- --run-490m --arms=baseline --dist=../old-build/dist`. All six old timed captures and the original application logic needed for replay are included. A fresh run of the old UI needs the old checkout.
+
+### Design and limitations
+
+- A separate fixture author visually checked six families. [The fixture seal](round3/fixtures.freeze.json) fixes the truth, order, schedule and images. There are 68 page appearances over 40 unique images and 30 packets. Linked variations share pages only within their split. Eight packets require review. The [blind acquisition path](round3/capture.mjs) reads neutral filenames, input hashes, schedule and groups. It cannot read expected decisions from the app. The scorer opens [the labels](round3/manifest.json) separately. No tuning followed the final evaluation.
+- Each packet starts with a reload. Downloads require consent, the image picker is the production one, and a listener observes worker calls without supplying responses. The harness records the committed React state and checks it against the actual downloaded JSON. Only fictional data enters this procedure. Public downloads redact references. See [privacy](../../../../docs/PRIVACY.md).
+- OCR alone uses Tesseract.js 7, word geometry, currency and mask checks. The independent model-only mode transcribes pixels with [refund-1](../../../../apps/web/src/lens/refund/prompts.ts) without OCR. Assisted review starts with the same OCR pass, queues up to four selected questions from [refund-row-3](../../../../apps/web/src/lens/refund/routing.ts) and takes native-resolution padded crops with visible context. Missing geometry or an overlapping posting can require manual selection. A visual observation cannot invent an amount or a hidden posting ID. The no-model control strips the visual responses from each assisted run and repeats the same deterministic ledger. No duplicate arm is billed as extra evidence.
+- Each response includes its exact question and model identity. See the [mobile worker](../../vision-worker-mobile.mjs) and [desktop worker](../../vision-worker.mjs) for precision, image preparation, deterministic decoding and disabled thinking. The phone profile uses single-threaded wllama/WASM, a 1024-pixel and 640,000-pixel full-frame cap, at most 48 tokens per crop and up to 192 for a full transcript. The GPU conversion uses q4f16 text components and an fp16 vision encoder. The two checkpoints must be evaluated separately.
+- Windows desktop, Ryzen 5 5600H, Chrome 159, mobile emulation at 390 × 844 for 490M and desktop 1440 × 930 for 850M. First results and final times use the picker change event to the first displayed provisional or stable result and final heading respectively. Each includes app processing. Warm refers to reusable model files. Reloading creates a new worker. We did not measure a cold download. Earlier studies summed reader times, so use the matched six-case comparison here for speed. Some runs overlapped other verification jobs on a shared laptop. Read timing as local measurements with contention. Identical images can be read again between packets.
+- Scoring requires the same decision and signed gap. Strict checks add approved and credited amounts plus eligible posting IDs. Holds still have a subtotal. Bad decisions, unsupported exact matches, missed links, wrong direction, incomplete evidence and timeouts stay visible. An unnecessary hold is a missed completion. The image set cannot guarantee which words a model will repeat. Separate scripted disagreement and fault probes are in [the browser suite](../../../../tests/refund-selective.spec.ts). They do not contribute to model accuracy.
+- `npm run refund:v3:replay` verifies the pipeline, evidence hashes, routing, re-extracted events, layouts, outputs and scorecard. `npm run refund:v3:replay -- --partial .tmp/combined` checks packet records only, without consulting the labels.
+
 ## Round 1 · The original 26 cases
 
 **One masked reference changed the answer.** On [the last entry in case 25](eval/039.png), OCR turned a hidden posting ID into `BK-eee`. That let ₹145 and ₹789.29 add up to the ₹934.29 approval. VisionPsy2 returned `BK-***`. The [two original readings](saved/eval/039.json) disagreed, so assisted review kept the ₹145 subtotal and asked for better evidence. A shopper still needed a readable posting ID before counting the rest.

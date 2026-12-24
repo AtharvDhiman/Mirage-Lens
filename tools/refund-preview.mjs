@@ -6,7 +6,8 @@ import { extname } from 'node:path'
 import { refundSite } from './refund-site.mjs'
 
 const { files, base } = refundSite()
-const port = 4198
+const port = Number(process.env.LENS_PREVIEW_PORT || 4199)
+assert(Number.isInteger(port) && port > 1023 && port <= 65535)
 const host = '127.0.0.1'
 const origin = 'http://' + host + ':' + port
 const start = origin + base

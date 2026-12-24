@@ -43,8 +43,23 @@ async function check(browser, width) {
   const button = (name) => p.getByRole('button', { name, exact: true })
   const upload = p.getByLabel('Add screenshots', { exact: true })
   const head = p.locator('.rf-result h2')
-  const decision = async (label) => expect(head).toContainText(label, { timeout: 90000 })
+  const decision = async (label, pages = 2) => {
+    try {
+      await expect(p.locator('.rf-pages button')).toHaveCount(pages, { timeout: 90000 })
+      await expect(button('Cancel reading')).toHaveCount(0, { timeout: 90000 })
+      await expect(head).toContainText(label, { timeout: 90000 })
+    } catch (error) {
+      console.error(tag, problems, await p.locator('.rf').innerText())
+      await image('failure')
+      throw error
+    }
+  }
   const click = async (name) => (width <= 390 ? button(name).tap() : button(name).click())
+  const clear = async () => {
+    await click('Clear case')
+    await expect(p.locator('.rf-view')).toHaveCount(0)
+    await expect(p.locator('.rf-drop')).toBeVisible()
+  }
   const geometry = async () => {
     await p.evaluate(() => document.fonts.ready)
     assert(
@@ -126,8 +141,7 @@ async function check(browser, width) {
       await p.reload()
       await expect(button('Try example')).toBeVisible()
     } else {
-      await click('Clear case')
-      await expect(p.locator('.rf-view')).toHaveCount(0)
+      await clear()
     }
     if (width === 390) {
       await upload.setInputFiles([file(625736), file(462903)])
@@ -147,18 +161,17 @@ async function check(browser, width) {
       assert(data.rows.some((r) => r.edited))
       assert(html.includes(data.note))
       await expect(p.locator('.rf-report p')).toHaveText(data.note)
-      await click('Clear case')
+      await clear()
       await upload.setInputFiles([file(625736), file(417771)])
       await decision('₹740 still')
-      await click('Clear case')
+      await clear()
       await upload.setInputFiles(['order', 'payment', 'approval', 'credit', 'pending'].map(example))
-      await decision('₹150 still')
+      await decision('₹150 still', 5)
       await upload.setInputFiles(example('copy'))
-      await decision('₹150 still')
+      await decision('₹150 still', 6)
       await upload.setInputFiles(example('posted'))
-      await decision('₹0 gap')
-      await click('Clear case')
-      await expect(p.locator('.rf-view')).toHaveCount(0)
+      await decision('₹0 gap', 7)
+      await clear()
     }
     assert.deepEqual(problems, [])
     console.log(tag, 'passed')

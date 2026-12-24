@@ -1,8 +1,12 @@
 # Mirage Lens
 
-**Check a refund across several screenshots.** A shopper has a ₹400 approval, a ₹250 credit and a ₹150 transfer marked *Initiated*. Refund Investigator links the statement to the approval and shows exactly which ₹150 still needs evidence. It runs in the browser. No account, financial connection, server inference or paid API.
+**Did the store send the whole refund?** A ₹400 approval, ₹250 credit and ₹150 marked *Initiated* still leave ₹150 to check. Select a statement row to see the evidence. Lens compares the documents you provide. It cannot establish that a bank settled a transfer.
 
-[Try Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) · [Measured results and three cases](RESULTS.md) · [Desktop](submission/refund-desktop.png) · [Mobile browser](submission/refund-mobile.png) · [Reproduce both studies](tools/vision/investigate/refunds/STUDY.md)
+[Three cases and results](RESULTS.md) · [Repeat the studies](tools/vision/investigate/refunds/STUDY.md) · [Desktop row](submission/row-review-desktop.png) · [Narrow row](submission/row-review-mobile.png) · [Privacy](docs/PRIVACY.md) · [Published prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund)
+
+This is a **local pre-event release** on `codex/visionpsy`. Use this checkout for row inspection and selective VisionPsy2 checks. The public site still serves the earlier rupee-recognition release.
+
+In the new [30-packet study](tools/vision/investigate/refunds/round3/RESULTS.md) both OCR and assisted review got 26 decisions and 24 strict evidence matches. All eight required holds were preserved. Four readable cases still needed review. Keep **OCR only** for routine scans. Use **Assisted review** for a second look at a specific status, posting or column. It takes longer and did not improve aggregate accuracy on this split.
 
 ### Start locally
 
@@ -21,13 +25,13 @@ Or open the local Vite address and choose **Check a refund → Try example**. Se
 
 **If a currency looks wrong**, select the affected page and compare **Amount** to the original. Only when the original clearly shows rupees, type the full amount with the INR prefix under **Corrected amount** and choose **Apply correction**. Keep a genuinely different currency under review. The [live checks](docs/VERIFICATION.md) include both situations.
 
-**New reads.** OCR starts by default. Select Assisted review or VisionPsy2 only and explicitly allow the model. Choose Read all pages for a full re-read. On incoming pages, assistance skips clear context and runs at most one additional close-up on a disputed amount or status. Close-ups never fill missing digits. Use OCR or manual review after a timeout. No fallback downloads a different model. Serve the site for live readers. The standalone `dist/Mirage.html#/refund` supports the saved example and manual checks without a network.
+**New reads.** OCR starts by default. Select Assisted review or VisionPsy2 only and explicitly allow the model. Choose Read all pages for a full re-read. All pages receive OCR first in assisted mode. The reader selects up to four close-ups, with one automatic question per selected row. Open **Compare reads** to check calls and skips, then **Why this row?** to inspect the crop, heading, excluded balance and original answer. A targeted answer can resolve a printed badge or identify a conflict. It cannot fill hidden digits. A changed source needs fresh review. Undo restores prior edits. Use OCR or manual review after a timeout. No fallback downloads a different model. Serve the site for live readers. The standalone `dist/Mirage.html#/refund` supports the saved example and manual checks without a network.
 
 **Reader pins.** Tesseract.js 7.0.0 provides independent English text and row positions. The measured path is official [490M GGUF](https://huggingface.co/qvac/VisionPsy2-490M-GGUF/tree/6cf5815fe06c87445e4870523d0d27b4225416c9), Q4_K_M-imat with Q8_0 projection on wllama 4.1.0, single-threaded CPU WASM. Mobile first use can fetch about 358 MB of weights and 17 MB of runtime. Desktop uses the [independent 850M ONNX conversion](https://huggingface.co/cynthiateeters/VisionPsy2-850M-ONNX/tree/5ad0e427c20c9bb6b4c082f582412e0cdc16665b) on WebGPU with shader-f16, q4f16 decoder and embeddings, FP16 vision, Transformers.js 4.3.2, about 810 MB plus 28 MB. Use Wi-Fi. Hugging Face receives asset requests only. Cached weights may be evicted. The [versioned prompts](apps/web/src/lens/refund/prompts.ts) and fixed worker do no arithmetic. The [reconciler](apps/web/src/lens/refund/reconcile.ts) uses typed links and integer paise. The earlier official 850M CUDA study is separate.
 
 **Verification.** `npm run refund:check` replays saved outputs with no network, GPU or model installation. See [the study](tools/vision/investigate/refunds/STUDY.md) for fresh model commands, per-case instructions, warm times and misses. `npm run check` includes all application tests. [Release instructions](docs/DEPLOY.md) cover the standalone page, source archive and nested local preview.
 
-The 23 December 2026 pre-event release is live on GitHub Pages. Choose **Try example** for a saved case or **Use my screenshots** for a fresh read. See [live verification](docs/VERIFICATION.md) for the tested release and limitations. Hackathon submission is still pending.
+The earlier rupee-recognition prototype went live on 23 December 2026. Choose **Try example** for a saved case or **Use my screenshots** for a fresh read. See [live verification](docs/VERIFICATION.md) for the tested release and limitations. Hackathon submission is still pending.
 
 ## Earlier receipt investigation
 

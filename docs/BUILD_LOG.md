@@ -1,3 +1,19 @@
+# 23–24 December 2026 · Evidence review and selective reading
+
+This entire series predates the January event. The preserved tag `pre-event-lens-review-2026-12-23` resolves to `e921ddebf92c2175b5dab9a2aee4a0129e6e4108`. The later verified starting checkout was `9d894f98aaf4502fde701f1aac9d645207e3eec6` on `codex/visionpsy`. Original reference files and Pages release are preserved. No work in other Mirage projects.
+
+| Local revision | Change and evidence |
+| --- | --- |
+| `2d14dfe` | Preserved original reader dependencies in [legacy](../tools/vision/investigate/refunds/legacy/lens/). Both original replays pass. Disposable changes to a snapshot and an archived answer each fail verification. |
+| `f0485b9` | Whole clauses, calendar and payment checks, row references, header and balance associations, weak digit masks. Ten unsafe automatic ₹400 clearances reproduced in the old checkout. Current [regression probes](../tests/refund-safety.test.ts) require ten safe decisions and two controls. |
+| `515cee6` | All-page OCR, bounded visual questions, cancel and retry, comparison and correction history, row-level source inspection and an opt-in independent exercise. |
+| `26dc35b` | Separate development and evaluation images, sealed rules, prompt trial, real upload harness, prior loss analysis and scorer tests. [Pipeline hashes](../tools/vision/investigate/refunds/round3/pipeline.json) identify the evaluated source, independent of documentation commits. |
+| `cd7f913` and `95e0908` | Corrected the crop styling and its visibility under the sticky viewer, then unmounted hidden source images. The original measured assets remain attached to the comparison. |
+| `864079f` | Added the development examples with matched independent OCR and actual visual answers. |
+| `cff4f6c` | Preserved the 99 scheduled production captures, a separate 30-packet OCR rename check and the comparison of the same OCR evidence with visual answers removed. |
+
+A machine restart interrupted acquisition between 23 and 24 December. Only finished case records were retained. Later runs resumed from the unchanged production bundle. The 850M conversion and the mobile-emulated 490M checkpoint are different model executions. The [verification record](VERIFICATION.md) and [scorecard](../RESULTS.md) distinguish archival, fresh and simulated checks. No publication, account action, submission, transaction, volunteer contact or funding was involved.
+
 # 23 December 2026 · Refund Investigator pre-event build
 
 The Lens checkout began clean at `e921ddebf92c2175b5dab9a2aee4a0129e6e4108` on `codex/visionpsy`. The existing December review tag and prior history remain intact. Same-repository Pages was on `96f85461f248ab009770a296565c8115b66ce4e6`. The subsequent [Pages deployment](https://github.com/AtharvDhiman/Mirage-Lens/actions/runs/51370125935) published source [80f8380](https://github.com/AtharvDhiman/Mirage-Lens/commit/80f8380da8213223bdffe6ba90d108ff9fbddc3f) as [95dc6da](https://github.com/AtharvDhiman/Mirage-Lens/commit/95dc6da0ada6bf903225a172f3d31c74905d5102). The existing demo subtree retained its Git tree hash. The official page could not be retrieved by the web reader at release time. [Rules recorded earlier on December 23](RULES.md) place all this work before January 11–17, 2027. Recheck before filing.

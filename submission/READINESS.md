@@ -1,12 +1,12 @@
-# Refund Investigator · Published prototype
+# Refund Investigator · Local pre-event release
 
-[Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) is live. The [three required examples](../RESULTS.md), [reproduction guide](../tools/vision/investigate/refunds/STUDY.md), [submission answers](DORAHACKS.md), [fictional volunteer task](USABILITY.md) and [staging procedure](../docs/DEPLOY.md) are in this repository. Read the [signed-out checks](../docs/VERIFICATION.md). Independent testing, registration and entry remain unconfirmed. The current date check fell back to [the December rules record](../docs/RULES.md) because DoraHacks was unavailable to the web reader.
+The [public prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund) contains the currency update. The [results](../RESULTS.md), [research guide](../tools/vision/investigate/refunds/STUDY.md), [draft answers](DORAHACKS.md) and [independent exercise](USABILITY.md) describe the subsequent local release. Every December feature including row inspection, data and research predates the event.
 
-### Next work in the published window
+### What remains
 
-1. Recheck [the official brief](https://dorahacks.io/hackathon/visionpsy/detail) and confirm the organizer's current dates, track, account and team details. The recorded submission window is January 11 at 12:00 UTC through January 17 at 16:00 UTC, 2027. Preserve the actual last pre-event revision and disclose all December work.
-2. Build and measure reference-preserving row reads for multi-row statements during the event. In December's second run three readable ledger cases remained unresolved in assisted mode. A useful improvement would segment individual statement rows, show the complete posting ID and debit/credit columns side by side and align the amount with its own row before arithmetic. Preserve the whole screenshot as context. Test on a new, independently frozen set and report any new false clearances as well as completions. Record actual dates and commits.
-3. Update the results and submission answers with that work. Confirm contributors, publication authority and public access to the exact repository and hosted revision. Only the owner supplies the final video URL. Keep account and submission actions outside the development workflow. A real device and independent feedback would add evidence, neither was used for this release.
+1. Reconfirm [the official rules](https://dorahacks.io/hackathon/visionpsy/detail) and registration status. The recorded window runs from 11 January 2027 12:00 UTC to 17 January 16:00 UTC (17:30 to 21:30 IST on the respective dates). No account or submission action was taken.
+2. Make and measure a genuine improvement during that window. One candidate is tracking postings across continuation pages without repeated headers. Define new cases before tuning and measure holds, links and false clearances. Keep this release as a pre-event baseline. Record actual dates, commits and user-visible changes.
+3. Confirm contributors, publication authority, public repository access and signed-out access to the intended hosted revision. Update the three answers with event work. The owner supplies the final video and submits. A physical-device run of this version and independent feedback remain unverified.
 
 ### Earlier December material
 
