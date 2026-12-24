@@ -27,7 +27,7 @@ async function picture(
       const lines = [
         'Order ID: RF-362',
         'Refund ID: EP-417',
-        'Destination: ' + recipient,
+        ...('Destination: ' + recipient).split('\n'),
         ...(role === 'approval' ? [] : ['Posting ID: CR-956']),
         'Status: ' + (role === 'approval' ? 'Approved' : status),
         'Amount: INR ' + value,
@@ -97,6 +97,8 @@ test('real recipient uploads compare entire identifiers, preserve a conflict and
     return data
   }
   const original = 'Bank Account 123456788876'
+  const wrapped = 'Bank\nTo Account: 123456788876'
+  const receiver = 'UPI\nReceiver UPI ID: amber@testbank'
   const cases = [
     [
       original,
@@ -122,6 +124,28 @@ test('real recipient uploads compare entire identifiers, preserve a conflict and
       null,
     ],
     ['UPI amber@testbank', 'UPI amber@testbank', 'Credited', '400.00', '₹0 gap', 'exact', 40000, 0],
+    [
+      wrapped,
+      'Bank\nTo Account: 923456788876',
+      'Credited',
+      '400.00',
+      'Review needed',
+      'review',
+      0,
+      null,
+    ],
+    [wrapped, wrapped, 'Credited', '400.00', '₹0 gap', 'exact', 40000, 0],
+    [
+      receiver,
+      'UPI\nReceiver UPI ID: amber@otherbank',
+      'Credited',
+      '400.00',
+      'Review needed',
+      'review',
+      0,
+      null,
+    ],
+    [receiver, receiver, 'Credited', '400.00', '₹0 gap', 'exact', 40000, 0],
   ] as const
   await button('Use my screenshots').click()
   let prior = ''
@@ -165,7 +189,7 @@ test('real recipient uploads compare entire identifiers, preserve a conflict and
       }
       expect(await exported('HTML')).toContain('Comparison withheld')
     }
-    console.log(left === original ? 'bank' : 'UPI', status, state, gap ?? 'withheld')
+    console.log(left.startsWith('Bank') ? 'bank' : 'UPI', status, state, gap ?? 'withheld')
   }
   await button('Clear case').click()
   await expect(page.locator('.rf-view')).toHaveCount(0)

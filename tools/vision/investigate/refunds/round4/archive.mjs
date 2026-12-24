@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 const root = process.cwd()
 const base = 'tools/vision/investigate/refunds/'
 const lens = 'apps/web/src/lens/'
+const followup = process.argv.includes('--followup')
 const scratch = join(root, '.tmp')
 mkdirSync(scratch, { recursive: true })
 const folder = mkdtempSync(join(scratch, 'historical-'))
@@ -27,20 +28,18 @@ try {
     'tools/vision/vision-worker.mjs',
   ])
     copy(entry)
-  for (const name of [
-    'ocr.ts',
-    'currency.ts',
-    'reconcile.ts',
-    'report.ts',
-    'session.ts',
-    'Refund.tsx',
-  ]) {
+  if (followup) copy(base + 'followup')
+  const names = ['beneficiary.ts', 'currency.ts', 'reconcile.ts']
+  if (!followup) names.push('ocr.ts', 'report.ts', 'session.ts', 'Refund.tsx')
+  for (const name of names) {
+    const snapshot = followup && name !== 'beneficiary.ts' ? 'followup' : 'round4'
     copy(
-      base + 'round4/original/' + name + '.txt',
+      base + snapshot + '/original/' + name + '.txt',
       lens + (name === 'ocr.ts' ? '' : 'refund/') + name,
     )
   }
-  const result = spawnSync(process.execPath, ['--import', 'tsx', base + 'round4/replay.mjs'], {
+  const script = followup ? 'followup/verify.mjs' : 'round4/replay.mjs'
+  const result = spawnSync(process.execPath, ['--import', 'tsx', base + script], {
     cwd: folder,
     stdio: 'inherit',
   })
@@ -48,4 +47,22 @@ try {
   assert.equal(result.status, 0, 'Historical evidence could not be reproduced')
 } finally {
   if (dirname(folder) === scratch) rmSync(folder, { recursive: true })
+}
+
+// Replay the same recorded documents with the current reader as a separate
+// regression check. The historical verifier above still checks the original
+// code, capture digests and scores against the unmodified seal.
+if (followup) {
+  const { run } = await import('./compare.mjs')
+  const { arms } = run(join(root, base, 'followup/captures'), false, true)
+  assert.equal(arms.assisted.strict, 40)
+  for (const mode of ['ocr', 'assisted', 'disabled']) {
+    for (const field of ['failed', 'missing', 'falseExact', 'unsupportedExact'])
+      assert.deepEqual(arms[mode][field], [])
+  }
+  console.log(
+    'Current reader on recorded inputs:',
+    arms.assisted.strict,
+    'strict matches out of 40',
+  )
 }

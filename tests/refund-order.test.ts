@@ -120,6 +120,53 @@ describe('Same refund ID on conflicting orders', () => {
     expect(result.rows.find((row) => row.id === other.id)?.groupId).toBe('')
   })
 
+  test('an approval matching the second order alone cannot absorb the disputed refund ID', () => {
+    const incomplete = { ...approval, id: 'second', order: other.order, group: '' }
+    for (const row of [other, { ...other, manualGroup: incomplete.id }]) {
+      const result = reconcile([approval, incomplete, row])
+      expect(result.groups).toHaveLength(2)
+      for (const group of result.groups) {
+        expect(group).toMatchObject({ state: 'review', credited: 0, gap: null })
+      }
+      expect(result.rows.find((r) => r.id === row.id)).toMatchObject({
+        disposition: 'review',
+        groupId: '',
+      })
+    }
+  })
+
+  test('a stale duplicate link cannot conceal a contradictory order', () => {
+    const result = reconcile([approval, { ...other, duplicateOf: 'no-longer-present' }])
+    expect(result.groups[0]).toMatchObject({ state: 'review', credited: 0, gap: null })
+    expect(result.rows[1]).toMatchObject({
+      disposition: 'review',
+      groupId: approval.id,
+      reason: expect.stringContaining('clearer image'),
+    })
+  })
+
+  test('a disputed posting makes another refund-only match insufficient', () => {
+    const disputed = { ...other, issues: ['Conflicting references'] }
+    const insufficient = { ...own, order: '' }
+    const result = reconcile([approval, disputed, insufficient])
+    expect(result.groups[0]).toMatchObject({ state: 'review', credited: 0, gap: null })
+    expect(result.rows.filter((r) => r.disposition === 'review')).toHaveLength(2)
+  })
+
+  test('a fully reversed same-order posting cannot dismiss a conflicting order', () => {
+    const reversal: RefundEvent = {
+      ...own,
+      id: 'reversal',
+      status: 'reversed',
+      posting: 'RV-777',
+      reverses: own.posting,
+    }
+    const result = reconcile([approval, own, reversal, other])
+    expect(result.groups[0]).toMatchObject({ state: 'review', credited: 0, gap: null })
+    expect(result.rows.find((r) => r.id === other.id)?.disposition).toBe('review')
+    expect(result.rows.find((r) => r.id === own.id)?.disposition).toBe('superseded')
+  })
+
   test('unrelated references and non-credit evidence do not create an order conflict', () => {
     for (const row of [
       { ...other, group: 'REF-01916' },

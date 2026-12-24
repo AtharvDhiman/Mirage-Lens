@@ -181,18 +181,37 @@ for (const [id, state, approved, credited, gap] of [
       )
   })
 }
-test('a shared refund ID with a conflicting order withholds the gap and opens both order IDs', async ({
-  page,
-}) => {
-  test.setTimeout(90000)
+async function readRoundFour(page: Page, id: string) {
   const input = 'tools/vision/investigate/refunds/round4/'
   const { files } = JSON.parse(readFileSync(input + 'groups.json', 'utf8')).find(
-    (p: { id: string }) => p.id === '39',
+    (p: { id: string }) => p.id === id,
   )
   await add(page).setInputFiles(
     files.map((f: string, i: number) => fresh(readFileSync(input + f), i)),
   )
   const r = await result(page)
+  for (const row of r.rows)
+    expect(row).toMatchObject({ reader: 'ocr', edited: false, saved: false })
+  return r
+}
+test('a weak posting reference needs corroboration from the correct credit row', async ({
+  page,
+}) => {
+  test.setTimeout(90000)
+  const r = await readRoundFour(page, '21')
+  expect(r.groups).toMatchObject([{ state: 'exact', approved: 69400, credited: 69400, gap: 0 }])
+  expect(JSON.stringify(r)).not.toMatch(/PL-652|FD-576|NZ-487|ZX-452/i)
+  const entries = page.locator('.rf-chain button')
+  await expect(entries).toHaveCount(3)
+  await expect(entries.filter({ hasText: 'NZ-487' })).toContainText('Counted')
+  await expect(entries.filter({ hasText: 'ZX-452' })).toContainText('Excluded')
+  await expect(page.locator('.rf-result h2')).toContainText('₹0 gap')
+})
+test('a shared refund ID with a conflicting order withholds the gap and opens both order IDs', async ({
+  page,
+}) => {
+  test.setTimeout(90000)
+  const r = await readRoundFour(page, '39')
   expect(r.groups).toMatchObject([{ state: 'review', approved: 100050, credited: 0, gap: null }])
   expect(r.note).toContain('order ID')
   await expect(page.locator('.rf-result h2')).toContainText('Review needed')

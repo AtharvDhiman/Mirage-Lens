@@ -458,7 +458,15 @@ function referenceRow(lines: TextLine[], line: number, word: number, repeat: Rec
     const prev = lines[i]
     if (prev.text.includes(':')) return
     table = header(prev.text, prev)
-    if (table) break
+    if (!table) continue
+    // Neither crop includes the heading. A high average can hide a weak
+    // "Credit" or "Debit" label even if every amount on the row is clear.
+    if (
+      !prev.words?.every((w) => w.confidence >= 65) ||
+      prev.words.map((w) => w.text).join(' ') !== prev.text
+    )
+      return
+    break
   }
   if (!table || table.weak) return
   const { cells, unresolved } = rowCells(table, item.text, item)
@@ -522,14 +530,11 @@ export async function checkCells(
       budget--
       const repeat = await repeatBox(image, box, signal, progress, isReference)
       if (!repeat) continue
-      if (isReference && budget && referenceRow(lines, line, word, repeat)) {
+      const expectedRow = isReference && budget && referenceRow(lines, line, word, repeat)
+      if (expectedRow) {
         budget--
         const rowRepeat = await repeatBox(image, item.box, signal, progress, true)
-        if (
-          rowRepeat &&
-          rowRepeat.confidence >= 80 &&
-          rowRepeat.text === referenceRow(lines, line, word, repeat)
-        ) {
+        if (rowRepeat && rowRepeat.confidence >= 80 && rowRepeat.text === expectedRow) {
           checks.push({ line, word, count, box, repeat, rowRepeat })
           continue
         }

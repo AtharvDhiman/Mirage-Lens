@@ -338,10 +338,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
 
   const copies: RefundEvent[] = []
   const disputedCopies = new Set<string>()
-  const otherOrders: RefundEvent[] = []
-  function rememberOrder(e: RefundEvent) {
-    if (e.order && e.group && !masked(e.group) && !inactive(e)) otherOrders.push(e)
-  }
+  const otherOrders: { event: RefundEvent; affected: Ledger[] }[] = []
   const matches = new Map<RefundEvent, string>()
   for (const e of ordered) {
     if (e.status === 'approved') continue
@@ -377,11 +374,25 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       )
       continue
     }
+    // Detect conflicting orders before duplicate, manual and posting links can
+    // hide them. A separate approval can disambiguate this refund ID only when
+    // it actually names both the order and refund on the posting.
+    const collisions =
+      e.order &&
+      e.group &&
+      !masked(e.group) &&
+      !inactive(e) &&
+      !possible.some(({ refs }) => refs.order === e.order && refs.group === e.group)
+        ? ledgers.filter(({ refs }) => refs.group === e.group && different(refs.order, e.order))
+        : []
+    if (collisions.length) otherOrders.push({ event: e, affected: collisions })
     if (e.duplicateOf) {
       if (e.posting) disputedCopies.add(e.posting)
       const affected = ledgers.filter(
         (l) =>
-          possible.includes(l) || (target && shared(target, l.refs) && !conflicts(target, l.refs)),
+          possible.includes(l) ||
+          collisions.includes(l) ||
+          (target && shared(target, l.refs) && !conflicts(target, l.refs)),
       )
       hold(e, 'Check that the clearer image shows the same posting and matching details.', affected)
       continue
@@ -396,7 +407,10 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       ordered.find((p) => p.status === 'posted' && p.posting === e.reverses)
     if (original && conflicts(e, original)) {
       const affected = ledgers.filter(
-        (l) => possible.includes(l) || (shared(original, l.refs) && !conflicts(original, l.refs)),
+        (l) =>
+          possible.includes(l) ||
+          collisions.includes(l) ||
+          (shared(original, l.refs) && !conflicts(original, l.refs)),
       )
       hold(e, conflicting, affected)
       continue
@@ -404,8 +418,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
     if (!possible.length && !e.manualGroup) {
       const disputed = ledgers.filter((l) => e.issues.length && shared(e, l.refs))
       if (disputed.length) hold(e, conflicting, disputed)
-      else {
-        rememberOrder(e)
+      else
         mark(
           e,
           'excluded',
@@ -413,7 +426,6 @@ export function reconcile(events: RefundEvent[]): RefundResult {
             ? 'The order ID belongs to a different order.'
             : 'The refund ID belongs to a different refund.',
         )
-      }
       continue
     }
     // The posting identity can join two views of a row or a reversal to
@@ -448,6 +460,10 @@ export function reconcile(events: RefundEvent[]): RefundResult {
         continue
       }
     }
+    if (collisions.length && candidates.length) {
+      hold(e, orderConflict, candidates)
+      continue
+    }
     if (candidates.length > 1) {
       // A partial hint can flag a contradiction but cannot choose one of
       // several refunds for a shared purchase.
@@ -458,12 +474,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
       if (inactive(e)) mark(e, 'excluded', 'This status shows no posted refund credit.')
       else if (candidates.length)
         hold(e, 'More than one approval fits. Show the specific refund ID.', candidates)
-      else {
-        // Another approval without an order or refund ID cannot resolve
-        // a contradictory transaction on a fully identified approval.
-        rememberOrder(e)
-        hold(e, possible.some((l) => conflicts(e, l.refs)) ? conflicting : missingLink, possible)
-      }
+      else hold(e, possible.some((l) => conflicts(e, l.refs)) ? conflicting : missingLink, possible)
       continue
     }
     const ledger = candidates[0]
@@ -481,14 +492,13 @@ export function reconcile(events: RefundEvent[]): RefundResult {
 
   for (const ledger of ledgers) {
     const { events: linked, group } = ledger
-    const colliding = otherOrders.some(
-      (e) => e.group === ledger.refs.group && different(e.order, ledger.refs.order),
-    )
+    const colliding = otherOrders.some(({ affected }) => affected.includes(ledger))
     const unanchored =
       !ledger.refs.order &&
       ledger.refs.group &&
-      unique(linked.filter((e) => !inactive(e) && e.group === ledger.refs.group).map((e) => e.order))
-        .length > 1
+      unique(
+        linked.filter((e) => !inactive(e) && e.group === ledger.refs.group).map((e) => e.order),
+      ).length > 1
     const review = (e: RefundEvent, reason: string) => hold(e, reason, [ledger])
     const credits: RefundEvent[] = []
     const waiting: RefundEvent[] = []
@@ -702,12 +712,10 @@ export function reconcile(events: RefundEvent[]): RefundResult {
   // A refund ID reused on another order does not prove a shortfall. Only
   // an independently counted posting for this order makes the other row
   // safely excludable. Wait for reversals and duplicate checks first.
-  for (const e of otherOrders) {
-    const unresolved = ledgers.filter(
+  for (const { event: e, affected } of otherOrders) {
+    const unresolved = affected.filter(
       ({ group, refs, events }) =>
         group.questions.every((question) => question === orderConflict) &&
-        refs.group === e.group &&
-        different(refs.order, e.order) &&
         !events.some((p) => p.order === refs.order && rows.get(p.id)?.disposition === 'counted'),
     )
     if (unresolved.length) {

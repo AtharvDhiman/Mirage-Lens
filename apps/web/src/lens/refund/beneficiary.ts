@@ -6,7 +6,7 @@ type Provenance = Pick<Beneficiary, 'source' | 'line' | 'endLine' | 'confidence'
 const method =
   /^(?:bank(?:\s+(?:account|acct|a\/?c))?|account|acct|a\/?c|(?:credit\s+|debit\s+)?card|visa|mastercard|rupay|imps|neft|rtgs|upi|vpa)\b/i
 const account = /^(?:bank\s+)?(?:account|acct|a\/?c)(?:\s+(?:number|no\.?|id))?\b/i
-const receiver = /^(?:beneficiary|recipient|payee)(?:'s)?\s*(?:[:=-]\s*)?/i
+const receiver = /^(?:beneficiary|recipient|payee)(?:['’]s)?(?:\s*[:=-]\s*|\s+|$)/i
 const otherRole =
   /^(?:payer|sender|merchant|support|contact|from|customer service|helpline|payment address)\b/i
 // Do not strip "id" from idrose@bank, or "no" from no-dot@bank.
@@ -14,6 +14,19 @@ const identifier = /^(?:(?:id|number|no\.?|address|handle)(?=\s|[:=#])\s*)?(?:[:
 const stars = /(?:[xX*•●·#?_…■]+|\.{2,})/g
 const suffix = /^(?:ending(?:\s+(?:in|with))?|last\s+(?:four|4)(?:\s+digits)?)\b\s*:?\s*/i
 const vpa = /^[A-Za-z0-9]+(?:[._+-][A-Za-z0-9]+)*@[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*$/
+
+// A separate "To Account" or "Receiver UPI ID" field refines a method-only
+// destination. Keep its own source line. Ignore unrelated "To"/"Receiver"
+// prose, and never strip a role-like prefix from a literal UPI address.
+function recipientLabel(text: string) {
+  if (vpa.test(text)) return
+  const named = receiver.exec(text)
+  if (named) return named
+  const directed = /^(?:to|receiver(?:['’]s)?)(?:\s*[:=-]\s*|\s+)/i.exec(text)
+  if (!directed) return
+  const body = text.slice(directed[0].length)
+  if (account.test(body) || /^(?:upi|vpa)\b/i.test(body) || vpa.test(body)) return directed
+}
 
 // Accept only a labelled method or a beneficiary line. A UTR, an order,
 // sender, merchant contact and amount are never a destination number.
@@ -23,8 +36,9 @@ export function destinationLine(s: string, next: string[] = []) {
     /^(?:destination|refund destination|refund to|refund account|payment method|method|channel)\b\s*(?:[:=|-]\s*|\s+|$)/i.exec(
       s,
     )
-  const name = receiver.exec(s)
-  const body = s.slice((explicit ?? name)?.[0].length ?? 0).trim()
+  const field = s.slice(explicit?.[0].length ?? 0).trim()
+  const name = recipientLabel(field)
+  const body = field.slice(name?.[0].length ?? 0).trim()
   if (
     !explicit &&
     !name &&
@@ -35,7 +49,8 @@ export function destinationLine(s: string, next: string[] = []) {
     return
   if (otherRole.test(body) && !explicit) return
   const prefix =
-    (explicit && /^refund account/i.test(explicit[0])) || (name && /^[0-9*•x]/i.test(body))
+    (explicit && /^refund account/i.test(explicit[0])) ||
+    (name && !body.includes('@') && /^[0-9*•x]/i.test(body))
       ? 'Bank account '
       : ''
   let value = prefix + body
@@ -69,7 +84,7 @@ export function destinationLine(s: string, next: string[] = []) {
 export function identity(raw: string, origin: Partial<Provenance> = {}): Beneficiary {
   let text = raw.trim().replace(/\s+/g, ' ')
   const role = otherRole.test(text) ? 'ambiguous' : 'recipient'
-  text = text.replace(receiver, '')
+  text = text.slice(recipientLabel(text)?.[0].length ?? 0)
   const { instrument } = destinationEvidence(text)
   const initial: Beneficiary = {
     kind: 'uncertain',

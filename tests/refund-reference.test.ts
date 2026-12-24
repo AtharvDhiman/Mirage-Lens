@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, vi } from 'vitest'
 import type { TextLine } from '../apps/web/src/lens/ocr'
 import type { Reading } from '../apps/web/src/lens/refund/currency'
@@ -8,6 +9,7 @@ import { plan } from '../apps/web/src/lens/refund/routing'
 // not instantiate a worker, open a network connection or import study data.
 vi.stubGlobal('document', { baseURI: 'http://localhost/' })
 const { extractReading } = await import('../apps/web/src/lens/refund/currency')
+const { evaluate } = await import('../apps/web/src/lens/refund/evaluate')
 vi.unstubAllGlobals()
 
 function line(text: string, y: number, xs?: number[], confidence = 95): TextLine {
@@ -98,6 +100,44 @@ test('recomputing a bounding span from its edges tolerates floating point roundi
   expect(result(read).state).toBe('exact')
 })
 
+test('round 4 #21 requires two aligned rereads and excludes the equal debit and balances', () => {
+  // The stored transcript has no crop rereads. Supply independent test
+  // observations here, leaving both the capture and its original score intact.
+  const { docs }: { docs: { id: string; read: Reading }[] } = JSON.parse(
+    readFileSync('tools/vision/investigate/refunds/round4/captures/ocr-21.json', 'utf8'),
+  )
+  const original = structuredClone(docs)
+  const read = docs[1].read
+  const line = read.lines!.findIndex((l) => l.text.startsWith('Nz-487 '))
+  const row = read.lines![line]
+  const cell = {
+    line,
+    word: 0,
+    count: 1,
+    box: { ...row.words![0].box },
+    repeat: { text: 'NZ-487', confidence: 90 },
+  }
+  const evidence = (rowRepeat?: typeof cell.repeat) =>
+    evaluate([docs[0], { id: docs[1].id, read: { ...read, cells: [{ ...cell, rowRepeat }] } }])
+  const hold = { state: 'review', credited: 0, gap: null }
+  expect(evaluate(docs).result.groups).toMatchObject([hold])
+  expect(evidence().result.groups).toMatchObject([hold])
+  const corrected = { text: 'NZ-487 INR 694.00 - INR 694.00', confidence: 88 }
+  const { result, rows } = evidence(corrected)
+  expect(result.groups).toMatchObject([
+    { state: 'exact', approved: 69400, credited: 69400, gap: 0 },
+  ])
+  expect(rows.slice(1).map(({ event }) => [event.posting, event.status])).toEqual([
+    ['NZ-487', 'posted'],
+    ['ZX-452', 'debit'],
+  ])
+  expect(result.rows.slice(1).map((r) => r.disposition)).toEqual(['counted', 'excluded'])
+  expect(
+    evidence({ ...corrected, text: 'NZ-487 - INR 694.00 INR 694.00' }).result.groups,
+  ).toMatchObject([hold])
+  expect(docs).toEqual(original)
+})
+
 const bad: [string, (sample: Sample) => void][] = [
   [
     'unconfirmed row',
@@ -121,6 +161,19 @@ const bad: [string, (sample: Sample) => void][] = [
     'header weak',
     ({ lines }) => {
       lines[3].confidence = 47
+    },
+  ],
+  [
+    'weak column label hidden by a strong header average',
+    ({ lines }) => {
+      lines[3].words![2].confidence = 38
+    },
+  ],
+  [
+    'header words contradict the printed column order',
+    ({ lines }) => {
+      lines[3].words![2].text = 'Debit'
+      lines[3].words![3].text = 'Credit'
     },
   ],
   [

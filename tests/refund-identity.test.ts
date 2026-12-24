@@ -78,6 +78,58 @@ describe('Recipient identity · seven conflicting pairs and three controls', () 
 })
 
 describe('Destination binding and redaction', () => {
+  test.each([
+    ['Bank\nTo Account: 100000001234', 'Bank\nTo Account: 200000001234'],
+    ['UPI\nReceiver UPI ID: alpha@upi', 'UPI\nReceiver UPI ID: beta@upi'],
+    ['Bank\nTo A/C No.\n0000 1234 5678', 'Bank\nReceiver account:\n0001 1234 5678'],
+    ["UPI\nReceiver's VPA:\nalpha@one", 'UPI\nTo UPI ID: alpha@two'],
+  ])('a conflicting recipient on its own line overrides matching methods (%s)', (left, right) => {
+    const result = pair(left, right)
+    verify(result, review)
+    expect(result.result.rows[1].reason).toContain('destinations differ')
+    expect(result.rows[0].event.beneficiary).toMatchObject({ kind: 'full', line: 3 })
+    expect(result.rows[1].event.beneficiary).toMatchObject({ kind: 'full', line: 3 })
+    expect(JSON.stringify(result.summary)).not.toMatch(/1234|5678|alpha|beta@/)
+    verify(
+      pair(left, right, credit, {
+        'credit-0': { edits: { destination: left }, confirmed: ['destination'] },
+      }),
+      review,
+    )
+  })
+  test.each([
+    ['Bank\nTo Account: 100000001234', a],
+    ['Bank\nTo: Bank Account No.\n1000 0000 1234', a],
+    ['UPI\nReceiver UPI ID:\nalpha@upi', 'UPI alpha@upi'],
+    ['UPI\nReceiver UPI ID: 01.rose@\nsample', 'UPI 01.rose@sample'],
+    ['UPI\nTo: receiver-alpha@upi', 'UPI receiver-alpha@upi'],
+    ['UPI\nReceiver: 12345@upi', 'UPI 12345@upi'],
+  ])('preserves a matching multiline recipient (%s)', (left, right) => {
+    const result = pair(left, right)
+    verify(result, exact)
+    expect(result.rows[0].event.beneficiary).toMatchObject({
+      kind: 'full',
+      line: 3,
+      endLine: left.split('\n').length + 1,
+      value: result.rows[1].event.beneficiary?.value,
+    })
+  })
+  test('does not silently fall back to method-only evidence or consume unrelated parties', () => {
+    for (const label of ['Bank\nTo Account:', 'UPI\nReceiver UPI ID:', 'Bank\nTo A/C: XX1234']) {
+      const held = pair(label, label)
+      expect(held.result.groups[0]).toMatchObject(review)
+      expect(JSON.parse(held.summary.json).groups[0]).toMatchObject(review)
+    }
+    const recipient = 'UPI\nReceiver UPI ID: alpha@upi'
+    verify(pair(recipient, recipient + '\nTo UPI ID: beta@upi'), review)
+    verify(
+      pair(recipient, recipient + '\nSender UPI ID: beta@upi\nTo contact support: help@upi'),
+      exact,
+    )
+    const faded = page('c', 'Bank\nTo Account:\n100000001234', credit)
+    faded.read.lines[4].confidence = 40
+    verify(evaluate([page('a', a, approved), faded]), review)
+  })
   test('retains individual positions, source and original leading zeroes over line wraps', () => {
     const x = pair('Bank account no. 0000 1234\n5678', 'Bank account number 000012345678')
     verify(x, exact)
