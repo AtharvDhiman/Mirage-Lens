@@ -702,7 +702,7 @@ export function Refund() {
                         </button>
                       </div>
                       <p>
-                        {otherOrder ? (
+                        {otherOrder && g.state !== 'review' ? (
                           <>
                             Another order shows this refund ID. Its row was excluded. Check both
                             order IDs before using the amount.{' '}
