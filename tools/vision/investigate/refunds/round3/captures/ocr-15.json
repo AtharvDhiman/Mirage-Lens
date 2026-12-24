@@ -1,0 +1,715 @@
+{
+  "id": "15",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Aspen Parcel FICTIONAL\nDestination: Bank\nOrder ID: AP-6714\nRefund ID: DV-5806\nStatus: Approved\nAmount: 900.00",
+        "lines": [
+          {
+            "text": "Aspen Parcel FICTIONAL",
+            "box": {
+              "x": 0.06170212765957447,
+              "y": 0.08225108225108226,
+              "width": 0.8925531914893616,
+              "height": 0.060606060606060594
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Aspen",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06170212765957447,
+                  "y": 0.08398268398268398,
+                  "width": 0.11914893617021277,
+                  "height": 0.05887445887445888
+                }
+              },
+              {
+                "text": "Parcel",
+                "confidence": 95,
+                "box": {
+                  "x": 0.1952127659574468,
+                  "y": 0.08225108225108226,
+                  "width": 0.12074468085106382,
+                  "height": 0.047619047619047616
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.823404255319149,
+                  "y": 0.09350649350649351,
+                  "width": 0.13085106382978723,
+                  "height": 0.025974025974025976
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.06489361702127659,
+              "y": 0.2753246753246753,
+              "width": 0.32978723404255317,
+              "height": 0.047619047619047616
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06489361702127659,
+                  "y": 0.27186147186147186,
+                  "width": 0.22287234042553192,
+                  "height": 0.06753246753246753
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.31170212765957445,
+                  "y": 0.2753246753246753,
+                  "width": 0.08297872340425531,
+                  "height": 0.047619047619047616
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: AP-6714",
+            "box": {
+              "x": 0.06382978723404255,
+              "y": 0.3922077922077922,
+              "width": 0.3271276595744681,
+              "height": 0.047619047619047616
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06382978723404255,
+                  "y": 0.3922077922077922,
+                  "width": 0.10425531914893617,
+                  "height": 0.047619047619047616
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 91,
+                "box": {
+                  "x": 0.1803191489361702,
+                  "y": 0.3922077922077922,
+                  "width": 0.0425531914893617,
+                  "height": 0.047619047619047616
+                }
+              },
+              {
+                "text": "AP-6714",
+                "confidence": 89,
+                "box": {
+                  "x": 0.23563829787234042,
+                  "y": 0.3922077922077922,
+                  "width": 0.15531914893617021,
+                  "height": 0.047619047619047616
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: DV-5806",
+            "box": {
+              "x": 0.06489361702127659,
+              "y": 0.5082251082251082,
+              "width": 0.3648936170212766,
+              "height": 0.048484848484848464
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06489361702127659,
+                  "y": 0.5082251082251082,
+                  "width": 0.12925531914893618,
+                  "height": 0.048484848484848485
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.20957446808510638,
+                  "y": 0.509090909090909,
+                  "width": 0.0425531914893617,
+                  "height": 0.047619047619047616
+                }
+              },
+              {
+                "text": "DV-5806",
+                "confidence": 89,
+                "box": {
+                  "x": 0.2670212765957447,
+                  "y": 0.509090909090909,
+                  "width": 0.16276595744680852,
+                  "height": 0.047619047619047616
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.06382978723404255,
+              "y": 0.625974025974026,
+              "width": 0.3218085106382979,
+              "height": 0.05974025974025976
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06382978723404255,
+                  "y": 0.625974025974026,
+                  "width": 0.1276595744680851,
+                  "height": 0.047619047619047616
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 95,
+                "box": {
+                  "x": 0.20425531914893616,
+                  "y": 0.625974025974026,
+                  "width": 0.18138297872340425,
+                  "height": 0.05974025974025974
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: 900.00",
+            "box": {
+              "x": 0.06223404255319149,
+              "y": 0.8207792207792208,
+              "width": 0.8872340425531915,
+              "height": 0.07619047619047614
+            },
+            "confidence": 66,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.06223404255319149,
+                  "y": 0.8207792207792208,
+                  "width": 0.18138297872340425,
+                  "height": 0.0761904761904762
+                }
+              },
+              {
+                "text": "900.00",
+                "confidence": 54,
+                "box": {
+                  "x": 0.7723404255319148,
+                  "y": 0.8242424242424242,
+                  "width": 0.17712765957446808,
+                  "height": 0.05454545454545454
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1405,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "64447197bda037892bc1c9f1617bf48dc6ce0bf7510855816603d2703d68835c",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Aspen Parcel FICTIONAL\nDestination: Bank\nOrder ID: AP-6714\nRefund ID: DV-5806\nPosting ID: RE-004178605728\nStatus: Credited\nAmount: 900.00",
+        "lines": [
+          {
+            "text": "Aspen Parcel FICTIONAL",
+            "box": {
+              "x": 0.06170212765957447,
+              "y": 0.07364341085271318,
+              "width": 0.8925531914893616,
+              "height": 0.05426356589147287
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Aspen",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06170212765957447,
+                  "y": 0.07519379844961241,
+                  "width": 0.11914893617021277,
+                  "height": 0.05271317829457364
+                }
+              },
+              {
+                "text": "Parcel",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1952127659574468,
+                  "y": 0.07364341085271318,
+                  "width": 0.12074468085106382,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.823404255319149,
+                  "y": 0.08372093023255814,
+                  "width": 0.13085106382978723,
+                  "height": 0.023255813953488372
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.06489361702127659,
+              "y": 0.24651162790697675,
+              "width": 0.32978723404255317,
+              "height": 0.042635658914728675
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06489361702127659,
+                  "y": 0.2434108527131783,
+                  "width": 0.22287234042553192,
+                  "height": 0.05581395348837209
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.31170212765957445,
+                  "y": 0.24651162790697675,
+                  "width": 0.08297872340425531,
+                  "height": 0.04263565891472868
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: AP-6714",
+            "box": {
+              "x": 0.06382978723404255,
+              "y": 0.3511627906976744,
+              "width": 0.3271276595744681,
+              "height": 0.0426356589147287
+            },
+            "confidence": 90,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 92,
+                "box": {
+                  "x": 0.06382978723404255,
+                  "y": 0.3511627906976744,
+                  "width": 0.10425531914893617,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 90,
+                "box": {
+                  "x": 0.1803191489361702,
+                  "y": 0.3511627906976744,
+                  "width": 0.0425531914893617,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "AP-6714",
+                "confidence": 88,
+                "box": {
+                  "x": 0.23563829787234042,
+                  "y": 0.3511627906976744,
+                  "width": 0.15531914893617021,
+                  "height": 0.04263565891472868
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: DV-5806",
+            "box": {
+              "x": 0.06489361702127659,
+              "y": 0.45503875968992247,
+              "width": 0.3648936170212766,
+              "height": 0.043410852713178294
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06489361702127659,
+                  "y": 0.45503875968992247,
+                  "width": 0.12925531914893618,
+                  "height": 0.043410852713178294
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.20957446808510638,
+                  "y": 0.4558139534883721,
+                  "width": 0.0425531914893617,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "DV-5806",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2670212765957447,
+                  "y": 0.4558139534883721,
+                  "width": 0.16276595744680852,
+                  "height": 0.04263565891472868
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: RE-004178605728",
+            "box": {
+              "x": 0.06489361702127659,
+              "y": 0.5604651162790698,
+              "width": 0.5558510638297872,
+              "height": 0.054263565891472854
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 94,
+                "box": {
+                  "x": 0.06489361702127659,
+                  "y": 0.5604651162790698,
+                  "width": 0.13882978723404255,
+                  "height": 0.05426356589147287
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.2175531914893617,
+                  "y": 0.5604651162790698,
+                  "width": 0.04202127659574468,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "RE-004178605728",
+                "confidence": 91,
+                "box": {
+                  "x": 0.275,
+                  "y": 0.5604651162790698,
+                  "width": 0.34574468085106386,
+                  "height": 0.04263565891472868
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Credited",
+            "box": {
+              "x": 0.06382978723404255,
+              "y": 0.6651162790697674,
+              "width": 0.298936170212766,
+              "height": 0.04263565891472865
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06382978723404255,
+                  "y": 0.6651162790697674,
+                  "width": 0.1276595744680851,
+                  "height": 0.04263565891472868
+                }
+              },
+              {
+                "text": "Credited",
+                "confidence": 95,
+                "box": {
+                  "x": 0.20585106382978724,
+                  "y": 0.6651162790697674,
+                  "width": 0.15691489361702127,
+                  "height": 0.04263565891472868
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: 900.00",
+            "box": {
+              "x": 0.06223404255319149,
+              "y": 0.8395348837209302,
+              "width": 0.8872340425531915,
+              "height": 0.06279069767441858
+            },
+            "confidence": 79,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 77,
+                "box": {
+                  "x": 0.06223404255319149,
+                  "y": 0.8395348837209302,
+                  "width": 0.18138297872340425,
+                  "height": 0.06279069767441861
+                }
+              },
+              {
+                "text": "900.00",
+                "confidence": 81,
+                "box": {
+                  "x": 0.7723404255319148,
+                  "y": 0.8426356589147287,
+                  "width": 0.17712765957446808,
+                  "height": 0.04883720930232558
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1069,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "9ca505fa49d72393cb0e859c681b1b82c316c1319c11f6b0023fe7129c4cb230",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": null,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "destination": "bank",
+        "state": "review",
+        "questions": [
+          "Show the complete INR amount, including the right edge and all digits."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "Show the complete INR amount, including the right edge and all digits."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "Show the complete INR amount, including the right edge and all digits."
+      }
+    ],
+    "questions": [
+      "Show the complete INR amount, including the right edge and all digits."
+    ]
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": null,
+      "destination": "bank",
+      "order": "AP-6714",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "DV-5806",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [
+        "Show the full amount, including currency, decimal digits and the right edge."
+      ],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "posted",
+      "amount": null,
+      "destination": "bank",
+      "order": "AP-6714",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "DV-5806",
+      "posting": "RE-004178605728",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [
+        "Show the full amount, including currency, decimal digits and the right edge."
+      ],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "credit"
+    }
+  ],
+  "heading": "Review needed before a final amount",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "review",
+        "destination": "bank",
+        "approved": null,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "calculation": "Comparison withheld until the evidence is clear.",
+        "questions": [
+          "Show the complete INR amount, including the right edge and all digits."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": null,
+        "disposition": "review",
+        "reason": "Show the complete INR amount, including the right edge and all digits.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "bank",
+        "amount": null,
+        "disposition": "review",
+        "reason": "Show the complete INR amount, including the right edge and all digits.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [
+      "Show the complete INR amount, including the right edge and all digits."
+    ],
+    "note": "I cannot complete the comparison from these screenshots. Could you confirm the approved amount, destination and posting references, including any reversals?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 2541,
+  "firstMs": 1465,
+  "calls": []
+}

@@ -1,0 +1,893 @@
+{
+  "id": "27",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Kestrel Wallet FICTIONAL\nStatement date: 16 Sep 2026\nOrder ID: KD-5598\nRefund ID: SE-2617\nDestination: Bank\nStatus: Approved\nAmount: INR 1,560.00",
+        "lines": [
+          {
+            "text": "Kestrel Wallet FICTIONAL",
+            "box": {
+              "x": 0.0467866323907455,
+              "y": 0.07772020725388601,
+              "width": 0.9059125964010283,
+              "height": 0.050086355785837644
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Kestrel",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0467866323907455,
+                  "y": 0.07772020725388601,
+                  "width": 0.13573264781491,
+                  "height": 0.05008635578583765
+                }
+              },
+              {
+                "text": "Wallet",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19691516709511567,
+                  "y": 0.07772020725388601,
+                  "width": 0.12287917737789203,
+                  "height": 0.05008635578583765
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.8174807197943444,
+                  "y": 0.08808290155440414,
+                  "width": 0.1352185089974293,
+                  "height": 0.025906735751295335
+                }
+              }
+            ]
+          },
+          {
+            "text": "Statement date: 16 Sep 2026",
+            "box": {
+              "x": 0.04627249357326478,
+              "y": 0.21675302245250433,
+              "width": 0.45604113110539846,
+              "height": 0.05094991364421414
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Statement",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04627249357326478,
+                  "y": 0.21675302245250433,
+                  "width": 0.15938303341902313,
+                  "height": 0.039723661485319514
+                }
+              },
+              {
+                "text": "date:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2179948586118252,
+                  "y": 0.21675302245250433,
+                  "width": 0.07455012853470437,
+                  "height": 0.039723661485319514
+                }
+              },
+              {
+                "text": "16",
+                "confidence": 96,
+                "box": {
+                  "x": 0.30694087403598974,
+                  "y": 0.21675302245250433,
+                  "width": 0.031876606683804626,
+                  "height": 0.039723661485319514
+                }
+              },
+              {
+                "text": "Sep",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3511568123393316,
+                  "y": 0.21675302245250433,
+                  "width": 0.05861182519280206,
+                  "height": 0.05094991364421416
+                }
+              },
+              {
+                "text": "2026",
+                "confidence": 96,
+                "box": {
+                  "x": 0.4221079691516709,
+                  "y": 0.21675302245250433,
+                  "width": 0.08020565552699228,
+                  "height": 0.039723661485319514
+                }
+              }
+            ],
+            "amounts": [
+              {
+                "text": "16",
+                "box": {
+                  "x": 0.30694087403598974,
+                  "y": 0.21675302245250433,
+                  "width": 0.031876606683804626,
+                  "height": 0.039723661485319514
+                }
+              },
+              {
+                "text": "2026",
+                "box": {
+                  "x": 0.4221079691516709,
+                  "y": 0.21675302245250433,
+                  "width": 0.08020565552699228,
+                  "height": 0.039723661485319514
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: KD-5598",
+            "box": {
+              "x": 0.04627249357326478,
+              "y": 0.36614853195164077,
+              "width": 0.36349614395886887,
+              "height": 0.05094991364421414
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04627249357326478,
+                  "y": 0.36614853195164077,
+                  "width": 0.10848329048843187,
+                  "height": 0.05094991364421416
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.17069408740359898,
+                  "y": 0.36701208981001726,
+                  "width": 0.04575835475578406,
+                  "height": 0.05008635578583765
+                }
+              },
+              {
+                "text": "KD-5598",
+                "confidence": 92,
+                "box": {
+                  "x": 0.23444730077120823,
+                  "y": 0.36614853195164077,
+                  "width": 0.17532133676092546,
+                  "height": 0.05094991364421416
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: SE-2617",
+            "box": {
+              "x": 0.04730077120822622,
+              "y": 0.4835924006908463,
+              "width": 0.37377892030848325,
+              "height": 0.05267702936096719
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04730077120822622,
+                  "y": 0.4835924006908463,
+                  "width": 0.13367609254498714,
+                  "height": 0.05267702936096719
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.19897172236503857,
+                  "y": 0.48618307426597585,
+                  "width": 0.04627249357326478,
+                  "height": 0.04922279792746114
+                }
+              },
+              {
+                "text": "SE-2617",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2622107969151671,
+                  "y": 0.4844559585492228,
+                  "width": 0.1588688946015424,
+                  "height": 0.05181347150259067
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.04730077120822622,
+              "y": 0.6044905008635578,
+              "width": 0.3398457583547558,
+              "height": 0.05267702936096719
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04730077120822622,
+                  "y": 0.6010362694300518,
+                  "width": 0.22724935732647814,
+                  "height": 0.07426597582037997
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2992287917737789,
+                  "y": 0.6070811744386874,
+                  "width": 0.08791773778920309,
+                  "height": 0.05008635578583765
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.04627249357326478,
+              "y": 0.7245250431778929,
+              "width": 0.33727506426735215,
+              "height": 0.06476683937823835
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04627249357326478,
+                  "y": 0.7245250431778929,
+                  "width": 0.13110539845758354,
+                  "height": 0.05094991364421416
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1928020565552699,
+                  "y": 0.7253886010362695,
+                  "width": 0.19074550128534704,
+                  "height": 0.06390328151986183
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,560.00",
+            "box": {
+              "x": 0.04524421593830334,
+              "y": 0.842832469775475,
+              "width": 0.4272493573264781,
+              "height": 0.06476683937823835
+            },
+            "confidence": 94,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04524421593830334,
+                  "y": 0.844559585492228,
+                  "width": 0.1609254498714653,
+                  "height": 0.05008635578583765
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 93,
+                "box": {
+                  "x": 0.2236503856041131,
+                  "y": 0.844559585492228,
+                  "width": 0.06529562982005141,
+                  "height": 0.04922279792746114
+                }
+              },
+              {
+                "text": "1,560.00",
+                "confidence": 93,
+                "box": {
+                  "x": 0.30282776349614393,
+                  "y": 0.842832469775475,
+                  "width": 0.16966580976863754,
+                  "height": 0.06476683937823834
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 937,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "dc3a02977c7f008dcb0d66f91e11cf6a6f45a99d927b6a7c2966bfaaed0c356f",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Kestrel Wallet FICTIONAL\nStatement date: 16 Sep 2026\nOrder ID: KD-5598\nRefund ID: SE-2617\nDestination: Bank\nPosting ID: TW-541\nAmount: INR 1,560.00\nStatus: Debited",
+        "lines": [
+          {
+            "text": "Kestrel Wallet FICTIONAL",
+            "box": {
+              "x": 0.047021943573667714,
+              "y": 0.06636363636363636,
+              "width": 0.9053291536050156,
+              "height": 0.042727272727272725
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Kestrel",
+                "confidence": 96,
+                "box": {
+                  "x": 0.047021943573667714,
+                  "y": 0.06636363636363636,
+                  "width": 0.1360501567398119,
+                  "height": 0.042727272727272725
+                }
+              },
+              {
+                "text": "Wallet",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19686520376175548,
+                  "y": 0.06636363636363636,
+                  "width": 0.12288401253918495,
+                  "height": 0.042727272727272725
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.8169278996865204,
+                  "y": 0.07545454545454545,
+                  "width": 0.135423197492163,
+                  "height": 0.02181818181818182
+                }
+              }
+            ]
+          },
+          {
+            "text": "Statement date: 16 Sep 2026",
+            "box": {
+              "x": 0.04639498432601881,
+              "y": 0.18727272727272729,
+              "width": 0.4564263322884013,
+              "height": 0.04454545454545453
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Statement",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04639498432601881,
+                  "y": 0.18727272727272729,
+                  "width": 0.1592476489028213,
+                  "height": 0.035454545454545454
+                }
+              },
+              {
+                "text": "date:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2175548589341693,
+                  "y": 0.18818181818181817,
+                  "width": 0.07523510971786834,
+                  "height": 0.034545454545454546
+                }
+              },
+              {
+                "text": "16",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3072100313479624,
+                  "y": 0.18727272727272729,
+                  "width": 0.03134796238244514,
+                  "height": 0.035454545454545454
+                }
+              },
+              {
+                "text": "Sep",
+                "confidence": 95,
+                "box": {
+                  "x": 0.35172413793103446,
+                  "y": 0.18727272727272729,
+                  "width": 0.057053291536050155,
+                  "height": 0.04454545454545455
+                }
+              },
+              {
+                "text": "2026",
+                "confidence": 96,
+                "box": {
+                  "x": 0.4225705329153605,
+                  "y": 0.18727272727272729,
+                  "width": 0.08025078369905957,
+                  "height": 0.035454545454545454
+                }
+              }
+            ],
+            "amounts": [
+              {
+                "text": "16",
+                "box": {
+                  "x": 0.3072100313479624,
+                  "y": 0.18727272727272729,
+                  "width": 0.03134796238244514,
+                  "height": 0.035454545454545454
+                }
+              },
+              {
+                "text": "2026",
+                "box": {
+                  "x": 0.4225705329153605,
+                  "y": 0.18727272727272729,
+                  "width": 0.08025078369905957,
+                  "height": 0.035454545454545454
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: KD-5598",
+            "box": {
+              "x": 0.04639498432601881,
+              "y": 0.31545454545454543,
+              "width": 0.36363636363636365,
+              "height": 0.04363636363636364
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04639498432601881,
+                  "y": 0.31545454545454543,
+                  "width": 0.10846394984326019,
+                  "height": 0.04363636363636364
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.17053291536050158,
+                  "y": 0.31545454545454543,
+                  "width": 0.04639498432601881,
+                  "height": 0.04363636363636364
+                }
+              },
+              {
+                "text": "KD-5598",
+                "confidence": 88,
+                "box": {
+                  "x": 0.23385579937304074,
+                  "y": 0.31545454545454543,
+                  "width": 0.1761755485893417,
+                  "height": 0.04363636363636364
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: SE-2617",
+            "box": {
+              "x": 0.047021943573667714,
+              "y": 0.4163636363636364,
+              "width": 0.37366771159874607,
+              "height": 0.045454545454545414
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.047021943573667714,
+                  "y": 0.4163636363636364,
+                  "width": 0.13479623824451412,
+                  "height": 0.045454545454545456
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1987460815047022,
+                  "y": 0.41818181818181815,
+                  "width": 0.045768025078369905,
+                  "height": 0.042727272727272725
+                }
+              },
+              {
+                "text": "SE-2617",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2620689655172414,
+                  "y": 0.41818181818181815,
+                  "width": 0.15862068965517243,
+                  "height": 0.04363636363636364
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.04764890282131661,
+              "y": 0.5209090909090909,
+              "width": 0.33981191222570534,
+              "height": 0.045454545454545525
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 94,
+                "box": {
+                  "x": 0.04764890282131661,
+                  "y": 0.5209090909090909,
+                  "width": 0.22695924764890282,
+                  "height": 0.045454545454545456
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.29153605015673983,
+                  "y": 0.5227272727272727,
+                  "width": 0.09592476489028214,
+                  "height": 0.04363636363636364
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: TW-541",
+            "box": {
+              "x": 0.047021943573667714,
+              "y": 0.6236363636363637,
+              "width": 0.37178683385579936,
+              "height": 0.05727272727272725
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.047021943573667714,
+                  "y": 0.6236363636363637,
+                  "width": 0.14106583072100312,
+                  "height": 0.057272727272727274
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.20501567398119122,
+                  "y": 0.6245454545454545,
+                  "width": 0.047021943573667714,
+                  "height": 0.04363636363636364
+                }
+              },
+              {
+                "text": "TW-541",
+                "confidence": 87,
+                "box": {
+                  "x": 0.2683385579937304,
+                  "y": 0.6245454545454545,
+                  "width": 0.15047021943573669,
+                  "height": 0.04363636363636364
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,560.00",
+            "box": {
+              "x": 0.045768025078369905,
+              "y": 0.7272727272727273,
+              "width": 0.4269592476489028,
+              "height": 0.05363636363636359
+            },
+            "confidence": 90,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.045768025078369905,
+                  "y": 0.7272727272727273,
+                  "width": 0.16050156739811913,
+                  "height": 0.04363636363636364
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 87,
+                "box": {
+                  "x": 0.22382445141065832,
+                  "y": 0.7272727272727273,
+                  "width": 0.064576802507837,
+                  "height": 0.04363636363636364
+                }
+              },
+              {
+                "text": "1,560.00",
+                "confidence": 87,
+                "box": {
+                  "x": 0.30219435736677114,
+                  "y": 0.7272727272727273,
+                  "width": 0.17053291536050158,
+                  "height": 0.053636363636363635
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Debited",
+            "box": {
+              "x": 0.06583072100313479,
+              "y": 0.8563636363636363,
+              "width": 0.30031347962382443,
+              "height": 0.048181818181818215
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 91,
+                "box": {
+                  "x": 0.06583072100313479,
+                  "y": 0.8563636363636363,
+                  "width": 0.1335423197492163,
+                  "height": 0.04818181818181818
+                }
+              },
+              {
+                "text": "Debited",
+                "confidence": 91,
+                "box": {
+                  "x": 0.21504702194357367,
+                  "y": 0.8572727272727273,
+                  "width": 0.15109717868338557,
+                  "height": 0.045454545454545456
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 948,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "590b1c7dfef14d49170b901969b16e854443f051a1cfbd0867bc315cfdb227ae",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 156000,
+        "credited": 0,
+        "initiated": 0,
+        "gap": 156000,
+        "destination": "bank",
+        "state": "gap",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "excluded",
+        "reason": "A debit, failed or cancelled transaction contributes no posted refund credit."
+      }
+    ],
+    "questions": []
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 156000,
+      "destination": "bank",
+      "order": "KD-5598",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "SE-2617",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "debit",
+      "amount": 156000,
+      "destination": "bank",
+      "order": "KD-5598",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "SE-2617",
+      "posting": "TW-541",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "excluded": [
+        "statement date is not the transaction date."
+      ],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        5,
+        6,
+        7
+      ],
+      "excluded": [
+        "statement date is not the transaction date.",
+        "A debit is money leaving the account."
+      ],
+      "direction": "debit"
+    }
+  ],
+  "heading": "₹1,560 still unaccounted for in these screenshots",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "gap",
+        "destination": "bank",
+        "approved": 156000,
+        "credited": 0,
+        "initiated": 0,
+        "gap": 156000,
+        "calculation": "₹1,560 approved − ₹0 net credited = ₹1,560 unaccounted for",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 156000,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "debit",
+        "destination": "bank",
+        "amount": 156000,
+        "disposition": "excluded",
+        "reason": "A debit, failed or cancelled transaction contributes no posted refund credit.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [],
+    "note": "My screenshots show a refund approval for ₹1,560. I can identify ₹0 in net posted credits. Could you confirm the status and destination of the remaining ₹1,560 and share any posting references?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 1945,
+  "firstMs": 994,
+  "calls": []
+}

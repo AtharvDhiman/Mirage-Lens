@@ -1,0 +1,244 @@
+{
+  "runs": [
+    {
+      "started": "2026-12-23T17:02:12.106Z",
+      "dev": false,
+      "arms": [
+        "baseline"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-C__hBKnL.js",
+      "sha256": "6bd0c8f7b89c1f7f8a858298ce5fdb65be0545e756833a5dba1cef0c56a0aaea",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.112",
+      "packets": [
+        "baseline-01.json",
+        "baseline-02.json",
+        "baseline-03.json",
+        "baseline-04.json",
+        "baseline-05.json",
+        "baseline-06.json"
+      ]
+    },
+    {
+      "started": "2026-12-23T17:09:00.163Z",
+      "dev": false,
+      "arms": [
+        "assisted",
+        "vision",
+        "ocr"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-CTLnNduh.js",
+      "sha256": "fa71f0c983722eaa04b78c8c09f3a32fc542466f7ca09ebde5d35115d2439d8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.112",
+      "packets": [
+        "assisted-01.json",
+        "assisted-02.json",
+        "assisted-03.json",
+        "assisted-04.json",
+        "assisted-05.json",
+        "assisted-06.json",
+        "assisted-07.json",
+        "assisted-08.json",
+        "assisted-09.json",
+        "assisted-10.json",
+        "assisted-11.json",
+        "assisted-12.json",
+        "assisted-13.json",
+        "assisted-14.json",
+        "assisted-15.json",
+        "assisted-16.json",
+        "assisted-17.json",
+        "assisted-18.json",
+        "assisted-19.json",
+        "assisted-20.json"
+      ]
+    },
+    {
+      "started": "2026-12-24T04:11:35.750Z",
+      "dev": false,
+      "arms": [
+        "assisted"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-CTLnNduh.js",
+      "sha256": "fa71f0c983722eaa04b78c8c09f3a32fc542466f7ca09ebde5d35115d2439d8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113",
+      "packets": [
+        "assisted-21.json",
+        "assisted-22.json",
+        "assisted-23.json",
+        "assisted-24.json",
+        "assisted-25.json",
+        "assisted-26.json",
+        "assisted-27.json",
+        "assisted-28.json",
+        "assisted-29.json",
+        "assisted-30.json"
+      ]
+    },
+    {
+      "started": "2026-12-24T04:15:13.382Z",
+      "dev": false,
+      "arms": [
+        "vision",
+        "ocr"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-CTLnNduh.js",
+      "sha256": "fa71f0c983722eaa04b78c8c09f3a32fc542466f7ca09ebde5d35115d2439d8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113",
+      "packets": [
+        "ocr-01.json",
+        "ocr-02.json",
+        "ocr-03.json",
+        "ocr-04.json",
+        "ocr-05.json",
+        "ocr-06.json",
+        "ocr-07.json",
+        "ocr-08.json",
+        "ocr-09.json",
+        "ocr-10.json",
+        "ocr-11.json",
+        "ocr-12.json",
+        "ocr-13.json",
+        "ocr-14.json",
+        "ocr-15.json",
+        "ocr-16.json",
+        "ocr-17.json",
+        "ocr-18.json",
+        "ocr-19.json",
+        "ocr-20.json",
+        "ocr-21.json",
+        "ocr-22.json",
+        "ocr-23.json",
+        "ocr-24.json",
+        "ocr-25.json",
+        "ocr-26.json",
+        "ocr-27.json",
+        "ocr-28.json",
+        "ocr-29.json",
+        "ocr-30.json",
+        "vision-01.json",
+        "vision-02.json",
+        "vision-03.json",
+        "vision-04.json",
+        "vision-05.json",
+        "vision-06.json",
+        "vision-07.json",
+        "vision-08.json",
+        "vision-09.json",
+        "vision-10.json",
+        "vision-11.json",
+        "vision-12.json",
+        "vision-13.json",
+        "vision-14.json",
+        "vision-15.json",
+        "vision-16.json",
+        "vision-17.json",
+        "vision-18.json",
+        "vision-19.json",
+        "vision-20.json",
+        "vision-21.json",
+        "vision-22.json",
+        "vision-23.json",
+        "vision-24.json",
+        "vision-25.json",
+        "vision-26.json",
+        "vision-27.json",
+        "vision-28.json",
+        "vision-29.json",
+        "vision-30.json"
+      ]
+    },
+    {
+      "started": "2026-12-23T17:10:28.410Z",
+      "dev": false,
+      "arms": [
+        "gpu"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-CTLnNduh.js",
+      "sha256": "fa71f0c983722eaa04b78c8c09f3a32fc542466f7ca09ebde5d35115d2439d8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "viewport": {
+          "width": 1440,
+          "height": 930
+        }
+      },
+      "browser": "159.0.8154.112",
+      "packets": [
+        "gpu-01.json",
+        "gpu-02.json"
+      ]
+    },
+    {
+      "started": "2026-12-24T04:16:11.547Z",
+      "dev": false,
+      "arms": [
+        "gpu"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-CTLnNduh.js",
+      "sha256": "fa71f0c983722eaa04b78c8c09f3a32fc542466f7ca09ebde5d35115d2439d8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "viewport": {
+          "width": 1440,
+          "height": 930
+        }
+      },
+      "browser": "159.0.8154.113",
+      "packets": [
+        "gpu-03.json"
+      ]
+    }
+  ]
+}

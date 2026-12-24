@@ -1,0 +1,980 @@
+{
+  "id": "11",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Refund ID: MN-7048\nOrder ID: TN-3812\nDestination: Bank\nAmount: INR 580.00\nStatus: Approved",
+        "lines": [
+          {
+            "text": "Refund ID: MN-7048",
+            "box": {
+              "x": 0.04935064935064935,
+              "y": 0.3010204081632653,
+              "width": 0.3501298701298701,
+              "height": 0.05408163265306121
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 92,
+                "box": {
+                  "x": 0.04935064935064935,
+                  "y": 0.3010204081632653,
+                  "width": 0.12311688311688311,
+                  "height": 0.05408163265306123
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.18597402597402599,
+                  "y": 0.3010204081632653,
+                  "width": 0.04,
+                  "height": 0.053061224489795916
+                }
+              },
+              {
+                "text": "MN-7048",
+                "confidence": 91,
+                "box": {
+                  "x": 0.24051948051948052,
+                  "y": 0.3010204081632653,
+                  "width": 0.15896103896103897,
+                  "height": 0.05408163265306123
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: TN-3812",
+            "box": {
+              "x": 0.04831168831168831,
+              "y": 0.42857142857142855,
+              "width": 0.30597402597402595,
+              "height": 0.05408163265306126
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 93,
+                "box": {
+                  "x": 0.04831168831168831,
+                  "y": 0.42857142857142855,
+                  "width": 0.09818181818181818,
+                  "height": 0.05408163265306123
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.15844155844155844,
+                  "y": 0.42857142857142855,
+                  "width": 0.04,
+                  "height": 0.053061224489795916
+                }
+              },
+              {
+                "text": "TN-3812",
+                "confidence": 91,
+                "box": {
+                  "x": 0.21038961038961038,
+                  "y": 0.42857142857142855,
+                  "width": 0.14389610389610388,
+                  "height": 0.05408163265306123
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.04935064935064935,
+              "y": 0.5591836734693878,
+              "width": 0.3132467532467532,
+              "height": 0.05306122448979589
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04935064935064935,
+                  "y": 0.5591836734693878,
+                  "width": 0.2135064935064935,
+                  "height": 0.053061224489795916
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.27740259740259743,
+                  "y": 0.5591836734693878,
+                  "width": 0.0851948051948052,
+                  "height": 0.053061224489795916
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 580.00",
+            "box": {
+              "x": 0.04831168831168831,
+              "y": 0.6887755102040817,
+              "width": 0.3537662337662338,
+              "height": 0.05408163265306121
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 94,
+                "box": {
+                  "x": 0.04831168831168831,
+                  "y": 0.6887755102040817,
+                  "width": 0.14753246753246754,
+                  "height": 0.05408163265306123
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 94,
+                "box": {
+                  "x": 0.2109090909090909,
+                  "y": 0.6887755102040817,
+                  "width": 0.055584415584415584,
+                  "height": 0.053061224489795916
+                }
+              },
+              {
+                "text": "580.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.27896103896103897,
+                  "y": 0.6887755102040817,
+                  "width": 0.12311688311688311,
+                  "height": 0.05408163265306123
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.04831168831168831,
+              "y": 0.8163265306122449,
+              "width": 0.307012987012987,
+              "height": 0.0714285714285714
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04831168831168831,
+                  "y": 0.8163265306122449,
+                  "width": 0.12571428571428572,
+                  "height": 0.05408163265306123
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 96,
+                "box": {
+                  "x": 0.18701298701298702,
+                  "y": 0.8163265306122449,
+                  "width": 0.1683116883116883,
+                  "height": 0.07142857142857142
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 790,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "c6db24f469aeca6b35d0687b52dce5cc8b04828a9d305f26167703809554b7ae",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Meridian Ledger FICTIONAL\nRefund ID: MN-7048\nOrder ID: TN-3812\nDestination: Bank\nPosting ID Debit Credit Balance\nHZ-357 — INR 290.00 INR 580.00\nGH-614 INR 290.00 — INR 290.00\nTZ-083 — INR 290.00 INR 580.00",
+        "lines": [
+          {
+            "text": "Meridian Ledger FICTIONAL",
+            "box": {
+              "x": 0.0341796875,
+              "y": 0.04778453518679409,
+              "width": 0.931640625,
+              "height": 0.04691572545612511
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Meridian",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0341796875,
+                  "y": 0.04778453518679409,
+                  "width": 0.1044921875,
+                  "height": 0.035621198957428324
+                }
+              },
+              {
+                "text": "Ledger",
+                "confidence": 96,
+                "box": {
+                  "x": 0.14697265625,
+                  "y": 0.04778453518679409,
+                  "width": 0.08349609375,
+                  "height": 0.04691572545612511
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.87646484375,
+                  "y": 0.052997393570807995,
+                  "width": 0.08935546875,
+                  "height": 0.021720243266724587
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: MN-7048",
+            "box": {
+              "x": 0.0341796875,
+              "y": 0.18853171155516943,
+              "width": 0.24267578125,
+              "height": 0.03475238922675933
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 91,
+                "box": {
+                  "x": 0.0341796875,
+                  "y": 0.18853171155516943,
+                  "width": 0.08544921875,
+                  "height": 0.03475238922675934
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 91,
+                "box": {
+                  "x": 0.12890625,
+                  "y": 0.1894005212858384,
+                  "width": 0.02783203125,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "MN-7048",
+                "confidence": 90,
+                "box": {
+                  "x": 0.1669921875,
+                  "y": 0.1894005212858384,
+                  "width": 0.10986328125,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: TN-3812",
+            "box": {
+              "x": 0.033203125,
+              "y": 0.2693310165073849,
+              "width": 0.21240234375,
+              "height": 0.03388357949609033
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 90,
+                "box": {
+                  "x": 0.033203125,
+                  "y": 0.2693310165073849,
+                  "width": 0.068359375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 90,
+                "box": {
+                  "x": 0.10986328125,
+                  "y": 0.2693310165073849,
+                  "width": 0.02783203125,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "TN-3812",
+                "confidence": 92,
+                "box": {
+                  "x": 0.14599609375,
+                  "y": 0.2693310165073849,
+                  "width": 0.099609375,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.0341796875,
+              "y": 0.3509991311902693,
+              "width": 0.21728515625,
+              "height": 0.03388357949609039
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0341796875,
+                  "y": 0.3509991311902693,
+                  "width": 0.1484375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1923828125,
+                  "y": 0.3509991311902693,
+                  "width": 0.05908203125,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID Debit Credit Balance",
+            "box": {
+              "x": 0.04150390625,
+              "y": 0.4787141615986099,
+              "width": 0.91796875,
+              "height": 0.052128583840138965
+            },
+            "confidence": 94,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 92,
+                "box": {
+                  "x": 0.04150390625,
+                  "y": 0.48218940052128584,
+                  "width": 0.0947265625,
+                  "height": 0.045178105994787145
+                }
+              },
+              {
+                "text": "ID",
+                "confidence": 92,
+                "box": {
+                  "x": 0.14599609375,
+                  "y": 0.48218940052128584,
+                  "width": 0.0224609375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "Debit",
+                "confidence": 96,
+                "box": {
+                  "x": 0.41259765625,
+                  "y": 0.4787141615986099,
+                  "width": 0.06640625,
+                  "height": 0.052128583840139006
+                }
+              },
+              {
+                "text": "Credit",
+                "confidence": 96,
+                "box": {
+                  "x": 0.64013671875,
+                  "y": 0.4787141615986099,
+                  "width": 0.07861328125,
+                  "height": 0.052128583840139006
+                }
+              },
+              {
+                "text": "Balance",
+                "confidence": 96,
+                "box": {
+                  "x": 0.86083984375,
+                  "y": 0.48218940052128584,
+                  "width": 0.0986328125,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "HZ-357 — INR 290.00 INR 580.00",
+            "box": {
+              "x": 0.04150390625,
+              "y": 0.6072980017376195,
+              "width": 0.9169921875,
+              "height": 0.03388357949609033
+            },
+            "confidence": 86,
+            "words": [
+              {
+                "text": "HZ-357",
+                "confidence": 91,
+                "box": {
+                  "x": 0.04150390625,
+                  "y": 0.6072980017376195,
+                  "width": 0.0849609375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "—",
+                "confidence": 72,
+                "box": {
+                  "x": 0.46142578125,
+                  "y": 0.6246741963509991,
+                  "width": 0.01708984375,
+                  "height": 0.0034752389226759338
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 84,
+                "box": {
+                  "x": 0.587890625,
+                  "y": 0.6072980017376195,
+                  "width": 0.03759765625,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "290.00",
+                "confidence": 84,
+                "box": {
+                  "x": 0.6337890625,
+                  "y": 0.6072980017376195,
+                  "width": 0.0849609375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 93,
+                "box": {
+                  "x": 0.82861328125,
+                  "y": 0.6072980017376195,
+                  "width": 0.03759765625,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "580.00",
+                "confidence": 93,
+                "box": {
+                  "x": 0.875,
+                  "y": 0.6072980017376195,
+                  "width": 0.08349609375,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "GH-614 INR 290.00 — INR 290.00",
+            "box": {
+              "x": 0.04052734375,
+              "y": 0.7341442224152911,
+              "width": 0.91796875,
+              "height": 0.03388357949609033
+            },
+            "confidence": 86,
+            "words": [
+              {
+                "text": "GH-614",
+                "confidence": 90,
+                "box": {
+                  "x": 0.04052734375,
+                  "y": 0.7341442224152911,
+                  "width": 0.087890625,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 88,
+                "box": {
+                  "x": 0.34765625,
+                  "y": 0.7341442224152911,
+                  "width": 0.0380859375,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "290.00",
+                "confidence": 88,
+                "box": {
+                  "x": 0.39404296875,
+                  "y": 0.7341442224152911,
+                  "width": 0.08447265625,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "—",
+                "confidence": 67,
+                "box": {
+                  "x": 0.70166015625,
+                  "y": 0.7515204170286707,
+                  "width": 0.01708984375,
+                  "height": 0.0034752389226759338
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 90,
+                "box": {
+                  "x": 0.82763671875,
+                  "y": 0.7341442224152911,
+                  "width": 0.0380859375,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "290.00",
+                "confidence": 90,
+                "box": {
+                  "x": 0.8740234375,
+                  "y": 0.7341442224152911,
+                  "width": 0.08447265625,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          },
+          {
+            "text": "TZ-083 — INR 290.00 INR 580.00",
+            "box": {
+              "x": 0.0400390625,
+              "y": 0.8601216333622936,
+              "width": 0.91845703125,
+              "height": 0.03388357949609033
+            },
+            "confidence": 72,
+            "words": [
+              {
+                "text": "TZ-083",
+                "confidence": 87,
+                "box": {
+                  "x": 0.0400390625,
+                  "y": 0.8601216333622936,
+                  "width": 0.087890625,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "—",
+                "confidence": 69,
+                "box": {
+                  "x": 0.46142578125,
+                  "y": 0.8783666377063423,
+                  "width": 0.01708984375,
+                  "height": 0.0026064291920069507
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 44,
+                "box": {
+                  "x": 0.587890625,
+                  "y": 0.8609904430929627,
+                  "width": 0.03759765625,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "290.00",
+                "confidence": 44,
+                "box": {
+                  "x": 0.6337890625,
+                  "y": 0.8601216333622936,
+                  "width": 0.0849609375,
+                  "height": 0.03388357949609035
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 92,
+                "box": {
+                  "x": 0.82861328125,
+                  "y": 0.8609904430929627,
+                  "width": 0.03759765625,
+                  "height": 0.03301476976542137
+                }
+              },
+              {
+                "text": "580.00",
+                "confidence": 92,
+                "box": {
+                  "x": 0.87451171875,
+                  "y": 0.8601216333622936,
+                  "width": 0.083984375,
+                  "height": 0.03388357949609035
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1578,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "f13fd71176d17fd9e3b669d940f7d3c78fefacb0895c440efe977666fcaa3ce5",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 58000,
+        "credited": 29000,
+        "initiated": 0,
+        "gap": null,
+        "destination": "bank",
+        "state": "review",
+        "questions": [
+          "Check the disputed fields on this row against a clear original."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "counted",
+        "reason": "Matches the refund ID. A distinct posting shows the credit at the approved destination."
+      },
+      {
+        "id": "d1-1",
+        "groupId": "d0-0",
+        "disposition": "excluded",
+        "reason": "A debit, failed or cancelled transaction contributes no posted refund credit."
+      },
+      {
+        "id": "d1-2",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "Check the disputed fields on this row against a clear original."
+      }
+    ],
+    "questions": [
+      "Check the disputed fields on this row against a clear original."
+    ]
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 58000,
+      "destination": "bank",
+      "order": "TN-3812",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "MN-7048",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "posted",
+      "amount": 29000,
+      "destination": "bank",
+      "order": "TN-3812",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "MN-7048",
+      "posting": "HZ-357",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    },
+    {
+      "id": "d1-1",
+      "docId": "d1",
+      "status": "debit",
+      "amount": 29000,
+      "destination": "bank",
+      "order": "TN-3812",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "MN-7048",
+      "posting": "GH-614",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 1
+    },
+    {
+      "id": "d1-2",
+      "docId": "d1",
+      "status": "posted",
+      "amount": 29000,
+      "destination": "bank",
+      "order": "TN-3812",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "MN-7048",
+      "posting": "TZ-083",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [
+        "Check the exact characters in this field against a clearer image."
+      ],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 2
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "header": "Posting ID Debit Credit Balance",
+      "sourceLines": [
+        5
+      ],
+      "excluded": [
+        "Running balance is not a transfer."
+      ],
+      "amountColumn": "credit",
+      "direction": "credit",
+      "balance": "INR 580.00"
+    },
+    {
+      "header": "Posting ID Debit Credit Balance",
+      "sourceLines": [
+        6
+      ],
+      "excluded": [
+        "Running balance is not a transfer.",
+        "A debit is money leaving the account."
+      ],
+      "amountColumn": "debit",
+      "direction": "debit",
+      "balance": "INR 290.00"
+    },
+    {
+      "header": "Posting ID Debit Credit Balance",
+      "sourceLines": [
+        7
+      ],
+      "excluded": [
+        "Running balance is not a transfer."
+      ],
+      "amountColumn": "credit",
+      "direction": "credit",
+      "balance": "INR 580.00"
+    }
+  ],
+  "heading": "Review needed before a final amount",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "review",
+        "destination": "bank",
+        "approved": 58000,
+        "credited": 29000,
+        "initiated": 0,
+        "gap": null,
+        "calculation": "Comparison withheld until the evidence is clear.",
+        "questions": [
+          "Check the disputed fields on this row against a clear original."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 58000,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "bank",
+        "amount": 29000,
+        "disposition": "counted",
+        "reason": "Matches the refund ID. A distinct posting shows the credit at the approved destination.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 3",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "debit",
+        "destination": "bank",
+        "amount": 29000,
+        "disposition": "excluded",
+        "reason": "A debit, failed or cancelled transaction contributes no posted refund credit.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 4",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "bank",
+        "amount": 29000,
+        "disposition": "review",
+        "reason": "Check the disputed fields on this row against a clear original.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [
+      "Check the disputed fields on this row against a clear original."
+    ],
+    "note": "My screenshots show a refund approval for ₹580. I can identify ₹290 in net posted credits. I cannot complete the comparison from these screenshots. Could you confirm the approved amount, destination and posting references, including any reversals?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 2436,
+  "firstMs": 850,
+  "calls": []
+}

@@ -1,0 +1,723 @@
+{
+  "id": "24",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Nettle Furnishings FICTIONAL\nOrder ID: NF-317\nRefund ID: TV-806\nDestination: Bank\nAmount: INR 1,24,750.00\nStatus: Approved",
+        "lines": [
+          {
+            "text": "Nettle Furnishings FICTIONAL",
+            "box": {
+              "x": 0.055232558139534885,
+              "y": 0.08482142857142858,
+              "width": 0.8895348837209303,
+              "height": 0.0625
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Nettle",
+                "confidence": 96,
+                "box": {
+                  "x": 0.055232558139534885,
+                  "y": 0.08482142857142858,
+                  "width": 0.12267441860465116,
+                  "height": 0.04732142857142857
+                }
+              },
+              {
+                "text": "Furnishings",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19127906976744186,
+                  "y": 0.08482142857142858,
+                  "width": 0.23604651162790696,
+                  "height": 0.0625
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.797093023255814,
+                  "y": 0.09553571428571428,
+                  "width": 0.14767441860465116,
+                  "height": 0.027678571428571427
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: NF-317",
+            "box": {
+              "x": 0.08023255813953488,
+              "y": 0.29017857142857145,
+              "width": 0.31046511627906975,
+              "height": 0.04732142857142857
+            },
+            "confidence": 90,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 93,
+                "box": {
+                  "x": 0.08023255813953488,
+                  "y": 0.29017857142857145,
+                  "width": 0.10988372093023256,
+                  "height": 0.04732142857142857
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 88,
+                "box": {
+                  "x": 0.20348837209302326,
+                  "y": 0.29017857142857145,
+                  "width": 0.044767441860465114,
+                  "height": 0.04642857142857143
+                }
+              },
+              {
+                "text": "NF-317",
+                "confidence": 87,
+                "box": {
+                  "x": 0.26395348837209304,
+                  "y": 0.29017857142857145,
+                  "width": 0.12674418604651164,
+                  "height": 0.04732142857142857
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: TV-806",
+            "box": {
+              "x": 0.08139534883720931,
+              "y": 0.4035714285714286,
+              "width": 0.35465116279069764,
+              "height": 0.04732142857142857
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 92,
+                "box": {
+                  "x": 0.08139534883720931,
+                  "y": 0.4035714285714286,
+                  "width": 0.13837209302325582,
+                  "height": 0.04732142857142857
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.23430232558139535,
+                  "y": 0.4044642857142857,
+                  "width": 0.044767441860465114,
+                  "height": 0.04642857142857143
+                }
+              },
+              {
+                "text": "TV-806",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2924418604651163,
+                  "y": 0.4035714285714286,
+                  "width": 0.1436046511627907,
+                  "height": 0.04732142857142857
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.08139534883720931,
+              "y": 0.5205357142857143,
+              "width": 0.35058139534883725,
+              "height": 0.047321428571428514
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08139534883720931,
+                  "y": 0.5205357142857143,
+                  "width": 0.23895348837209301,
+                  "height": 0.04732142857142857
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.33662790697674416,
+                  "y": 0.5205357142857143,
+                  "width": 0.09534883720930233,
+                  "height": 0.04642857142857143
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,24,750.00",
+            "box": {
+              "x": 0.07965116279069767,
+              "y": 0.6803571428571429,
+              "width": 0.48197674418604647,
+              "height": 0.05446428571428574
+            },
+            "confidence": 90,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 94,
+                "box": {
+                  "x": 0.07965116279069767,
+                  "y": 0.68125,
+                  "width": 0.16627906976744186,
+                  "height": 0.04642857142857143
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 88,
+                "box": {
+                  "x": 0.2622093023255814,
+                  "y": 0.68125,
+                  "width": 0.062209302325581396,
+                  "height": 0.04642857142857143
+                }
+              },
+              {
+                "text": "1,24,750.00",
+                "confidence": 88,
+                "box": {
+                  "x": 0.3383720930232558,
+                  "y": 0.6803571428571429,
+                  "width": 0.22325581395348837,
+                  "height": 0.054464285714285715
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.08023255813953488,
+              "y": 0.8125,
+              "width": 0.3686046511627907,
+              "height": 0.0625
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08023255813953488,
+                  "y": 0.8125,
+                  "width": 0.14069767441860465,
+                  "height": 0.04732142857142857
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 95,
+                "box": {
+                  "x": 0.2569767441860465,
+                  "y": 0.8125,
+                  "width": 0.19186046511627908,
+                  "height": 0.0625
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 858,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "c678a2f10ad88cb40c174d53926d47a2eeddae679069cc7ba04351d39d6c7d28",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Nettle Furnishings FICTIONAL\nOrder ID: NF-317\nRefund ID: TV-806\nDestination: Voucher\nPosting ID: AY-309\nAmount: INR 1,24,750.00\nStatus: Credited",
+        "lines": [
+          {
+            "text": "Nettle Furnishings FICTIONAL",
+            "box": {
+              "x": 0.055232558139534885,
+              "y": 0.076,
+              "width": 0.8895348837209303,
+              "height": 0.05600000000000001
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Nettle",
+                "confidence": 96,
+                "box": {
+                  "x": 0.055232558139534885,
+                  "y": 0.076,
+                  "width": 0.12267441860465116,
+                  "height": 0.0424
+                }
+              },
+              {
+                "text": "Furnishings",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19127906976744186,
+                  "y": 0.076,
+                  "width": 0.23604651162790696,
+                  "height": 0.056
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.797093023255814,
+                  "y": 0.0856,
+                  "width": 0.14767441860465116,
+                  "height": 0.0248
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: NF-317",
+            "box": {
+              "x": 0.08023255813953488,
+              "y": 0.26,
+              "width": 0.31046511627906975,
+              "height": 0.04239999999999999
+            },
+            "confidence": 91,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 93,
+                "box": {
+                  "x": 0.08023255813953488,
+                  "y": 0.26,
+                  "width": 0.10988372093023256,
+                  "height": 0.0424
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 90,
+                "box": {
+                  "x": 0.20348837209302326,
+                  "y": 0.26,
+                  "width": 0.044767441860465114,
+                  "height": 0.0416
+                }
+              },
+              {
+                "text": "NF-317",
+                "confidence": 88,
+                "box": {
+                  "x": 0.26395348837209304,
+                  "y": 0.26,
+                  "width": 0.12674418604651164,
+                  "height": 0.0424
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: TV-806",
+            "box": {
+              "x": 0.08139534883720931,
+              "y": 0.3616,
+              "width": 0.35465116279069764,
+              "height": 0.04240000000000005
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 93,
+                "box": {
+                  "x": 0.08139534883720931,
+                  "y": 0.3616,
+                  "width": 0.13837209302325582,
+                  "height": 0.0424
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.23430232558139535,
+                  "y": 0.3624,
+                  "width": 0.044767441860465114,
+                  "height": 0.0416
+                }
+              },
+              {
+                "text": "TV-806",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2924418604651163,
+                  "y": 0.3616,
+                  "width": 0.1436046511627907,
+                  "height": 0.0424
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Voucher",
+            "box": {
+              "x": 0.08139534883720931,
+              "y": 0.4664,
+              "width": 0.4180232558139535,
+              "height": 0.04240000000000005
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08139534883720931,
+                  "y": 0.4664,
+                  "width": 0.23895348837209301,
+                  "height": 0.0424
+                }
+              },
+              {
+                "text": "Voucher",
+                "confidence": 96,
+                "box": {
+                  "x": 0.33430232558139533,
+                  "y": 0.4664,
+                  "width": 0.16511627906976745,
+                  "height": 0.0416
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: AY-309",
+            "box": {
+              "x": 0.08139534883720931,
+              "y": 0.568,
+              "width": 0.35639534883720925,
+              "height": 0.05600000000000005
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08139534883720931,
+                  "y": 0.568,
+                  "width": 0.14709302325581394,
+                  "height": 0.056
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.24302325581395348,
+                  "y": 0.568,
+                  "width": 0.044767441860465114,
+                  "height": 0.0416
+                }
+              },
+              {
+                "text": "AY-309",
+                "confidence": 91,
+                "box": {
+                  "x": 0.3023255813953488,
+                  "y": 0.568,
+                  "width": 0.13546511627906976,
+                  "height": 0.0424
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,24,750.00",
+            "box": {
+              "x": 0.07965116279069767,
+              "y": 0.7136,
+              "width": 0.48197674418604647,
+              "height": 0.04959999999999998
+            },
+            "confidence": 86,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.07965116279069767,
+                  "y": 0.7144,
+                  "width": 0.16627906976744186,
+                  "height": 0.0416
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 82,
+                "box": {
+                  "x": 0.2622093023255814,
+                  "y": 0.7144,
+                  "width": 0.062209302325581396,
+                  "height": 0.0416
+                }
+              },
+              {
+                "text": "1,24,750.00",
+                "confidence": 82,
+                "box": {
+                  "x": 0.3383720930232558,
+                  "y": 0.7136,
+                  "width": 0.22325581395348837,
+                  "height": 0.0496
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Credited",
+            "box": {
+              "x": 0.08023255813953488,
+              "y": 0.8296,
+              "width": 0.35174418604651164,
+              "height": 0.043200000000000016
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.08023255813953488,
+                  "y": 0.8296,
+                  "width": 0.14069767441860465,
+                  "height": 0.0424
+                }
+              },
+              {
+                "text": "Credited",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2569767441860465,
+                  "y": 0.8296,
+                  "width": 0.175,
+                  "height": 0.0432
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 881,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "29df2d505ee4071a28f7a7a0d104d15e35e0163c4098da02c8f8747af0e97fc6",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 12475000,
+        "credited": 0,
+        "initiated": 0,
+        "gap": 12475000,
+        "destination": "bank",
+        "state": "gap",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "excluded",
+        "reason": "Destination mismatch. This credit goes to a different destination."
+      }
+    ],
+    "questions": []
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 12475000,
+      "destination": "bank",
+      "order": "NF-317",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "TV-806",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "posted",
+      "amount": 12475000,
+      "destination": "voucher",
+      "order": "NF-317",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "TV-806",
+      "posting": "AY-309",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "unknown",
+      "instrumentHint": "",
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "credit"
+    }
+  ],
+  "heading": "₹1,24,750 still unaccounted for in these screenshots",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "gap",
+        "destination": "bank",
+        "approved": 12475000,
+        "credited": 0,
+        "initiated": 0,
+        "gap": 12475000,
+        "calculation": "₹1,24,750 approved − ₹0 net credited = ₹1,24,750 unaccounted for",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 12475000,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "voucher",
+        "amount": 12475000,
+        "disposition": "excluded",
+        "reason": "Destination mismatch. This credit goes to a different destination.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [],
+    "note": "My screenshots show a refund approval for ₹1,24,750. I can identify ₹0 in net posted credits. Could you confirm the status and destination of the remaining ₹1,24,750 and share any posting references?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 1811,
+  "firstMs": 923,
+  "calls": []
+}
