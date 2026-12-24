@@ -3,6 +3,12 @@ import { rowVersion } from './routing'
 import { engines, promptVersion } from './prompts'
 import { reconcile } from './reconcile'
 import {
+  destinationMismatch,
+  destinationUnclear,
+  destinationEdited,
+  visualReview,
+} from './beneficiary'
+import {
   destinations,
   ids,
   statuses,
@@ -111,6 +117,17 @@ function request(g: RefundGroup) {
   const pending = g.initiated
     ? 'Another ' + money(g.initiated) + ' is marked initiated or pending. '
     : ''
+  if (
+    g.gap === null &&
+    g.questions.some((q) =>
+      [destinationMismatch, destinationUnclear, destinationEdited, visualReview].includes(q),
+    )
+  )
+    return (
+      approved +
+      (g.credited ? posted : '') +
+      'I cannot verify a matching recipient in these screenshots. Could you provide the refund approval and a posted transaction showing the same beneficiary?'
+    )
   if (g.gap === null)
     return (
       approved +

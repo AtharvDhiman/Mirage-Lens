@@ -1,4 +1,5 @@
-import { normalizeDate } from './safety'
+import { futureDate, normalizeDate } from './safety'
+import { destinationUnclear, destinationEdited, recipientIssue, visualReview } from './beneficiary'
 import {
   ids,
   type DecisionRow,
@@ -49,7 +50,9 @@ function day(e: RefundEvent) {
   if (e.dateKind === 'posting' && e.status !== 'posted') return ''
   if (e.dateKind === 'initiation' && !pending(e)) return ''
   if (e.dateKind === 'reversal' && e.status !== 'reversed') return ''
-  return normalizeDate(e.date)
+  const iso = normalizeDate(e.date)
+  if (iso && !pending(e) && futureDate(iso)) return null
+  return iso
 }
 
 function dateConflict(earlier: RefundEvent, later: RefundEvent) {
@@ -66,6 +69,7 @@ function differentDay(a: RefundEvent, b: RefundEvent) {
 
 function differentInstrument(a: RefundEvent, b: RefundEvent) {
   return (
+    (a.destination === 'bank' && b.destination === 'bank' && !!recipientIssue(a, b)) ||
     different(a.instrumentHint, b.instrumentHint) ||
     (a.instrument !== 'unknown' &&
       b.instrument !== 'unknown' &&
@@ -76,6 +80,9 @@ function differentInstrument(a: RefundEvent, b: RefundEvent) {
 function evidenceIssue(e: RefundEvent): string {
   if (day(e) === null) return chronology
   if (ids.some((k) => masked(e[k]))) return maskedIssue
+  if (e.issues.includes(destinationEdited)) return destinationEdited
+  if (e.beneficiary?.kind === 'uncertain' || e.issues.includes(destinationUnclear))
+    return destinationUnclear
   if (e.issues.some((s) => /date|chronology/i.test(s))) return chronology
   if (e.issues.some((s) => /conflict|disagree|contradict/i.test(s))) return disputedIssue
   return ''
@@ -149,6 +156,7 @@ function bridge(approval: RefundEvent, purchases: RefundEvent[]) {
         p.amount === payments[0].amount &&
         p.destination === payments[0].destination &&
         p.destinationId === payments[0].destinationId &&
+        !differentInstrument(p, payments[0]) &&
         p.instrument === payments[0].instrument &&
         p.instrumentHint === payments[0].instrumentHint,
     )
@@ -156,9 +164,17 @@ function bridge(approval: RefundEvent, purchases: RefundEvent[]) {
   return { refs, method }
 }
 
+function recipientProblem(e: RefundEvent, { refs, method }: Ledger) {
+  const a = refs.destination === 'original' ? method : refs
+  const b = e.destination === 'original' ? method : e
+  if (!a || !b || a.destination !== 'bank' || b.destination !== 'bank') return ''
+  return recipientIssue(a, b)
+}
+
 function destination(e: RefundEvent, ledger: Ledger): 'same' | 'other' | 'check' {
   const { refs, method } = ledger
   if (e.destination === 'unknown' || refs.destination === 'unknown') return 'check'
+  if (recipientProblem(e, ledger)) return 'check'
   if (different(e.destinationId, refs.destinationId)) return 'other'
   const original = e.destination === 'original' || refs.destination === 'original'
   if (original) {
@@ -488,7 +504,7 @@ export function reconcile(events: RefundEvent[]): RefundResult {
           'Destination mismatch. This credit goes to a different destination.',
           ledger,
         )
-      else if (to !== 'same') review(e, destinationIssue)
+      else if (to !== 'same') review(e, recipientProblem(e, ledger) || destinationIssue)
       else if (e.status === 'posted' && !e.posting)
         review(e, 'Show the complete posting ID to rule out a duplicate credit.')
       else if (
@@ -597,7 +613,10 @@ export function reconcile(events: RefundEvent[]): RefundResult {
         mark(
           e,
           'counted',
-          matches.get(e) + ' A distinct posting shows the credit at the approved destination.',
+          matches.get(e) +
+            (e.destination === 'bank' && (!e.beneficiary || e.beneficiary.kind === 'generic')
+              ? ' The method matches. The account number is unverified.'
+              : ' A distinct posting shows the credit at the approved destination.'),
           ledger,
         )
       }
@@ -633,6 +652,25 @@ export function reconcile(events: RefundEvent[]): RefundResult {
           matches.get(e) + ' This transfer has started. A posted credit is still needed.',
           ledger,
         )
+      }
+    }
+    // A page transcription can drop the entire recipient line twice.
+    // Never clear a model-only exact result on the strength of two generic
+    // "Bank" readings. Apply the same rule to the screen and both reports.
+    if (!group.questions.length && group.approved !== null && group.credited === group.approved) {
+      const unconfirmed = [
+        ledger.refs,
+        ...(ledger.refs.destination === 'original' && ledger.method ? [ledger.method] : []),
+      ].filter((e) => e.needsVerification)
+      for (const e of unconfirmed) review(e, visualReview)
+      for (const e of credits) {
+        if (
+          rows.get(e.id)?.disposition !== 'counted' ||
+          (!unconfirmed.length && !e.needsVerification)
+        )
+          continue
+        group.credited -= e.amount!
+        review(e, visualReview)
       }
     }
     group.questions = unique(group.questions)

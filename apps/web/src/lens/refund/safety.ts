@@ -52,6 +52,12 @@ export function normalizeDate(raw: string): string | null {
   return dmy ? calendar(+dmy[3], month, +dmy[1]) : calendar(+mdy![3], month, +mdy![2])
 }
 
+// A completed transfer cannot be dated after today. Use a common India
+// calendar boundary for these INR documents, irrespective of client zone.
+export function futureDate(iso: string) {
+  return iso > new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10)
+}
+
 /** Partial digits can disprove a match, but can never serve as a reference. */
 export function destinationEvidence(raw: string): {
   instrument: Instrument
@@ -65,11 +71,12 @@ export function destinationEvidence(raw: string): {
     ? 'credit-card'
     : /\bdebit ?card\b/.test(value)
       ? 'debit-card'
-      : /\bupi\b/.test(value)
+      : /\b(?:upi|vpa)\b/.test(value) || value.includes('@')
         ? 'upi'
         : /\b(?:card|visa|mastercard|rupay)\b/.test(value)
           ? 'card'
-          : /\b(?:bank|account|imps|neft|rtgs)\b/.test(value) && value !== 'source account'
+          : /\b(?:bank|account|acct|a\/?c|imps|neft|rtgs)\b/.test(value) &&
+              value !== 'source account'
             ? 'bank'
             : 'unknown'
   const hint =

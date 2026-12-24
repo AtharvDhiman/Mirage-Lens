@@ -1,6 +1,13 @@
 import type { Region, TextLine } from '../ocr'
 import { destinationEvidence, normalizeDate } from './safety'
 import {
+  compatibleFields,
+  destinationLine,
+  identity as recipientIdentity,
+  destinationEdited,
+  destinationUnclear,
+} from './beneficiary'
+import {
   ambiguousInstrument,
   clauseAt,
   dateField,
@@ -104,6 +111,7 @@ const mixed = 'Check the payment method and visible account ending on this row.'
 type Field = {
   value: string
   line: number
+  endLine?: number
   problem?: string
   box?: Region
   snippet?: string
@@ -125,13 +133,16 @@ function normalized(key: FieldKey, value: string) {
   return value.trim()
 }
 function agrees(k: FieldKey, a: string, b: string) {
-  return normalized(k, a) === normalized(k, b) && (k !== 'destination' || sameInstrument(a, b))
+  return (
+    normalized(k, a) === normalized(k, b) &&
+    (k !== 'destination' || (sameInstrument(a, b) && compatibleFields(a, b)))
+  )
 }
 function referenceProblem(value: string) {
   return !ident.test(value) || value.length > 96 || hiddenReference(value)
 }
 const removeLabels =
-  /\s+(?=(?:(?:order|invoice|posting|refund|payment|return|transaction|instal{1,2}ment|destination)\s+(?:id|ref)|(?:credit |refund |transaction )?status|direction|amount|balance|destination|reverses|(?:(?:approval|posting|reversal|statement|order|initiation) )?date)\s*:)/i
+  /\s+(?=(?:(?:order|invoice|posting|refund|payment|return|transaction|instal{1,2}ment|destination)\s+(?:id|ref)|(?:credit |refund |transaction )?status|direction|amount|balance|destination|reverses|(?:(?:approval|posting|reversal|statement|order|initiation|(?:upi |bank |card )?transaction) )?date)\s*:)/i
 function blocks(raw: string, locations?: TextLine[], model = false, maskedLines: number[] = []) {
   const original = raw
     .slice(0, 15999)
@@ -139,7 +150,7 @@ function blocks(raw: string, locations?: TextLine[], model = false, maskedLines:
     .slice(0, 256)
     .map((s) =>
       s
-        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/^\*\*([A-Za-z][A-Za-z ]+:?)\*\*(?=\s|:|$)/, '$1')
         .trim()
         .slice(0, 512),
     )
@@ -215,7 +226,14 @@ function blocks(raw: string, locations?: TextLine[], model = false, maskedLines:
       const v = value.trim()
       if (!v && k !== 'status') return
       const prior = b[k]
-      if (prior) {
+      const refine =
+        prior &&
+        k === 'destination' &&
+        !prior.problem &&
+        recipientIdentity(prior.value).kind === 'generic' &&
+        recipientIdentity(v).kind !== 'generic' &&
+        compatibleFields(prior.value, v)
+      if (prior && !refine) {
         // The model occasionally repeats a money field without a currency.
         // This is only an echo inside a record with its own reference, and only
         // when it repeats the already complete, currency-bearing text verbatim.
@@ -292,7 +310,19 @@ function blocks(raw: string, locations?: TextLine[], model = false, maskedLines:
       )
         put(k, value)
     }
-    const date = dateField(s)
+    // Strip only known date qualifiers. Do not parse the original purchase
+    // or statement date as the time of the later refund credit.
+    const date = dateField(
+      s
+        .replace(
+          /^(?:(?:original\s+)?(?:purchase|payment|sale|order)(?:\s+transaction)?|original\s+transaction)\s+(?=date\b|on\b)/i,
+          'order ',
+        )
+        .replace(
+          /^(?:upi|bank|neft|rtgs|imps|card)\s+(?=(?:transaction|posting|credit(?:ed)?|reversal)\s+(?:date\b|on\b))/i,
+          '',
+        ),
+    )
     if (date) {
       if (['statement', 'order', 'promise'].includes(date.kind)) {
         b.layout.excluded!.push(date.kind + ' date is not the transaction date.')
@@ -302,13 +332,25 @@ function blocks(raw: string, locations?: TextLine[], model = false, maskedLines:
       }
       continue
     }
-    const dest = s.match(
-      /^(?:destination|refund to|payment method|method|channel)\b(?:\s*[:|-]\s*|\s+)(.+)$/i,
-    )?.[1]
-    if (dest && !/^id\b/i.test(dest)) put('destination', dest)
-    else {
+    const dest = destinationLine(s, lines.slice(i + 1, i + 4))
+    if (dest) {
+      const parts = locations?.slice(sourceLines[i], sourceLines[i + dest.extra] + 1) ?? []
+      const unclear = parts.some(
+        (l) => l.confidence < 65 || l.box.x < 0.002 || l.box.x + l.box.width > 0.996,
+      )
+      const region = dest.extra ? bounds(parts.map((l) => l.box)) : undefined
+      put(
+        'destination',
+        dest.value,
+        unclear ? destinationUnclear : undefined,
+        region,
+        lines.slice(i, i + dest.extra + 1).join('\n'),
+      )
+      if (b.destination?.line === i) b.destination.endLine = i + dest.extra
+      for (let j = 0; j < dest.extra; j++) b.indices.push(++i)
+    } else if (!/^(?:payer|merchant|phone|contact|sender|support)\b/i.test(s)) {
       const to = s.match(
-        /\b(?:to|destination:?) (?:a |the |your )?(bank(?: account)?|original payment method|store credit|voucher|upi|(?:credit |debit )?card)\b/i,
+        /\b(?:to|destination:?) (?:a |the |your )?((?:bank(?: account)?|original payment method|store credit|voucher|upi|(?:credit |debit )?card)\b.*)$/i,
       )
       if (to) put('destination', to[1])
     }
@@ -509,6 +551,11 @@ function observedDirection(text: string, b: Block) {
 function observation(answer: Visual, b: Block) {
   const s = answer.raw.trim()
   if (!s || s.length > 240 || unsafe.test(s) || /^(?:\?|unknown|unclear|n\/a)$/i.test(s)) return
+  if (answer.kind === 'currency') {
+    const amount = s.replace(/^(?:(?:transaction|refund)\s+)?amount\s*[:=]\s*/i, '')
+    if (parseMoney(amount) !== null || foreign.test(amount)) return amount
+    return
+  }
   if (answer.kind === 'posting') {
     const value = s.replace(/^(?:posting|transaction)\s*(?:id|ref)?\s*[:#-]?\s*/i, '')
     return hiddenReference(value) || ident.test(value) ? value : undefined
@@ -527,16 +574,35 @@ function checkFocus(
   answers: Visual[],
   key: FieldKey,
   sourceBox: (field: Field) => Region | undefined,
+  headerBox?: Region,
 ) {
-  if (key !== 'posting' && key !== 'status') return
+  if (key !== 'posting' && key !== 'status' && key !== 'amount') return
   const src = b[key]
   const relevant = answers.filter((a) =>
-    key === 'posting' ? a.kind === 'posting' : a.kind !== 'posting',
+    key === 'posting'
+      ? a.kind === 'posting'
+      : key === 'amount'
+        ? a.kind === 'currency'
+        : a.kind === 'status' || a.kind === 'direction',
   )
   let match: string | undefined
   for (const a of relevant) {
     const value = observation(a, b)
     if (!value) continue
+    const contains = (box: Region | undefined, region = a.region) =>
+      !!box &&
+      box.x >= region.x - 0.006 &&
+      box.x + box.width <= region.x + region.width + 0.006 &&
+      box.y >= region.y - 0.006 &&
+      box.y + box.height <= region.y + region.height + 0.006
+    if (key === 'amount') {
+      // A model cannot supply missing currency or cropped digits. A valid
+      // print and exact OCR are required before the model can corroborate it.
+      if (!src || parseMoney(src.value) === null || (src.problem !== uncertain && !!src.problem))
+        continue
+      if (!contains(sourceBox(src))) continue
+      if (parseMoney(value) === null) return { problem: conflict, value }
+    }
     if (
       (key === 'posting' && referenceProblem(value)) ||
       (key === 'status' && state(value) === 'unknown') ||
@@ -544,6 +610,10 @@ function checkFocus(
       (src?.value && !agrees(key, src.value, value))
     )
       return { problem: conflict, value }
+    // Even an agreeing answer cannot increase confidence on a field
+    // outside a manual crop. A column decision also needs its own heading.
+    if (src?.problem === uncertain && !contains(sourceBox(src))) continue
+    if (a.kind === 'direction' && b.layout.header && !contains(headerBox, a.header)) continue
     if (!src?.value) {
       // A legible labeled cell whose printed badge was missed, or a missing
       // column assignment. The model can only supply that association.
@@ -633,6 +703,31 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       input.source === 'assisted' ? (input.visual ?? []).filter((a) => a.identity === identity) : []
     for (const reason of [input.incomplete, b.blocked, v?.blocked, holds.get(b)])
       if (reason) issues.push(reason)
+    const printed = b.destination ?? v?.destination
+    const primaryDestination = !!b.destination && !visionOnly
+    const sourceMap = b.destination ? main : side
+    const sourceLine = printed ? (sourceMap?.sourceLines[printed.line] ?? -1) : -1
+    const lastLine = printed
+      ? (sourceMap?.sourceLines[printed.endLine ?? printed.line] ?? sourceLine)
+      : sourceLine
+    const confidence = primaryDestination
+      ? input.lines?.slice(sourceLine, lastLine + 1).map((l) => l.confidence)
+      : undefined
+    const beneficiary =
+      printed || edit.edits.destination
+        ? recipientIdentity(printed?.value ?? edit.edits.destination ?? '', {
+            source: printed ? (primaryDestination ? 'ocr' : 'vision') : 'manual',
+            line: sourceLine,
+            endLine: lastLine,
+            confidence: confidence?.length
+              ? Math.min(100, Math.max(0, Math.min(...confidence)))
+              : null,
+          })
+        : undefined
+    const headerBox = b.layout.header && answers.length
+      ? input.lines?.slice(0, Math.min(...sourceLines)).reverse()
+          .find((l) => l.text.trim() === b.layout.header?.trim())?.box
+      : undefined
     for (const k of keys) {
       const a = b[k],
         other = v?.[k]
@@ -641,6 +736,7 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
         answers,
         k,
         (field) => field.box ?? input.lines?.[main.sourceLines[field.line]]?.box,
+        headerBox,
       )
       const assigned = !a?.value && focused?.value && !focused.problem
       const modelOnly = !a && !!other
@@ -704,6 +800,38 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       // A model alone cannot prove which obscured digits a marker replaced.
       if (visionOnly && a?.weak && !edited && (k === 'amount' || k === 'posting'))
         problem = k === 'amount' ? cropIssue : invalid
+      if (k === 'destination') {
+        if (
+          beneficiary?.kind === 'uncertain' ||
+          a?.problem === destinationUnclear ||
+          other?.problem === destinationUnclear
+        )
+          problem = destinationUnclear
+        if (printed && edited && !agrees(k, printed.value, value)) problem = destinationEdited
+        if (
+          a &&
+          other &&
+          a.value !== other.value &&
+          recipientIdentity(a.value).kind === 'generic' &&
+          recipientIdentity(other.value).kind !== 'generic'
+        )
+          problem = conflict
+        // A visual answer is advisory. It cannot resolve an account number
+        // or override a distinct visible method or address.
+        for (const answer of answers) {
+          if (answer.kind !== 'beneficiary' || !printed) continue
+          const observation = destinationLine(answer.raw.trim())?.value ?? answer.raw.trim()
+          if (observation && observation !== '?' && !agrees(k, printed.value, observation))
+            problem = conflict
+        }
+      }
+      if (
+        edited &&
+        a?.value &&
+        (k === 'date' || k === 'destinationId') &&
+        !agrees(k, a.value, value)
+      )
+        problem = k === 'date' ? badDate : destinationEdited
       if (focused?.problem) problem = focused.problem
       if (problem) {
         issues.push(problem)
@@ -740,6 +868,12 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
           reason: problem,
         })
     }
+    const verifyFields: FieldKey[] = ['destination', 'amount']
+    if (data.status === 'posted') verifyFields.push('posting')
+    const needsVerification =
+      visionOnly &&
+      ['approved', 'posted', 'payment'].includes(String(data.status)) &&
+      verifyFields.some((key) => !edit.confirmed?.includes(key) && !edit.edits[key])
     const event = eventSchema.parse({
       ...data,
       id,
@@ -747,8 +881,15 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
       page,
       row: index,
       currency: 'INR',
+      ...(needsVerification ? { needsVerification: true } : {}),
       dateKind: b.dateKind ?? (values.date ? 'event' : 'unknown'),
-      ...destinationEvidence(values.destination ?? ''),
+      ...destinationEvidence(printed?.value ?? values.destination ?? ''),
+      ...(beneficiary
+        ? {
+            beneficiary:
+              data.status === 'payment' ? { ...beneficiary, role: 'payer' } : beneficiary,
+          }
+        : {}),
       issues: [...new Set(issues)],
       manualGroup: edit.manualGroup,
       duplicateOf: edit.duplicateOf,

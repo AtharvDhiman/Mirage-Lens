@@ -48,6 +48,29 @@ export type Instrument = (typeof instruments)[number]
 export type DateKind = (typeof dateKinds)[number]
 const key = z.string().max(96)
 const amount = z.number().int().safe().nullable()
+// Kept only in the local ledger. Reports use fixed comparisons and image numbers.
+const beneficiarySchema = z
+  .object({
+    kind: z.enum(['generic', 'full', 'masked', 'uncertain']),
+    role: z.enum(['recipient', 'payer', 'ambiguous']),
+    instrument: z.enum(instruments),
+    source: z.enum(['ocr', 'vision', 'manual']),
+    line: z.number().int(),
+    endLine: z.number().int(),
+    confidence: z.number().min(0).max(100).nullable(),
+    value: z.string().max(128),
+    visible: z
+      .array(
+        z.object({
+          edge: z.enum(['start', 'end']),
+          offset: z.number().int().nonnegative(),
+          char: z.string().length(1),
+        }),
+      )
+      .max(128),
+  })
+  .strict()
+export type Beneficiary = z.infer<typeof beneficiarySchema>
 export const eventSchema = z
   .object({
     id: key.min(1),
@@ -67,6 +90,8 @@ export const eventSchema = z
     dateKind: z.enum(dateKinds).optional(),
     instrument: z.enum(instruments).optional(),
     instrumentHint: key.optional(),
+    beneficiary: beneficiarySchema.optional(),
+    needsVerification: z.boolean().optional(),
     issues: z.array(z.string().max(250)).max(64),
     manualGroup: key.optional(),
     duplicateOf: key.optional(),
@@ -143,8 +168,9 @@ export type Input = {
   visual?: {
     identity: string
     raw: string
-    kind: 'direction' | 'status' | 'posting'
+    kind: 'direction' | 'status' | 'posting' | 'currency' | 'beneficiary'
     region: Region
+    header?: Region
     prompt: string
     version: string
     cached: boolean
