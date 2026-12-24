@@ -128,6 +128,8 @@ export function Viewer({
   const inquiry = crop ?? planned?.region ?? guided
   const area = checks.at(-1)?.region ?? planned?.region ?? row.box
   const [ratio, setRatio] = useState(1)
+  // Keep a single original image mounted until a close-up is requested.
+  const [showCrop, setShowCrop] = useState(false)
   return (
     <section className="rf-view" aria-label="Source viewer">
       <div className="rf-between">
@@ -178,9 +180,9 @@ export function Viewer({
       {(doc.error || original.incomplete) && (
         <p className="rf-warn">{doc.error ?? original.incomplete}</p>
       )}
-      <details className="rf-why">
+      <details className="rf-why" onToggle={(ev) => setShowCrop(ev.currentTarget.open)}>
         <summary>Why this row?</summary>
-        {area && (
+        {showCrop && area && (
           <div
             className="rf-cut"
             style={{ aspectRatio: String((ratio * area.width) / area.height) }}
