@@ -85,6 +85,8 @@ function amountBoxes(line: Line, text: string, canvas: HTMLCanvasElement) {
 }
 
 const cancelled = 'Analysis cancelled.'
+const startupFailure =
+  'Text reader could not initialize. Try a smaller image or enter the figures manually.'
 const timedOut = 'Analysis timed out. Try a smaller crop or enter the figures manually.'
 
 function validSize(image: HTMLImageElement) {
@@ -275,6 +277,7 @@ function recognize(
   progress: Progress,
   locations: boolean,
   deadlineMs = 75000,
+  compatibility = false,
 ): Promise<TextScan> {
   return new Promise((resolve, reject) => {
     let stop = () => {}
@@ -301,18 +304,25 @@ function recognize(
     if (!validSize(image)) return finish(undefined, 'Choose a readable image up to 8 megapixels.')
     async function run() {
       const folder = base.slice(0, -1)
+      let initializing = true
       const worker = await createWorker('eng', OEM.LSTM_ONLY, {
         workerPath: base + 'worker.min.js',
         workerBlobURL: false,
-        corePath: folder,
+        corePath: compatibility ? folder + '/tesseract-core-lstm.wasm.js' : folder,
         langPath: folder,
         cacheMethod: 'none',
-        errorHandler: () => finish(fallback),
+        errorHandler: (reason) => {
+          // A WebKit WASM startup trap can reject the initialize job while
+          // the library's worker promise remains pending. No page was read.
+          const trapped = initializing && /out of bounds memory access/i.test(String(reason))
+          finish(fallback, trapped ? startupFailure : undefined)
+        },
         logger: ({ status, progress: value }) => {
           if (!ended && status === 'recognizing text')
             progress('Reading English text · ' + Math.round(value * 100) + '%')
         },
       })
+      initializing = false
       stop = () => {
         void worker.terminate()
       }
@@ -434,11 +444,16 @@ export async function scanText(
   try {
     return await recognize(image, signal, progress, true, 15000)
   } catch (error) {
-    if (signal.aborted || !(error instanceof Error) || error.message !== timedOut) throw error
+    if (
+      signal.aborted ||
+      !(error instanceof Error) ||
+      ![timedOut, startupFailure].includes(error.message)
+    )
+      throw error
     const remaining = deadline - Date.now()
     if (remaining <= 0) throw error
-    progress('Text reader stalled. Retrying once')
-    return recognize(image, signal, progress, true, Math.min(60000, remaining))
+    progress('Restarting the text reader in compatibility mode')
+    return recognize(image, signal, progress, true, Math.min(60000, remaining), true)
   }
 }
 

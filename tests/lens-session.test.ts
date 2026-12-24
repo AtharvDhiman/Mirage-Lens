@@ -275,6 +275,47 @@ describe('Text scan', () => {
     )
     expect(worker.terminate).toHaveBeenCalledTimes(2)
   })
+  it('uses the local scalar reader once when WebKit rejects engine initialization', async () => {
+    const worker = {
+      terminate: vi.fn(),
+      setParameters: vi.fn(),
+      recognize: vi
+        .fn()
+        .mockResolvedValue({ data: { text: 'Only the actual OCR result', blocks: [] } }),
+    }
+    createWorker
+      .mockImplementationOnce((_language, _mode, options) => {
+        options.errorHandler('RuntimeError: Out of bounds memory access')
+        return new Promise(() => {})
+      })
+      .mockResolvedValueOnce(worker)
+    await expect(api.scanText(image, request.signal, progress)).resolves.toMatchObject({
+      text: 'Only the actual OCR result',
+    })
+    expect(createWorker).toHaveBeenCalledTimes(2)
+    expect(createWorker.mock.calls[1][2].corePath).toBe(base + 'reader/tesseract-core-lstm.wasm.js')
+    expect(worker.terminate).toHaveBeenCalledOnce()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+  it('holds after a second startup failure and never retries an arbitrary error', async () => {
+    const trap = (
+      _language: string,
+      _mode: number,
+      options: { errorHandler: (r: string) => void },
+    ) => {
+      options.errorHandler('RuntimeError: out of bounds memory access')
+      return new Promise(() => {})
+    }
+    createWorker.mockImplementationOnce(trap).mockImplementationOnce(trap)
+    await expect(api.scanText(image, request.signal, progress)).rejects.toThrow(
+      'could not initialize',
+    )
+    expect(createWorker).toHaveBeenCalledTimes(2)
+    createWorker.mockRejectedValueOnce(Error('Invalid image'))
+    await expect(api.scanText(image, request.signal, progress)).rejects.toThrow('could not start')
+    expect(createWorker).toHaveBeenCalledTimes(3)
+    expect(vi.getTimerCount()).toBe(0)
+  })
   it('terminates an OCR worker that finished initializing after the task timed out', async () => {
     const worker = { terminate: vi.fn(), setParameters: vi.fn() }
     const pending = new Promise((resolve) => setTimeout(() => resolve(worker), 80000))

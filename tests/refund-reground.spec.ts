@@ -53,6 +53,45 @@ async function result(page: Page, count = 2) {
   )
   return JSON.parse(report)
 }
+test('one WebKit startup trap retries on the local scalar engine with the original image', async ({
+  page,
+}) => {
+  test.setTimeout(90000)
+  await page.evaluate(() => {
+    const send = Worker.prototype.postMessage
+    let injected = false
+    Worker.prototype.postMessage = function (
+      m,
+      options?: StructuredSerializeOptions | Transferable[],
+    ) {
+      if (!injected && m.action === 'initialize') {
+        injected = true
+        this.dispatchEvent(
+          new MessageEvent('message', {
+            data: { ...m, status: 'reject', data: 'RuntimeError: Out of bounds memory access' },
+          }),
+        )
+        this.terminate()
+        return
+      }
+      if (m.action === 'load' && injected) {
+        document.body.dataset.fallbackEngine = m.payload.options.corePath.split('/').pop()
+      }
+      return Reflect.apply(send, this, [m, options])
+    }
+  })
+  const { files } = JSON.parse(readFileSync(root + 'groups.json', 'utf8')).find(
+    (p: { id: string }) => p.id === '01',
+  )
+  await add(page).setInputFiles(fresh(readFileSync(root + files[0]), 0))
+  const report = await result(page, 1)
+  expect(report.rows[0]).toMatchObject({ reader: 'ocr', edited: false, saved: false })
+  expect(report.groups[0].approved).toBe(118044)
+  await expect(page.locator('body')).toHaveAttribute(
+    'data-fallback-engine',
+    'tesseract-core-lstm.wasm.js',
+  )
+})
 for (const cancel of [false, true]) {
   test('stalled worker · ' + (cancel ? 'cancel' : 'recover once'), async ({ page }) => {
     test.setTimeout(65000)
