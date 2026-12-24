@@ -1,0 +1,745 @@
+{
+  "id": "33",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "ReedCoffee ~~ mcrionaL\nOrder ID: PL-736\nRefund ID: FD-660\nDestination: Bank\nStatus: Approved\nAmount: INR 898.00",
+        "lines": [
+          {
+            "text": "ReedCoffee ~~ mcrionaL",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.11330049261083744,
+              "width": 0.8896174863387979,
+              "height": 0.046305418719211816
+            },
+            "confidence": 28,
+            "words": [
+              {
+                "text": "ReedCoffee",
+                "confidence": 44,
+                "box": {
+                  "x": 0.05191256830601093,
+                  "y": 0.06896551724137931,
+                  "width": 0.21311475409836064,
+                  "height": 0.09064039408866995
+                }
+              },
+              {
+                "text": "~~",
+                "confidence": 33,
+                "box": {
+                  "x": 0.27049180327868855,
+                  "y": 0.06896551724137931,
+                  "width": 0.6775956284153005,
+                  "height": 0.08374384236453201
+                }
+              },
+              {
+                "text": "mcrionaL",
+                "confidence": 8,
+                "box": {
+                  "x": 0.7912568306010929,
+                  "y": 0.06502463054187192,
+                  "width": 0.15628415300546447,
+                  "height": 0.11625615763546798
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: PL-736",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.29261083743842364,
+              "width": 0.3109289617486339,
+              "height": 0.05221674876847293
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0546448087431694,
+                  "y": 0.29261083743842364,
+                  "width": 0.10437158469945355,
+                  "height": 0.052216748768472904
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1737704918032787,
+                  "y": 0.2935960591133005,
+                  "width": 0.04480874316939891,
+                  "height": 0.05123152709359606
+                }
+              },
+              {
+                "text": "PL-736",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2355191256830601,
+                  "y": 0.29261083743842364,
+                  "width": 0.13005464480874318,
+                  "height": 0.052216748768472904
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-660",
+            "box": {
+              "x": 0.055191256830601096,
+              "y": 0.4266009852216749,
+              "width": 0.34972677595628415,
+              "height": 0.05418719211822659
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.055191256830601096,
+                  "y": 0.4266009852216749,
+                  "width": 0.12896174863387977,
+                  "height": 0.054187192118226604
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.2010928961748634,
+                  "y": 0.42857142857142855,
+                  "width": 0.04480874316939891,
+                  "height": 0.05123152709359606
+                }
+              },
+              {
+                "text": "FD-660",
+                "confidence": 92,
+                "box": {
+                  "x": 0.2633879781420765,
+                  "y": 0.42857142857142855,
+                  "width": 0.14153005464480875,
+                  "height": 0.05123152709359606
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.055191256830601096,
+              "y": 0.5615763546798029,
+              "width": 0.32732240437158466,
+              "height": 0.054187192118226646
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.055191256830601096,
+                  "y": 0.5576354679802956,
+                  "width": 0.2191256830601093,
+                  "height": 0.07881773399014778
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3005464480874317,
+                  "y": 0.5645320197044335,
+                  "width": 0.08196721311475409,
+                  "height": 0.05123152709359606
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.6995073891625616,
+              "width": 0.32459016393442625,
+              "height": 0.06600985221674871
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0546448087431694,
+                  "y": 0.6995073891625616,
+                  "width": 0.12568306010928962,
+                  "height": 0.052216748768472904
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 95,
+                "box": {
+                  "x": 0.19617486338797815,
+                  "y": 0.6995073891625616,
+                  "width": 0.1830601092896175,
+                  "height": 0.06600985221674877
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 898.00",
+            "box": {
+              "x": 0.053551912568306013,
+              "y": 0.8344827586206897,
+              "width": 0.3830601092896175,
+              "height": 0.05221674876847293
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.053551912568306013,
+                  "y": 0.8354679802955665,
+                  "width": 0.1551912568306011,
+                  "height": 0.05123152709359606
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.22568306010928962,
+                  "y": 0.8354679802955665,
+                  "width": 0.06229508196721312,
+                  "height": 0.05123152709359606
+                }
+              },
+              {
+                "text": "898.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3016393442622951,
+                  "y": 0.8344827586206897,
+                  "width": 0.13497267759562842,
+                  "height": 0.052216748768472904
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1405,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "8b31fe5493473fb23defce627ca73e7d05086c307cc235ca9d6bca5e9b17ca31",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "ReedCoffee ~~ mcrionaL\nOrder ID: PL-736\nRefund ID: FD-660\nDestination: Bank\nPosting ID: NZ-571\nAmount: INR 898.00\nStatus:",
+        "lines": [
+          {
+            "text": "ReedCoffee ~~ mcrionaL",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.0997398091934085,
+              "width": 0.8896174863387979,
+              "height": 0.04076322636600174
+            },
+            "confidence": 28,
+            "words": [
+              {
+                "text": "ReedCoffee",
+                "confidence": 38,
+                "box": {
+                  "x": 0.05191256830601093,
+                  "y": 0.060711188204683436,
+                  "width": 0.21311475409836064,
+                  "height": 0.0797918473547268
+                }
+              },
+              {
+                "text": "~~",
+                "confidence": 36,
+                "box": {
+                  "x": 0.27049180327868855,
+                  "y": 0.060711188204683436,
+                  "width": 0.6775956284153005,
+                  "height": 0.07372072853425846
+                }
+              },
+              {
+                "text": "mcrionaL",
+                "confidence": 10,
+                "box": {
+                  "x": 0.7912568306010929,
+                  "y": 0.05724197745013009,
+                  "width": 0.15628415300546447,
+                  "height": 0.1023417172593235
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: PL-736",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.2575888985255854,
+              "width": 0.3109289617486339,
+              "height": 0.045967042497831734
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0546448087431694,
+                  "y": 0.2575888985255854,
+                  "width": 0.10437158469945355,
+                  "height": 0.04596704249783174
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1737704918032787,
+                  "y": 0.25845620121422375,
+                  "width": 0.04480874316939891,
+                  "height": 0.045099739809193407
+                }
+              },
+              {
+                "text": "PL-736",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2355191256830601,
+                  "y": 0.2575888985255854,
+                  "width": 0.13005464480874318,
+                  "height": 0.04596704249783174
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-660",
+            "box": {
+              "x": 0.055191256830601096,
+              "y": 0.375542064180399,
+              "width": 0.34972677595628415,
+              "height": 0.04770164787510839
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.055191256830601096,
+                  "y": 0.375542064180399,
+                  "width": 0.12896174863387977,
+                  "height": 0.047701647875108416
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.2010928961748634,
+                  "y": 0.37727666955767564,
+                  "width": 0.04480874316939891,
+                  "height": 0.04596704249783174
+                }
+              },
+              {
+                "text": "FD-660",
+                "confidence": 92,
+                "box": {
+                  "x": 0.2633879781420765,
+                  "y": 0.37727666955767564,
+                  "width": 0.14153005464480875,
+                  "height": 0.04596704249783174
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.055191256830601096,
+              "y": 0.49522983521248914,
+              "width": 0.32732240437158466,
+              "height": 0.04770164787510839
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.055191256830601096,
+                  "y": 0.49176062445793584,
+                  "width": 0.2191256830601093,
+                  "height": 0.06851691240242845
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2972677595628415,
+                  "y": 0.49696444058976585,
+                  "width": 0.08524590163934426,
+                  "height": 0.04596704249783174
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: NZ-571",
+            "box": {
+              "x": 0.055191256830601096,
+              "y": 0.614050303555941,
+              "width": 0.3448087431693989,
+              "height": 0.060711188204683464
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.055191256830601096,
+                  "y": 0.614050303555941,
+                  "width": 0.1355191256830601,
+                  "height": 0.060711188204683436
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.20765027322404372,
+                  "y": 0.6157849089332177,
+                  "width": 0.04480874316939891,
+                  "height": 0.04596704249783174
+                }
+              },
+              {
+                "text": "NZ-571",
+                "confidence": 90,
+                "box": {
+                  "x": 0.26939890710382514,
+                  "y": 0.6157849089332177,
+                  "width": 0.13060109289617486,
+                  "height": 0.04596704249783174
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 898.00",
+            "box": {
+              "x": 0.053551912568306013,
+              "y": 0.7346053772766695,
+              "width": 0.3830601092896175,
+              "height": 0.04683434518647012
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.053551912568306013,
+                  "y": 0.7354726799653079,
+                  "width": 0.1551912568306011,
+                  "height": 0.04596704249783174
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.22568306010928962,
+                  "y": 0.7354726799653079,
+                  "width": 0.06229508196721312,
+                  "height": 0.045099739809193407
+                }
+              },
+              {
+                "text": "898.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3016393442622951,
+                  "y": 0.7346053772766695,
+                  "width": 0.13497267759562842,
+                  "height": 0.046834345186470075
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status:",
+            "box": {
+              "x": 0.0546448087431694,
+              "y": 0.852558542931483,
+              "width": 0.12568306010928962,
+              "height": 0.04596704249783179
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0546448087431694,
+                  "y": 0.852558542931483,
+                  "width": 0.12568306010928962,
+                  "height": 0.04596704249783174
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1609,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "497b00f439cf183336dc7d7d471632ef04baeb05d00e11fbde177b52129aa4d8",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 89800,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "destination": "bank",
+        "state": "review",
+        "questions": [
+          "Show the status and direction beside the amount. Success alone cannot establish a credit."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "Show the status and direction beside the amount. Success alone cannot establish a credit."
+      }
+    ],
+    "questions": [
+      "Show the status and direction beside the amount. Success alone cannot establish a credit."
+    ]
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 89800,
+      "destination": "bank",
+      "order": "PL-736",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-660",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 95,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "unknown",
+      "amount": 89800,
+      "destination": "bank",
+      "order": "PL-736",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-660",
+      "posting": "NZ-571",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 96,
+        "value": "",
+        "visible": []
+      },
+      "issues": [
+        "Show the explicit status and direction of this transaction."
+      ],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    }
+  ],
+  "heading": "Review needed before a final amount",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "review",
+        "destination": "bank",
+        "approved": 89800,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "calculation": "Comparison withheld until the evidence is clear.",
+        "questions": [
+          "Show the status and direction beside the amount. Success alone cannot establish a credit."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 89800,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "unknown",
+        "destination": "bank",
+        "amount": 89800,
+        "disposition": "review",
+        "reason": "Show the status and direction beside the amount. Success alone cannot establish a credit.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [
+      "Show the status and direction beside the amount. Success alone cannot establish a credit."
+    ],
+    "note": "My screenshots show a refund approval for ₹898. I cannot complete the comparison from these screenshots. Could you confirm the approved amount, destination and posting references, including any reversals?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 3073,
+  "firstMs": 1466,
+  "calls": []
+}

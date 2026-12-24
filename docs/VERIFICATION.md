@@ -1,8 +1,22 @@
 # Mirage Lens verification
 
-## 23–24 December 2026 · Local row review
+## 24 December 2026 · Recipient checks and production reader
 
-Related [build history](BUILD_LOG.md), [study and controls](../tools/vision/investigate/refunds/STUDY.md) and [privacy notes](PRIVACY.md). The public branch has an earlier prototype. All new work here was tested locally.
+[Open Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) · [Examples](../RESULTS.md) · [Paired scores](../tools/vision/investigate/refunds/round4/RESULTS.md) · [Run the same checks](../tools/vision/investigate/refunds/STUDY.md)
+
+The same ten fabricated ₹400 transcript pairs were run against `00f2c83` and the updated evaluator. The earlier version passed five. It wrongly cleared two different bank accounts, accounts with an identical suffix and two different UPI addresses. The updated check passed all ten. All seven disputes contribute zero and withhold the gap. Both matching identifiers and the generic Bank control preserve the full credit. The last control identifies a payment method only.
+
+- [Permanent probes](../tests/refund-identity.test.ts) include 64 generated account variants, leading zeros, masked positions, role, provider, mixed references, corrections, retries, transaction and purchase dates. The [earlier 12 cases](../tests/refund-safety.test.ts) remain active.
+- [Real uploads](../tests/refund-identity.spec.ts) render fresh account and UPI examples. Check both originals, the corrected version, rescan, HTML, JSON, redaction and removal. [Pixel checks](../tests/refund-reground.spec.ts) exercise OCR on renamed images, independently changed digits and missing currency. The approved amounts on 03 and 18 are recoverable, although the credits still require review.
+- [Current results against the 30 known cases](../tools/vision/investigate/refunds/round4/regression.json) include the exact counted references and totals for each decision. OCR and assisted review both meet strict evidence requirements on all 30. On 11, two separate ₹290 credits make ₹580. On 15, ₹900 matches. On 16, ₹901 shown against ₹900 means a ₹1 excess. On 17, ₹900 pending leaves ₹900 unexplained. No human corrections.
+- A WebKit scan stalled in an initial run. A refund read can now replace a stalled OCR worker once within the same 75-second allowance. An existing partial result is kept. User cancellation never starts another attempt. A separately injected worker stall exercises both exits.
+- A row belonging to a different order is excluded even when its refund ID matches the approval. A new warning opens this original row. The [scored miss](../tools/vision/investigate/refunds/round4/captures/assisted-39.json) remains a miss because the ledger shows a gap while the expected decision is review. No model call was appropriate for the legible text.
+
+The new measurements predate this timeout recovery and the explanatory warning. They retain original observations and wall times. The release verifier recomputes results and reports before checking the seal. See [deployment checks](DEPLOY.md) and the separate [participant and device protocol](../submission/USABILITY.md).
+
+## Archived · 23–24 December 2026 · Local row review
+
+Related [build history](BUILD_LOG.md), [study and controls](../tools/vision/investigate/refunds/STUDY.md) and [privacy notes](PRIVACY.md). The following observations describe the earlier local prototype.
 
 | Before | Check on the next release |
 | --- | --- |

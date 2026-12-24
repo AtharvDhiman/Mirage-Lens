@@ -2,11 +2,23 @@
 
 **Did the store send the whole refund?** A ₹400 approval, ₹250 credit and ₹150 marked *Initiated* still leave ₹150 to check. Select a statement row to see the evidence. Lens compares the documents you provide. It cannot establish that a bank settled a transfer.
 
-[Three cases and results](RESULTS.md) · [Repeat the studies](tools/vision/investigate/refunds/STUDY.md) · [Desktop row](submission/row-review-desktop.png) · [Narrow row](submission/row-review-mobile.png) · [Privacy](docs/PRIVACY.md) · [Published prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund)
+[Three cases and results](RESULTS.md) · [Repeat the studies](tools/vision/investigate/refunds/STUDY.md) · [Desktop row](submission/row-review-desktop.png) · [Narrow row](submission/row-review-mobile.png) · [Privacy](docs/PRIVACY.md) · [Open Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund)
 
-This is a **local pre-event release** on `codex/visionpsy`. Use this checkout for row inspection and selective VisionPsy2 checks. The public site still serves the earlier rupee-recognition release.
+**Did the credit go to the right place?** Open [Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) and select **Use my screenshots**. Add an approval and the corresponding bank posting. Look at **Why this row?** for the reference, amount, direction and excluded balance. A shared amount or the same last four digits cannot prove who received the money. A generic bank label only verifies the method. If two visible account numbers or UPI addresses differ, the disputed credit contributes zero and the app withholds the gap.
 
-In the new [30-packet study](tools/vision/investigate/refunds/round3/RESULTS.md) both OCR and assisted review got 26 decisions and 24 strict evidence matches. All eight required holds were preserved. Four readable cases still needed review. Keep **OCR only** for routine scans. Use **Assisted review** for a second look at a specific status, posting or column. It takes longer and did not improve aggregate accuracy on this split.
+Use **OCR only** for a first pass. **Assisted review** can ask VisionPsy2 about an unresolved field locally. A separate checkbox requests a second look at a clear transfer. **VisionPsy2 only** requires manual checks before an apparent match can clear. See the [40-case comparison](tools/vision/investigate/refunds/round4/RESULTS.md) and [what was tested](docs/VERIFICATION.md). All December work predates the January event.
+
+### Try two fictional cases
+
+[Volunteer study](https://atharvdhiman.github.io/Mirage-Lens/#/refund/study) · [Test your device](https://atharvdhiman.github.io/Mirage-Lens/#/refund/device) · [Private return instructions](submission/USABILITY.md)
+
+<img src="tools/vision/investigate/refunds/pilot/study.png" width="164" height="164" alt="QR code for the voluntary comparison study">
+
+Participation is optional. Use the fictional examples provided. Check the download size before enabling the model. You can stop at any time. No answer is sent automatically. Do not post a private result in an issue.
+
+In 40 newly frozen fictional cases, assisted review scored **38/40** on both decisions and supporting evidence. OCR and the disabled-response control each scored 31/40. Seven faint statuses accounted for all seven wins. The reader held a readable reference and displayed a gap on a disputed order. [Inspect both misses and the seven wins](RESULTS.md).
+
+In the earlier [30-packet study](tools/vision/investigate/refunds/round3/RESULTS.md) both OCR and assisted review got 26 decisions and 24 strict evidence matches. All eight required holds were preserved. Four readable cases still needed review. The current reader rechecks these images separately. Its regression scores are distinct from performance on new material.
 
 ### Start locally
 

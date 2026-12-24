@@ -274,6 +274,7 @@ function recognize(
   signal: AbortSignal,
   progress: Progress,
   locations: boolean,
+  deadlineMs = 75000,
 ): Promise<TextScan> {
   return new Promise((resolve, reject) => {
     let stop = () => {}
@@ -294,7 +295,7 @@ function recognize(
         )
     }
     const cancel = () => finish(undefined, cancelled)
-    const timer = window.setTimeout(() => finish(fallback, timedOut), 75000)
+    const timer = window.setTimeout(() => finish(fallback, timedOut), deadlineMs)
     signal.addEventListener('abort', cancel, { once: true })
     if (signal.aborted) return cancel()
     if (!validSize(image)) return finish(undefined, 'Choose a readable image up to 8 megapixels.')
@@ -427,7 +428,15 @@ export async function scanText(
   signal: AbortSignal,
   progress: Progress,
 ): Promise<TextScan> {
-  return recognize(image, signal, progress, true)
+  // Restart a stalled OCR worker once within the original 75-second budget.
+  // Never retry cancellations or replace an existing low-confidence reading.
+  try {
+    return await recognize(image, signal, progress, true, 15000)
+  } catch (error) {
+    if (signal.aborted || !(error instanceof Error) || error.message !== timedOut) throw error
+    progress('Text reader stalled. Retrying once')
+    return recognize(image, signal, progress, true, 60000)
+  }
 }
 
 export async function browserRead(

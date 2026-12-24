@@ -14,6 +14,12 @@ The local exports use image and record aliases. They omit raw text, account deta
 
 The [exercise](../submission/USABILITY.md) is voluntary. Its separate, opt-in JSON contains fictional task responses, familiarity, timing and edit counts. No automatic submission occurs. No one was contacted. Practice data stays separate from participant data.
 
+## Beneficiary and pilot data
+
+Original identifiers, including the positions of mask characters, remain in the local review. The short comparison labels conceal complete account numbers and UPI addresses. Seeing a match in the app does not verify a bank account. Check the full original locally before confirming any field. Replacing or clearing a case invalidates prior readings. Do not paste a statement or account details into a feedback channel.
+
+The [versioned comparison](../submission/USABILITY.md) and device diagnostic operate on fictional records. They can generate a one-session random identifier for duplicate detection. Anonymous output can include the release ID, coarse platform or runtime, elapsed times, prior exposure and choices. Check the preview before consenting to download. The app has no collection endpoint. Use a trusted private channel only. The local importer keeps practice, automated and self-reported independent sessions separate. Never add these files or identifying logs to the public repository.
+
 ## Research boundary
 
-The [test harness](../tools/vision/investigate/refunds/round3/capture.mjs) intentionally saves raw model outputs, OCR geometry and transaction IDs for hash-checked fictional fixtures only. It has a dedicated browser profile and a restricted network policy. It observes the shipping app through Playwright. No test recorder is included in the static deployment. Keep the source archive, logs and study directory outside Pages.
+The [test harness](../tools/vision/investigate/refunds/round4/capture.mjs) intentionally saves raw model outputs, OCR geometry and transaction IDs for hash-checked fictional fixtures only. It has a dedicated browser profile and a restricted network policy. It observes the shipping app through Playwright. No test recorder is included in the static deployment. Keep the source archive, logs and study directory outside Pages.

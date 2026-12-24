@@ -2,7 +2,7 @@
 
 ### Refund Investigator on GitHub Pages
 
-The [public prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund) uses earlier source `1f34207` on Pages commit `2acb254`. The row review release was prepared locally. No remote branch, account or hosted media changed. See the [verification log](VERIFICATION.md) for tested revisions.
+The [public app](https://atharvdhiman.github.io/Mirage-Lens/#/refund) uses the root of the `codex/pages` branch in AtharvDhiman/Mirage-Lens. The human-readable source is on `codex/visionpsy`. It builds for the nested `/Mirage-Lens/` path. See [verification](VERIFICATION.md) for scope and [the study guide](../tools/vision/investigate/refunds/STUDY.md) for the independent model and OCR runs.
 
 ### Local verification
 
@@ -14,6 +14,7 @@ npm run check
 npm run refund:regression
 npm run refund:regression -- --webkit
 npm run refund:v3:browser
+npm run refund:v4:browser
 npm run refund:site
 npm run refund:smoke -- --device
 npm run refund:preview
@@ -22,6 +23,19 @@ npm run refund:preview
 The preview serves [the nested local route](http://127.0.0.1:4199/Mirage-Lens/#/refund). Set `LENS_PREVIEW_PORT` to another unoccupied port if required. The site command stages an immutable folder under `.tmp/site-…/Mirage-Lens/` from the current build, with a sibling integrity manifest. It includes `.nojekyll`, checks, relative reader assets, licenses and example PNGs. It excludes the inlined standalone file and the existing media subtree. Open `dist/Mirage.html` directly and choose Check a refund for offline practice or manual entry. After changes rebuild and stage again. Smoke tests require the matching staged build. WebKit runs if installed.
 
 To prepare a new source package, review `node tools/handoff.mjs --lens-review`, commit the intended files, then use `npm run handoff:lens` once. It reads the checked-out source revision and refuses existing destinations. Check the sidecar, per-file manifest and ZIP via `node tools/handoff.mjs --lens-verify path/to/archive.zip` from the source tree. Distribute only the reviewed archive. It intentionally omits recording-dependent files and cached weights. Legacy release scripts remain in the full repository.
+
+### Verify an authorized release
+
+Fetch the two named branches, verify fast-forward ancestry and review the actual outgoing range. Push only after the clean source, ZIP, install and static checks pass. In a separate worktree based on the current Pages branch, verify the exact source SHA and every manifest file hash. Overlay those paths only and retire obsolete generated assets only when their ownership is proven against the preceding manifest. Check that existing unrelated files, custom domain settings and the entire media tree remain unchanged. Confirm ancestry again before updating Pages. Check successful deployment separately from Git push. Verify a fresh and a returning browser and the decoded asset bytes.
+
+```sh
+npm run refund:v4:public -- <full-source-SHA>
+npm run refund:regression -- --live
+npm run refund:regression -- --live --webkit
+npm run refund:pilot:browser -- --live --source=<full-source-SHA>
+```
+
+For public file-input tests in a separate PowerShell session set `$env:LENS_IDENTITY_LIVE='1'` and `$env:LENS_V4_LIVE='1'`, then run `npm.cmd run refund:v4:images`. Set `$env:LENS_IDENTITY_WEBKIT='1'` and run `npx.cmd playwright test tests/refund-identity.spec.ts` for a separate WebKit check. The actual public model test requires explicit consent, the matching local build and a dedicated profile. See the research guide.
 
 ### Existing public routes
 

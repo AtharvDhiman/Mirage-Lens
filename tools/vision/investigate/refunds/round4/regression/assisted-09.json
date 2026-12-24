@@ -1,0 +1,858 @@
+{
+  "id": "09",
+  "arm": "assisted",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Linden Goods FICTIONAL\nReturn notice\nOrder ID: LG-8072\nRefund ID: PT-1934\nDestination: Bank\nStatus: Approved\nAmount: INR 1,180.44",
+        "lines": [
+          {
+            "text": "Linden Goods FICTIONAL",
+            "box": {
+              "x": 0.061130922058074376,
+              "y": 0.09183673469387756,
+              "width": 0.8767193071828834,
+              "height": 0.03453689167974881
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Linden",
+                "confidence": 96,
+                "box": {
+                  "x": 0.061130922058074376,
+                  "y": 0.09183673469387756,
+                  "width": 0.09169638308711156,
+                  "height": 0.03453689167974882
+                }
+              },
+              {
+                "text": "Goods",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1660723382577687,
+                  "y": 0.09262166405023547,
+                  "width": 0.09016811003565971,
+                  "height": 0.033751962323390894
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 95,
+                "box": {
+                  "x": 0.8074375955170657,
+                  "y": 0.09654631083202511,
+                  "width": 0.130412633723892,
+                  "height": 0.023547880690737835
+                }
+              }
+            ]
+          },
+          {
+            "text": "Return notice",
+            "box": {
+              "x": 0.06164034640855833,
+              "y": 0.2488226059654631,
+              "width": 0.3173713703515028,
+              "height": 0.05886970172684461
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Return",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06164034640855833,
+                  "y": 0.25274725274725274,
+                  "width": 0.1543555781966378,
+                  "height": 0.054945054945054944
+                }
+              },
+              {
+                "text": "notice",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2338257768721345,
+                  "y": 0.2488226059654631,
+                  "width": 0.14518593988792663,
+                  "height": 0.05886970172684458
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: LG-8072",
+            "box": {
+              "x": 0.06062149770759042,
+              "y": 0.39324960753532184,
+              "width": 0.3280692817116658,
+              "height": 0.043171114599686033
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06062149770759042,
+                  "y": 0.39324960753532184,
+                  "width": 0.09933774834437085,
+                  "height": 0.04317111459968603
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.17473255221599593,
+                  "y": 0.39324960753532184,
+                  "width": 0.04228222109016811,
+                  "height": 0.0423861852433281
+                }
+              },
+              {
+                "text": "LG-8072",
+                "confidence": 90,
+                "box": {
+                  "x": 0.23331635252165053,
+                  "y": 0.39324960753532184,
+                  "width": 0.1553744268976057,
+                  "height": 0.0423861852433281
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: PT-1934",
+            "box": {
+              "x": 0.06164034640855833,
+              "y": 0.48665620094191525,
+              "width": 0.34793683138054,
+              "height": 0.044740973312401844
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06164034640855833,
+                  "y": 0.48665620094191525,
+                  "width": 0.12277126846663271,
+                  "height": 0.044740973312401885
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.20071319409067753,
+                  "y": 0.48822605965463106,
+                  "width": 0.04279164544065207,
+                  "height": 0.04317111459968603
+                }
+              },
+              {
+                "text": "PT-1934",
+                "confidence": 89,
+                "box": {
+                  "x": 0.2598064187468161,
+                  "y": 0.48822605965463106,
+                  "width": 0.1497707590422822,
+                  "height": 0.04317111459968603
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.06164034640855833,
+              "y": 0.5824175824175825,
+              "width": 0.3132959755476312,
+              "height": 0.04474097331240179
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06164034640855833,
+                  "y": 0.5792778649921507,
+                  "width": 0.2088639836984208,
+                  "height": 0.05729984301412873
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.29495669893020887,
+                  "y": 0.5839874411302983,
+                  "width": 0.07997962302598065,
+                  "height": 0.0423861852433281
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.06062149770759042,
+              "y": 0.6789638932496075,
+              "width": 0.31074885379521144,
+              "height": 0.054160125588697094
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06062149770759042,
+                  "y": 0.6789638932496075,
+                  "width": 0.12022414671421294,
+                  "height": 0.04317111459968603
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 96,
+                "box": {
+                  "x": 0.195618950585838,
+                  "y": 0.6789638932496075,
+                  "width": 0.17575140091696384,
+                  "height": 0.05416012558869702
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,180.44",
+            "box": {
+              "x": 0.059602649006622516,
+              "y": 0.8461538461538461,
+              "width": 0.43657666836474784,
+              "height": 0.06043956043956045
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.059602649006622516,
+                  "y": 0.8461538461538461,
+                  "width": 0.16811003565970453,
+                  "height": 0.04945054945054945
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.24605196128374937,
+                  "y": 0.8461538461538461,
+                  "width": 0.06775343861436577,
+                  "height": 0.04866562009419152
+                }
+              },
+              {
+                "text": "1,180.44",
+                "confidence": 94,
+                "box": {
+                  "x": 0.3280692817116658,
+                  "y": 0.8461538461538461,
+                  "width": 0.16811003565970453,
+                  "height": 0.06043956043956044
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 768,
+        "modelMs": 0,
+        "routes": [
+          {
+            "identity": "r3-1gkemmo-1wj8qx8",
+            "kind": "status",
+            "region": {
+              "x": 0,
+              "y": 0.007221350078492936,
+              "width": 1,
+              "height": 0.9839874411302983
+            },
+            "priority": 0,
+            "reason": "No unresolved visual field.",
+            "state": "skipped"
+          }
+        ]
+      },
+      "digest": "ca6a76f983927af0fa0f30a5ddb8a888c0a0fea1813f30172e69388a8123b28f",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Linden Goods FICTIONAL\nBank activity\nOrder ID: LG-8072\nRefund ID: PT-1934\nDestination: Bank\nPosting ID: BK-** x\nStatus: Credited\nAmount: INR 1,180.44",
+        "lines": [
+          {
+            "text": "Linden Goods FICTIONAL",
+            "box": {
+              "x": 0.0608,
+              "y": 0.08402100525131283,
+              "width": 0.8773333333333334,
+              "height": 0.030757689422355586
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Linden",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0608,
+                  "y": 0.08402100525131283,
+                  "width": 0.09226666666666666,
+                  "height": 0.03075768942235559
+                }
+              },
+              {
+                "text": "Goods",
+                "confidence": 96,
+                "box": {
+                  "x": 0.16586666666666666,
+                  "y": 0.08477119279819954,
+                  "width": 0.09013333333333333,
+                  "height": 0.030007501875468866
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 95,
+                "box": {
+                  "x": 0.8074666666666667,
+                  "y": 0.08852213053263316,
+                  "width": 0.13066666666666665,
+                  "height": 0.021005251312828207
+                }
+              }
+            ]
+          },
+          {
+            "text": "Bank activity",
+            "box": {
+              "x": 0.06133333333333333,
+              "y": 0.22730682670667668,
+              "width": 0.3077333333333333,
+              "height": 0.06751687921980493
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06133333333333333,
+                  "y": 0.23030757689422354,
+                  "width": 0.11626666666666667,
+                  "height": 0.05101275318829707
+                }
+              },
+              {
+                "text": "activity",
+                "confidence": 96,
+                "box": {
+                  "x": 0.192,
+                  "y": 0.22730682670667668,
+                  "width": 0.17706666666666668,
+                  "height": 0.06751687921980495
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: LG-8072",
+            "box": {
+              "x": 0.06026666666666667,
+              "y": 0.35858964741185295,
+              "width": 0.3285333333333333,
+              "height": 0.03975993998499627
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 94,
+                "box": {
+                  "x": 0.06026666666666667,
+                  "y": 0.35858964741185295,
+                  "width": 0.09973333333333333,
+                  "height": 0.03975993998499625
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.17493333333333333,
+                  "y": 0.35933983495873967,
+                  "width": 0.042133333333333335,
+                  "height": 0.03825956489122281
+                }
+              },
+              {
+                "text": "LG-8072",
+                "confidence": 89,
+                "box": {
+                  "x": 0.2336,
+                  "y": 0.35858964741185295,
+                  "width": 0.1552,
+                  "height": 0.03900975243810953
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: PT-1934",
+            "box": {
+              "x": 0.06133333333333333,
+              "y": 0.4441110277569392,
+              "width": 0.34826666666666667,
+              "height": 0.041260315078769705
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06133333333333333,
+                  "y": 0.4441110277569392,
+                  "width": 0.1232,
+                  "height": 0.04126031507876969
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 91,
+                "box": {
+                  "x": 0.20106666666666667,
+                  "y": 0.4463615903975994,
+                  "width": 0.042666666666666665,
+                  "height": 0.03825956489122281
+                }
+              },
+              {
+                "text": "PT-1934",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2597333333333333,
+                  "y": 0.44561140285071266,
+                  "width": 0.14986666666666668,
+                  "height": 0.03975993998499625
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.06133333333333333,
+              "y": 0.5318829707426856,
+              "width": 0.3136,
+              "height": 0.04051012753188299
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06133333333333333,
+                  "y": 0.5318829707426856,
+                  "width": 0.20906666666666668,
+                  "height": 0.04051012753188297
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2869333333333333,
+                  "y": 0.5333833458364591,
+                  "width": 0.088,
+                  "height": 0.03900975243810953
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: BK-** x",
+            "box": {
+              "x": 0.06133333333333333,
+              "y": 0.6189047261815454,
+              "width": 0.33973333333333333,
+              "height": 0.05101275318829712
+            },
+            "confidence": 69,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.06133333333333333,
+                  "y": 0.6189047261815454,
+                  "width": 0.1296,
+                  "height": 0.05101275318829707
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.20693333333333333,
+                  "y": 0.6204051012753188,
+                  "width": 0.0432,
+                  "height": 0.03825956489122281
+                }
+              },
+              {
+                "text": "BK-**",
+                "confidence": 46,
+                "box": {
+                  "x": 0.26613333333333333,
+                  "y": 0.6204051012753188,
+                  "width": 0.13493333333333332,
+                  "height": 0.03825956489122281
+                }
+              },
+              {
+                "text": "x",
+                "confidence": 42,
+                "box": {
+                  "x": 0.38506666666666667,
+                  "y": 0.614403600900225,
+                  "width": 0.0176,
+                  "height": 0.058514628657164294
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Credited",
+            "box": {
+              "x": 0.06026666666666667,
+              "y": 0.7036759189797449,
+              "width": 0.28906666666666664,
+              "height": 0.04051012753188299
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.06026666666666667,
+                  "y": 0.7051762940735183,
+                  "width": 0.12053333333333334,
+                  "height": 0.03900975243810953
+                }
+              },
+              {
+                "text": "Credited",
+                "confidence": 95,
+                "box": {
+                  "x": 0.1968,
+                  "y": 0.7036759189797449,
+                  "width": 0.15253333333333333,
+                  "height": 0.04051012753188297
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 1,180.44",
+            "box": {
+              "x": 0.05973333333333333,
+              "y": 0.859714928732183,
+              "width": 0.4362666666666667,
+              "height": 0.0547636909227307
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.05973333333333333,
+                  "y": 0.859714928732183,
+                  "width": 0.168,
+                  "height": 0.0450112528132033
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.2464,
+                  "y": 0.859714928732183,
+                  "width": 0.0672,
+                  "height": 0.04426106526631658
+                }
+              },
+              {
+                "text": "1,180.44",
+                "confidence": 95,
+                "box": {
+                  "x": 0.32853333333333334,
+                  "y": 0.859714928732183,
+                  "width": 0.16746666666666668,
+                  "height": 0.05476369092273068
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 819,
+        "modelMs": 0,
+        "routes": [
+          {
+            "identity": "r3-2b5wez-qv4qbn",
+            "kind": "posting",
+            "region": {
+              "x": 0,
+              "y": 0.5422355588897224,
+              "width": 1,
+              "height": 0.44891222805701425
+            },
+            "priority": 0,
+            "reason": "Masked digits need an unobscured document.",
+            "state": "skipped"
+          }
+        ]
+      },
+      "digest": "5fcfb344c70906457c3d70e731c77ca5a78900460c07a12893ff689d9d6d3312",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 118044,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "destination": "bank",
+        "state": "review",
+        "questions": [
+          "Check the disputed fields on this row against a clear original."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "Check the disputed fields on this row against a clear original."
+      }
+    ],
+    "questions": [
+      "Check the disputed fields on this row against a clear original."
+    ]
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 118044,
+      "destination": "bank",
+      "order": "LG-8072",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "PT-1934",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 4,
+        "endLine": 4,
+        "confidence": 96,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "posted",
+      "amount": 118044,
+      "destination": "bank",
+      "order": "LG-8072",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "PT-1934",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 4,
+        "endLine": 4,
+        "confidence": 96,
+        "value": "",
+        "visible": []
+      },
+      "issues": [
+        "Check the complete reference, including leading zeroes."
+      ],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        5,
+        6,
+        7
+      ],
+      "excluded": [],
+      "direction": "credit"
+    }
+  ],
+  "heading": "Review needed before a final amount",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "review",
+        "destination": "bank",
+        "approved": 118044,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "calculation": "Comparison withheld until the evidence is clear.",
+        "questions": [
+          "Check the disputed fields on this row against a clear original."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 118044,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "bank",
+        "amount": 118044,
+        "disposition": "review",
+        "reason": "Check the disputed fields on this row against a clear original.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [
+      "Check the disputed fields on this row against a clear original."
+    ],
+    "note": "My screenshots show a refund approval for ₹1,180.44. I cannot complete the comparison from these screenshots. Could you confirm the approved amount, destination and posting references, including any reversals?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 1612,
+  "firstMs": 791,
+  "calls": []
+}

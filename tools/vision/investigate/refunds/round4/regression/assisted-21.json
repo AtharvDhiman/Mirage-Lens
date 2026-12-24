@@ -1,0 +1,859 @@
+{
+  "id": "21",
+  "arm": "assisted",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Cloud Loom FICTIONAL\nOrder ID: CL-9046\nRefund ID: SN-2482\nDestination: UPI\nApproval date: 2026-02-19\nStatus: Approved\nAmount: INR 336.25",
+        "lines": [
+          {
+            "text": "Cloud Loom FICTIONAL",
+            "box": {
+              "x": 0.04960835509138381,
+              "y": 0.0944,
+              "width": 0.900261096605744,
+              "height": 0.044
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Cloud",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04960835509138381,
+                  "y": 0.0944,
+                  "width": 0.10704960835509138,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "Loom",
+                "confidence": 96,
+                "box": {
+                  "x": 0.17180156657963447,
+                  "y": 0.0944,
+                  "width": 0.09973890339425587,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.8120104438642297,
+                  "y": 0.1032,
+                  "width": 0.13785900783289817,
+                  "height": 0.0248
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: CL-9046",
+            "box": {
+              "x": 0.0898172323759791,
+              "y": 0.2784,
+              "width": 0.34360313315926894,
+              "height": 0.04400000000000004
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 94,
+                "box": {
+                  "x": 0.0898172323759791,
+                  "y": 0.2784,
+                  "width": 0.10496083550913839,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.208355091383812,
+                  "y": 0.2784,
+                  "width": 0.04543080939947781,
+                  "height": 0.0432
+                }
+              },
+              {
+                "text": "CL-9046",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2689295039164491,
+                  "y": 0.2784,
+                  "width": 0.16449086161879894,
+                  "height": 0.044
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: SN-2482",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.3784,
+              "width": 0.3718015665796345,
+              "height": 0.045599999999999974
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.3784,
+                  "width": 0.12741514360313316,
+                  "height": 0.0456
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.2349869451697128,
+                  "y": 0.38,
+                  "width": 0.044386422976501305,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "SN-2482",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2950391644908616,
+                  "y": 0.38,
+                  "width": 0.16762402088772846,
+                  "height": 0.044
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: UPI",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.4832,
+              "width": 0.2924281984334204,
+              "height": 0.044800000000000006
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.4832,
+                  "width": 0.21618798955613577,
+                  "height": 0.0448
+                }
+              },
+              {
+                "text": "UPI",
+                "confidence": 95,
+                "box": {
+                  "x": 0.3237597911227154,
+                  "y": 0.484,
+                  "width": 0.05953002610966057,
+                  "height": 0.044
+                }
+              }
+            ]
+          },
+          {
+            "text": "Approval date: 2026-02-19",
+            "box": {
+              "x": 0.08877284595300261,
+              "y": 0.5864,
+              "width": 0.5075718015665797,
+              "height": 0.055199999999999916
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Approval",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08877284595300261,
+                  "y": 0.5864,
+                  "width": 0.16344647519582245,
+                  "height": 0.0552
+                }
+              },
+              {
+                "text": "date:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2678851174934726,
+                  "y": 0.5864,
+                  "width": 0.08825065274151436,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "2026-02-19",
+                "confidence": 95,
+                "box": {
+                  "x": 0.3723237597911227,
+                  "y": 0.5864,
+                  "width": 0.22402088772845952,
+                  "height": 0.044
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.0898172323759791,
+              "y": 0.6904,
+              "width": 0.3216710182767624,
+              "height": 0.05520000000000003
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0898172323759791,
+                  "y": 0.6904,
+                  "width": 0.12480417754569191,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 96,
+                "box": {
+                  "x": 0.2297650130548303,
+                  "y": 0.6904,
+                  "width": 0.18172323759791123,
+                  "height": 0.0552
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 336.25",
+            "box": {
+              "x": 0.08877284595300261,
+              "y": 0.7944,
+              "width": 0.37597911227154046,
+              "height": 0.04400000000000004
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.08877284595300261,
+                  "y": 0.7944,
+                  "width": 0.1535248041775457,
+                  "height": 0.044
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.2590078328981723,
+                  "y": 0.7944,
+                  "width": 0.06161879895561358,
+                  "height": 0.0432
+                }
+              },
+              {
+                "text": "336.25",
+                "confidence": 95,
+                "box": {
+                  "x": 0.3342036553524804,
+                  "y": 0.7944,
+                  "width": 0.13054830287206268,
+                  "height": 0.0432
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 993,
+        "modelMs": 0,
+        "routes": [
+          {
+            "identity": "r3-72e9l9-lg9mtb",
+            "kind": "status",
+            "region": {
+              "x": 0,
+              "y": 0.01711999999999997,
+              "width": 1,
+              "height": 0.89856
+            },
+            "priority": 0,
+            "reason": "No unresolved visual field.",
+            "state": "skipped"
+          }
+        ]
+      },
+      "digest": "0c80ad8b955bcc3134af1126d0cd45add032c5f97f0c0a1ec48862d5b33b5189",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Cloud Loom FICTIONAL\nOrder ID: CL-9046\nRefund ID: SN-2482\nDestination: UPI\nPosting ID: MB-649\nINR 336.25 will be\ncredited\nin 5 days",
+        "lines": [
+          {
+            "text": "Cloud Loom FICTIONAL",
+            "box": {
+              "x": 0.04960835509138381,
+              "y": 0.09056024558710668,
+              "width": 0.900261096605744,
+              "height": 0.042210283960092104
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Cloud",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04960835509138381,
+                  "y": 0.09056024558710668,
+                  "width": 0.10704960835509138,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "Loom",
+                "confidence": 96,
+                "box": {
+                  "x": 0.17180156657963447,
+                  "y": 0.09056024558710668,
+                  "width": 0.09973890339425587,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.8120104438642297,
+                  "y": 0.09900230237912509,
+                  "width": 0.13785900783289817,
+                  "height": 0.023791250959324637
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: CL-9046",
+            "box": {
+              "x": 0.0898172323759791,
+              "y": 0.2670759785111282,
+              "width": 0.34360313315926894,
+              "height": 0.042210283960092077
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0898172323759791,
+                  "y": 0.2670759785111282,
+                  "width": 0.10496083550913839,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.208355091383812,
+                  "y": 0.2670759785111282,
+                  "width": 0.04543080939947781,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "CL-9046",
+                "confidence": 91,
+                "box": {
+                  "x": 0.2689295039164491,
+                  "y": 0.2670759785111282,
+                  "width": 0.16449086161879894,
+                  "height": 0.0422102839600921
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: SN-2482",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.363008442056792,
+              "width": 0.3718015665796345,
+              "height": 0.04451266308518803
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.363008442056792,
+                  "width": 0.12741514360313316,
+                  "height": 0.044512663085188024
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.2349869451697128,
+                  "y": 0.3645433614735226,
+                  "width": 0.044386422976501305,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "SN-2482",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2950391644908616,
+                  "y": 0.3645433614735226,
+                  "width": 0.16762402088772846,
+                  "height": 0.042977743668457406
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: UPI",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.4635456638526477,
+              "width": 0.2924281984334204,
+              "height": 0.04374520337682275
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.4635456638526477,
+                  "width": 0.21618798955613577,
+                  "height": 0.043745203376822715
+                }
+              },
+              {
+                "text": "UPI",
+                "confidence": 95,
+                "box": {
+                  "x": 0.3237597911227154,
+                  "y": 0.46508058326937834,
+                  "width": 0.05953002610966057,
+                  "height": 0.0422102839600921
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: MB-649",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.5610130468150422,
+              "width": 0.36292428198433424,
+              "height": 0.05525709900230247
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.5610130468150422,
+                  "width": 0.13368146214099216,
+                  "height": 0.05525709900230238
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.24177545691906005,
+                  "y": 0.5625479662317728,
+                  "width": 0.04386422976501306,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "MB-649",
+                "confidence": 92,
+                "box": {
+                  "x": 0.3028720626631854,
+                  "y": 0.5625479662317728,
+                  "width": 0.15091383812010445,
+                  "height": 0.0422102839600921
+                }
+              }
+            ]
+          },
+          {
+            "text": "INR 336.25 will be",
+            "box": {
+              "x": 0.09086161879895562,
+              "y": 0.656945510360706,
+              "width": 0.3347258485639687,
+              "height": 0.04374520337682275
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "INR",
+                "confidence": 96,
+                "box": {
+                  "x": 0.09086161879895562,
+                  "y": 0.6584804297774367,
+                  "width": 0.060574412532637074,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "336.25",
+                "confidence": 96,
+                "box": {
+                  "x": 0.16605744125326372,
+                  "y": 0.6584804297774367,
+                  "width": 0.1289817232375979,
+                  "height": 0.0422102839600921
+                }
+              },
+              {
+                "text": "will",
+                "confidence": 96,
+                "box": {
+                  "x": 0.30913838120104437,
+                  "y": 0.656945510360706,
+                  "width": 0.05796344647519582,
+                  "height": 0.043745203376822715
+                }
+              },
+              {
+                "text": "be",
+                "confidence": 96,
+                "box": {
+                  "x": 0.3827676240208877,
+                  "y": 0.6584804297774367,
+                  "width": 0.042819843342036555,
+                  "height": 0.0422102839600921
+                }
+              }
+            ]
+          },
+          {
+            "text": "credited",
+            "box": {
+              "x": 0.08929503916449086,
+              "y": 0.7352264006139677,
+              "width": 0.15091383812010445,
+              "height": 0.04451266308518809
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "credited",
+                "confidence": 96,
+                "box": {
+                  "x": 0.08929503916449086,
+                  "y": 0.7352264006139677,
+                  "width": 0.15091383812010445,
+                  "height": 0.044512663085188024
+                }
+              }
+            ]
+          },
+          {
+            "text": "in 5 days",
+            "box": {
+              "x": 0.09033942558746737,
+              "y": 0.8158096699923254,
+              "width": 0.16344647519582245,
+              "height": 0.05525709900230236
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "in",
+                "confidence": 96,
+                "box": {
+                  "x": 0.09033942558746737,
+                  "y": 0.8158096699923254,
+                  "width": 0.028198433420365536,
+                  "height": 0.043745203376822715
+                }
+              },
+              {
+                "text": "5",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1342036553524804,
+                  "y": 0.8181120491174213,
+                  "width": 0.018798955613577025,
+                  "height": 0.04144282425172678
+                }
+              },
+              {
+                "text": "days",
+                "confidence": 96,
+                "box": {
+                  "x": 0.16762402088772846,
+                  "y": 0.8181120491174213,
+                  "width": 0.08616187989556136,
+                  "height": 0.052954719877206444
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1117,
+        "modelMs": 0,
+        "routes": [
+          {
+            "identity": "r3-kb46nc-113koqs",
+            "kind": "status",
+            "region": {
+              "x": 0,
+              "y": 0.4836531082118187,
+              "width": 1,
+              "height": 0.46477359938603247
+            },
+            "priority": 0,
+            "reason": "No unresolved visual field.",
+            "state": "skipped"
+          }
+        ]
+      },
+      "digest": "23774e0b4613e39a4b01bc288c525a064c85794817428d9d02bb609542fb3612",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 33625,
+        "credited": 0,
+        "initiated": 33625,
+        "gap": 33625,
+        "destination": "bank",
+        "state": "gap",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "pending",
+        "reason": "Matches the refund ID. This transfer has started. A posted credit is still needed."
+      }
+    ],
+    "questions": []
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 33625,
+      "destination": "bank",
+      "order": "CL-9046",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "SN-2482",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "2026-02-19",
+      "dateKind": "approval",
+      "instrument": "upi",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "upi",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 95,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "pending",
+      "amount": 33625,
+      "destination": "bank",
+      "order": "CL-9046",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "SN-2482",
+      "posting": "MB-649",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "upi",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "upi",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 95,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    }
+  ],
+  "heading": "₹336.25 still unaccounted for in these screenshots",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "gap",
+        "destination": "bank",
+        "approved": 33625,
+        "credited": 0,
+        "initiated": 33625,
+        "gap": 33625,
+        "calculation": "₹336.25 approved − ₹0 net credited = ₹336.25 unaccounted for",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 33625,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "pending",
+        "destination": "bank",
+        "amount": 33625,
+        "disposition": "pending",
+        "reason": "Matches the refund ID. This transfer has started. A posted credit is still needed.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [],
+    "note": "My screenshots show a refund approval for ₹336.25. I can identify ₹0 in net posted credits. Another ₹336.25 is marked initiated or pending. Could you confirm the status and destination of the remaining ₹336.25 and share any posting references?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 2145,
+  "firstMs": 1026,
+  "calls": []
+}

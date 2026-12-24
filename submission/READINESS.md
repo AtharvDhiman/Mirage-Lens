@@ -1,14 +1,32 @@
-# Refund Investigator · Local pre-event release
+# Refund Investigator · Track 01, Everyday Apps
 
-The [public prototype](https://atharvdhiman.github.io/Mirage-Lens/#/refund) contains the currency update. The [results](../RESULTS.md), [research guide](../tools/vision/investigate/refunds/STUDY.md), [draft answers](DORAHACKS.md) and [independent exercise](USABILITY.md) describe the subsequent local release. Every December feature including row inspection, data and research predates the event.
+**24 December 2026 · Pre-event baseline.** A shopper needs to know which credits count, whether they reached the right destination, and what to ask for next. [Open the investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) · [Read the draft answers](DORAHACKS.md) · [See the results](../RESULTS.md) · [Repeat the tests](../tools/vision/investigate/refunds/STUDY.md).
 
-### What remains
+The [organizer’s rules](https://dorahacks.io/hackathon/visionpsy/detail) allow an early prototype. **A meaningful change during the event is mandatory.** December work includes the row reader, amount and currency checks, destination comparisons, selective model calls, all four studies, the volunteer exercise and the device check. All are prior work. Registration and team details are unverified. No entry has been filed as part of this release.
 
-1. Reconfirm [the official rules](https://dorahacks.io/hackathon/visionpsy/detail) and registration status. The recorded window runs from 11 January 2027 12:00 UTC to 17 January 16:00 UTC (17:30 to 21:30 IST on the respective dates). No account or submission action was taken.
-2. Make and measure a genuine improvement during that window. One candidate is tracking postings across continuation pages without repeated headers. Define new cases before tuning and measure holds, links and false clearances. Keep this release as a pre-event baseline. Record actual dates, commits and user-visible changes.
-3. Confirm contributors, publication authority, public repository access and signed-out access to the intended hosted revision. Update the three answers with event work. The owner supplies the final video and submits. A physical-device run of this version and independent feedback remain unverified.
+## What a reviewer can verify
 
-### Earlier December material
+| Organizer criterion | Evidence and limits |
+| --- | --- |
+| Task completion · 40 | Try the ₹400 example. Distinguish a posted ₹250 from an initiated ₹150. Inspect the evidence behind a row and export the redacted follow-up. The [ten destination controls](../tests/refund-identity.test.ts) and [image uploads](../tests/refund-identity.spec.ts) cover a different risk, counting someone else’s credit. Screenshots cannot prove settlement. |
+| VisionPsy2 contribution · 25 | The official QVAC 490M model runs locally after consent. The [new 40-case comparison](../tools/vision/investigate/refunds/round4/RESULTS.md) separates assisted, OCR, image-only and disabled-response results. Inspect actual calls and paired errors. The earlier 30 cases now pass on OCR alone. |
+| Reproducibility · 20 | Follow the [installation guide](../README.md), run `npm run refund:check` for the recorded studies and `npm run refund:identity` for destination tests. Build before running `npm run refund:v4:browser`. The [study guide](../tools/vision/investigate/refunds/STUDY.md) separates fresh model runs from offline replay. |
+| Difficult cases · 10 | Compare faint status, account conflict and conflicting order references in the [examples](DORAHACKS.md). The [previous 30 packets](../tools/vision/investigate/refunds/round4/regression.json) are known regression cases. They include 22 readable tasks and eight necessary holds, all correct with strict supporting evidence on the rerun. |
+| Demonstration clarity · 5 | The owner still needs to verify a signed-out public demonstration of the event-week workflow, including a tricky case, within the two-minute limit. The earlier receipt walkthrough belongs to the December prototype. |
+
+### Evidence still needed
+
+- **Independent feedback** · Zero independent returns so far. Target 3–5 volunteers. [Try two fictional cases](https://atharvdhiman.github.io/Mirage-Lens/#/refund/study) and follow the [optional private return instructions](USABILITY.md). Run `npm run refund:pilot:intake` to aggregate consenting returns by build. Success, confusion, timing and retest outcomes remain unknown. Exclude practice and automation.
+- **Physical devices** · Current Android Chrome and iPhone Safari checks remain outstanding. [Open the device check](https://atharvdhiman.github.io/Mirage-Lens/#/refund/device) and use the [manual checklist](USABILITY.md). Run `npm run refund:device:intake` separately. Record whether real inference ran or OCR continued alone. Desktop profiles, WebKit and earlier phone work cannot establish current handset performance.
+
+## January release checklist
+
+1. Confirm registration, contributor details, track and dates with the organizer. The listed submission window runs from **11 January 2027 at 12:00 UTC through 17 January at 16:00 UTC** (17:30 to 21:30 IST on those dates). Registration alone does not submit a Build.
+2. One local continuation is scheduled for **11 January 2027 at 17:45 IST**. It needs the project computer and Codex available. Record the actual starting source and deployed revisions, including intervening work. Document dates, a before/after comparison on newly frozen images and the event-week diff.
+3. The planned new capability is following statement transactions onto a page with no repeated column headers. Require consistent account, sequence, continuity and visible columns. Test ambiguous links, repeated payments, overlapping rows and unknown model answers. Make each link reviewable and preserve the reason for a hold in the export. This feature has yet to be built.
+4. Repeat regression, real model and signed-out release checks after the change. Update the three answers with measured results, public links and prior-work disclosure. Include three permission-cleared examples with images, expectations, original model answers, final results and any edits. Check source access, demo playback and privacy before filing. The owner confirms the final submission materials and files the Build. Optional community evidence requires separate permission to publish.
+
+## Archive · 23 December receipt prototype
 
 # VisionPsy · Readiness and build history
 
@@ -45,12 +63,3 @@ No volunteer outcomes are available. Both [test procedures](USABILITY.md) are op
 
 - **Randomized text exercise.** Choose **Try a 60-second challenge → Volunteer test → Open first receipt**. Each run draws three distinct receipts from nine. The app times first answers and records optional use of **Show Lens check**. Device, prior exposure and clarity are optional. **Save feedback JSON** saves a local file. **Start challenge** reuses a familiar receipt for practice. The text exercise and practice challenge do not measure OCR or model quality.
 - **Full upload workflow.** Use unfamiliar fictional files and observe review, corrections, decisions and reopened exports under OCR and opt-in live VisionPsy2. Record physical devices separately from emulation and keep automated runs out of human results. The facilitator’s examples are already known to developers.
-
-## January checklist
-
-1. **Before the window**, verify registration on the intended account, contributors, team details and [official dates](https://dorahacks.io/hackathon/visionpsy/detail). The December schedule lists **11 January 2027 at 17:30 IST through 17 January at 21:30 IST** for submissions. Registration and Build submission are separate steps.
-2. **Immediately before event work starts**, mark the actual last pre-event source commit with a tag. Record the full commit ID, public link and corresponding deployed revision. Preserve earlier tags and include all intervening work in the prior-work disclosure. The final pre-event revision is still pending.
-3. **During the event**, build and document a meaningful change with dated commits. One unbuilt idea is to link a multi-page bill to payments and refunds while holding duplicate or unclear references.
-4. **Measure the change** on a newly frozen set of unfamiliar fictional images. Compare end-to-end OCR and VisionPsy2 outcomes, recording errors, holds, elapsed time, corrections and exports. For at least three examples show the input, expectation, unedited model response, final result and edits. Include a difficult or incomplete case and explain what the model could improve.
-5. **Update the [Build draft](DORAHACKS.md)** with the public source, setup, prompts, versions, hardware, actual changes, contributors, credits and test limitations. Answer the three Build questions. Record the new workflow and tricky case in two minutes or less. Attach the public clip with **+ Video** and test playback and repository access signed out.
-6. **Before filing**, check links and remove private details. With permission, optional Community Reach evidence can link to public feedback and the specific change it informed. Verify the entry on the intended account after submission.

@@ -1,3 +1,11 @@
+# 24 December 2026 · Pre-event release
+
+- `00f2c83` was the starting checkout with earlier unpublished work. The recipient probe reproduced five false matches. The previous public source was `9d894f9`.
+- `78179d0` separated the historical reader from the live implementation. `1443acb` locked the new inputs, split and protocol before model routing changes.
+- `cf3ec60` added beneficiary and chronology checks. `57ce23b` added separate study and device entry points with private local return. `17e31b2` restored the weak amount and layout evidence, removed routine model calls and retained explicit extra checks.
+- [Fourth evaluation](../tools/vision/investigate/refunds/round4/RESULTS.md) preserves actual upload results, image-only transcripts, answer-disabled replay and older regression packets. No people or phones are counted from automated runs. The [remaining work](../submission/READINESS.md) separates these changes from the January task.
+- A later WebKit stall prompted a bounded text reader retry. The different-order warning links the excluded row without changing the scored calculation. See [verification](VERIFICATION.md) for known limitations.
+
 # 23–24 December 2026 · Evidence review and selective reading
 
 This entire series predates the January event. The preserved tag `pre-event-lens-review-2026-12-23` resolves to `e921ddebf92c2175b5dab9a2aee4a0129e6e4108`. The later verified starting checkout was `9d894f98aaf4502fde701f1aac9d645207e3eec6` on `codex/visionpsy`. Original reference files and Pages release are preserved. No work in other Mirage projects.

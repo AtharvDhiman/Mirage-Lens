@@ -1,0 +1,745 @@
+{
+  "id": "04",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Daybreak Paper FICTIONAL\nOrder ID: PL-533\nRefund ID: FD-457\nDestination: Bank\nStatus: Approved\nAmount: INR 405.00",
+        "lines": [
+          {
+            "text": "Daybreak Paper FICTIONAL",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.09576612903225806,
+              "width": 0.9013671875,
+              "height": 0.05745967741935484
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Daybreak",
+                "confidence": 96,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.09576612903225806,
+                  "width": 0.138671875,
+                  "height": 0.057459677419354836
+                }
+              },
+              {
+                "text": "Paper",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19775390625,
+                  "y": 0.09576612903225806,
+                  "width": 0.08349609375,
+                  "height": 0.057459677419354836
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.822265625,
+                  "y": 0.1028225806451613,
+                  "width": 0.1279296875,
+                  "height": 0.03024193548387097
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: PL-533",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.3014112903225806,
+              "width": 0.2802734375,
+              "height": 0.05443548387096775
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 96,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.3014112903225806,
+                  "width": 0.0927734375,
+                  "height": 0.05443548387096774
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1552734375,
+                  "y": 0.3024193548387097,
+                  "width": 0.03955078125,
+                  "height": 0.05241935483870968
+                }
+              },
+              {
+                "text": "PL-533",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2099609375,
+                  "y": 0.3014112903225806,
+                  "width": 0.119140625,
+                  "height": 0.05342741935483871
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-457",
+            "box": {
+              "x": 0.04931640625,
+              "y": 0.4284274193548387,
+              "width": 0.3095703125,
+              "height": 0.05544354838709681
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04931640625,
+                  "y": 0.4284274193548387,
+                  "width": 0.115234375,
+                  "height": 0.055443548387096774
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1796875,
+                  "y": 0.43044354838709675,
+                  "width": 0.03955078125,
+                  "height": 0.05342741935483871
+                }
+              },
+              {
+                "text": "FD-457",
+                "confidence": 90,
+                "box": {
+                  "x": 0.23486328125,
+                  "y": 0.43044354838709675,
+                  "width": 0.1240234375,
+                  "height": 0.05342741935483871
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.04931640625,
+              "y": 0.5564516129032258,
+              "width": 0.29248046875,
+              "height": 0.05645161290322587
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04931640625,
+                  "y": 0.5524193548387096,
+                  "width": 0.1953125,
+                  "height": 0.07963709677419355
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.265625,
+                  "y": 0.5594758064516129,
+                  "width": 0.076171875,
+                  "height": 0.05342741935483871
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.6875,
+              "width": 0.2900390625,
+              "height": 0.06854838709677424
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.6875,
+                  "width": 0.1123046875,
+                  "height": 0.05342741935483871
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 96,
+                "box": {
+                  "x": 0.1748046875,
+                  "y": 0.6875,
+                  "width": 0.1640625,
+                  "height": 0.06854838709677419
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 405.00",
+            "box": {
+              "x": 0.0478515625,
+              "y": 0.8215725806451613,
+              "width": 0.40185546875,
+              "height": 0.0625
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0478515625,
+                  "y": 0.8215725806451613,
+                  "width": 0.162109375,
+                  "height": 0.0625
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 95,
+                "box": {
+                  "x": 0.22802734375,
+                  "y": 0.8215725806451613,
+                  "width": 0.0654296875,
+                  "height": 0.0625
+                }
+              },
+              {
+                "text": "405.00",
+                "confidence": 94,
+                "box": {
+                  "x": 0.3076171875,
+                  "y": 0.8215725806451613,
+                  "width": 0.14208984375,
+                  "height": 0.0625
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 914,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "1613d8985dd0c784bc8fa0db09cff8279371289ced350cdb867668c113372a36",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Daybreak Paper FICTIONAL\nOrder ID: PL-533\nRefund ID: FD-457\nDestination: Bank\nPosting ID: NZ-368\nAmount: INR 405.00\nStatus: Pending",
+        "lines": [
+          {
+            "text": "Daybreak Paper FICTIONAL",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.08489722966934764,
+              "width": 0.9013671875,
+              "height": 0.05093833780160857
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Daybreak",
+                "confidence": 96,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.08489722966934764,
+                  "width": 0.138671875,
+                  "height": 0.05093833780160858
+                }
+              },
+              {
+                "text": "Paper",
+                "confidence": 95,
+                "box": {
+                  "x": 0.19775390625,
+                  "y": 0.08489722966934764,
+                  "width": 0.08349609375,
+                  "height": 0.05093833780160858
+                }
+              },
+              {
+                "text": "FICTIONAL",
+                "confidence": 96,
+                "box": {
+                  "x": 0.822265625,
+                  "y": 0.09115281501340483,
+                  "width": 0.1279296875,
+                  "height": 0.02680965147453083
+                }
+              }
+            ]
+          },
+          {
+            "text": "Order ID: PL-533",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.26720285969615726,
+              "width": 0.2802734375,
+              "height": 0.04736371760500452
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 96,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.26720285969615726,
+                  "width": 0.0927734375,
+                  "height": 0.04736371760500447
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1552734375,
+                  "y": 0.2680965147453083,
+                  "width": 0.03955078125,
+                  "height": 0.04647006255585344
+                }
+              },
+              {
+                "text": "PL-533",
+                "confidence": 90,
+                "box": {
+                  "x": 0.2099609375,
+                  "y": 0.26720285969615726,
+                  "width": 0.119140625,
+                  "height": 0.04736371760500447
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-457",
+            "box": {
+              "x": 0.04931640625,
+              "y": 0.37980339588918677,
+              "width": 0.3095703125,
+              "height": 0.04915102770330654
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04931640625,
+                  "y": 0.37980339588918677,
+                  "width": 0.115234375,
+                  "height": 0.049151027703306524
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1796875,
+                  "y": 0.38159070598748884,
+                  "width": 0.03955078125,
+                  "height": 0.04647006255585344
+                }
+              },
+              {
+                "text": "FD-457",
+                "confidence": 90,
+                "box": {
+                  "x": 0.23486328125,
+                  "y": 0.38159070598748884,
+                  "width": 0.1240234375,
+                  "height": 0.04736371760500447
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: Bank",
+            "box": {
+              "x": 0.04931640625,
+              "y": 0.4932975871313673,
+              "width": 0.29248046875,
+              "height": 0.04915102770330648
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04931640625,
+                  "y": 0.4897229669347632,
+                  "width": 0.1953125,
+                  "height": 0.07059874888293119
+                }
+              },
+              {
+                "text": "Bank",
+                "confidence": 96,
+                "box": {
+                  "x": 0.265625,
+                  "y": 0.4959785522788204,
+                  "width": 0.076171875,
+                  "height": 0.04647006255585344
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: NZ-368",
+            "box": {
+              "x": 0.04931640625,
+              "y": 0.6076854334226989,
+              "width": 0.3193359375,
+              "height": 0.06166219839142084
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04931640625,
+                  "y": 0.6076854334226989,
+                  "width": 0.12109375,
+                  "height": 0.06166219839142091
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.185546875,
+                  "y": 0.6094727435210009,
+                  "width": 0.0400390625,
+                  "height": 0.04647006255585344
+                }
+              },
+              {
+                "text": "NZ-368",
+                "confidence": 92,
+                "box": {
+                  "x": 0.24072265625,
+                  "y": 0.6094727435210009,
+                  "width": 0.1279296875,
+                  "height": 0.04647006255585344
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 405.00",
+            "box": {
+              "x": 0.0478515625,
+              "y": 0.7229669347631814,
+              "width": 0.34228515625,
+              "height": 0.04736371760500446
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0478515625,
+                  "y": 0.7229669347631814,
+                  "width": 0.13818359375,
+                  "height": 0.04736371760500447
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 96,
+                "box": {
+                  "x": 0.201171875,
+                  "y": 0.7229669347631814,
+                  "width": 0.0556640625,
+                  "height": 0.04736371760500447
+                }
+              },
+              {
+                "text": "405.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.26904296875,
+                  "y": 0.7229669347631814,
+                  "width": 0.12109375,
+                  "height": 0.04736371760500447
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Pending",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.837354781054513,
+              "width": 0.30859375,
+              "height": 0.07327971403038425
+            },
+            "confidence": 94,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 94,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.839142091152815,
+                  "width": 0.13232421875,
+                  "height": 0.05630026809651475
+                }
+              },
+              {
+                "text": "Pending",
+                "confidence": 95,
+                "box": {
+                  "x": 0.19873046875,
+                  "y": 0.837354781054513,
+                  "width": 0.15869140625,
+                  "height": 0.07327971403038427
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1071,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "a5f40c96caeb6ea21b8d39bd41f8d7b864e1e50ac6d504ac02e490933e54b413",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 40500,
+        "credited": 0,
+        "initiated": 40500,
+        "gap": 40500,
+        "destination": "bank",
+        "state": "gap",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "pending",
+        "reason": "Matches the refund ID. This transfer has started. A posted credit is still needed."
+      }
+    ],
+    "questions": []
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 40500,
+      "destination": "bank",
+      "order": "PL-533",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-457",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 96,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "pending",
+      "amount": 40500,
+      "destination": "bank",
+      "order": "PL-533",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-457",
+      "posting": "NZ-368",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "bank",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "generic",
+        "role": "recipient",
+        "instrument": "bank",
+        "source": "ocr",
+        "line": 3,
+        "endLine": 3,
+        "confidence": 96,
+        "value": "",
+        "visible": []
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        4,
+        5,
+        6
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    }
+  ],
+  "heading": "₹405 still unaccounted for in these screenshots",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "gap",
+        "destination": "bank",
+        "approved": 40500,
+        "credited": 0,
+        "initiated": 40500,
+        "gap": 40500,
+        "calculation": "₹405 approved − ₹0 net credited = ₹405 unaccounted for",
+        "questions": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 40500,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "pending",
+        "destination": "bank",
+        "amount": 40500,
+        "disposition": "pending",
+        "reason": "Matches the refund ID. This transfer has started. A posted credit is still needed.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [],
+    "note": "My screenshots show a refund approval for ₹405. I can identify ₹0 in net posted credits. Another ₹405 is marked initiated or pending. Could you confirm the status and destination of the remaining ₹405 and share any posting references?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 2024,
+  "firstMs": 953,
+  "calls": []
+}

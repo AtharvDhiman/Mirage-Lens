@@ -1,0 +1,148 @@
+{
+  "scope": "Fictional production UI uploads on Windows with Android emulation. No people, device measurements, confirmations or human edits.",
+  "model": {
+    "provider": "Tether AI Research / QVAC",
+    "repo": "qvac/VisionPsy2-490M-GGUF",
+    "revision": "6cf5815fe06c87445e4870523d0d27b4225416c9",
+    "license": "Apache-2.0",
+    "language": "VisionPsy2-490M-q4_k_m-imat.gguf",
+    "projector": "mmproj-VisionPsy2-490M-q8.gguf",
+    "engine": "wllama 4.1.0, single-threaded CPU WASM",
+    "temperature": 0,
+    "seed": "No sampling seed set. Deterministic greedy decoding. Order sorted by SHA256(43- + case ID).",
+    "cache": "Previously downloaded weights. Reload between packets, reuse worker within a packet. No network cold-start time in this study."
+  },
+  "notes": [
+    "Development separated at 1443acb. Runs used separate production builds. Exact script SHA256 recorded per run. Background activity included concurrent CPU tests. No claim of controlled hardware benchmarking.",
+    "Vision-only full-page transcripts acquired on the earlier build before the additional match confirmation rule. All page answers and original screen decisions retained. The scorecard re-evaluates those same answers with the release policy. Ungated results are a diagnostic only.",
+    "Earlier-case OCR preceded the last overlapping-row guard. Current independent/assisted captures share the locked reader. Decisions, OCR events, layouts and redacted exports must agree with the final evaluator. The warning for different order IDs and the retry timeout were added after measurement.",
+    "The disabled-response arm is replay of assisted data minus model observations. Overlays are screenshots after measurement. JSON row.status and report use the evidence available at that point."
+  ],
+  "runs": [
+    {
+      "started": "2026-12-24T05:36:42.536Z",
+      "live": false,
+      "regression": false,
+      "order": "seeded-43",
+      "dev": false,
+      "arms": [
+        "vision"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-DEvxnP9D.js",
+      "sha256": "0a5bae883f5c1310b9bf18ddfa3ee1b406574b8e98cf777fd63d766a08edc94c",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113"
+    },
+    {
+      "started": "2026-12-24T05:43:02.951Z",
+      "live": false,
+      "regression": true,
+      "order": "seeded-43",
+      "dev": false,
+      "arms": [
+        "ocr"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-C5BC8y80.js",
+      "sha256": "7b7962bd24c6dbe41cbfa08c5d44f82812a9c221d02b8d7e999ce4e0ed815542",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113"
+    },
+    {
+      "started": "2026-12-24T05:46:22.011Z",
+      "live": false,
+      "regression": false,
+      "order": "seeded-43",
+      "dev": false,
+      "arms": [
+        "ocr"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-j6feVd5P.js",
+      "sha256": "6c8682a81fb8a9c455ba2a5ff59e515b8bde680cfd38165a902f7c6a2498cd8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113"
+    },
+    {
+      "started": "2026-12-24T05:48:35.655Z",
+      "live": false,
+      "regression": true,
+      "order": "seeded-43",
+      "dev": false,
+      "arms": [
+        "assisted"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-j6feVd5P.js",
+      "sha256": "6c8682a81fb8a9c455ba2a5ff59e515b8bde680cfd38165a902f7c6a2498cd8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113"
+    },
+    {
+      "started": "2026-12-24T06:00:58.879Z",
+      "live": false,
+      "regression": false,
+      "order": "seeded-43",
+      "dev": false,
+      "arms": [
+        "assisted"
+      ],
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+      "bundle": "assets/index-j6feVd5P.js",
+      "sha256": "6c8682a81fb8a9c455ba2a5ff59e515b8bde680cfd38165a902f7c6a2498cd8f",
+      "options": {
+        "channel": "chrome",
+        "reducedMotion": "reduce",
+        "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "isMobile": true,
+        "hasTouch": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "browser": "159.0.8154.113"
+    }
+  ]
+}

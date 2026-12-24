@@ -55,10 +55,69 @@ const round3Captures = (arm, count) =>
     { length: count },
     (_, i) => round3 + 'captures/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
   )
+const round4 = refunds + 'round4/'
+const observed = (set, arms, count) =>
+  arms.flatMap((arm) =>
+    Array.from(
+      { length: count },
+      (_, i) => round4 + set + '/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
+    ),
+  )
 export const lensAdditions = [
+  ...group('apps/web/src/lens/refund/', 'beneficiary.ts Pilot.tsx pilotReader.ts pilot.css'),
+  ...group(
+    'tests/',
+    'refund-identity.spec.ts refund-identity.test.ts refund-pilot.spec.ts refund-intake.test.ts refund-reground.spec.ts refund-routing.test.ts',
+  ),
+  ...group(
+    refunds + 'pilot/',
+    '1a.png 1b.png 2a.png 2b.png 3a.png 3b.png study.png generate.mjs browser.mjs import.mjs',
+  ),
+  ...group(
+    round3 + 'original/',
+    'regressions.mjs.txt lens/ReaderBar.tsx lens/file.ts lens/ocr.ts lens/ocrPixels.ts',
+  ),
+  ...group(
+    round3 + 'original/lens/refund/',
+    'Exercise.tsx Refund.tsx Viewer.tsx clauses.ts currency.ts evaluate.ts examples.ts exercise.css layout.ts money.ts parse-v1.ts parse.ts prompts.ts reconcile.ts refund.css report.ts routing.ts safety.ts session.ts types.ts',
+  ),
+  ...group(
+    round4,
+    'DESIGN.md generate.mjs fixture-kit.mjs fixtures.freeze.json capture.mjs compare.mjs integrity.mjs production.mjs replay.mjs compare.test.mjs',
+  ),
+  ...['', 'dev/'].flatMap((prefix) =>
+    group(round4 + prefix, 'groups.json schedule.json index.json manifest.json'),
+  ),
+  ...group(
+    round4,
+    `dev/462011.png dev/165864.png dev/345055.png dev/315364.png dev/147502.png dev/467916.png
+dev/847118.png dev/794385.png dev/422520.png dev/956569.png dev/454835.png dev/511190.png
+dev/291076.png dev/834161.png dev/977329.png dev/109166.png
+eval/416024.png eval/925048.png eval/134841.png eval/576151.png eval/720875.png eval/694239.png
+eval/105084.png eval/951009.png eval/664778.png eval/966011.png eval/566437.png eval/629400.png
+eval/511428.png eval/626097.png eval/649126.png eval/642244.png eval/935528.png eval/409226.png
+eval/658228.png eval/969285.png eval/895564.png eval/885693.png eval/930452.png eval/157541.png
+eval/269756.png eval/904907.png eval/525299.png eval/611275.png eval/110035.png eval/840859.png
+eval/627204.png eval/494726.png eval/398968.png eval/161044.png eval/873661.png eval/828562.png
+eval/216367.png eval/224616.png eval/635448.png eval/121103.png eval/663791.png eval/427903.png
+eval/933592.png eval/342481.png eval/968386.png eval/198344.png eval/156172.png eval/515614.png
+eval/524656.png eval/231682.png eval/925786.png eval/490126.png eval/380759.png eval/770267.png
+eval/485908.png eval/766984.png eval/442902.png eval/766644.png eval/432939.png eval/287425.png
+eval/582377.png eval/574687.png eval/820655.png eval/907599.png eval/248125.png eval/892153.png
+eval/814721.png eval/906947.png eval/384136.png eval/567813.png eval/949278.png eval/592938.png
+eval/868125.png eval/104624.png eval/304405.png eval/283814.png eval/762863.png eval/108918.png
+eval/556242.png eval/451640.png eval/109156.png eval/447764.png eval/873645.png`,
+  ),
+  ...observed('captures', ['ocr', 'assisted', 'vision'], 40),
+  ...observed('regression', ['ocr', 'assisted'], 30),
+  ...group(round4, 'overlays/03.png overlays/06.png overlays/07.png overlays/19.png overlays/21.png overlays/39.png'),
+  ...group(round4, 'acquisition.json summary.json regression.json RESULTS.md evidence.json'),
   'RESULTS.md',
   'docs/PRIVACY.md',
-  ...group('submission/', 'refund-desktop.png refund-mobile.png row-review-desktop.png row-review-mobile.png'),
+  ...group(
+    'submission/',
+    'refund-desktop.png refund-mobile.png row-review-desktop.png row-review-mobile.png',
+  ),
   ...group('tools/', 'lens-source.mjs refund-site.mjs refund-preview.mjs refund-regression.mjs'),
   ...group(
     'tests/',

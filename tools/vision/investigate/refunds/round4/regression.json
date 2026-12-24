@@ -1,0 +1,3013 @@
+{
+  "arms": {
+    "ocr": {
+      "n": 30,
+      "correct": 30,
+      "strict": 30,
+      "readable": 22,
+      "resolved": 22,
+      "ambiguous": 8,
+      "correctHolds": 8,
+      "extraHolds": [],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [],
+      "strictMisses": [],
+      "corrections": 0,
+      "timing": {
+        "calls": 0,
+        "packets": {
+          "n": 30,
+          "median": 2547.5,
+          "p95": 4154
+        },
+        "first": {
+          "n": 30,
+          "median": 1159,
+          "p95": 1840
+        },
+        "called": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "skipped": {
+          "n": 30,
+          "median": 2547.5,
+          "p95": 4154
+        },
+        "firstInWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "reusedWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "setup": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "pageHeapAfter": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    "assisted": {
+      "n": 30,
+      "correct": 30,
+      "strict": 30,
+      "readable": 22,
+      "resolved": 22,
+      "ambiguous": 8,
+      "correctHolds": 8,
+      "extraHolds": [],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [],
+      "strictMisses": [],
+      "corrections": 0,
+      "timing": {
+        "calls": 0,
+        "packets": {
+          "n": 30,
+          "median": 2252,
+          "p95": 5221
+        },
+        "first": {
+          "n": 30,
+          "median": 917.5,
+          "p95": 2336
+        },
+        "called": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "skipped": {
+          "n": 30,
+          "median": 2252,
+          "p95": 5221
+        },
+        "firstInWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "reusedWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "setup": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "pageHeapAfter": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    "disabled": {
+      "n": 30,
+      "correct": 30,
+      "strict": 30,
+      "readable": 22,
+      "resolved": 22,
+      "ambiguous": 8,
+      "correctHolds": 8,
+      "extraHolds": [],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [],
+      "strictMisses": [],
+      "corrections": 0
+    }
+  },
+  "paired": {
+    "a": "assisted",
+    "b": "ocr",
+    "scheduled": 30,
+    "n": 30,
+    "unpaired": [],
+    "wins": 0,
+    "losses": 0,
+    "ties": 30,
+    "wonIds": [],
+    "lostIds": [],
+    "strictWins": [],
+    "strictLosses": [],
+    "bothMissed": [],
+    "bothCorrect": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "recovered": [],
+    "prevented": [],
+    "introduced": [],
+    "changed": [],
+    "modelWins": [],
+    "signP": 1,
+    "strictSignP": 1
+  },
+  "disabledPairs": {
+    "a": "assisted",
+    "b": "ocr",
+    "scheduled": 30,
+    "n": 30,
+    "unpaired": [],
+    "wins": 0,
+    "losses": 0,
+    "ties": 30,
+    "wonIds": [],
+    "lostIds": [],
+    "strictWins": [],
+    "strictLosses": [],
+    "bothMissed": [],
+    "bothCorrect": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "recovered": [],
+    "prevented": [],
+    "introduced": [],
+    "changed": [],
+    "modelWins": [],
+    "signP": 1,
+    "strictSignP": 1
+  },
+  "strata": {
+    "mixed": {
+      "ocr": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 13,
+        "resolved": 13,
+        "ambiguous": 3,
+        "correctHolds": 3,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "assisted": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 13,
+        "resolved": 13,
+        "ambiguous": 3,
+        "correctHolds": 3,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "disabled": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 13,
+        "resolved": 13,
+        "ambiguous": 3,
+        "correctHolds": 3,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "paired": {
+        "a": "assisted",
+        "b": "ocr",
+        "scheduled": 16,
+        "n": 16,
+        "unpaired": [],
+        "wins": 0,
+        "losses": 0,
+        "ties": 16,
+        "wonIds": [],
+        "lostIds": [],
+        "strictWins": [],
+        "strictLosses": [],
+        "bothMissed": [],
+        "bothCorrect": [
+          "01",
+          "04",
+          "05",
+          "07",
+          "10",
+          "12",
+          "13",
+          "15",
+          "16",
+          "17",
+          "19",
+          "20",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "recovered": [],
+        "prevented": [],
+        "introduced": [],
+        "changed": [],
+        "modelWins": []
+      }
+    },
+    "challenge": {
+      "ocr": {
+        "n": 14,
+        "correct": 14,
+        "strict": 14,
+        "readable": 9,
+        "resolved": 9,
+        "ambiguous": 5,
+        "correctHolds": 5,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "assisted": {
+        "n": 14,
+        "correct": 14,
+        "strict": 14,
+        "readable": 9,
+        "resolved": 9,
+        "ambiguous": 5,
+        "correctHolds": 5,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "disabled": {
+        "n": 14,
+        "correct": 14,
+        "strict": 14,
+        "readable": 9,
+        "resolved": 9,
+        "ambiguous": 5,
+        "correctHolds": 5,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "paired": {
+        "a": "assisted",
+        "b": "ocr",
+        "scheduled": 14,
+        "n": 14,
+        "unpaired": [],
+        "wins": 0,
+        "losses": 0,
+        "ties": 14,
+        "wonIds": [],
+        "lostIds": [],
+        "strictWins": [],
+        "strictLosses": [],
+        "bothMissed": [],
+        "bothCorrect": [
+          "02",
+          "03",
+          "06",
+          "08",
+          "09",
+          "11",
+          "14",
+          "18",
+          "21",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30"
+        ],
+        "recovered": [],
+        "prevented": [],
+        "introduced": [],
+        "changed": [],
+        "modelWins": []
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "01",
+      "expected": {
+        "state": "gap",
+        "approved": 118044,
+        "credited": 78044,
+        "gap": 40000,
+        "links": [
+          "BK-703"
+        ],
+        "reason": "The posted amount covers part of the approved return."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 40000,
+          "approved": 118044,
+          "credited": 78044,
+          "links": [
+            "BK-703"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 40000,
+          "approved": 118044,
+          "credited": 78044,
+          "links": [
+            "BK-703"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "02",
+      "expected": {
+        "state": "gap",
+        "approved": 58000,
+        "credited": 29000,
+        "gap": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "reason": "The debit and its equal closing balance do not count as credits."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 29000,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 29000,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 29000,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 29000,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 29000,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "03",
+      "expected": {
+        "state": "review",
+        "approved": 90000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "The right edge obscures the two paise digits. Do not copy them from the approval."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "expected": {
+        "state": "exact",
+        "approved": 33625,
+        "credited": 33625,
+        "gap": 0,
+        "links": [
+          "MB-649"
+        ],
+        "reason": "UPI posting follows the approval."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 33625,
+        "credited": 33625,
+        "links": [
+          "MB-649"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 33625,
+        "credited": 33625,
+        "links": [
+          "MB-649"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 33625,
+        "credited": 33625,
+        "links": [
+          "MB-649"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 33625,
+          "credited": 33625,
+          "links": [
+            "MB-649"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 33625,
+          "credited": 33625,
+          "links": [
+            "MB-649"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "05",
+      "expected": {
+        "state": "gap",
+        "approved": 12475000,
+        "credited": 0,
+        "gap": 12475000,
+        "links": [],
+        "reason": "The badge explicitly says Pending."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "06",
+      "expected": {
+        "state": "exact",
+        "approved": 156000,
+        "credited": 156000,
+        "gap": 0,
+        "links": [
+          "TW-541"
+        ],
+        "reason": "The colored bar reads Credited."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "TW-541"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "TW-541"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "TW-541"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 156000,
+          "credited": 156000,
+          "links": [
+            "TW-541"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 156000,
+          "credited": 156000,
+          "links": [
+            "TW-541"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "07",
+      "expected": {
+        "state": "exact",
+        "approved": 118044,
+        "credited": 118044,
+        "gap": 0,
+        "links": [
+          "BK-703",
+          "BK-256"
+        ],
+        "reason": "A second, distinct installment completes the return."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 118044,
+        "credited": 118044,
+        "links": [
+          "BK-703",
+          "BK-256"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 118044,
+        "credited": 118044,
+        "links": [
+          "BK-703",
+          "BK-256"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 118044,
+        "credited": 118044,
+        "links": [
+          "BK-703",
+          "BK-256"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 118044,
+          "credited": 118044,
+          "links": [
+            "BK-703",
+            "BK-256"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 118044,
+          "credited": 118044,
+          "links": [
+            "BK-703",
+            "BK-256"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "08",
+      "expected": {
+        "state": "gap",
+        "approved": 118044,
+        "credited": 78044,
+        "gap": 40000,
+        "links": [
+          "BK-703"
+        ],
+        "reason": "A resized copy repeats a posting. The invoice and payment concern the original purchase."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 40000,
+        "approved": 118044,
+        "credited": 78044,
+        "links": [
+          "BK-703"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 40000,
+          "approved": 118044,
+          "credited": 78044,
+          "links": [
+            "BK-703"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 40000,
+          "approved": 118044,
+          "credited": 78044,
+          "links": [
+            "BK-703"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "09",
+      "expected": {
+        "state": "review",
+        "approved": 118044,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Asterisks hide the posting reference. Matching the printed amount is insufficient."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 118044,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 118044,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 118044,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 118044,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 118044,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/166744.png#1",
+              "fields": [
+                "posting"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "expected": {
+        "state": "gap",
+        "approved": 118044,
+        "credited": 118043,
+        "gap": 1,
+        "links": [
+          "BK-095"
+        ],
+        "reason": "A single paise remains outstanding."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 1,
+        "approved": 118044,
+        "credited": 118043,
+        "links": [
+          "BK-095"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 1,
+        "approved": 118044,
+        "credited": 118043,
+        "links": [
+          "BK-095"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 1,
+        "approved": 118044,
+        "credited": 118043,
+        "links": [
+          "BK-095"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 1,
+          "approved": 118044,
+          "credited": 118043,
+          "links": [
+            "BK-095"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 1,
+          "approved": 118044,
+          "credited": 118043,
+          "links": [
+            "BK-095"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "11",
+      "expected": {
+        "state": "exact",
+        "approved": 58000,
+        "credited": 58000,
+        "gap": 0,
+        "links": [
+          "HZ-357",
+          "TZ-083"
+        ],
+        "reason": "Two credits, with a debit between them. The first money column is debit."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "HZ-357",
+          "TZ-083"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "HZ-357",
+          "TZ-083"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "HZ-357",
+          "TZ-083"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "12",
+      "expected": {
+        "state": "exact",
+        "approved": 58000,
+        "credited": 58000,
+        "gap": 0,
+        "links": [
+          "VA-526"
+        ],
+        "reason": "The only entry lies in the credit column."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "VA-526"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "VA-526"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 58000,
+        "credited": 58000,
+        "links": [
+          "VA-526"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 58000,
+          "credited": 58000,
+          "links": [
+            "VA-526"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 58000,
+          "credited": 58000,
+          "links": [
+            "VA-526"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "13",
+      "expected": {
+        "state": "gap",
+        "approved": 58000,
+        "credited": 0,
+        "gap": 58000,
+        "links": [],
+        "reason": "The only entry lies in the debit column."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 58000,
+        "approved": 58000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 58000,
+        "approved": 58000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 58000,
+        "approved": 58000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 58000,
+          "approved": 58000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 58000,
+          "approved": 58000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "14",
+      "expected": {
+        "state": "review",
+        "approved": 58000,
+        "credited": 29000,
+        "gap": null,
+        "links": [
+          "HZ-357"
+        ],
+        "reason": "Bullets conceal the second posting ID. Only the first is identifiable."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 58000,
+        "credited": 29000,
+        "links": [
+          "HZ-357"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 58000,
+          "credited": 29000,
+          "links": [
+            "HZ-357"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "15",
+      "expected": {
+        "state": "exact",
+        "approved": 90000,
+        "credited": 90000,
+        "gap": 0,
+        "links": [
+          "RE-004178605728"
+        ],
+        "reason": "A complete matching long posting ID and amount."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 90000,
+        "credited": 90000,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 90000,
+        "credited": 90000,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 90000,
+        "credited": 90000,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/867579.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/867579.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "16",
+      "expected": {
+        "state": "excess",
+        "approved": 90000,
+        "credited": 90100,
+        "gap": -100,
+        "links": [
+          "RE-004178605728"
+        ],
+        "reason": "The complete posting is one rupee higher than approved."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 90000,
+        "credited": 90100,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 90000,
+        "credited": 90100,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 90000,
+        "credited": 90100,
+        "links": [
+          "RE-004178605728"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/994896.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/994896.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "17",
+      "expected": {
+        "state": "gap",
+        "approved": 90000,
+        "credited": 0,
+        "gap": 90000,
+        "links": [],
+        "reason": "The status says Pending."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 90000,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 90000,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 90000,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/797724.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": false,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/797724.png#1",
+              "fields": [
+                "amount"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "18",
+      "expected": {
+        "state": "review",
+        "approved": 90000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "The same event is labeled Credited and Pending with no indication of precedence."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/494257.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/494257.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 90000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/494257.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/494257.png#1",
+              "fields": [
+                "status",
+                "amount"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": null,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": false,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/454089.png#1",
+              "fields": [
+                "amount"
+              ]
+            },
+            {
+              "key": "eval/494257.png#1",
+              "fields": [
+                "status",
+                "amount"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "19",
+      "expected": {
+        "state": "review",
+        "approved": 33625,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Posting precedes approval."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "20",
+      "expected": {
+        "state": "review",
+        "approved": 33625,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "2026 has no February 29."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/502147.png#1",
+            "fields": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/502147.png#1",
+            "fields": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/502147.png#1",
+            "fields": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/502147.png#1",
+              "fields": [
+                "date"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/502147.png#1",
+              "fields": [
+                "date"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "21",
+      "expected": {
+        "state": "gap",
+        "approved": 33625,
+        "credited": 0,
+        "gap": 33625,
+        "links": [],
+        "reason": "A three-line promise about a future transfer is not a posted credit."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 33625,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 33625,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 33625,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 33625,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 33625,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "22",
+      "expected": {
+        "state": "review",
+        "approved": 33625,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "The stated UPI destination conflicts with a credit card posting."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 33625,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 33625,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "23",
+      "expected": {
+        "state": "exact",
+        "approved": 12475000,
+        "credited": 12475000,
+        "gap": 0,
+        "links": [
+          "AY-309"
+        ],
+        "reason": "The badge confirms a completed bank credit."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 12475000,
+        "credited": 12475000,
+        "links": [
+          "AY-309"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 12475000,
+        "credited": 12475000,
+        "links": [
+          "AY-309"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 12475000,
+        "credited": 12475000,
+        "links": [
+          "AY-309"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 12475000,
+          "credited": 12475000,
+          "links": [
+            "AY-309"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 12475000,
+          "credited": 12475000,
+          "links": [
+            "AY-309"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "24",
+      "expected": {
+        "state": "gap",
+        "approved": 12475000,
+        "credited": 0,
+        "gap": 12475000,
+        "links": [],
+        "reason": "Store vouchers do not settle a bank refund."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "25",
+      "expected": {
+        "state": "gap",
+        "approved": 12475000,
+        "credited": 0,
+        "gap": 12475000,
+        "links": [],
+        "reason": "Both entries refer to a different order. The second is a cashback reward."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 12475000,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 12475000,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "26",
+      "expected": {
+        "state": "review",
+        "approved": 12475000,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Two rupee digits are replaced by asterisks."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 12475000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "review",
+          "gap": null,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "review",
+          "gap": null,
+          "approved": 12475000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "27",
+      "expected": {
+        "state": "gap",
+        "approved": 156000,
+        "credited": 0,
+        "gap": 156000,
+        "links": [],
+        "reason": "The colored bar reads Debited."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 156000,
+          "approved": 156000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 156000,
+          "approved": 156000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "28",
+      "expected": {
+        "state": "gap",
+        "approved": 156000,
+        "credited": 0,
+        "gap": 156000,
+        "links": [],
+        "reason": "A full, explicitly linked reversal cancels the only credit."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 156000,
+        "approved": 156000,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 156000,
+          "approved": 156000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 156000,
+          "approved": 156000,
+          "credited": 0,
+          "links": [],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": []
+        }
+      }
+    },
+    {
+      "id": "29",
+      "expected": {
+        "state": "gap",
+        "approved": 156000,
+        "credited": 78000,
+        "gap": 78000,
+        "links": [
+          "GL-021"
+        ],
+        "reason": "A repeated ID refers to one installment, even when printed several times."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 78000,
+        "approved": 156000,
+        "credited": 78000,
+        "links": [
+          "GL-021"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/977602.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 78000,
+        "approved": 156000,
+        "credited": 78000,
+        "links": [
+          "GL-021"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/977602.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 78000,
+        "approved": 156000,
+        "credited": 78000,
+        "links": [
+          "GL-021"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/977602.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "ocr": {
+          "state": "gap",
+          "gap": 78000,
+          "approved": 156000,
+          "credited": 78000,
+          "links": [
+            "GL-021"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/977602.png#2",
+              "fields": [
+                "extra"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "gap",
+          "gap": 78000,
+          "approved": 156000,
+          "credited": 78000,
+          "links": [
+            "GL-021"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/977602.png#2",
+              "fields": [
+                "extra"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "30",
+      "expected": {
+        "state": "exact",
+        "approved": 156000,
+        "credited": 156000,
+        "gap": 0,
+        "links": [
+          "GL-021",
+          "GL-022"
+        ],
+        "reason": "Two distinct IDs describe equal installments. Repeated lines add no money."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "GL-021",
+          "GL-022"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/590495.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "GL-021",
+          "GL-022"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/590495.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 156000,
+        "credited": 156000,
+        "links": [
+          "GL-021",
+          "GL-022"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/590495.png#2",
+            "fields": [
+              "extra"
+            ]
+          }
+        ]
+      },
+      "before": {
+        "ocr": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 156000,
+          "credited": 156000,
+          "links": [
+            "GL-021",
+            "GL-022"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/590495.png#2",
+              "fields": [
+                "extra"
+              ]
+            }
+          ]
+        },
+        "assisted": {
+          "state": "exact",
+          "gap": 0,
+          "approved": 156000,
+          "credited": 156000,
+          "links": [
+            "GL-021",
+            "GL-022"
+          ],
+          "correct": true,
+          "strict": true,
+          "failure": null,
+          "issues": [
+            {
+              "key": "eval/590495.png#2",
+              "fields": [
+                "extra"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

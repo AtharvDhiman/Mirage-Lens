@@ -724,10 +724,13 @@ export function extract(docId: string, input: Input, changes: Changes = {}, page
               : null,
           })
         : undefined
-    const headerBox = b.layout.header && answers.length
-      ? input.lines?.slice(0, Math.min(...sourceLines)).reverse()
-          .find((l) => l.text.trim() === b.layout.header?.trim())?.box
-      : undefined
+    const headerBox =
+      b.layout.header && answers.length
+        ? input.lines
+            ?.slice(0, Math.min(...sourceLines))
+            .reverse()
+            .find((l) => l.text.trim() === b.layout.header?.trim())?.box
+        : undefined
     for (const k of keys) {
       const a = b[k],
         other = v?.[k]

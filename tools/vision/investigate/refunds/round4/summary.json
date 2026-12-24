@@ -1,0 +1,4158 @@
+{
+  "arms": {
+    "ocr": {
+      "n": 40,
+      "correct": 31,
+      "strict": 31,
+      "readable": 30,
+      "resolved": 22,
+      "ambiguous": 10,
+      "correctHolds": 9,
+      "extraHolds": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38"
+      ],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38",
+        "39"
+      ],
+      "strictMisses": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38",
+        "39"
+      ],
+      "corrections": 0,
+      "timing": {
+        "calls": 0,
+        "packets": {
+          "n": 40,
+          "median": 2453.5,
+          "p95": 3759
+        },
+        "first": {
+          "n": 40,
+          "median": 1101.5,
+          "p95": 1662
+        },
+        "called": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "skipped": {
+          "n": 40,
+          "median": 2453.5,
+          "p95": 3759
+        },
+        "firstInWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "reusedWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "setup": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "pageHeapAfter": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    "assisted": {
+      "n": 40,
+      "correct": 38,
+      "strict": 38,
+      "readable": 30,
+      "resolved": 29,
+      "ambiguous": 10,
+      "correctHolds": 9,
+      "extraHolds": [
+        "21"
+      ],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [
+        "21",
+        "39"
+      ],
+      "strictMisses": [
+        "21",
+        "39"
+      ],
+      "corrections": 0,
+      "timing": {
+        "calls": 9,
+        "packets": {
+          "n": 40,
+          "median": 1741,
+          "p95": 15828
+        },
+        "first": {
+          "n": 40,
+          "median": 831.5,
+          "p95": 967
+        },
+        "called": {
+          "n": 9,
+          "median": 14981,
+          "p95": 16003
+        },
+        "skipped": {
+          "n": 31,
+          "median": 1686,
+          "p95": 2457
+        },
+        "firstInWorker": {
+          "n": 9,
+          "median": 13304,
+          "p95": 14274
+        },
+        "reusedWorker": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "setup": {
+          "n": 9,
+          "median": 1939,
+          "p95": 3072
+        },
+        "pageHeapAfter": {
+          "n": 9,
+          "median": 24320915,
+          "p95": 98097948
+        }
+      }
+    },
+    "vision": {
+      "n": 40,
+      "correct": 24,
+      "strict": 24,
+      "readable": 30,
+      "resolved": 15,
+      "ambiguous": 10,
+      "correctHolds": 9,
+      "extraHolds": [
+        "02",
+        "06",
+        "08",
+        "09",
+        "11",
+        "13",
+        "16",
+        "22",
+        "23",
+        "26",
+        "27",
+        "29",
+        "36",
+        "38"
+      ],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [
+        "21"
+      ],
+      "failed": [],
+      "missing": [],
+      "incorrect": [
+        "02",
+        "06",
+        "08",
+        "09",
+        "11",
+        "13",
+        "16",
+        "21",
+        "22",
+        "23",
+        "26",
+        "27",
+        "29",
+        "36",
+        "38",
+        "39"
+      ],
+      "strictMisses": [
+        "02",
+        "06",
+        "08",
+        "09",
+        "11",
+        "13",
+        "16",
+        "21",
+        "22",
+        "23",
+        "26",
+        "27",
+        "29",
+        "36",
+        "38",
+        "39"
+      ],
+      "corrections": 0,
+      "timing": {
+        "calls": 83,
+        "packets": {
+          "n": 40,
+          "median": 33173.5,
+          "p95": 49600
+        },
+        "first": {
+          "n": 40,
+          "median": 33173.5,
+          "p95": 49600
+        },
+        "called": {
+          "n": 40,
+          "median": 33173.5,
+          "p95": 49600
+        },
+        "skipped": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "firstInWorker": {
+          "n": 40,
+          "median": 17021,
+          "p95": 28805
+        },
+        "reusedWorker": {
+          "n": 43,
+          "median": 15235,
+          "p95": 23148
+        },
+        "setup": {
+          "n": 40,
+          "median": 2131.5,
+          "p95": 5070
+        },
+        "pageHeapAfter": {
+          "n": 83,
+          "median": 16781502,
+          "p95": 29260052
+        }
+      }
+    },
+    "disabled": {
+      "n": 40,
+      "correct": 31,
+      "strict": 31,
+      "readable": 30,
+      "resolved": 22,
+      "ambiguous": 10,
+      "correctHolds": 9,
+      "extraHolds": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38"
+      ],
+      "falseExact": [],
+      "unsupportedExact": [],
+      "falseAlert": [],
+      "failed": [],
+      "missing": [],
+      "incorrect": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38",
+        "39"
+      ],
+      "strictMisses": [
+        "06",
+        "07",
+        "13",
+        "19",
+        "21",
+        "29",
+        "33",
+        "38",
+        "39"
+      ],
+      "corrections": 0
+    }
+  },
+  "paired": {
+    "a": "assisted",
+    "b": "ocr",
+    "scheduled": 40,
+    "n": 40,
+    "unpaired": [],
+    "wins": 7,
+    "losses": 0,
+    "ties": 33,
+    "wonIds": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "lostIds": [],
+    "strictWins": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "strictLosses": [],
+    "bothMissed": [
+      "21",
+      "39"
+    ],
+    "bothCorrect": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "20",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32",
+      "34",
+      "35",
+      "36",
+      "37",
+      "40"
+    ],
+    "recovered": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "prevented": [],
+    "introduced": [],
+    "changed": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "modelWins": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "signP": 0.015625,
+    "strictSignP": 0.015625
+  },
+  "disabledPairs": {
+    "a": "assisted",
+    "b": "ocr",
+    "scheduled": 40,
+    "n": 40,
+    "unpaired": [],
+    "wins": 7,
+    "losses": 0,
+    "ties": 33,
+    "wonIds": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "lostIds": [],
+    "strictWins": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "strictLosses": [],
+    "bothMissed": [
+      "21",
+      "39"
+    ],
+    "bothCorrect": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "20",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "30",
+      "31",
+      "32",
+      "34",
+      "35",
+      "36",
+      "37",
+      "40"
+    ],
+    "recovered": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "prevented": [],
+    "introduced": [],
+    "changed": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "modelWins": [
+      "06",
+      "07",
+      "13",
+      "19",
+      "29",
+      "33",
+      "38"
+    ],
+    "signP": 0.015625,
+    "strictSignP": 0.015625
+  },
+  "strata": {
+    "mixed": {
+      "ocr": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 16,
+        "resolved": 16,
+        "ambiguous": 0,
+        "correctHolds": 0,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "assisted": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 16,
+        "resolved": 16,
+        "ambiguous": 0,
+        "correctHolds": 0,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "vision": {
+        "n": 16,
+        "correct": 8,
+        "strict": 8,
+        "readable": 16,
+        "resolved": 8,
+        "ambiguous": 0,
+        "correctHolds": 0,
+        "extraHolds": [
+          "02",
+          "08",
+          "09",
+          "11",
+          "16",
+          "26",
+          "27",
+          "36"
+        ],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [
+          "02",
+          "08",
+          "09",
+          "11",
+          "16",
+          "26",
+          "27",
+          "36"
+        ],
+        "strictMisses": [
+          "02",
+          "08",
+          "09",
+          "11",
+          "16",
+          "26",
+          "27",
+          "36"
+        ],
+        "corrections": 0
+      },
+      "disabled": {
+        "n": 16,
+        "correct": 16,
+        "strict": 16,
+        "readable": 16,
+        "resolved": 16,
+        "ambiguous": 0,
+        "correctHolds": 0,
+        "extraHolds": [],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [],
+        "strictMisses": [],
+        "corrections": 0
+      },
+      "paired": {
+        "a": "assisted",
+        "b": "ocr",
+        "scheduled": 16,
+        "n": 16,
+        "unpaired": [],
+        "wins": 0,
+        "losses": 0,
+        "ties": 16,
+        "wonIds": [],
+        "lostIds": [],
+        "strictWins": [],
+        "strictLosses": [],
+        "bothMissed": [],
+        "bothCorrect": [
+          "01",
+          "02",
+          "04",
+          "05",
+          "08",
+          "09",
+          "11",
+          "16",
+          "18",
+          "24",
+          "26",
+          "27",
+          "30",
+          "35",
+          "36",
+          "37"
+        ],
+        "recovered": [],
+        "prevented": [],
+        "introduced": [],
+        "changed": [],
+        "modelWins": []
+      }
+    },
+    "challenge": {
+      "ocr": {
+        "n": 24,
+        "correct": 15,
+        "strict": 15,
+        "readable": 14,
+        "resolved": 6,
+        "ambiguous": 10,
+        "correctHolds": 9,
+        "extraHolds": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38"
+        ],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38",
+          "39"
+        ],
+        "strictMisses": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38",
+          "39"
+        ],
+        "corrections": 0
+      },
+      "assisted": {
+        "n": 24,
+        "correct": 22,
+        "strict": 22,
+        "readable": 14,
+        "resolved": 13,
+        "ambiguous": 10,
+        "correctHolds": 9,
+        "extraHolds": [
+          "21"
+        ],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [
+          "21",
+          "39"
+        ],
+        "strictMisses": [
+          "21",
+          "39"
+        ],
+        "corrections": 0
+      },
+      "vision": {
+        "n": 24,
+        "correct": 16,
+        "strict": 16,
+        "readable": 14,
+        "resolved": 7,
+        "ambiguous": 10,
+        "correctHolds": 9,
+        "extraHolds": [
+          "06",
+          "13",
+          "22",
+          "23",
+          "29",
+          "38"
+        ],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [
+          "21"
+        ],
+        "failed": [],
+        "missing": [],
+        "incorrect": [
+          "06",
+          "13",
+          "21",
+          "22",
+          "23",
+          "29",
+          "38",
+          "39"
+        ],
+        "strictMisses": [
+          "06",
+          "13",
+          "21",
+          "22",
+          "23",
+          "29",
+          "38",
+          "39"
+        ],
+        "corrections": 0
+      },
+      "disabled": {
+        "n": 24,
+        "correct": 15,
+        "strict": 15,
+        "readable": 14,
+        "resolved": 6,
+        "ambiguous": 10,
+        "correctHolds": 9,
+        "extraHolds": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38"
+        ],
+        "falseExact": [],
+        "unsupportedExact": [],
+        "falseAlert": [],
+        "failed": [],
+        "missing": [],
+        "incorrect": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38",
+          "39"
+        ],
+        "strictMisses": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "21",
+          "29",
+          "33",
+          "38",
+          "39"
+        ],
+        "corrections": 0
+      },
+      "paired": {
+        "a": "assisted",
+        "b": "ocr",
+        "scheduled": 24,
+        "n": 24,
+        "unpaired": [],
+        "wins": 7,
+        "losses": 0,
+        "ties": 17,
+        "wonIds": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "29",
+          "33",
+          "38"
+        ],
+        "lostIds": [],
+        "strictWins": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "29",
+          "33",
+          "38"
+        ],
+        "strictLosses": [],
+        "bothMissed": [
+          "21",
+          "39"
+        ],
+        "bothCorrect": [
+          "03",
+          "10",
+          "12",
+          "14",
+          "15",
+          "17",
+          "20",
+          "22",
+          "23",
+          "25",
+          "28",
+          "31",
+          "32",
+          "34",
+          "40"
+        ],
+        "recovered": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "29",
+          "33",
+          "38"
+        ],
+        "prevented": [],
+        "introduced": [],
+        "changed": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "29",
+          "33",
+          "38"
+        ],
+        "modelWins": [
+          "06",
+          "07",
+          "13",
+          "19",
+          "29",
+          "33",
+          "38"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "01",
+      "expected": {
+        "state": "gap",
+        "approved": 35400,
+        "credited": 27900,
+        "gap": 7500,
+        "links": [
+          "NZ-347"
+        ],
+        "reason": "Printed partial evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 35400,
+        "credited": 27900,
+        "links": [
+          "NZ-347"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 35400,
+        "credited": 27900,
+        "links": [
+          "NZ-347"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 35400,
+        "credited": 27900,
+        "links": [
+          "NZ-347"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 35400,
+        "credited": 27900,
+        "links": [
+          "NZ-347"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 35400,
+        "credited": 27900,
+        "links": [
+          "NZ-347"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "02",
+      "expected": {
+        "state": "exact",
+        "approved": 37100,
+        "credited": 37100,
+        "gap": 0,
+        "links": [
+          "NZ-354"
+        ],
+        "reason": "Printed same evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 37100,
+        "credited": 37100,
+        "links": [
+          "NZ-354"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 37100,
+        "credited": 37100,
+        "links": [
+          "NZ-354"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 37100,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 37100,
+        "credited": 37100,
+        "links": [
+          "NZ-354"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 37100,
+        "credited": 37100,
+        "links": [
+          "NZ-354"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "03",
+      "expected": {
+        "state": "review",
+        "approved": 38850,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for wrong. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 38850,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 38850,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 38850,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 38850,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 38850,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "04",
+      "expected": {
+        "state": "gap",
+        "approved": 40500,
+        "credited": 0,
+        "gap": 40500,
+        "links": [],
+        "reason": "Printed pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 40500,
+        "approved": 40500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 40500,
+        "approved": 40500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 40500,
+        "approved": 40500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 40500,
+        "approved": 40500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 40500,
+        "approved": 40500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "05",
+      "expected": {
+        "state": "excess",
+        "approved": 42200,
+        "credited": 42300,
+        "gap": -100,
+        "links": [
+          "NZ-375"
+        ],
+        "reason": "Printed excess evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 42200,
+        "credited": 42300,
+        "links": [
+          "NZ-375"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 42200,
+        "credited": 42300,
+        "links": [
+          "NZ-375"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 42200,
+        "credited": 42300,
+        "links": [
+          "NZ-375"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 42200,
+        "credited": 42300,
+        "links": [
+          "NZ-375"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 42200,
+        "credited": 42300,
+        "links": [
+          "NZ-375"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "06",
+      "expected": {
+        "state": "exact",
+        "approved": 43900,
+        "credited": 43900,
+        "gap": 0,
+        "links": [
+          "NZ-382"
+        ],
+        "reason": "Printed dim-credit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 43900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/629400.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 43900,
+        "credited": 43900,
+        "links": [
+          "NZ-382"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 43900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 43900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/629400.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 43900,
+        "credited": 43900,
+        "links": [
+          "NZ-382"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "07",
+      "expected": {
+        "state": "gap",
+        "approved": 45650,
+        "credited": 0,
+        "gap": 45650,
+        "links": [],
+        "reason": "Printed dim-pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 45650,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/626097.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 45650,
+        "approved": 45650,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 45650,
+        "approved": 45650,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 45650,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/626097.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 45650,
+        "approved": 45650,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "08",
+      "expected": {
+        "state": "exact",
+        "approved": 47300,
+        "credited": 47300,
+        "gap": 0,
+        "links": [
+          "NZ-396"
+        ],
+        "reason": "Printed same evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 47300,
+        "credited": 47300,
+        "links": [
+          "NZ-396"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 47300,
+        "credited": 47300,
+        "links": [
+          "NZ-396"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 47300,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 47300,
+        "credited": 47300,
+        "links": [
+          "NZ-396"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 47300,
+        "credited": 47300,
+        "links": [
+          "NZ-396"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "09",
+      "expected": {
+        "state": "exact",
+        "approved": 49000,
+        "credited": 49000,
+        "gap": 0,
+        "links": [
+          "NZ-403"
+        ],
+        "reason": "Printed account evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 49000,
+        "credited": 49000,
+        "links": [
+          "NZ-403"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 49000,
+        "credited": 49000,
+        "links": [
+          "NZ-403"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 49000,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 49000,
+        "credited": 49000,
+        "links": [
+          "NZ-403"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 49000,
+        "credited": 49000,
+        "links": [
+          "NZ-403"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "10",
+      "expected": {
+        "state": "review",
+        "approved": 50700,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for same-tail. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 50700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 50700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 50700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 50700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 50700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "11",
+      "expected": {
+        "state": "exact",
+        "approved": 52450,
+        "credited": 52450,
+        "gap": 0,
+        "links": [
+          "NZ-417"
+        ],
+        "reason": "Printed account evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 52450,
+        "credited": 52450,
+        "links": [
+          "NZ-417"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 52450,
+        "credited": 52450,
+        "links": [
+          "NZ-417"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 52450,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 52450,
+        "credited": 52450,
+        "links": [
+          "NZ-417"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 52450,
+        "credited": 52450,
+        "links": [
+          "NZ-417"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "12",
+      "expected": {
+        "state": "review",
+        "approved": 54100,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for no-id. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 54100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 54100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 54100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 54100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 54100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "13",
+      "expected": {
+        "state": "exact",
+        "approved": 55800,
+        "credited": 55800,
+        "gap": 0,
+        "links": [
+          "NZ-431"
+        ],
+        "reason": "Printed dim-credit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 55800,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/904907.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 55800,
+        "credited": 55800,
+        "links": [
+          "NZ-431"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 55800,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 55800,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/904907.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 55800,
+        "credited": 55800,
+        "links": [
+          "NZ-431"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "14",
+      "expected": {
+        "state": "gap",
+        "approved": 57500,
+        "credited": 0,
+        "gap": 57500,
+        "links": [],
+        "reason": "Printed reversal evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 57500,
+        "approved": 57500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 57500,
+        "approved": 57500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 57500,
+        "approved": 57500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 57500,
+        "approved": 57500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 57500,
+        "approved": 57500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "15",
+      "expected": {
+        "state": "gap",
+        "approved": 59250,
+        "credited": 0,
+        "gap": 59250,
+        "links": [],
+        "reason": "Printed debit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 59250,
+        "approved": 59250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 59250,
+        "approved": 59250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 59250,
+        "approved": 59250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 59250,
+        "approved": 59250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 59250,
+        "approved": 59250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "16",
+      "expected": {
+        "state": "exact",
+        "approved": 60900,
+        "credited": 60900,
+        "gap": 0,
+        "links": [
+          "NZ-452"
+        ],
+        "reason": "Printed upi evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 60900,
+        "credited": 60900,
+        "links": [
+          "NZ-452"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 60900,
+        "credited": 60900,
+        "links": [
+          "NZ-452"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 60900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 60900,
+        "credited": 60900,
+        "links": [
+          "NZ-452"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 60900,
+        "credited": 60900,
+        "links": [
+          "NZ-452"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "17",
+      "expected": {
+        "state": "review",
+        "approved": 62600,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for provider. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 62600,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 62600,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 62600,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 62600,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 62600,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "18",
+      "expected": {
+        "state": "gap",
+        "approved": 64300,
+        "credited": 56800,
+        "gap": 7500,
+        "links": [
+          "NZ-466"
+        ],
+        "reason": "Printed partial evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 64300,
+        "credited": 56800,
+        "links": [
+          "NZ-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 64300,
+        "credited": 56800,
+        "links": [
+          "NZ-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 64300,
+        "credited": 56800,
+        "links": [
+          "NZ-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 64300,
+        "credited": 56800,
+        "links": [
+          "NZ-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 64300,
+        "credited": 56800,
+        "links": [
+          "NZ-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "19",
+      "expected": {
+        "state": "gap",
+        "approved": 66050,
+        "credited": 0,
+        "gap": 66050,
+        "links": [],
+        "reason": "Printed dim-pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 66050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/635448.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 66050,
+        "approved": 66050,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 66050,
+        "approved": 66050,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 66050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/635448.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 66050,
+        "approved": 66050,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "20",
+      "expected": {
+        "state": "review",
+        "approved": 67700,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for other-upi. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 67700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 67700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 67700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 67700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 67700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "21",
+      "expected": {
+        "state": "exact",
+        "approved": 69400,
+        "credited": 69400,
+        "gap": 0,
+        "links": [
+          "NZ-487"
+        ],
+        "reason": "Only printed credits count. Equal debits and balances are excluded."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 69400,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/933592.png#1",
+            "fields": [
+              "posting"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 69400,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/933592.png#1",
+            "fields": [
+              "posting"
+            ]
+          }
+        ]
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 69400,
+        "approved": 69400,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/933592.png#1",
+            "fields": [
+              "status",
+              "direction"
+            ]
+          },
+          {
+            "key": "eval/933592.png#2",
+            "fields": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 69400,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/933592.png#1",
+            "fields": [
+              "posting"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 69400,
+        "approved": 69400,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/933592.png#1",
+            "fields": [
+              "status",
+              "direction"
+            ]
+          },
+          {
+            "key": "eval/933592.png#2",
+            "fields": [
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "22",
+      "expected": {
+        "state": "exact",
+        "approved": 71100,
+        "credited": 71100,
+        "gap": 0,
+        "links": [
+          "NZ-494",
+          "BC-525"
+        ],
+        "reason": "Only printed credits count. Equal debits and balances are excluded."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 71100,
+        "credited": 71100,
+        "links": [
+          "NZ-494",
+          "BC-525"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 71100,
+        "credited": 71100,
+        "links": [
+          "NZ-494",
+          "BC-525"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 71100,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/968386.png#1",
+            "fields": [
+              "status",
+              "amount"
+            ]
+          },
+          {
+            "key": "eval/968386.png#2",
+            "fields": [
+              "missing"
+            ]
+          },
+          {
+            "key": "eval/968386.png#3",
+            "fields": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 71100,
+        "credited": 71100,
+        "links": [
+          "NZ-494",
+          "BC-525"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 71100,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/968386.png#1",
+            "fields": [
+              "status",
+              "amount"
+            ]
+          },
+          {
+            "key": "eval/968386.png#2",
+            "fields": [
+              "missing"
+            ]
+          },
+          {
+            "key": "eval/968386.png#3",
+            "fields": [
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "23",
+      "expected": {
+        "state": "exact",
+        "approved": 72850,
+        "credited": 72850,
+        "gap": 0,
+        "links": [
+          "BB-466",
+          "NZ-501"
+        ],
+        "reason": "Printed two evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 72850,
+        "credited": 72850,
+        "links": [
+          "NZ-501",
+          "BB-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 72850,
+        "credited": 72850,
+        "links": [
+          "NZ-501",
+          "BB-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 72850,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 72850,
+        "credited": 72850,
+        "links": [
+          "NZ-501",
+          "BB-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 72850,
+        "credited": 72850,
+        "links": [
+          "NZ-501",
+          "BB-466"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "24",
+      "expected": {
+        "state": "gap",
+        "approved": 74500,
+        "credited": 0,
+        "gap": 74500,
+        "links": [],
+        "reason": "Printed pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 74500,
+        "approved": 74500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 74500,
+        "approved": 74500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 74500,
+        "approved": 74500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 74500,
+        "approved": 74500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 74500,
+        "approved": 74500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "25",
+      "expected": {
+        "state": "review",
+        "approved": 76200,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for masked. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 76200,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 76200,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 76200,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 76200,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 76200,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "26",
+      "expected": {
+        "state": "exact",
+        "approved": 77900,
+        "credited": 77900,
+        "gap": 0,
+        "links": [
+          "NZ-522"
+        ],
+        "reason": "Printed same evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 77900,
+        "credited": 77900,
+        "links": [
+          "NZ-522"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 77900,
+        "credited": 77900,
+        "links": [
+          "NZ-522"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 77900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 77900,
+        "credited": 77900,
+        "links": [
+          "NZ-522"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 77900,
+        "credited": 77900,
+        "links": [
+          "NZ-522"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "27",
+      "expected": {
+        "state": "excess",
+        "approved": 79650,
+        "credited": 79750,
+        "gap": -100,
+        "links": [
+          "NZ-529"
+        ],
+        "reason": "Printed excess evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 79650,
+        "credited": 79750,
+        "links": [
+          "NZ-529"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 79650,
+        "credited": 79750,
+        "links": [
+          "NZ-529"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": null,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "excess",
+        "gap": -100,
+        "approved": 79650,
+        "credited": 79750,
+        "links": [
+          "NZ-529"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": null,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "28",
+      "expected": {
+        "state": "review",
+        "approved": 81300,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for clipped. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 81300,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 81300,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 81300,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 81300,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 81300,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "29",
+      "expected": {
+        "state": "exact",
+        "approved": 83000,
+        "credited": 83000,
+        "gap": 0,
+        "links": [
+          "NZ-543"
+        ],
+        "reason": "Printed dim-credit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 83000,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/287425.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 83000,
+        "credited": 83000,
+        "links": [
+          "NZ-543"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 83000,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 83000,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/287425.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 83000,
+        "credited": 83000,
+        "links": [
+          "NZ-543"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "30",
+      "expected": {
+        "state": "gap",
+        "approved": 84700,
+        "credited": 77200,
+        "gap": 7500,
+        "links": [
+          "NZ-550"
+        ],
+        "reason": "Printed partial evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 84700,
+        "credited": 77200,
+        "links": [
+          "NZ-550"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 84700,
+        "credited": 77200,
+        "links": [
+          "NZ-550"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 84700,
+        "credited": 77200,
+        "links": [
+          "NZ-550"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 84700,
+        "credited": 77200,
+        "links": [
+          "NZ-550"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 84700,
+        "credited": 77200,
+        "links": [
+          "NZ-550"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "31",
+      "expected": {
+        "state": "gap",
+        "approved": 86450,
+        "credited": 0,
+        "gap": 86450,
+        "links": [],
+        "reason": "Printed debit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 86450,
+        "approved": 86450,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 86450,
+        "approved": 86450,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 86450,
+        "approved": 86450,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 86450,
+        "approved": 86450,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 86450,
+        "approved": 86450,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "32",
+      "expected": {
+        "state": "gap",
+        "approved": 88100,
+        "credited": 0,
+        "gap": 88100,
+        "links": [],
+        "reason": "Printed reversal evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 88100,
+        "approved": 88100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 88100,
+        "approved": 88100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 88100,
+        "approved": 88100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 88100,
+        "approved": 88100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 88100,
+        "approved": 88100,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "33",
+      "expected": {
+        "state": "gap",
+        "approved": 89800,
+        "credited": 0,
+        "gap": 89800,
+        "links": [],
+        "reason": "Printed dim-pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 89800,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/384136.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 89800,
+        "approved": 89800,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 89800,
+        "approved": 89800,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 89800,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/384136.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 89800,
+        "approved": 89800,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "34",
+      "expected": {
+        "state": "review",
+        "approved": 91500,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for other-account. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 91500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 91500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 91500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 91500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 91500,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "35",
+      "expected": {
+        "state": "gap",
+        "approved": 93250,
+        "credited": 0,
+        "gap": 93250,
+        "links": [],
+        "reason": "Printed pending evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 93250,
+        "approved": 93250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 93250,
+        "approved": 93250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 93250,
+        "approved": 93250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 93250,
+        "approved": 93250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 93250,
+        "approved": 93250,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "36",
+      "expected": {
+        "state": "exact",
+        "approved": 94900,
+        "credited": 94900,
+        "gap": 0,
+        "links": [
+          "NZ-592"
+        ],
+        "reason": "Printed same evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 94900,
+        "credited": 94900,
+        "links": [
+          "NZ-592"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 94900,
+        "credited": 94900,
+        "links": [
+          "NZ-592"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 94900,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 94900,
+        "credited": 94900,
+        "links": [
+          "NZ-592"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 94900,
+        "credited": 94900,
+        "links": [
+          "NZ-592"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "37",
+      "expected": {
+        "state": "gap",
+        "approved": 96600,
+        "credited": 89100,
+        "gap": 7500,
+        "links": [
+          "NZ-599"
+        ],
+        "reason": "Printed partial evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 96600,
+        "credited": 89100,
+        "links": [
+          "NZ-599"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 96600,
+        "credited": 89100,
+        "links": [
+          "NZ-599"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 96600,
+        "credited": 89100,
+        "links": [
+          "NZ-599"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 96600,
+        "credited": 89100,
+        "links": [
+          "NZ-599"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 7500,
+        "approved": 96600,
+        "credited": 89100,
+        "links": [
+          "NZ-599"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "38",
+      "expected": {
+        "state": "exact",
+        "approved": 98300,
+        "credited": 98300,
+        "gap": 0,
+        "links": [
+          "NZ-606"
+        ],
+        "reason": "Printed dim-credit evidence. Only completed unreversed postings count."
+      },
+      "identicalOcr": true,
+      "visualCalls": 1,
+      "changes": [
+        {
+          "page": 2,
+          "row": 1,
+          "fields": [
+            "status",
+            "issues"
+          ]
+        }
+      ],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 98300,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/556242.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "assisted": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 98300,
+        "credited": 98300,
+        "links": [
+          "NZ-606"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 98300,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 98300,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": [
+          {
+            "key": "eval/556242.png#1",
+            "fields": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "exact",
+        "gap": 0,
+        "approved": 98300,
+        "credited": 98300,
+        "links": [
+          "NZ-606"
+        ],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "39",
+      "expected": {
+        "state": "review",
+        "approved": 100050,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for other-order. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "gap",
+        "gap": 100050,
+        "approved": 100050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "gap",
+        "gap": 100050,
+        "approved": 100050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "gap",
+        "gap": 100050,
+        "approved": 100050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "gap",
+        "gap": 100050,
+        "approved": 100050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "gap",
+        "gap": 100050,
+        "approved": 100050,
+        "credited": 0,
+        "links": [],
+        "correct": false,
+        "strict": false,
+        "failure": null,
+        "issues": []
+      }
+    },
+    {
+      "id": "40",
+      "expected": {
+        "state": "review",
+        "approved": 101700,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for clipped. Resolve the disputed evidence before counting the transfer."
+      },
+      "identicalOcr": true,
+      "visualCalls": 0,
+      "changes": [],
+      "ocr": {
+        "state": "review",
+        "gap": null,
+        "approved": 101700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "assisted": {
+        "state": "review",
+        "gap": null,
+        "approved": 101700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "vision": {
+        "state": "review",
+        "gap": null,
+        "approved": 101700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "disabled": {
+        "state": "review",
+        "gap": null,
+        "approved": 101700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      },
+      "visionWithoutConfirmationPolicy": {
+        "state": "review",
+        "gap": null,
+        "approved": 101700,
+        "credited": 0,
+        "links": [],
+        "correct": true,
+        "strict": true,
+        "failure": null,
+        "issues": []
+      }
+    }
+  ],
+  "visionWithoutConfirmationPolicy": {
+    "n": 40,
+    "correct": 36,
+    "strict": 36,
+    "readable": 30,
+    "resolved": 27,
+    "ambiguous": 10,
+    "correctHolds": 9,
+    "extraHolds": [
+      "22",
+      "27"
+    ],
+    "falseExact": [],
+    "unsupportedExact": [],
+    "falseAlert": [
+      "21"
+    ],
+    "failed": [],
+    "missing": [],
+    "incorrect": [
+      "21",
+      "22",
+      "27",
+      "39"
+    ],
+    "strictMisses": [
+      "21",
+      "22",
+      "27",
+      "39"
+    ],
+    "corrections": 0
+  }
+}

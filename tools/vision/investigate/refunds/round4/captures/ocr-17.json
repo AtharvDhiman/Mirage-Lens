@@ -1,0 +1,825 @@
+{
+  "id": "17",
+  "arm": "ocr",
+  "docs": [
+    {
+      "id": "d0",
+      "read": {
+        "raw": "Order ID: PL-624\nRefund ID: FD-548\nDestination: UPI test.424@mock\nStatus: Approved\nAmount: INR 626.00",
+        "lines": [
+          {
+            "text": "Order ID: PL-624",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.32215447154471544,
+              "width": 0.26123046875,
+              "height": 0.05081300813008133
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.32215447154471544,
+                  "width": 0.08837890625,
+                  "height": 0.0508130081300813
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 92,
+                "box": {
+                  "x": 0.1484375,
+                  "y": 0.32215447154471544,
+                  "width": 0.03564453125,
+                  "height": 0.0508130081300813
+                }
+              },
+              {
+                "text": "PL-624",
+                "confidence": 91,
+                "box": {
+                  "x": 0.197265625,
+                  "y": 0.32215447154471544,
+                  "width": 0.11279296875,
+                  "height": 0.0508130081300813
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-548",
+            "box": {
+              "x": 0.0498046875,
+              "y": 0.4491869918699187,
+              "width": 0.2890625,
+              "height": 0.05386178861788621
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0498046875,
+                  "y": 0.4491869918699187,
+                  "width": 0.10986328125,
+                  "height": 0.05386178861788618
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.17333984375,
+                  "y": 0.45223577235772355,
+                  "width": 0.03564453125,
+                  "height": 0.049796747967479675
+                }
+              },
+              {
+                "text": "FD-548",
+                "confidence": 91,
+                "box": {
+                  "x": 0.22216796875,
+                  "y": 0.45121951219512196,
+                  "width": 0.11669921875,
+                  "height": 0.051829268292682924
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: UPI test.424@mock",
+            "box": {
+              "x": 0.0498046875,
+              "y": 0.5813008130081301,
+              "width": 0.51513671875,
+              "height": 0.054878048780487854
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0498046875,
+                  "y": 0.5813008130081301,
+                  "width": 0.189453125,
+                  "height": 0.0508130081300813
+                }
+              },
+              {
+                "text": "UPI",
+                "confidence": 91,
+                "box": {
+                  "x": 0.251953125,
+                  "y": 0.5813008130081301,
+                  "width": 0.05029296875,
+                  "height": 0.0508130081300813
+                }
+              },
+              {
+                "text": "test.424@mock",
+                "confidence": 89,
+                "box": {
+                  "x": 0.31298828125,
+                  "y": 0.5813008130081301,
+                  "width": 0.251953125,
+                  "height": 0.054878048780487805
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Approved",
+            "box": {
+              "x": 0.04833984375,
+              "y": 0.7103658536585366,
+              "width": 0.275390625,
+              "height": 0.06504065040650409
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04833984375,
+                  "y": 0.7103658536585366,
+                  "width": 0.10888671875,
+                  "height": 0.051829268292682924
+                }
+              },
+              {
+                "text": "Approved",
+                "confidence": 95,
+                "box": {
+                  "x": 0.16845703125,
+                  "y": 0.7103658536585366,
+                  "width": 0.1552734375,
+                  "height": 0.06504065040650407
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 626.00",
+            "box": {
+              "x": 0.04736328125,
+              "y": 0.8394308943089431,
+              "width": 0.32080078125,
+              "height": 0.05182926829268286
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 94,
+                "box": {
+                  "x": 0.04736328125,
+                  "y": 0.8404471544715447,
+                  "width": 0.1328125,
+                  "height": 0.0508130081300813
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 94,
+                "box": {
+                  "x": 0.19384765625,
+                  "y": 0.8404471544715447,
+                  "width": 0.052734375,
+                  "height": 0.049796747967479675
+                }
+              },
+              {
+                "text": "626.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.25830078125,
+                  "y": 0.8394308943089431,
+                  "width": 0.10986328125,
+                  "height": 0.051829268292682924
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 816,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "999886b59f5e99295937ba9964c9d3d70151e5429f7925b533081be9cb0f0079",
+      "ocrCached": false
+    },
+    {
+      "id": "d1",
+      "read": {
+        "raw": "Order ID: PL-624\nRefund ID: FD-548\nDestination: UPI test.424@other\nPosting ID: NZ-459\nAmount: INR 626.00\nStatus: Credited",
+        "lines": [
+          {
+            "text": "Order ID: PL-624",
+            "box": {
+              "x": 0.048828125,
+              "y": 0.28532853285328535,
+              "width": 0.26123046875,
+              "height": 0.045004500450045004
+            },
+            "confidence": 93,
+            "words": [
+              {
+                "text": "Order",
+                "confidence": 95,
+                "box": {
+                  "x": 0.048828125,
+                  "y": 0.28532853285328535,
+                  "width": 0.08837890625,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.1484375,
+                  "y": 0.28532853285328535,
+                  "width": 0.03564453125,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "PL-624",
+                "confidence": 92,
+                "box": {
+                  "x": 0.197265625,
+                  "y": 0.28532853285328535,
+                  "width": 0.11279296875,
+                  "height": 0.045004500450045004
+                }
+              }
+            ]
+          },
+          {
+            "text": "Refund ID: FD-548",
+            "box": {
+              "x": 0.0498046875,
+              "y": 0.39783978397839787,
+              "width": 0.2890625,
+              "height": 0.04770477047704769
+            },
+            "confidence": 94,
+            "words": [
+              {
+                "text": "Refund",
+                "confidence": 96,
+                "box": {
+                  "x": 0.0498046875,
+                  "y": 0.39783978397839787,
+                  "width": 0.10986328125,
+                  "height": 0.04770477047704771
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.17333984375,
+                  "y": 0.3996399639963996,
+                  "width": 0.03564453125,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "FD-548",
+                "confidence": 92,
+                "box": {
+                  "x": 0.22216796875,
+                  "y": 0.3996399639963996,
+                  "width": 0.11669921875,
+                  "height": 0.04590459045904591
+                }
+              }
+            ]
+          },
+          {
+            "text": "Destination: UPI test.424@other",
+            "box": {
+              "x": 0.0498046875,
+              "y": 0.5139513951395139,
+              "width": 0.51708984375,
+              "height": 0.04950495049504955
+            },
+            "confidence": 82,
+            "words": [
+              {
+                "text": "Destination:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0498046875,
+                  "y": 0.5148514851485149,
+                  "width": 0.189453125,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "UPI",
+                "confidence": 62,
+                "box": {
+                  "x": 0.251953125,
+                  "y": 0.5148514851485149,
+                  "width": 0.05029296875,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "test.424@other",
+                "confidence": 88,
+                "box": {
+                  "x": 0.31298828125,
+                  "y": 0.5139513951395139,
+                  "width": 0.25390625,
+                  "height": 0.04950495049504951
+                }
+              }
+            ]
+          },
+          {
+            "text": "Posting ID: NZ-459",
+            "box": {
+              "x": 0.0498046875,
+              "y": 0.6291629162916291,
+              "width": 0.29638671875,
+              "height": 0.05850585058505853
+            },
+            "confidence": 92,
+            "words": [
+              {
+                "text": "Posting",
+                "confidence": 95,
+                "box": {
+                  "x": 0.0498046875,
+                  "y": 0.6291629162916291,
+                  "width": 0.11767578125,
+                  "height": 0.05850585058505851
+                }
+              },
+              {
+                "text": "ID:",
+                "confidence": 93,
+                "box": {
+                  "x": 0.17919921875,
+                  "y": 0.6291629162916291,
+                  "width": 0.03564453125,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "NZ-459",
+                "confidence": 89,
+                "box": {
+                  "x": 0.228515625,
+                  "y": 0.6291629162916291,
+                  "width": 0.11767578125,
+                  "height": 0.045004500450045004
+                }
+              }
+            ]
+          },
+          {
+            "text": "Amount: INR 626.00",
+            "box": {
+              "x": 0.04736328125,
+              "y": 0.7434743474347435,
+              "width": 0.32080078125,
+              "height": 0.045904590459045935
+            },
+            "confidence": 96,
+            "words": [
+              {
+                "text": "Amount:",
+                "confidence": 95,
+                "box": {
+                  "x": 0.04736328125,
+                  "y": 0.7443744374437443,
+                  "width": 0.1328125,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "INR",
+                "confidence": 96,
+                "box": {
+                  "x": 0.19384765625,
+                  "y": 0.7434743474347435,
+                  "width": 0.052734375,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "626.00",
+                "confidence": 96,
+                "box": {
+                  "x": 0.25830078125,
+                  "y": 0.7434743474347435,
+                  "width": 0.10986328125,
+                  "height": 0.04590459045904591
+                }
+              }
+            ]
+          },
+          {
+            "text": "Status: Credited",
+            "box": {
+              "x": 0.04833984375,
+              "y": 0.855985598559856,
+              "width": 0.255859375,
+              "height": 0.045004500450045004
+            },
+            "confidence": 95,
+            "words": [
+              {
+                "text": "Status:",
+                "confidence": 96,
+                "box": {
+                  "x": 0.04833984375,
+                  "y": 0.855985598559856,
+                  "width": 0.10888671875,
+                  "height": 0.045004500450045004
+                }
+              },
+              {
+                "text": "Credited",
+                "confidence": 94,
+                "box": {
+                  "x": 0.16943359375,
+                  "y": 0.855985598559856,
+                  "width": 0.134765625,
+                  "height": 0.045004500450045004
+                }
+              }
+            ]
+          }
+        ],
+        "source": "ocr",
+        "version": "Tesseract 7"
+      },
+      "stats": {
+        "calls": 0,
+        "hits": 0,
+        "ocrMs": 1006,
+        "modelMs": 0,
+        "routes": []
+      },
+      "digest": "b8882803915c9e94a42b80fcfc14291b0ff23f684c1afa526523bc92b5b39db8",
+      "ocrCached": false
+    }
+  ],
+  "result": {
+    "groups": [
+      {
+        "id": "d0-0",
+        "approvalId": "d0-0",
+        "approved": 62600,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "destination": "bank",
+        "state": "review",
+        "questions": [
+          "The refund destinations differ. Show the approval and a posting to the same recipient."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "d0-0",
+        "groupId": "d0-0",
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund."
+      },
+      {
+        "id": "d1-0",
+        "groupId": "d0-0",
+        "disposition": "review",
+        "reason": "The refund destinations differ. Show the approval and a posting to the same recipient."
+      }
+    ],
+    "questions": [
+      "The refund destinations differ. Show the approval and a posting to the same recipient."
+    ]
+  },
+  "events": [
+    {
+      "id": "d0-0",
+      "docId": "d0",
+      "status": "approved",
+      "amount": 62600,
+      "destination": "bank",
+      "order": "PL-624",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-548",
+      "posting": "",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "upi",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "full",
+        "role": "recipient",
+        "instrument": "upi",
+        "source": "ocr",
+        "line": 2,
+        "endLine": 2,
+        "confidence": 92,
+        "value": "test.424@mock",
+        "visible": [
+          {
+            "edge": "start",
+            "offset": 0,
+            "char": "t"
+          },
+          {
+            "edge": "start",
+            "offset": 1,
+            "char": "e"
+          },
+          {
+            "edge": "start",
+            "offset": 2,
+            "char": "s"
+          },
+          {
+            "edge": "start",
+            "offset": 3,
+            "char": "t"
+          },
+          {
+            "edge": "start",
+            "offset": 4,
+            "char": "."
+          },
+          {
+            "edge": "start",
+            "offset": 5,
+            "char": "4"
+          },
+          {
+            "edge": "start",
+            "offset": 6,
+            "char": "2"
+          },
+          {
+            "edge": "start",
+            "offset": 7,
+            "char": "4"
+          },
+          {
+            "edge": "start",
+            "offset": 8,
+            "char": "@"
+          },
+          {
+            "edge": "start",
+            "offset": 9,
+            "char": "m"
+          },
+          {
+            "edge": "start",
+            "offset": 10,
+            "char": "o"
+          },
+          {
+            "edge": "start",
+            "offset": 11,
+            "char": "c"
+          },
+          {
+            "edge": "start",
+            "offset": 12,
+            "char": "k"
+          }
+        ]
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 0,
+      "row": 0
+    },
+    {
+      "id": "d1-0",
+      "docId": "d1",
+      "status": "posted",
+      "amount": 62600,
+      "destination": "bank",
+      "order": "PL-624",
+      "invoice": "",
+      "payment": "",
+      "returnId": "",
+      "group": "FD-548",
+      "posting": "NZ-459",
+      "installment": "",
+      "reverses": "",
+      "date": "",
+      "dateKind": "unknown",
+      "instrument": "upi",
+      "instrumentHint": "",
+      "beneficiary": {
+        "kind": "full",
+        "role": "recipient",
+        "instrument": "upi",
+        "source": "ocr",
+        "line": 2,
+        "endLine": 2,
+        "confidence": 82,
+        "value": "test.424@other",
+        "visible": [
+          {
+            "edge": "start",
+            "offset": 0,
+            "char": "t"
+          },
+          {
+            "edge": "start",
+            "offset": 1,
+            "char": "e"
+          },
+          {
+            "edge": "start",
+            "offset": 2,
+            "char": "s"
+          },
+          {
+            "edge": "start",
+            "offset": 3,
+            "char": "t"
+          },
+          {
+            "edge": "start",
+            "offset": 4,
+            "char": "."
+          },
+          {
+            "edge": "start",
+            "offset": 5,
+            "char": "4"
+          },
+          {
+            "edge": "start",
+            "offset": 6,
+            "char": "2"
+          },
+          {
+            "edge": "start",
+            "offset": 7,
+            "char": "4"
+          },
+          {
+            "edge": "start",
+            "offset": 8,
+            "char": "@"
+          },
+          {
+            "edge": "start",
+            "offset": 9,
+            "char": "o"
+          },
+          {
+            "edge": "start",
+            "offset": 10,
+            "char": "t"
+          },
+          {
+            "edge": "start",
+            "offset": 11,
+            "char": "h"
+          },
+          {
+            "edge": "start",
+            "offset": 12,
+            "char": "e"
+          },
+          {
+            "edge": "start",
+            "offset": 13,
+            "char": "r"
+          }
+        ]
+      },
+      "issues": [],
+      "currency": "INR",
+      "destinationId": "",
+      "page": 1,
+      "row": 0
+    }
+  ],
+  "layout": [
+    {
+      "sourceLines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "excluded": [],
+      "direction": "unknown"
+    },
+    {
+      "sourceLines": [
+        3,
+        4,
+        5
+      ],
+      "excluded": [],
+      "direction": "credit"
+    }
+  ],
+  "heading": "Review needed before a final amount",
+  "report": {
+    "schema": "mirage-refund-summary-v1",
+    "currency": "INR",
+    "unit": "paise",
+    "groups": [
+      {
+        "id": "Refund 1",
+        "approvalId": "Record 1",
+        "state": "review",
+        "destination": "bank",
+        "approved": 62600,
+        "credited": 0,
+        "initiated": 0,
+        "gap": null,
+        "calculation": "Comparison withheld until the evidence is clear.",
+        "questions": [
+          "The refund destinations differ. Show the approval and a posting to the same recipient."
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "Record 1",
+        "image": "Image 1",
+        "groupId": "Refund 1",
+        "status": "approved",
+        "destination": "bank",
+        "amount": 62600,
+        "disposition": "approval",
+        "reason": "The approval states the amount and destination of the refund.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      },
+      {
+        "id": "Record 2",
+        "image": "Image 2",
+        "groupId": "Refund 1",
+        "status": "posted",
+        "destination": "bank",
+        "amount": 62600,
+        "disposition": "review",
+        "reason": "The refund destinations differ. Show the approval and a posting to the same recipient.",
+        "edited": false,
+        "manualAssociation": false,
+        "supportingRecord": null,
+        "reader": "ocr",
+        "version": "Tesseract 7",
+        "saved": false,
+        "prompt": null,
+        "changed": [],
+        "confirmed": [],
+        "previous": {}
+      }
+    ],
+    "questions": [
+      "The refund destinations differ. Show the approval and a posting to the same recipient."
+    ],
+    "note": "My screenshots show a refund approval for ₹626. I cannot verify a matching recipient in these screenshots. Could you provide the refund approval and a posted transaction showing the same beneficiary?",
+    "scope": "These figures describe the supplied screenshots. They cannot establish whether money settled."
+  },
+  "corrections": 0,
+  "cancelled": false,
+  "elapsedMs": 1849,
+  "firstMs": 844,
+  "calls": []
+}

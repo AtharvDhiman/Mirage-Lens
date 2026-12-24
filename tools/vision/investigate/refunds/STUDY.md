@@ -1,8 +1,30 @@
 # Refund Investigator studies
 
-## Round 3 · Production picker and row inspection
+## Round 4 · What changed when the model saw the pixels?
 
-Start with the [new scorecard](round3/RESULTS.md), [case diagnostics](round3/summary.json), [seven repaired regressions](round3/REGRESSIONS.md) and [raw packets](round3/captures/). The earlier rounds below are historical. Replaying them uses the original algorithm snapshots, never the latest parser. They do not include the new pixel checks or actual UI timings.
+Read the [protocol](round4/DESIGN.md), [paired results](round4/RESULTS.md), [raw browser records](round4/captures/), [machine-readable scorecard](round4/summary.json), [earlier 30 cases rerun](round4/regression.json) and [model and hardware record](round4/acquisition.json). The team authored and locked 40 fictional cases in eight families plus eight distinct development cases. This is a project evaluation. The labels were unavailable to inference. It is neither independent human feedback nor a population estimate.
+
+From the repository root install with `npm ci` and `npx playwright install chromium webkit`. Use installed Chrome for the measured configuration. The pinned model files are separate from the ZIP. See [licenses](../../../../docs/NOTICES.md).
+
+```sh
+npm run refund:identity
+npm run refund:check
+npm run refund:v4:integrity
+npm run refund:v4:replay
+npm run build
+npm run refund:v4:browser
+npm run refund:v4:capture -- --run-490m --arms=ocr,assisted,vision
+```
+
+The last command opts into the first model download of about 358 MB. It writes a new ignored folder and leaves historical evidence untouched. Substitute its printed path for RUN_DIR in `npm run refund:v4:compare -- RUN_DIR`. Use `--regression --arms=ocr,assisted` on capture and `--regression` on compare for the old 30. Use `--dev` on capture for preliminary input, or `--ids=06,07` to inspect two cases. A partial comparison requires `--partial` and treats missing cases as failures. To resume, keep the original files and use only the missing IDs in a fresh output, checking hashes and refusing duplicates before combining. Never overwrite the sealed set.
+
+The capture driver uses the production picker, verifies local asset identity and digests, requests model access only in selected modes and compares the downloaded report with the UI state. Only file lists, opaque IDs and hashes enter the driver. The comparison runs after capture. The disabled-response arm takes the identical assisted OCR evidence, strips visual answers and recomputes the ledger. It has no measured latency. Replay checks the original captures, active dependencies and earlier frozen readers. Disposable negative tests independently alter a source file, an answer and a PNG for each of the last two rounds. For a new reader version preserve this release and its hash list before changing dependencies.
+
+For private local feedback, see the [study guide](../../../../submission/USABILITY.md). For signed-out checks use the [release guide](../../../../docs/DEPLOY.md).
+
+## Archived Round 3 · Production picker and row inspection
+
+Start with the [Round 3 scorecard](round3/RESULTS.md), [case diagnostics](round3/summary.json), [seven repaired regressions](round3/REGRESSIONS.md) and [raw packets](round3/captures/). The earlier rounds below are historical. Replaying them uses the original algorithm snapshots, never the latest parser. They do not include the new pixel checks or actual UI timings.
 
 ### Repeat the checks
 

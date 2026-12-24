@@ -637,6 +637,17 @@ export function Refund() {
                       ),
                     )
                   const approval = rows.find((r) => r.event.id === g.id)
+                  const otherOrder =
+                    approval &&
+                    rows.find(
+                      ({ event }) =>
+                        event.group &&
+                        event.group === approval.event.group &&
+                        event.order &&
+                        approval.event.order &&
+                        event.order !== approval.event.order &&
+                        result.rows.some((r) => r.id === event.id && r.disposition === 'excluded'),
+                    )
                   const target =
                     select('review') ?? select('pending') ?? select('counted') ?? approval
                   const end =
@@ -691,15 +702,25 @@ export function Refund() {
                         </button>
                       </div>
                       <p>
-                        {((g.state === 'review' && select('review')?.event.issues[0]) ||
-                          g.questions[0]) ??
+                        {otherOrder ? (
+                          <>
+                            Another order shows this refund ID. Its row was excluded. Check both
+                            order IDs before using the amount.{' '}
+                            <button className="rf-link" onClick={() => inspect(otherOrder)}>
+                              Inspect other order
+                            </button>
+                          </>
+                        ) : (
+                          (((g.state === 'review' && select('review')?.event.issues[0]) ||
+                            g.questions[0]) ??
                           (g.state === 'excess'
                             ? 'Compare the extra credit with the approval and check the references.'
                             : g.initiated
                               ? 'Initiated means the transfer has started. Only a posted credit counts toward the refund.'
                               : g.state === 'exact'
                                 ? 'Distinct credits match the approval. Check the source rows below.'
-                                : 'Ask for the remaining posting reference or add the next statement.')}
+                                : 'Ask for the remaining posting reference or add the next statement.'))
+                        )}
                       </p>
                       {g.state === 'review' &&
                         rows.some(

@@ -53,6 +53,45 @@ async function result(page: Page, count = 2) {
   )
   return JSON.parse(report)
 }
+for (const cancel of [false, true]) {
+  test('stalled worker · ' + (cancel ? 'cancel' : 'recover once'), async ({ page }) => {
+    test.setTimeout(65000)
+    await page.evaluate(() => {
+      const post = Worker.prototype.postMessage
+      const nativeTimer = window.setTimeout.bind(window)
+      // A single worker may recheck weak digits without a restart.
+      const workers = new Set<Worker>()
+      window.setTimeout = ((fn: TimerHandler, ms?: number, ...args: unknown[]) =>
+        nativeTimer(fn, ms === 15000 ? 4500 : ms, ...args)) as typeof window.setTimeout
+      Worker.prototype.postMessage = function (
+        message,
+        options?: StructuredSerializeOptions | Transferable[],
+      ) {
+        if (message?.action === 'recognize') {
+          workers.add(this)
+          document.body.dataset.attempts = String(workers.size)
+          if (workers.size === 1) return
+        }
+        return Reflect.apply(post, this, [message, options])
+      }
+    })
+    const { files } = JSON.parse(readFileSync(root + 'groups.json', 'utf8')).find(
+      (p: { id: string }) => p.id === '01',
+    )
+    await add(page).setInputFiles(fresh(readFileSync(root + files[0]), 0))
+    await expect(page.locator('body')).toHaveAttribute('data-attempts', '1')
+    if (cancel) {
+      await button(page, 'Cancel reading').click()
+      await page.waitForTimeout(4800)
+      await expect(page.locator('body')).toHaveAttribute('data-attempts', '1')
+      await expect(button(page, 'Cancel reading')).toHaveCount(0)
+    } else {
+      const r = await result(page, 1)
+      expect(r.rows[0]).toMatchObject({ reader: 'ocr', edited: false, saved: false })
+      await expect(page.locator('body')).toHaveAttribute('data-attempts', '2')
+    }
+  })
+}
 for (const [id, state, approved, credited, gap] of [
   ['11', 'exact', 58000, 58000, 0],
   ['15', 'exact', 90000, 90000, 0],
@@ -103,6 +142,25 @@ for (const [id, state, approved, credited, gap] of [
       )
   })
 }
+test('shared refund reference warns about the excluded order and opens its evidence', async ({
+  page,
+}) => {
+  test.setTimeout(90000)
+  const input = 'tools/vision/investigate/refunds/round4/'
+  const { files } = JSON.parse(readFileSync(input + 'groups.json', 'utf8')).find(
+    (p: { id: string }) => p.id === '39',
+  )
+  await add(page).setInputFiles(
+    files.map((f: string, i: number) => fresh(readFileSync(input + f), i)),
+  )
+  const r = await result(page)
+  expect(r.groups[0].credited).toBe(0)
+  expect(JSON.stringify(r)).not.toMatch(/PL-778|PK-578|NZ-613|FD-702/)
+  await button(page, 'Inspect other order').click()
+  await expect(page.locator('#rf-detail')).toBeFocused()
+  await expect(page.locator('.rf-reason')).toContainText('different order')
+})
+
 test('new pixels · changed amounts, swapped statement order, missing currency and clipped digits', async ({
   page,
 }) => {
