@@ -129,7 +129,10 @@ export function mobileVision() {
 // Each investigator owns one lazy worker. It keeps only the model between
 // questions. A cancelled GPU operation must stop before a new one can start.
 export class VisionSession {
-  readonly mobile = mobileVision()
+  readonly mobile: boolean
+  constructor(useCpu = mobileVision()) {
+    this.mobile = useCpu
+  }
   get label() {
     return this.mobile ? 'VisionPsy2 · Live 490M' : 'VisionPsy2 · Live 850M'
   }

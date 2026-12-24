@@ -44,12 +44,14 @@ for (const width of [320, 1440])
   })
 test('two local uploads keep independent scans and bad B never replaces the prior comparison', async ({
   page,
+  baseURL,
 }) => {
+  const local = new URL('/', baseURL).href
   const unexpected: string[] = []
   page.on('request', (req) => {
     if (
       /^https?:/.test(req.url()) &&
-      (!req.url().startsWith('http://127.0.0.1:4193/') ||
+      (!req.url().startsWith(local) ||
         req.method() !== 'GET' ||
         req.url().includes('vision-worker'))
     )

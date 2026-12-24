@@ -4,6 +4,10 @@
 
 The [organizer’s rules](https://dorahacks.io/hackathon/visionpsy/detail) allow an early prototype. **A meaningful change during the event is mandatory.** December work includes the row reader, amount and currency checks, destination comparisons, selective model calls, all four studies, the volunteer exercise and the device check. All are prior work. Registration and team details are unverified. No entry has been filed as part of this release.
 
+## Reader follow-up
+
+[Repeat the recheck](../tools/vision/investigate/refunds/followup/README.md) of 40 previously inspected cases. The frozen first pass preserves the two failures. The live comparison uses two distinct development examples. An Android or iPhone result must carry the build tested. Phone Link alone does not count as a handset run.
+
 ## What a reviewer can verify
 
 | Organizer criterion | Evidence and limits |

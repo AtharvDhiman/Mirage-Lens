@@ -453,6 +453,10 @@ export function Pilot({ device }: { device: boolean }) {
                 <section className="rp-panel">
                   <h2>Device results</h2>
                   <p>
+                    Build <code>{build.slice(0, 8)}</code> ·{' '}
+                    {diagnostics.filter((d) => d.passed).length}/3 checks passed
+                  </p>
+                  <p>
                     Reader selected · {runtime}. A completed scan is not proof of a real bank
                     payment.
                   </p>

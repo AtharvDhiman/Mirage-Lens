@@ -1,5 +1,13 @@
 # Mirage Lens verification
 
+## 24 December 2026 · Follow-up on both failure modes
+
+[New paired browser observations and limitations](../tools/vision/investigate/refunds/followup/README.md) · [Original errors](../tools/vision/investigate/refunds/round4/RESULTS.md). With official 490M WASM assistance the two earlier errors now pass on the same fictional images. The complete rerun contains 40/40 assisted versus 33/40 OCR and 33/40 with visual answers removed. The sample is known to the developers.
+
+A separate fresh Windows Chrome run disabled WebGPU. Both practice pairs first required OCR review. With the 490M CPU engine, the first showed ₹388.50 credited, the second left ₹405 outstanding. The downloaded JSON agreed with both decisions. Current physical handset confirmation and independent volunteer results remain pending.
+
+The browser tests support a separate local server via `LENS_TEST_PORT`. Each privacy assertion follows the configured local origin. The default is still port 4193. The [guided tests](../tests/refund-guided.spec.ts) check fresh images, 320px layout, keyboard focus, consent reset and both upload orders. Use the [release procedure](DEPLOY.md) for signed-out checks.
+
 ## 24 December 2026 · Recipient checks and production reader
 
 [Open Refund Investigator](https://atharvdhiman.github.io/Mirage-Lens/#/refund) · [Examples](../RESULTS.md) · [Paired scores](../tools/vision/investigate/refunds/round4/RESULTS.md) · [Run the same checks](../tools/vision/investigate/refunds/STUDY.md)

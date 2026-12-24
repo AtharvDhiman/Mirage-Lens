@@ -1,6 +1,10 @@
 # Mirage Lens · Everyday Apps
 
-## 24 December 2026 · Did the model change an answer?
+## 24 December 2026 · Follow-up on the two misses
+
+[Open the complete regression record](tools/vision/investigate/refunds/followup/README.md). Case [21](tools/vision/investigate/refunds/followup/captures/assisted-21.json) now counts ₹694 once. Two close-ups resolve the letter case in a weak reference. Case [39](tools/vision/investigate/refunds/followup/captures/assisted-39.json) holds the gap for conflicting order IDs. Both fixes work with OCR alone. Both examples had already been inspected. The original scores, links and mistakes below describe the first run.
+
+## 24 December 2026 · Original study · Did the model change an answer?
 
 [Open the app](https://atharvdhiman.github.io/Mirage-Lens/#/refund) and choose **Use my screenshots**. For each pair below, save both fictional images and upload them together. Compare **OCR only** against **Assisted review** on a supported small-screen device after explicit opt-in. Select a row, then **Why this row?**. Inspect `calls[].raw`, `docs[].read`, `events` and `report` in each capture. There were no human edits, confirmations or dropped packets.
 

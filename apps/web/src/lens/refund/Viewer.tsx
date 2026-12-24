@@ -137,6 +137,8 @@ export function Viewer({
   const sourceName = doc.saved ? 'Saved model response' : modes[original.source]
   const checked =
     field === 'amount' && item && original.rupeeLines?.find((c) => c.line === item.line)
+  const cell = original.cells?.find((c) => c.line === item?.line && c.box.x === item?.box?.x)
+  const firstWord = cell?.rowRepeat && original.lines?.[cell.line]?.words?.[cell.word]?.text
   const line = checked ? original.lines?.[item.line]?.text : item?.snippet
   const ocrValue = checked
     ? (checked.omitted ?? line?.match(/[¥￥]\s*[\d,.]+/)?.[0])
@@ -148,7 +150,6 @@ export function Viewer({
   const inquiry = crop ?? planned?.region ?? guided
   const area = checks.at(-1)?.region ?? planned?.region ?? row.box
   const header = checks.length ? checks.at(-1)?.header : planned?.header
-  const cell = original.cells?.find((c) => c.line === item?.line && c.box.x === item?.box?.x)
   const originalRows = checks.length
     ? extractReading(doc.id, {
         ...original,
@@ -405,12 +406,14 @@ export function Viewer({
         {line && <blockquote>{line}</blockquote>}
         {original.source !== 'vision' && original.source !== 'manual' && (
           <div>
-            OCR saw <b>{ocrValue || 'no clear value'}</b>
+            {firstWord ? 'First OCR reading' : 'OCR saw'}{' '}
+            <b>{firstWord || ocrValue || 'no clear value'}</b>
           </div>
         )}
         {cell && (
           <div>
-            Confirmed on the original cell · <b>{cell.repeat.text}</b>
+            {firstWord ? 'Cell and full row agree' : 'Confirmed on the original cell'} ·{' '}
+            <b>{cell.repeat.text}</b>
           </div>
         )}
         {checked && (

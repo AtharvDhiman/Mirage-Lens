@@ -54,6 +54,76 @@ type Scan = Awaited<ReturnType<typeof scanText>> &
   Pick<Reading, 'rupeeLines' | 'maskedLines' | 'cells'>
 type Response = Scan | string
 
+// The 490M reader spends visual tokens on plain paper too. A status line
+// can be much narrower than its row. Strip only *exact* solid borders,
+// keeping a margin and every glyph (including faint negations) at native
+// resolution. Use the original rectangle for binding, preview and replay.
+function statusPixels(image: HTMLImageElement, region: Region): Region {
+  const { naturalWidth: width, naturalHeight: height } = image
+  const y = Math.floor(region.y * height)
+  const end = Math.ceil((region.y + region.height) * height)
+  const rows = end - y
+  const area = width * rows
+  // Small rows are already at the worker's 64-token floor. Bound temporary
+  // memory independently of the original upload size.
+  if (
+    region.x !== 0 ||
+    region.width !== 1 ||
+    y < 0 ||
+    end > height ||
+    !Number.isFinite(area) ||
+    area <= 64 * 32 * 32 ||
+    area > 1_000_000 ||
+    width > 4096 ||
+    rows > 4096
+  )
+    return region
+  const canvas = document.createElement('canvas')
+  try {
+    canvas.width = width
+    canvas.height = rows
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    if (!ctx) return region
+    ctx.drawImage(image, 0, y, width, rows, 0, 0, width, rows)
+    const { data } = ctx.getImageData(0, 0, width, rows)
+    if (data.length !== area * 4 || data[3] !== 255) return region
+    const pixels = new Uint32Array(data.buffer, data.byteOffset, area)
+    const background = pixels[0]
+    let left = width,
+      right = 0,
+      top = rows,
+      bottom = 0
+    for (let row = 0; row < rows; row++) {
+      for (let x = 0; x < width; x++) {
+        if (pixels[row * width + x] === background) continue
+        left = Math.min(x, left)
+        right = Math.max(x + 1, right)
+        top = Math.min(row, top)
+        bottom = row + 1
+      }
+    }
+    if (!bottom) return region
+    left = Math.max(0, left - 16)
+    right = Math.min(width, right + 16)
+    top = Math.max(0, top - 16)
+    bottom = Math.min(rows, bottom + 16)
+    if ((right - left) * (bottom - top) > area * 0.85) return region
+    // Stay inside each boundary pixel. pixelBounds rounds outwards and
+    // floating point error at an exact integer could add a neighbour.
+    return {
+      x: (left + 0.25) / width,
+      y: (y + top + 0.25) / height,
+      width: (right - left - 0.5) / width,
+      height: (bottom - top - 0.5) / height,
+    }
+  } catch {
+    // A blocked canvas readback must not prevent the normal worker path.
+    return region
+  } finally {
+    canvas.width = canvas.height = 0
+  }
+}
+
 // Keep both original boxes on the answer. A model receives an aligned
 // heading and the selected row, never the intervening payments. Compound
 // crops are scoped to one call and release their object URLs on all paths.
@@ -116,6 +186,11 @@ export class LocalCase {
   private serial = 0
   get mobile() {
     return this.model.mobile
+  }
+  useEngine(mobile: boolean) {
+    if (this.model.mobile === mobile) return
+    this.release()
+    this.model = new VisionSession(mobile)
   }
   next() {
     return 'd' + this.serial++
@@ -221,6 +296,8 @@ export class LocalCase {
       ocrCached: mode === 'assisted' ? doc.ocrCached : undefined,
     }
     const full = async (prompt: string, region?: Region, header?: Region) => {
+      const compactStatus =
+        this.mobile && !focusOnly && !!region && !header && prompt === questions.status
       const key = JSON.stringify([
         doc.digest,
         region,
@@ -230,7 +307,7 @@ export class LocalCase {
         version,
         this.mobile ? 'wasm-gguf' : 'webgpu-f16',
         this.model.compact,
-        'bitmap-v1',
+        compactStatus ? 'status-solid-borders-v1' : 'bitmap-v1',
       ])
       const cached = !force && this.cache.has(key)
       if (!cached && !this.mobile) {
@@ -247,7 +324,10 @@ export class LocalCase {
           signal,
           async () => {
             const image = await pixels()
-            if (!header || !region) return this.model.run(image, prompt, signal, progress, region)
+            if (!header || !region) {
+              const bounds = compactStatus && region ? statusPixels(image, region) : region
+              return this.model.run(image, prompt, signal, progress, bounds)
+            }
             const joined = await compound(image, header, region, signal)
             try {
               return await this.model.run(joined, prompt, signal, progress, {
@@ -276,7 +356,7 @@ export class LocalCase {
     }
     if (!focusOnly && mode === 'ocr') {
       const start = performance.now()
-      const key = doc.digest + '-tesseract7-words-masks-cells-2'
+      const key = doc.digest + '-tesseract7-words-masks-cells-3'
       const cached = !force && this.cache.has(key)
       const scan = await this.cached(
         key,

@@ -20,11 +20,12 @@ import type { Region } from '../ocr'
 import { example, packet, startExamples } from './examples'
 import { type Changes, type Correction, type FieldKey, type Row, type Source } from './types'
 import { extractReading } from './currency'
-import { reconcile } from './reconcile'
+import { orderConflict, reconcile } from './reconcile'
 import { evaluate } from './evaluate'
 import { LocalCase, download, maxDocs, modes, offline, type Evidence } from './session'
 import { Viewer, amountLabel, statusName } from './Viewer'
 import { Exercise } from './Exercise'
+import { practicePages } from './practice'
 import { plan, callLimit } from './routing'
 import './refund.css'
 type Frame = { docs: Evidence[]; changes: Changes }
@@ -40,6 +41,8 @@ const focus = (id: string) =>
 type Study = { started: number; answer?: string; seconds?: number; corrections: number }
 export function Refund() {
   const [work] = useState(() => new LocalCase())
+  const [phone] = useState(() => work.mobile)
+  const [cpu, setCpu] = useState(phone)
   const [frame, setFrame] = useState(blank)
   const frames = useRef<Frame[]>([])
   const now = useRef(frame)
@@ -85,18 +88,26 @@ export function Refund() {
     ledger.groups
       .map(
         (g) =>
-          g.state +
-          ' · ' +
           amountLabel(g.credited) +
           ' counted · ' +
-          (g.gap === null ? 'gap withheld' : amountLabel(g.gap) + ' gap'),
+          (g.gap === null
+            ? 'needs review'
+            : g.gap === 0
+              ? 'approval matched'
+              : g.gap < 0
+                ? amountLabel(-g.gap) + ' above approval'
+                : amountLabel(g.gap) + ' still to trace'),
       )
       .join(' / ') || 'Approval needed'
   const row = rows.find((r) => r.event.id === chosen) ?? rows[0]
   const doc = docs.find((d) => d.id === row?.event.docId)
   const pos = doc ? docs.indexOf(doc) : -1
   const sample = docs.length > 0 && docs.every((d) => !!d.sample)
-  const isExample = sample && !study
+  const guided = sample && docs.every((d) => d.sample === 'practice')
+  const isExample = sample && !study && !guided
+  const callCount = docs.reduce((n, d) => n + (d.stats?.calls ?? 0), 0)
+  const statusReading =
+    guided && docs.flatMap((d) => d.read.visual ?? []).find((v) => v.kind === 'status')
   const show = (next: Frame) => {
     now.current = next
     setFrame(next)
@@ -111,6 +122,7 @@ export function Refund() {
   }
   function reset(next: string[] = [], volunteer = false) {
     work.clear()
+    chooseEngine(phone)
     const items = next.map((n) => example(n, work.next()))
     save({ docs: items, changes: {} }, false)
     trial(volunteer ? { started: performance.now(), corrections: 0 } : undefined)
@@ -342,6 +354,7 @@ export function Refund() {
     if (!signal.aborted) {
       reading('')
       if (failed) tell('Some pages need review. Retry the reader or check them manually.')
+      else if (assisted && guided && items.length === 2) focus('rf-comparison')
     }
   }
   function reread(items: Evidence[], focusOnly = false, region?: Region) {
@@ -350,7 +363,24 @@ export function Refund() {
     tell('')
     void scan(items, work.start(), true, focusOnly, region)
   }
-  async function incoming(files: File[], replace = false) {
+  async function tryPractice(second: boolean) {
+    if (busy || docs.length || offline) return
+    const signal = work.start()
+    reading('Opening fictional pages')
+    setOpen(true)
+    let files: File[]
+    try {
+      files = await practicePages(second, signal)
+    } catch {
+      if (!signal.aborted) {
+        reading('')
+        tell('Could not load both practice images. Check your connection and try again.')
+      }
+      return
+    }
+    if (!signal.aborted) await incoming(files, false, true)
+  }
+  async function incoming(files: File[], replace = false, practice = false) {
     if (!files.length) return
     setOpen(true)
     const signal = work.start()
@@ -372,6 +402,15 @@ export function Refund() {
       added.forEach((d) => work.forget(d))
       return
     }
+    if (practice) {
+      if (added.length !== 2) {
+        added.forEach((d) => work.forget(d))
+        reading('')
+        tell('Could not open both fictional files. Please retry.')
+        return
+      }
+      for (const item of added) item.sample = 'practice'
+    }
     if (rejected || files.length > maxDocs)
       tell('Use a valid PNG or JPEG up to 4 MiB and 8 MP. The case can hold 12 images and 32 MiB.')
     if (!added.length) {
@@ -387,8 +426,8 @@ export function Refund() {
     const next = [...keep]
     next.splice(replace ? pos : keep.length, 0, ...added)
     show({ docs: next, changes: replace && doc ? without([doc.id]) : changes })
-    setChosen(added[0].id + '-0')
-    chooseField('amount')
+    setChosen(added[practice ? 1 : 0].id + '-0')
+    chooseField(practice ? 'status' : 'amount')
     if (added.some((d) => d.identical))
       tell('Identical image found. Review both views of this posting.')
     if (!allowed || offline || mode === 'manual') {
@@ -421,6 +460,13 @@ export function Refund() {
     requestExtra(false)
     agree(false)
     reading('')
+    tell('')
+  }
+  function chooseEngine(useCpu: boolean) {
+    work.useEngine(useCpu)
+    setCpu(useCpu)
+    agree(false)
+    requestExtra(false)
     tell('')
   }
   const note = async () => {
@@ -522,6 +568,14 @@ export function Refund() {
               <small>
                 <ShieldCheck /> Your images stay on this device. No sign-in.
               </small>
+              {!offline && (
+                <button
+                  className="rf-flat rf-practice-link"
+                  onClick={() => void tryPractice(false)}
+                >
+                  <ScanLine /> Investigate a faint status
+                </button>
+              )}
             </div>
             <div className="rf-paper" aria-hidden="true">
               <div className="rf-stub">
@@ -565,6 +619,73 @@ export function Refund() {
                 </button>
               </div>
             </div>
+            {guided && !busy && docs.length === 2 && (
+              <section
+                id="rf-comparison"
+                tabIndex={-1}
+                className="rf-lesson"
+                aria-label="Reader comparison"
+              >
+                <div>
+                  <div className="rf-eyebrow">
+                    <ScanLine /> Faint status · live practice
+                  </div>
+                  {baseline ? (
+                    <>
+                      <h2>What changed?</h2>
+                      {statusReading && (
+                        <p>
+                          VisionPsy2 read <q>{statusReading.raw}</q> in the status area.
+                        </p>
+                      )}
+                      <p>
+                        <b>OCR only</b> · {compare(baseline)}
+                      </p>
+                      <p>
+                        <b>
+                          {Object.keys(changes).length
+                            ? 'Current review with edits'
+                            : 'Assisted review'}
+                        </b>{' '}
+                        · {compare(result)}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <h2>Did the money arrive?</h2>
+                      <p>
+                        Look at the bank entry. A matching amount alone cannot tell you whether the
+                        credit is complete.
+                      </p>
+                    </>
+                  )}
+                </div>
+                <div className="rf-actions">
+                  <button
+                    onClick={() =>
+                      inspect(
+                        rows.find((r) => r.event.status !== 'approved') ?? rows.at(-1),
+                        'status',
+                      )
+                    }
+                  >
+                    Inspect status
+                  </button>
+                  {!baseline && (
+                    <button
+                      className="rf-primary"
+                      onClick={() => {
+                        setMode('assisted')
+                        chooseEngine(true)
+                        focus('rf-reader')
+                      }}
+                    >
+                      Compare with VisionPsy2 <ArrowDown />
+                    </button>
+                  )}
+                </div>
+              </section>
+            )}
             {study && (
               <section className="rf-study">
                 <h2>Independent practice · Fictional packet</h2>
@@ -601,6 +722,15 @@ export function Refund() {
                   Choose files
                 </button>
                 <p>Or drop or paste PNG or JPEG images here.</p>
+                {!busy && !offline && mode === 'ocr' && (
+                  <div className="rf-practice-pair">
+                    <small>Two fictional cases · read the original pixels</small>
+                    <div className="rf-actions">
+                      <button onClick={() => void tryPractice(false)}>Faint status A</button>
+                      <button onClick={() => void tryPractice(true)}>Faint status B</button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
             <div className="rf-message" role="status">
@@ -646,7 +776,13 @@ export function Refund() {
                         event.order &&
                         approval.event.order &&
                         event.order !== approval.event.order &&
-                        result.rows.some((r) => r.id === event.id && r.disposition === 'excluded'),
+                        result.rows.some(
+                          (r) =>
+                            r.id === event.id &&
+                            (g.state === 'review'
+                              ? r.reason === orderConflict && g.questions.includes(orderConflict)
+                              : r.disposition === 'excluded'),
+                        ),
                     )
                   const target =
                     select('review') ?? select('pending') ?? select('counted') ?? approval
@@ -702,11 +838,18 @@ export function Refund() {
                         </button>
                       </div>
                       <p>
-                        {otherOrder && g.state !== 'review' ? (
+                        {otherOrder ? (
                           <>
-                            Another order shows this refund ID. Its row was excluded. Check both
-                            order IDs before using the amount.{' '}
-                            <button className="rf-link" onClick={() => inspect(otherOrder)}>
+                            {g.state === 'review'
+                              ? orderConflict
+                              : 'Another order shows this refund ID. Its row was excluded. Check both order IDs before using the amount.'}{' '}
+                            <button className="rf-link" onClick={() => inspect(approval, 'order')}>
+                              Inspect approved order
+                            </button>{' '}
+                            <button
+                              className="rf-link"
+                              onClick={() => inspect(otherOrder, 'order')}
+                            >
                               Inspect other order
                             </button>
                           </>
@@ -745,7 +888,11 @@ export function Refund() {
                         <div className="rf-actions">
                           <button
                             className="rf-flat"
-                            onClick={() => inspect(target, target?.disputed[0] ?? 'amount')}
+                            onClick={() =>
+                              otherOrder
+                                ? inspect(otherOrder, 'order')
+                                : inspect(target, target?.disputed[0] ?? 'amount')
+                            }
                           >
                             Check disputed evidence
                           </button>
@@ -804,8 +951,8 @@ export function Refund() {
             {!busy && docs.some((d) => d.stats?.routes.length) && (
               <details className="rf-mode">
                 <summary>
-                  Compare reads · {docs.reduce((n, d) => n + (d.stats?.calls ?? 0), 0)} model calls
-                  · {docs.reduce((n, d) => n + (d.stats?.hits ?? 0), 0)} cached
+                  Compare reads · {callCount} model {callCount === 1 ? 'call' : 'calls'} ·{' '}
+                  {docs.reduce((n, d) => n + (d.stats?.hits ?? 0), 0)} cached
                 </summary>
                 {baseline && (
                   <>
@@ -826,7 +973,12 @@ export function Refund() {
                 )}
               </details>
             )}
-            <details className="rf-mode" id="rf-reader" open={!sample || ai || undefined}>
+            <details
+              className="rf-mode"
+              id="rf-reader"
+              tabIndex={-1}
+              open={!sample || guided || ai || undefined}
+            >
               <summary>
                 <ScanLine />
                 {offline ? 'Offline · Manual entry' : modes[mode] + ' · Reader settings'}
@@ -854,9 +1006,23 @@ export function Refund() {
                   </label>
                   {ai && (
                     <>
+                      {!phone && (
+                        <label>
+                          VisionPsy2 engine
+                          <select
+                            disabled={!!busy}
+                            value={cpu ? 'cpu' : 'gpu'}
+                            onChange={(e) => chooseEngine(e.target.value === 'cpu')}
+                          >
+                            <option value="cpu">490M · CPU · no WebGPU needed</option>
+                            <option value="gpu">850M · WebGPU · converted</option>
+                          </select>
+                        </label>
+                      )}
                       <p>
-                        {work.mobile
-                          ? 'Mobile uses VisionPsy2 490M on CPU. Allow about 358 MB for the model and up to 17 MB for the runtime.'
+                        {cpu
+                          ? (phone ? 'Mobile uses' : 'This browser uses') +
+                            ' VisionPsy2 490M on CPU. Allow about 358 MB for the model and up to 17 MB for the runtime.'
                           : 'Desktop uses a converted VisionPsy2 850M model. Allow about 810 MB for the model and 28 MB for the runtime. WebGPU with shader-f16 is required.'}{' '}
                         Your browser requests the model from Hugging Face. Use Wi-Fi. Downloads can
                         repeat.
@@ -866,7 +1032,14 @@ export function Refund() {
                           ? 'OCR reads all pages first. VisionPsy2 checks unclear fields only, up to four close-ups per case. If the model is unavailable, retry or switch to OCR only.'
                           : 'Evaluation mode. Reads the whole image without OCR or automatic crops.'}
                       </p>
-                      {!work.mobile && <DeviceAdvice />}
+                      {!cpu && <DeviceAdvice />}
+                      {guided && mode === 'assisted' && (
+                        <p className="rf-guide-note">
+                          To compare these images, allow the local reader and choose{' '}
+                          <b>Read all pages</b>. When OCR finds every field the model can skip the
+                          check.
+                        </p>
+                      )}
                       <label className="rf-check">
                         <input
                           type="checkbox"

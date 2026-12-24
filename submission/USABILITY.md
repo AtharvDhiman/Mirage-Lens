@@ -1,5 +1,7 @@
 # Mirage Lens · Refund Investigator
 
+On [the device page](https://atharvdhiman.github.io/Mirage-Lens/#/refund/device), the result includes a short build ID and the number of passing fixtures. Check the separate model line to distinguish a fresh local read from OCR fallback. A device diagnostic, guided practice or a test by the author cannot count as an independent study session.
+
 ## Volunteer study · version 2
 
 [Start the voluntary two-case study](https://atharvdhiman.github.io/Mirage-Lens/#/refund/study) · [Open the on-device checks](https://atharvdhiman.github.io/Mirage-Lens/#/refund/device)

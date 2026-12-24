@@ -1,5 +1,7 @@
 # Local refund checks
 
+**Guided comparison.** The optional faint-status exercise opens two fictional PNGs from the project. It runs OCR locally. Selecting a reader does not download model weights. Reading with VisionPsy2 requires consent and a separate action. Desktop users can select the official 490M CPU path or the independent 850M WebGPU conversion. Switching engines disposes the worker and clears cached answers and permissions. The current pages and their visible findings stay available for comparison until the case is cleared. No device diagnostic or volunteer response is sent automatically.
+
 Lens compares the supplied English INR documents. Only the issuer can establish settlement. Use fictional examples for testing. Before adding personal screenshots, conceal unrelated details while keeping the complete relevant reference and amount visible.
 
 ## What leaves the device

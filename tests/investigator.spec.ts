@@ -60,13 +60,17 @@ for (const width of [320, 1440]) {
     },
   )
 }
-test('fresh uploads stay local and cancel never triggers a model download', async ({ page }) => {
+test('fresh uploads stay local and cancel never triggers a model download', async ({
+  page,
+  baseURL,
+}) => {
+  const local = new URL('/', baseURL).origin
   const unexpected: string[] = []
   page.on('request', (r) => {
     if (
       /^https?:/.test(r.url()) &&
       (r.method() !== 'GET' ||
-        new URL(r.url()).origin !== 'http://127.0.0.1:4193' ||
+        new URL(r.url()).origin !== local ||
         r.url().includes('vision-worker'))
     )
       unexpected.push(r.url())
@@ -220,16 +224,16 @@ test.describe('Phone amount visibility', () => {
 
 test('on-device smoke checks exercise fictional data and keep all reports in memory', async ({
   page,
+  baseURL,
 }) => {
+  const local = new URL('/', baseURL).href
   const failures: string[] = []
   page.on('download', () => failures.push('unexpected download'))
   page.on('pageerror', (error) => failures.push(error.message))
   page.on('request', (r) => {
     if (
       r.url().startsWith('http') &&
-      (!r.url().startsWith('http://127.0.0.1:4193/') ||
-        r.url().includes('vision-worker') ||
-        r.method() !== 'GET')
+      (!r.url().startsWith(local) || r.url().includes('vision-worker') || r.method() !== 'GET')
     )
       failures.push('unexpected request')
   })

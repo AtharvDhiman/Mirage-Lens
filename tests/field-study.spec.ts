@@ -3,16 +3,15 @@ import { AxeBuilder } from '@axe-core/playwright'
 for (const width of [320, 1280]) {
   test(
     'Inspect the original one-cent evidence and scan the actual file at ' + width,
-    async ({ page }) => {
+    async ({ page, baseURL }) => {
+      const local = new URL('/', baseURL).href
       await page.setViewportSize({ width, height: 750 })
       await page.emulateMedia({ reducedMotion: 'reduce' })
       const bad: string[] = []
       page.on('request', (r) => {
         if (
           r.url().startsWith('http') &&
-          (!r.url().startsWith('http://127.0.0.1:4193/') ||
-            r.method() !== 'GET' ||
-            r.url().includes('vision-worker'))
+          (!r.url().startsWith(local) || r.method() !== 'GET' || r.url().includes('vision-worker'))
         )
           bad.push(r.url())
       })

@@ -54,7 +54,8 @@ try {
     [study + 'captures/assisted-11.json', /Evidence changed/],
     [study + 'eval/801441.png', /AssertionError/],
   ])
-  check(parent + 'round4/replay.mjs', [
+  check(parent + 'round4/archive.mjs', [
+    [parent + 'round4/original/currency.ts.txt', /Changed reading or code/],
     [parent + 'round4/captures/assisted-01.json', /Changed reading or code/],
     ['apps/web/src/lens/refund/parse.ts', /Changed reading or code/],
     [parent + 'round4/eval/720875.png', /AssertionError/],

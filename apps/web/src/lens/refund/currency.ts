@@ -14,6 +14,7 @@ type CellCheck = {
   count: number
   box: TextLine['box']
   repeat: Recheck
+  rowRepeat?: Recheck
 }
 export type Reading = Input & { rupeeLines?: Check[]; cells?: CellCheck[] }
 
@@ -274,6 +275,7 @@ async function repeatLine(
   canvas: HTMLCanvasElement,
   signal: AbortSignal,
   progress: (s: string) => void,
+  checkEveryWord = false,
 ) {
   const pad = Math.ceil(canvas.height / 2)
   const crop = document.createElement('canvas')
@@ -290,7 +292,14 @@ async function repeatLine(
   signal.throwIfAborted()
   const scan = await scanText(row, signal, progress)
   if (scan.lines.length === 1 && scan.lines[0].confidence >= 65) {
-    const { text, confidence } = scan.lines[0]
+    const { text, confidence, words } = scan.lines[0]
+    if (checkEveryWord) {
+      if (!words?.length || words.map((w) => w.text).join(' ') !== text) return
+      return {
+        text,
+        confidence: Math.min(confidence, ...words.map((w) => w.confidence)),
+      }
+    }
     return { text, confidence }
   }
 }
@@ -382,9 +391,92 @@ export async function checkCurrency(
   return lines.length ? lines : undefined
 }
 
-// A line average can hide a weak cell. Use independent segmentation on a
-// padded native crop, requiring exact text including punctuation and never
-// editing or carrying confidence to another cell or to the original scan.
+// Re-read from the original bitmap. A crop must have paper on every side.
+async function repeatBox(
+  image: HTMLImageElement,
+  box: TextLine['box'],
+  signal: AbortSignal,
+  progress: (s: string) => void,
+  checkEveryWord = false,
+) {
+  const { naturalWidth: w, naturalHeight: h } = image
+  const x = Math.floor(w * box.x) - 3,
+    y = Math.floor(h * box.y) - 3
+  const width = Math.ceil(w * (box.x + box.width)) + 3 - x,
+    height = Math.ceil(h * (box.y + box.height)) + 3 - y
+  if (
+    x < 1 ||
+    y < 1 ||
+    x + width >= w ||
+    y + height >= h ||
+    width > 2048 ||
+    height > 256 ||
+    width < 12 ||
+    height < 12
+  )
+    return
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  try {
+    const ctx = canvas.getContext('2d', { alpha: false })
+    if (!ctx) return
+    ctx.fillStyle = '#121214'
+    ctx.fillRect(0, 0, width, height)
+    ctx.drawImage(image, x, y, width, height, 0, 0, width, height)
+    return await repeatLine(canvas, signal, progress, checkEveryWord)
+  } catch {
+    signal.throwIfAborted()
+  } finally {
+    canvas.width = canvas.height = 0
+  }
+}
+
+// IDs are case-sensitive. Never fold two IDs together. A weak word may be
+// re-segmented if it alone pulled down the confidence of a whole table row.
+// The new cell AND a separate whole-row scan must agree exactly, including
+// case, punctuation, every digit, empty-column markers and adjacent amounts.
+function referenceRow(lines: TextLine[], line: number, word: number, repeat: Recheck) {
+  const item = lines[line]
+  const words = item?.words
+  const original = words?.[word]
+  const complete = /^(?!.*xx)(?=.*\d)[a-z\d][a-z\d._/-]{1,95}$/i
+  if (
+    !words ||
+    !original ||
+    !(repeat.confidence >= 85 && repeat.confidence <= 100) ||
+    !(original.confidence < 65 && item.confidence === original.confidence) ||
+    !complete.test(original.text) ||
+    !complete.test(repeat.text) ||
+    original.text.toUpperCase() !== repeat.text.toUpperCase() ||
+    words.map((w) => w.text).join(' ') !== item.text ||
+    !words.every((w, i) => i === word || w.confidence >= 65)
+  )
+    return
+  let table: Header | undefined
+  for (let i = line - 1; i >= 0; i--) {
+    const prev = lines[i]
+    if (prev.text.includes(':')) return
+    table = header(prev.text, prev)
+    if (table) break
+  }
+  if (!table || table.weak) return
+  const { cells, unresolved } = rowCells(table, item.text, item)
+  const refs = cells?.filter((c) => c.name === 'posting' || c.name === 'transaction')
+  if (
+    unresolved ||
+    refs?.length !== 1 ||
+    refs[0].value !== original.text ||
+    refs[0].box?.x !== original.box.x ||
+    lines.some(
+      (l, i) => i !== line && l.text.toUpperCase().split(/\s+/).includes(repeat.text.toUpperCase()),
+    )
+  )
+    return
+  return words.map((w, i) => (i === word ? repeat.text : w.text)).join(' ')
+}
+
+// Weak cells use a separate native crop. Keep the original scan intact.
 export async function checkCells(
   image: HTMLImageElement,
   lines: TextLine[],
@@ -393,7 +485,6 @@ export async function checkCells(
 ) {
   const checks: CellCheck[] = []
   let table: Header | undefined
-  const { naturalWidth: w, naturalHeight: h } = image
   let budget = 3
   for (const [line, item] of lines.slice(0, 256).entries()) {
     const heading = header(item.text, item)
@@ -428,38 +519,23 @@ export async function checkCells(
           .join(' ') !== value
       )
         continue
-      const x = Math.floor(w * box.x) - 3,
-        y = Math.floor(h * box.y) - 3
-      const width = Math.ceil(w * (box.x + box.width)) + 3 - x,
-        height = Math.ceil(h * (box.y + box.height)) + 3 - y
-      if (
-        x < 1 ||
-        y < 1 ||
-        x + width >= w ||
-        y + height >= h ||
-        width > 2048 ||
-        height > 256 ||
-        width < 12 ||
-        height < 12
-      )
-        continue
-      const canvas = document.createElement('canvas')
-      canvas.width = width
-      canvas.height = height
-      try {
-        const ctx = canvas.getContext('2d', { alpha: false })
-        if (!ctx) continue
-        ctx.fillStyle = '#121214'
-        ctx.fillRect(0, 0, width, height)
-        ctx.drawImage(image, x, y, width, height, 0, 0, width, height)
+      budget--
+      const repeat = await repeatBox(image, box, signal, progress, isReference)
+      if (!repeat) continue
+      if (isReference && budget && referenceRow(lines, line, word, repeat)) {
         budget--
-        const repeat = await repeatLine(canvas, signal, progress)
-        if (repeat?.text === value) checks.push({ line, word, count, box, repeat })
-      } catch {
-        signal.throwIfAborted()
-      } finally {
-        canvas.width = canvas.height = 0
+        const rowRepeat = await repeatBox(image, item.box, signal, progress, true)
+        if (
+          rowRepeat &&
+          rowRepeat.confidence >= 80 &&
+          rowRepeat.text === referenceRow(lines, line, word, repeat)
+        ) {
+          checks.push({ line, word, count, box, repeat, rowRepeat })
+          continue
+        }
       }
+      if (repeat.text === value && repeat.confidence >= 65)
+        checks.push({ line, word, count, box, repeat })
     }
   }
   return checks.length ? checks : undefined
@@ -482,11 +558,28 @@ export function extractReading(id: string, input: Reading, changes: Changes = {}
     } else raw[line] = raw[line].replace(/[¥￥]/, '₹')
     if (repeat && lines?.[line]) lines[line] = { ...lines[line], confidence: repeat.confidence }
   }
-  for (const { line, word, count, repeat, box } of input.cells ?? []) {
+  for (const { line, word, count, repeat, box, rowRepeat } of input.cells ?? []) {
     const item = lines?.[line],
       words = item?.words?.slice()
     if (!lines || !item || !words || repeat.confidence < 65 || item.text !== raw[line]) continue
     const cell = words.slice(word, word + count)
+    if (rowRepeat) {
+      const original = cell[0]?.box
+      if (
+        count !== 1 ||
+        !original ||
+        !(['x', 'y', 'width', 'height'] as const).every(
+          (k) => Math.abs(box[k] - original[k]) < 0.000001,
+        ) ||
+        !(rowRepeat.confidence >= 80 && rowRepeat.confidence <= 100) ||
+        rowRepeat.text !== referenceRow(lines, line, word, repeat)
+      )
+        continue
+      words[word] = { ...words[word], ...repeat }
+      raw[line] = rowRepeat.text
+      lines[line] = { ...item, words, ...rowRepeat }
+      continue
+    }
     if (
       cell.length !== count ||
       cell.map((w) => w.text).join(' ') !== repeat.text ||

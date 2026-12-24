@@ -63,8 +63,34 @@ const observed = (set, arms, count) =>
       (_, i) => round4 + set + '/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
     ),
   )
+const followup = refunds + 'followup/'
 export const lensAdditions = [
-  ...group('apps/web/src/lens/refund/', 'beneficiary.ts Pilot.tsx pilotReader.ts pilot.css'),
+  ...group(
+    followup,
+    'verify.mjs summary.json integrity.json captured-ui.tsx.txt release-ui.json captures/acquisition.json before/acquisition.json README.md',
+  ),
+  ...['06', '07', '13', '19', '21', '25', '29', '33', '38', '39'].map(
+    (id) => followup + 'before/assisted-' + id + '.json',
+  ),
+  ...['ocr', 'assisted'].flatMap((arm) =>
+    Array.from(
+      { length: 40 },
+      (_, i) => followup + 'captures/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
+    ),
+  ),
+  round4 + 'archive.mjs',
+  ...group(
+    round4 + 'original/',
+    'ocr.ts.txt currency.ts.txt reconcile.ts.txt report.ts.txt session.ts.txt Refund.tsx.txt',
+  ),
+  ...group(
+    'tests/',
+    'refund-reference.test.ts refund-order.test.ts refund-visual.test.ts refund-guided.spec.ts',
+  ),
+  ...group(
+    'apps/web/src/lens/refund/',
+    'beneficiary.ts practice.ts Pilot.tsx pilotReader.ts pilot.css',
+  ),
   ...group(
     'tests/',
     'refund-identity.spec.ts refund-identity.test.ts refund-pilot.spec.ts refund-intake.test.ts refund-reground.spec.ts refund-routing.test.ts',
@@ -110,7 +136,10 @@ eval/556242.png eval/451640.png eval/109156.png eval/447764.png eval/873645.png`
   ),
   ...observed('captures', ['ocr', 'assisted', 'vision'], 40),
   ...observed('regression', ['ocr', 'assisted'], 30),
-  ...group(round4, 'overlays/03.png overlays/06.png overlays/07.png overlays/19.png overlays/21.png overlays/39.png'),
+  ...group(
+    round4,
+    'overlays/03.png overlays/06.png overlays/07.png overlays/19.png overlays/21.png overlays/39.png',
+  ),
   ...group(round4, 'acquisition.json summary.json regression.json RESULTS.md evidence.json'),
   'RESULTS.md',
   'docs/PRIVACY.md',

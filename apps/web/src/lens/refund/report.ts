@@ -1,7 +1,7 @@
 import { formatMoney } from './money'
 import { rowVersion } from './routing'
 import { engines, promptVersion } from './prompts'
-import { reconcile } from './reconcile'
+import { orderConflict, orderUnknown, reconcile } from './reconcile'
 import {
   destinationMismatch,
   destinationUnclear,
@@ -127,6 +127,12 @@ function request(g: RefundGroup) {
       approved +
       (g.credited ? posted : '') +
       'I cannot verify a matching recipient in these screenshots. Could you provide the refund approval and a posted transaction showing the same beneficiary?'
+    )
+  if (g.gap === null && (g.questions.includes(orderConflict) || g.questions.includes(orderUnknown)))
+    return (
+      approved +
+      (g.credited ? posted : '') +
+      'The same refund ID appears on different orders. Could you provide an approval and a posted transaction showing the same order ID and refund ID?'
     )
   if (g.gap === null)
     return (

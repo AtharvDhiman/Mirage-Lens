@@ -4,6 +4,10 @@
 
 The [public app](https://atharvdhiman.github.io/Mirage-Lens/#/refund) uses the root of the `codex/pages` branch in AtharvDhiman/Mirage-Lens. The human-readable source is on `codex/visionpsy`. It builds for the nested `/Mirage-Lens/` path. See [verification](VERIFICATION.md) for scope and [the study guide](../tools/vision/investigate/refunds/STUDY.md) for the independent model and OCR runs.
 
+### Reader comparison checks
+
+Run `npm run refund:followup` to replay the release regression. Run `npm run refund:v4:images` on the new build. The guided tests cover model consent, changing engines, redacted export and checking both order references. Set both `LENS_V4_LIVE=1` and `LENS_IDENTITY_LIVE=1` only after deploying for the public equivalents. A successful deployment must also pass the signed-out asset verification with the full source revision.
+
 ### Local verification
 
 Run `npm ci`, then `npm run dev -- --open /#/refund` on Windows with npm.cmd if needed. Verify the ZIP in an installed source tree. In the fresh extraction run `npm ci` first so the checksum verifier can import its ZIP library, then run `node tools/handoff.mjs --lens-verify`. Use Node 22.19.0 and npm 11.6.2 for this release.

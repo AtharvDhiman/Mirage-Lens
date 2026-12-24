@@ -1,0 +1,26 @@
+{
+  "started": "2026-12-24T07:01:17.723Z",
+  "live": false,
+  "regression": false,
+  "order": "seeded-43",
+  "dev": false,
+  "arms": [
+    "assisted",
+    "ocr"
+  ],
+  "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+  "bundle": "assets/index-pWJP1tdC.js",
+  "sha256": "757a1470b722274cb9e96742b455badae720d68866e544fc8616721084188d84",
+  "options": {
+    "channel": "chrome",
+    "reducedMotion": "reduce",
+    "userAgent": "Mozilla/5.0 (Linux; Android 14; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+    "isMobile": true,
+    "hasTouch": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "browser": "159.0.8154.113"
+}

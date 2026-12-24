@@ -1,5 +1,9 @@
 # Refund Investigator studies
 
+## Follow-up · Previously inspected cases
+
+[Current results, commands and timings](followup/README.md) cover the same 40 cases after correcting the two observed errors. Run `npm run refund:followup` for the current reader. Use `npm run refund:v4:replay` to reproduce the original study with its verified historical sources. [Raw development examples](round4/dev/) power the optional practice comparison. No held-out answers are bundled with that flow.
+
 ## Round 4 · What changed when the model saw the pixels?
 
 Read the [protocol](round4/DESIGN.md), [paired results](round4/RESULTS.md), [raw browser records](round4/captures/), [machine-readable scorecard](round4/summary.json), [earlier 30 cases rerun](round4/regression.json) and [model and hardware record](round4/acquisition.json). The team authored and locked 40 fictional cases in eight families plus eight distinct development cases. This is a project evaluation. The labels were unavailable to inference. It is neither independent human feedback nor a population estimate.

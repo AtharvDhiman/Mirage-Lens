@@ -181,7 +181,7 @@ for (const [id, state, approved, credited, gap] of [
       )
   })
 }
-test('shared refund reference warns about the excluded order and opens its evidence', async ({
+test('a shared refund ID with a conflicting order withholds the gap and opens both order IDs', async ({
   page,
 }) => {
   test.setTimeout(90000)
@@ -193,9 +193,15 @@ test('shared refund reference warns about the excluded order and opens its evide
     files.map((f: string, i: number) => fresh(readFileSync(input + f), i)),
   )
   const r = await result(page)
-  expect(r.groups[0].credited).toBe(0)
+  expect(r.groups).toMatchObject([{ state: 'review', approved: 100050, credited: 0, gap: null }])
+  expect(r.note).toContain('order ID')
+  await expect(page.locator('.rf-result h2')).toContainText('Review needed')
   expect(JSON.stringify(r)).not.toMatch(/PL-778|PK-578|NZ-613|FD-702/)
+  await button(page, 'Inspect approved order').click()
+  await expect(page.getByLabel('Field to review')).toHaveValue('order')
+  await expect(page.locator('.rf-reason')).toContainText('approval')
   await button(page, 'Inspect other order').click()
+  await expect(page.getByLabel('Field to review')).toHaveValue('order')
   await expect(page.locator('#rf-detail')).toBeFocused()
   await expect(page.locator('.rf-reason')).toContainText('different order')
 })
