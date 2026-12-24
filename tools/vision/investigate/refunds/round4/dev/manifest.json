@@ -1,0 +1,459 @@
+{
+  "schema": "mirage-refund-evaluation-v4",
+  "round": 4,
+  "split": "dev",
+  "seed": "gauze-51",
+  "rights": "Original fictional records. Inter, Manrope and Exo 2 Latin typefaces from Fontsource, SIL Open Font License. No external site content or personal information.",
+  "renderer": {
+    "name": "Playwright Chromium",
+    "version": "145.0.7632.6",
+    "system": "win32",
+    "node": "v22.19.0"
+  },
+  "renderedUtc": "2026-12-24T05:34:18.741Z",
+  "generators": {
+    "fixture-kit.mjs": "42ccee533f08b96edec5f6ffdf90e34071059a4c55ce5a34e9971781b1185045",
+    "generate.mjs": "9ca4d4442b05514880a529141d18b8e54f9e7f9030414661922ec522ab1ea221"
+  },
+  "indexSha256": "8fcd94872daedee2829fcf1d84883ee95e16b22c6cf2893f69414895fa7ec98e",
+  "groupsSha256": "447c9f54a16a63c946f01a6f2faaf8c5ecc5ad5d66623242e92533fa9af6653d",
+  "scheduleSha256": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+  "sampleIds": [
+    "01",
+    "02",
+    "03"
+  ],
+  "gpuIds": [
+    "01",
+    "02",
+    "03"
+  ],
+  "timingIds": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06"
+  ],
+  "mixedIds": [
+    "01",
+    "02",
+    "05",
+    "07"
+  ],
+  "challengeIds": [
+    "03",
+    "04",
+    "06",
+    "08"
+  ],
+  "units": "INR paise. A positive gap means not all approved money is accounted for. A negative gap means excess. Review withholds the gap.",
+  "scoring": "One decision and signed gap per packet. Review counts only if expected and the gap is withheld. Strict scoring also requires approved amount, credited subtotal, and the set of distinct eligible posting IDs net of full reversals. A readable case held for review is a miss. Include timeouts and failures in denominators. Count first-pass output only. Keep corrections separate.",
+  "pages": {
+    "unique": 16,
+    "uses": 16,
+    "shared": {}
+  },
+  "pairs": [],
+  "images": {
+    "dev/462011.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "fa985e5b4e017f4685f70ec6b52ae5a3dacb77c47f67cc5acab97ba983615fd2",
+      "scale": 1
+    },
+    "dev/165864.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "49e02d498c1707d59a165b714b86dd0eb51d784c075a73fcbe4c6899468b9bc4",
+      "scale": 1
+    },
+    "dev/345055.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "d793fb417c164b344c766db908b354f625895776332ee9efbb865f81a056acba",
+      "scale": 1
+    },
+    "dev/315364.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "6514975f0f28f2237e627ae57923eaa1b6561440481dacfbdf4b67181be9b717",
+      "scale": 1
+    },
+    "dev/147502.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "4a56d4c9744ed59ef752f17f98683da510c605061fc1e874c81d1a493e25348c",
+      "scale": 1
+    },
+    "dev/467916.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "e63aa9de7f95b0afbc169c6eabf64b082289bb0f1ad1b18d3d09ebc8633239e9",
+      "scale": 1
+    },
+    "dev/847118.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "a7f49081ac48699827d5b6b2aace13b3564c3ad5ba6aa70a61fe6de9d6a2f32e",
+      "scale": 1
+    },
+    "dev/794385.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "a7b3de16bdd4edfd5aa327ac95f16b507d66d856f3bf49bb276ba99823bf97fc",
+      "scale": 1
+    },
+    "dev/422520.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "eecdecac5b4ea1d6ffb8ccba5ec5f629127e648ae4a2b78a64712d490cde44eb",
+      "scale": 1
+    },
+    "dev/956569.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "a1b9a49c804e3311357c9e0d1a4ef54f86fbc42407bc3d7fd2b50716c341316d",
+      "scale": 1
+    },
+    "dev/454835.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "b0ec0dca9e282fe03951187ceeea225e508cb5a1e2eaba9d978baa37e5d28402",
+      "scale": 1
+    },
+    "dev/511190.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "dce9003725f66ea31c692881389b3accb46d9c9c1045d6d7d16de8d210dbaaa0",
+      "scale": 1
+    },
+    "dev/291076.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "6f6a84c89bf97c046f8371f7a05fb293df5abc11e212585e97a2793a253c8b8f",
+      "scale": 1
+    },
+    "dev/834161.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "b1b422ba33dd949106a6a04c4565c398d94a06d92521dbaf719d5d5faa56f747",
+      "scale": 1
+    },
+    "dev/977329.png": {
+      "width": 820,
+      "height": 370,
+      "sha256": "a30180e7e056e69a7ddce7fb9ca4efd932109755e43bc59cc2142e76726aa38c",
+      "scale": 1
+    },
+    "dev/109166.png": {
+      "width": 820,
+      "height": 421,
+      "sha256": "0e2f4906802c68e60bd15e4b1977248475afd48a2cf7422df430ce90a5fd451e",
+      "scale": 1
+    }
+  },
+  "records": {
+    "dev/462011.png": [
+      {
+        "order": "PL-810",
+        "group": "FD-734",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 35400
+      }
+    ],
+    "dev/165864.png": [
+      {
+        "order": "PL-810",
+        "group": "FD-734",
+        "destination": "bank",
+        "posting": "NZ-645",
+        "status": "posted",
+        "amount": 35400
+      }
+    ],
+    "dev/345055.png": [
+      {
+        "order": "PL-817",
+        "group": "FD-741",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 37100
+      }
+    ],
+    "dev/315364.png": [
+      {
+        "order": "PL-817",
+        "group": "FD-741",
+        "destination": "bank",
+        "posting": "NZ-652",
+        "status": "posted",
+        "amount": 37100
+      }
+    ],
+    "dev/147502.png": [
+      {
+        "order": "PL-824",
+        "group": "FD-748",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 38850
+      }
+    ],
+    "dev/467916.png": [
+      {
+        "order": "PL-824",
+        "group": "FD-748",
+        "destination": "bank",
+        "posting": "NZ-659",
+        "status": "posted",
+        "amount": 38850
+      }
+    ],
+    "dev/847118.png": [
+      {
+        "order": "PL-831",
+        "group": "FD-755",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 40500
+      }
+    ],
+    "dev/794385.png": [
+      {
+        "order": "PL-831",
+        "group": "FD-755",
+        "destination": "bank",
+        "posting": "NZ-666",
+        "status": "pending",
+        "amount": 40500
+      }
+    ],
+    "dev/422520.png": [
+      {
+        "order": "PL-838",
+        "group": "FD-762",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 42200
+      }
+    ],
+    "dev/956569.png": [
+      {
+        "order": "PL-838",
+        "group": "FD-762",
+        "destination": "bank",
+        "posting": "NZ-673",
+        "status": "posted",
+        "amount": 34700
+      }
+    ],
+    "dev/454835.png": [
+      {
+        "order": "PL-845",
+        "group": "FD-769",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 43900
+      }
+    ],
+    "dev/511190.png": [
+      {
+        "order": "PL-845",
+        "group": "FD-769",
+        "destination": "bank",
+        "posting": "NZ-680",
+        "status": "posted",
+        "amount": 43900
+      }
+    ],
+    "dev/291076.png": [
+      {
+        "order": "PL-852",
+        "group": "FD-776",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 45650
+      }
+    ],
+    "dev/834161.png": [
+      {
+        "order": "PL-852",
+        "group": "FD-776",
+        "destination": "bank",
+        "posting": "NZ-687",
+        "status": "posted",
+        "amount": 45750
+      }
+    ],
+    "dev/977329.png": [
+      {
+        "order": "PL-859",
+        "group": "FD-783",
+        "destination": "bank",
+        "status": "approved",
+        "amount": 47300
+      }
+    ],
+    "dev/109166.png": [
+      {
+        "order": "PL-859",
+        "group": "FD-783",
+        "destination": "bank",
+        "posting": "NZ-694",
+        "status": "posted",
+        "amount": null
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "01",
+      "family": "trial sheet",
+      "files": [
+        "dev/462011.png",
+        "dev/165864.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "exact",
+        "approved": 35400,
+        "credited": 35400,
+        "gap": 0,
+        "links": [
+          "NZ-645"
+        ],
+        "reason": "Printed same evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "02",
+      "family": "trial sheet",
+      "files": [
+        "dev/345055.png",
+        "dev/315364.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "exact",
+        "approved": 37100,
+        "credited": 37100,
+        "gap": 0,
+        "links": [
+          "NZ-652"
+        ],
+        "reason": "Printed upi evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "03",
+      "family": "trial sheet",
+      "files": [
+        "dev/147502.png",
+        "dev/467916.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "exact",
+        "approved": 38850,
+        "credited": 38850,
+        "gap": 0,
+        "links": [
+          "NZ-659"
+        ],
+        "reason": "Printed dim-credit evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "04",
+      "family": "trial sheet",
+      "files": [
+        "dev/847118.png",
+        "dev/794385.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "gap",
+        "approved": 40500,
+        "credited": 0,
+        "gap": 40500,
+        "links": [],
+        "reason": "Printed dim-pending evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "05",
+      "family": "trial sheet",
+      "files": [
+        "dev/422520.png",
+        "dev/956569.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "gap",
+        "approved": 42200,
+        "credited": 34700,
+        "gap": 7500,
+        "links": [
+          "NZ-673"
+        ],
+        "reason": "Printed partial evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "06",
+      "family": "trial sheet",
+      "files": [
+        "dev/454835.png",
+        "dev/511190.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "review",
+        "approved": 43900,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for wrong. Resolve the disputed evidence before counting the transfer."
+      }
+    },
+    {
+      "id": "07",
+      "family": "trial sheet",
+      "files": [
+        "dev/291076.png",
+        "dev/834161.png"
+      ],
+      "challenge": false,
+      "expected": {
+        "state": "excess",
+        "approved": 45650,
+        "credited": 45750,
+        "gap": -100,
+        "links": [
+          "NZ-687"
+        ],
+        "reason": "Printed excess evidence. Only completed unreversed postings count."
+      }
+    },
+    {
+      "id": "08",
+      "family": "trial sheet",
+      "files": [
+        "dev/977329.png",
+        "dev/109166.png"
+      ],
+      "challenge": true,
+      "expected": {
+        "state": "review",
+        "approved": 47300,
+        "credited": 0,
+        "gap": null,
+        "links": [],
+        "reason": "Review required for clipped. Resolve the disputed evidence before counting the transfer."
+      }
+    }
+  ]
+}

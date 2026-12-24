@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "manifest.json": "5ad25cf87577792e6272e1ad1dc02d1017ee0f8a56176e0fb7713637d4e7d9a4",
+    "schedule.json": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+    "groups.json": "24eb829bb74e95c2741f9789f65390266bc4a474fc21f9623d3443ef524533bc",
+    "index.json": "1354cf6c78982a8a2171645ea9c090ce3e823d53f3b8abd4e674d370466de51c",
+    "dev/manifest.json": "0e60699ffddc8ad23086521a84f886a1eccd38bc390ee7050b910b689b5944b9",
+    "dev/schedule.json": "02b81611c0ab4c89d0eebf04554dff7bf4c3baf102dcad9cc22f6197455dcf9b",
+    "dev/groups.json": "447c9f54a16a63c946f01a6f2faaf8c5ecc5ad5d66623242e92533fa9af6653d",
+    "dev/index.json": "8fcd94872daedee2829fcf1d84883ee95e16b22c6cf2893f69414895fa7ec98e",
+    "fixture-kit.mjs": "42ccee533f08b96edec5f6ffdf90e34071059a4c55ce5a34e9971781b1185045",
+    "generate.mjs": "9ca4d4442b05514880a529141d18b8e54f9e7f9030414661922ec522ab1ea221"
+  }
+}
