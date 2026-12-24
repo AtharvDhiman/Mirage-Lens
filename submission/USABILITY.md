@@ -1,6 +1,50 @@
 # Mirage Lens · Refund Investigator
 
-## Independent comparison
+## Volunteer study · version 2
+
+[Start the voluntary two-case study](https://atharvdhiman.github.io/Mirage-Lens/#/refund/study) · [Open the on-device checks](https://atharvdhiman.github.io/Mirage-Lens/#/refund/device)
+
+![Scan to open the two-case study](../tools/vision/investigate/refunds/pilot/study.png)
+
+**Status on 24 December 2026.** No independent reports received. The target is three to five willing people. Physical Android and iPhone tests of this build remain pending. Automated checks and previous device results stay separate. No participant-derived fixes or retests can yet be reported.
+
+### For volunteers
+
+1. Use only the built-in fictional examples. Select independent participation if you are completing this without assistance from the project team. Otherwise choose practice. Indicate whether you have already seen these cases.
+2. Read the consent text. The first visual check may need approximately 375 MB on the mobile reader or 838 MB on a compatible desktop. Use an unmetered connection. Prefer no model download? Leave the volunteer study and try the separate device check with its visual option off.
+3. Compare each approval with its bank record. Pick what happened, then the evidence you would ask for next. Choose a difficulty category if useful. Stop a slow scan to keep a failed attempt or withdraw to clear the entire session.
+4. At the end you can inspect the exact JSON. Saving a copy is optional and requires separate consent. Nothing is uploaded. To opt into analysis, return the downloaded file privately to the owner in person or via a channel you already share. There is no configured online collection endpoint. Keep the file private. No screenshots or names are needed. If you cannot or do not want to return it, delete it or keep it yourself.
+
+### What gets compared
+
+One randomized pair covers an account discrepancy and a pending bank entry. Two independent random bits give each case and condition equal chances of going first. This balances assignments in expectation, without guaranteeing equal group sizes in a small pilot. Both conditions perform fresh OCR. The visual condition asks one additional question about a bounded row. The reader never receives the scoring key. Source pictures and text stay on-device. An unavailable model stays flagged even when the person answers from the picture.
+
+A session contains a fresh random ID, build, selected runtime, participation category, previous exposure, packet order, answers, timing, changes, failures and optional difficulty. The browser flags automated runs separately. Diagnostic exports use a different schema and record broad setup, browser family, UTC day, fixture outcomes and optional visual-call timing. No name, account number, image, raw transcript or stable device ID is exported.
+
+### Private analysis for the owner
+
+Use only voluntarily returned files. Keep one build per analysis. Save the two-case reports in `.tmp/private/pilot/` and diagnostic reports in `.tmp/private/devices/` inside the checkout. Both paths are ignored. Delete raw files when analysis is complete. A source ZIP extracted outside Git has no privacy protections from Git, so keep returned files separate from any deliverable.
+
+```sh
+node tools/vision/investigate/refunds/pilot/import.mjs
+node tools/vision/investigate/refunds/pilot/import.mjs --device
+npx vitest run tests/refund-intake.test.ts
+npx playwright test tests/refund-pilot.spec.ts tests/refund-exercise.spec.ts
+node tools/vision/investigate/refunds/pilot/browser.mjs
+node tools/vision/investigate/refunds/pilot/browser.mjs --live
+```
+
+Run the browser checks after building. The local command serves the built files at the nested Pages path on loopback port 4392. The live command opens the public route in fresh Chromium and WebKit contexts. Add `--source=<expected-40-character-Git-revision>` to verify the exported build identifier. Neither browser run downloads models or records people. Recreate the six synthetic cards and the QR in a new folder with `node tools/vision/investigate/refunds/pilot/generate.mjs` on the Windows npm 11.6.2 setup, or pass the absolute path to the npm-bundled qrcode-terminal vendor/QRCode folder. Routine testing uses the supplied files.
+
+You may also pass selected JSON paths after the command or after `--device`. An absent intake directory reports zero sessions. Mixed builds, unknown fields, invalid schemas, inconsistent attempts and conflicting duplicate IDs reject the batch. Identical repeated sessions count once. No raw ID, filename or individual response is printed. A random session ID cannot detect a person taking the study more than once. Independent participation and physical-device type are self-reported. A browser category alone cannot prove a phone was used.
+
+Count the independent group only. Keep practice and automation out of all conclusions. Report users, completed pairs, task success over all attempts, correct next evidence, wrong clearances, failures, confusion, median load and answer times, and any changes followed by a retest. Times include pauses. Successful classification requires the mismatched destination to be identified as a different account and the incomplete posting to be identified as pending. The next record respectively needs a completed entry for the approved account or proof of posting. A wrong clearance is any final claim of a matching credit, including answers during fallback. Correct counts use completed reads only, with failed and stopped attempts still in the total. Inspect condition, packet, position and first-time breakdowns before interpreting differences.
+
+### On-device checks
+
+The separate diagnostic runs local OCR and the actual refund calculation on three fictional pairs. It checks a conflicting account, matching credit and pending entry. Optional visual consent requests two real reads of the pending record. The second bypasses the answer cache and keeps the current worker. First-call time can include initialization and downloads. A missing backend or unanswered model question is recorded separately from the OCR decision. The downloadable diagnostic is not evidence of independent participation. Complete the manual device checklist below before reporting a physical run.
+
+### Earlier comparison · version 1
 
 Independent evidence is pending. Automated checks use fictional screenshots in practice mode. They do not measure human accuracy, speed or ease of use.
 
@@ -57,6 +101,8 @@ Build ____________________  Browser and version ____________________  OS _______
 - [ ] Test keyboard focus, touch targets, zoom, portrait scrolling and landscape layout.
 - [ ] Turn the browser offline after loading the case. Compare the visible decision, note, JSON and printable HTML. Check for leaked file names or posting IDs.
 - [ ] Reset, reopen the same fictional case, and verify readings remain reproducible.
+- [ ] Open the new device route and save an optional private report. Verify the account mismatch, exact credit, pending amount and any fallback. Confirm model timing is present only for successful visual calls.
+- [ ] Open the two-case volunteer study in practice mode. Check the consent screen, withdrawal and anonymous preview before downloading.
 - [ ] Run Compare two scans. Record order, any unavailable check and whether both answers were completed.
 - [ ] Verify an export needs an additional opt-in. Close and reopen the exercise. Check that answers and consent are cleared.
 - [ ] Remove any practice downloads after the checks. Keep permitted exports private.

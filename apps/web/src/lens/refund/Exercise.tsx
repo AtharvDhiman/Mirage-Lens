@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { extractReading } from './currency'
+import { requestedRow } from './pilotReader'
 import { example } from './examples'
-import { plan } from './routing'
 import { download, LocalCase, manual, offline, type Evidence } from './session'
 import './exercise.css'
 
@@ -115,10 +114,7 @@ export function Exercise({ disabled = false }: { disabled?: boolean }) {
       }
       if (trial.arm === 'targeted') {
         const doc = documents[1]
-        const routes = plan(extractReading(doc.id, doc.read), doc.read)
-          .filter((route) => route.priority > 0 && route.region)
-          .sort((a, b) => b.priority - a.priority)
-          .slice(0, 1)
+        const routes = requestedRow(doc)
         if (!routes.length) {
           status = 'no-target'
           return
@@ -190,6 +186,7 @@ export function Exercise({ disabled = false }: { disabled?: boolean }) {
 
   return (
     <>
+      {!offline && !disabled && <a href="#/refund/study">Join the voluntary study ↗</a>}
       <button className="rf-flat" disabled={disabled} onClick={() => dialog.current?.showModal()}>
         Compare two scans ↗
       </button>

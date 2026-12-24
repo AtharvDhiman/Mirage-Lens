@@ -36,7 +36,10 @@ import { Story } from './story/Story'
 import { Lens } from './lens/Lens'
 import { Investigator } from './lens/Investigator'
 import { Refund } from './lens/refund/Refund'
-const experience = (): 'Lens' | 'Investigate' | 'Refund' | null => {
+import { Pilot } from './lens/refund/Pilot'
+const experience = (): 'Lens' | 'Investigate' | 'Refund' | 'Study' | 'Device' | null => {
+  if (location.hash === '#/refund/study') return 'Study'
+  if (location.hash === '#/refund/device') return 'Device'
   if (location.hash === '#/refund') return 'Refund'
   if (location.hash === '#/lens') return 'Lens'
   if (['', '#/', '#/investigate'].includes(location.hash))
@@ -66,6 +69,7 @@ function App() {
     const title =
       extra ?? (story ? 'One signal, many followers' : journal !== null ? 'Casebook' : v.page)
     document.title =
+      extra === 'Study' ? 'Mirage Lens · Refund study' : extra === 'Device' ? 'Mirage Lens · Device check' :
       extra === 'Refund' ? 'Mirage Lens · Refund Investigator' : extra === 'Investigate' ? 'Mirage Lens · Screenshot investigation' : 'Mirage · ' + title
     if (story && location.hash === '#/northline') history.replaceState(null, '', '#/mirage')
   }, [story, journal, v.page, extra])
@@ -153,6 +157,7 @@ function App() {
       share(url)
     }
   }
+  if (extra === 'Study' || extra === 'Device') return <Pilot key={extra} device={extra === 'Device'} />
   if (extra === 'Refund') return <Refund />
   if (extra === 'Investigate') return <Investigator />
   if (extra === 'Lens') return <Lens />

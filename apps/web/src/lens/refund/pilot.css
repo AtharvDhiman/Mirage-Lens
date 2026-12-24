@@ -1,0 +1,127 @@
+.rp .rf-wrap {
+  max-width: 1040px;
+  padding-bottom: 60px;
+}
+.rp h1 {
+  font-size: clamp(34px, 5vw, 65px);
+  font-weight: 540;
+  line-height: 1.09;
+  letter-spacing: -0.06em;
+  margin: 12px 0 30px;
+  text-wrap: balance;
+}
+.rp h2,
+.rp legend {
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.22;
+  font-weight: 600;
+}
+.rp p {
+  margin: 14px 0;
+  max-width: 66ch;
+}
+.rp a,
+.rf footer a {
+  color: var(--accent);
+}
+.rp .rp-grid,
+.rp .rp-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(14px, 4vw, 40px);
+  align-items: start;
+}
+.rp .rp-pages {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.rp .rp-panel {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 28px);
+  margin-bottom: 18px;
+  background: var(--sheet);
+}
+.rp .rp-aside {
+  padding: 14px 0;
+}
+.rp .rp-aside img {
+  display: block;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  margin: 0 0 18px;
+}
+.rp .rp-pages img {
+  display: block;
+  width: 100%;
+  margin: 12px 0 16px;
+  border-radius: 7px;
+}
+.rp .rp-check {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: start;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 0;
+  margin: 0;
+  cursor: pointer;
+}
+.rp .rp-check input:not([type='range']) {
+  appearance: auto;
+  accent-color: var(--accent);
+  margin: 2px 0 0;
+  padding: 0;
+  min-height: 20px;
+  width: 20px;
+  height: 20px;
+}
+.rp fieldset {
+  border: 0;
+  padding: 8px 0;
+}
+.rp fieldset + fieldset {
+  margin-top: 14px;
+}
+.rp .rp-note {
+  color: var(--peach);
+}
+.rp .rf-primary {
+  margin: 14px 0 0;
+}
+.rp summary {
+  color: var(--accent);
+  padding: 10px 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.rp pre {
+  font-size: 14px;
+  max-height: 30vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #19191b;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.rp .rp-test {
+  border-top: 1px solid var(--stroke);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+@media (max-width: 740px) {
+  .rp .rp-grid,
+  .rp .rp-pages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .rp select {
+    font-size: 16px;
+  }
+  .rp .rf-primary {
+    width: 100%;
+  }
+}
