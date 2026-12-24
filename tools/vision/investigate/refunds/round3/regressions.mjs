@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { extract } from '../../../../../apps/web/src/lens/refund/parse.ts'
-import { reconcile } from '../../../../../apps/web/src/lens/refund/reconcile.ts'
-import { caseSchema } from '../../../../../apps/web/src/lens/refund/types.ts'
-import { formatMoney } from '../../../../../apps/web/src/lens/refund/money.ts'
+import { extract } from './original/lens/refund/parse.ts'
+import { reconcile } from './original/lens/refund/reconcile.ts'
+import { caseSchema } from './original/lens/refund/types.ts'
+import { formatMoney } from './original/lens/refund/money.ts'
 
 const pins = [
   {

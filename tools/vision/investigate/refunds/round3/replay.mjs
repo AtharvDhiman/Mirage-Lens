@@ -6,13 +6,13 @@ import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { checkedManifest, readCaptures } from './score.mjs'
 import { score, md } from './scoring.mjs'
-import { engines, transcript } from '../../../../../apps/web/src/lens/refund/prompts.ts'
+import { engines, transcript } from './original/lens/refund/prompts.ts'
 import {
   plan,
   questions,
   rowVersion,
   callLimit,
-} from '../../../../../apps/web/src/lens/refund/routing.ts'
+} from './original/lens/refund/routing.ts'
 const dir = fileURLToPath(new URL('.', import.meta.url))
 const root = resolve(dir, '../../../../..')
 const text = (path) => readFileSync(resolve(dir, path), 'utf8').replaceAll('\r\n', '\n')
@@ -22,8 +22,8 @@ const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
 // The shared image reader initializes asset URLs on import. No image APIs are
 // used in a saved replay and no pixels are inferred a second time.
 globalThis.document ??= { baseURI: 'http://localhost/' }
-const { evaluate } = await import('../../../../../apps/web/src/lens/refund/evaluate.ts')
-const { extractReading } = await import('../../../../../apps/web/src/lens/refund/currency.ts')
+const { evaluate } = await import('./original/lens/refund/evaluate.ts')
+const { extractReading } = await import('./original/lens/refund/currency.ts')
 const legacy = await import('../legacy/lens/refund/currency.ts')
 const { reconcile } = await import('../legacy/lens/refund/reconcile.ts')
 const { report } = await import('../legacy/lens/refund/report.ts')
@@ -99,6 +99,11 @@ function repeat(p) {
     report: JSON.parse(summary.json),
   }
 }
+// Paths in the signed-off comparison remain logical checkout paths. Only
+// imports have moved. Compare their original bytes as well as the module used.
+const snapshot = (p) => p.replace(/^(?:\.\.\/){5}apps\/web\/src\/lens\//, 'original/lens/')
+assert.equal(sha(text('freeze.json')), '65fa2764f3ca573f024be260761807dbd213eb5b53134b8e3be7a651f2753998')
+assert.equal(text('regressions.mjs').replaceAll('./original/lens/', '../../../../../apps/web/src/lens/'),text('original/regressions.mjs.txt'))
 const pipeline = json('pipeline.json')
 for (const [file, hash] of Object.entries(pipeline.sha256))
   assert.equal(
@@ -108,7 +113,7 @@ for (const [file, hash] of Object.entries(pipeline.sha256))
           ? 'capture-refund.css'
           : file === 'apps/web/src/lens/refund/Viewer.tsx'
             ? 'capture-view.txt'
-            : resolve(root, file),
+            : file.startsWith('apps/web/src/lens/') ? snapshot('../../../../../' + file) : resolve(root, file),
       ),
     ),
     hash,
@@ -153,7 +158,7 @@ if (process.argv.includes('--partial')) {
       .sort()
       .map((file) => 'captures/' + file),
   ]
-  const hashes = Object.fromEntries(seal.map((f) => [f, sha(text(f))]))
+  const hashes = Object.fromEntries(seal.map((f) => [f, sha(text(f === 'regressions.mjs' ? 'original/regressions.mjs.txt' : snapshot(f)))]))
   const creating = process.argv.includes('--seal')
   if (!creating) assert.deepEqual(hashes, json('freeze.json').sha256, 'Evidence changed')
   assert.equal(
