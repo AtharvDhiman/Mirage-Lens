@@ -222,7 +222,7 @@
   letter-spacing: 0.1em;
   font-weight: 740;
 }
-.rf-cut {
+.rf-paper .rf-cut {
   border-top: 2px dashed #756f6a;
   margin-inline: -10%;
 }
@@ -552,11 +552,15 @@
   margin-top: 34px;
 }
 @media (min-width: 940px) {
-  .rf-pin {
+  /* Keep the row selector in its own column. A sticky full-size image
+     would cover the explanation and keyboard focus in the review pane. */
+  .rf-columns > div:first-child {
     position: sticky;
-    top: 6px;
-    z-index: 1;
-    background: #27272b;
+    top: 18px;
+    max-height: calc(100dvh - 36px);
+    overflow: auto;
+    padding: 6px;
+    scrollbar-gutter: stable;
   }
 }
 @media (max-width: 830px) {
@@ -645,7 +649,7 @@
   .rf .rf-stub:first-child {
     font-size: 10px;
   }
-  .rf-cut {
+  .rf-paper .rf-cut {
     margin-inline: -7%;
   }
 }
@@ -725,14 +729,15 @@
 .rf-why b {
   color: var(--peach);
 }
-.rf-cut {
+.rf-why .rf-cut {
+  margin: 12px 0 16px;
   position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: 8px;
   background: var(--sheet);
 }
-.rf-cut img {
+.rf-why .rf-cut img {
   position: absolute;
   max-width: none;
   height: auto;
