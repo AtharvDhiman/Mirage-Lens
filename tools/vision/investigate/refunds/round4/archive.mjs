@@ -29,8 +29,8 @@ try {
   ])
     copy(entry)
   if (followup) copy(base + 'followup')
-  const names = ['beneficiary.ts', 'currency.ts', 'reconcile.ts']
-  if (!followup) names.push('ocr.ts', 'report.ts', 'session.ts', 'Refund.tsx')
+  const names = ['beneficiary.ts', 'currency.ts', 'reconcile.ts', 'ocr.ts']
+  if (!followup) names.push('report.ts', 'session.ts', 'Refund.tsx')
   for (const name of names) {
     const snapshot = followup && name !== 'beneficiary.ts' ? 'followup' : 'round4'
     copy(

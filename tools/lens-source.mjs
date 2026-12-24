@@ -78,7 +78,7 @@ export const lensAdditions = [
       (_, i) => followup + 'captures/' + arm + '-' + String(i + 1).padStart(2, '0') + '.json',
     ),
   ),
-  ...group(followup + 'original/', 'currency.ts.txt reconcile.ts.txt'),
+  ...group(followup + 'original/', 'currency.ts.txt reconcile.ts.txt ocr.ts.txt'),
   round4 + 'archive.mjs',
   ...group(
     round4 + 'original/',

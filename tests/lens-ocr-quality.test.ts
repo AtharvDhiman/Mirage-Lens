@@ -26,7 +26,10 @@ function canvas(data: Uint8ClampedArray) {
   }
   vi.stubGlobal('document', {
     baseURI: 'https://test.invalid/lens/',
-    createElement: vi.fn(() => ({ getContext: () => context })),
+    createElement: vi.fn(() => ({
+      getContext: () => context,
+      toBlob: (done: BlobCallback) => done(new Blob(['png'])),
+    })),
   })
   vi.stubGlobal('window', globalThis)
   return context

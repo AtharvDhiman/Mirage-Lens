@@ -92,6 +92,69 @@ test('one WebKit startup trap retries on the local scalar engine with the origin
     'tesseract-core-lstm.wasm.js',
   )
 })
+test('cancel during OCR PNG conversion never sends work to a terminated worker', async ({
+  page,
+}) => {
+  await page.evaluate(() => {
+    const send = Worker.prototype.postMessage
+    const encode = HTMLCanvasElement.prototype.toBlob
+    const state = document.body.dataset
+    let armed = false
+    state.ocrStarts = state.ocrJobs = state.ocrRejections = '0'
+    window.addEventListener('unhandledrejection', () => {
+      state.ocrRejections = String(Number(state.ocrRejections) + 1)
+    })
+    Worker.prototype.postMessage = function (
+      m,
+      options?: StructuredSerializeOptions | Transferable[],
+    ) {
+      if (m?.action === 'load') state.ocrStarts = String(Number(state.ocrStarts) + 1)
+      if (m?.action === 'setParameters') armed = true
+      if (m?.action === 'recognize') state.ocrJobs = String(Number(state.ocrJobs) + 1)
+      return Reflect.apply(send, this, [m, options])
+    }
+    HTMLCanvasElement.prototype.toBlob = function (callback, type, quality) {
+      if (!armed || state.ocrPng) return encode.call(this, callback, type, quality)
+      armed = false
+      encode.call(
+        this,
+        (blob) => {
+          if (!blob || blob.type !== 'image/png') throw Error('Expected a real OCR PNG')
+          window.addEventListener(
+            'release-ocr-png',
+            async () => {
+              await callback(blob)
+              state.ocrPng = 'released'
+            },
+            { once: true },
+          )
+          state.ocrPng = 'held'
+        },
+        type,
+        quality,
+      )
+    }
+  })
+  const { files } = JSON.parse(readFileSync(root + 'groups.json', 'utf8')).find(
+    (p: { id: string }) => p.id === '01',
+  )
+  await add(page).setInputFiles(fresh(readFileSync(root + files[0]), 0))
+  const body = page.locator('body')
+  await expect(body).toHaveAttribute('data-ocr-png', 'held', { timeout: 25000 })
+  await button(page, 'Cancel reading').click()
+  await expect(button(page, 'Cancel reading')).toHaveCount(0)
+  await page.evaluate(() => window.dispatchEvent(new Event('release-ocr-png')))
+  await expect(body).toHaveAttribute('data-ocr-png', 'released')
+  // Drain blob reads and deferred error delivery before checking the worker log.
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  )
+  expect(await body.getAttribute('data-ocr-starts')).toBe('1')
+  expect(await body.getAttribute('data-ocr-jobs')).toBe('0')
+  expect(await body.getAttribute('data-ocr-rejections')).toBe('0')
+  await expect(button(page, 'Cancel reading')).toHaveCount(0)
+})
 for (const cancel of [false, true]) {
   test('stalled worker · ' + (cancel ? 'cancel' : 'recover once'), async ({ page }) => {
     test.setTimeout(65000)

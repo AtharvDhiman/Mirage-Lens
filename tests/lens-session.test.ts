@@ -41,6 +41,7 @@ beforeEach(async () => {
   vi.stubGlobal('document', {
     baseURI: base,
     createElement: () => ({
+      toBlob: (done: BlobCallback) => done(new Blob(['png'])),
       getContext: () => ({
         fillRect: vi.fn(),
         drawImage: vi.fn(),
@@ -222,6 +223,32 @@ describe('VisionPsy2 session', () => {
 })
 
 describe('Text scan', () => {
+  it('ignores a late PNG after the deadline and submits only the replacement scan', async () => {
+    let release: BlobCallback | undefined
+    const canvas = document.createElement('canvas')
+    vi.spyOn(canvas, 'toBlob').mockImplementationOnce((done) => {
+      release = done
+    })
+    vi.spyOn(document, 'createElement').mockReturnValue(canvas)
+    const first = { terminate: vi.fn(), setParameters: vi.fn(), recognize: vi.fn() }
+    const replacement = {
+      terminate: vi.fn(),
+      setParameters: vi.fn(),
+      recognize: vi.fn().mockResolvedValue({ data: { text: 'Replacement', blocks: [] } }),
+    }
+    createWorker.mockResolvedValueOnce(first).mockResolvedValueOnce(replacement)
+    const pending = api.scanText(image, request.signal, progress)
+    await vi.advanceTimersByTimeAsync(15001)
+    await expect(pending).resolves.toMatchObject({ text: 'Replacement' })
+    expect(first.terminate).toHaveBeenCalledOnce()
+    expect(release).toBeDefined()
+    release!(new Blob(['late']))
+    await vi.advanceTimersByTimeAsync(1)
+    expect(first.recognize).not.toHaveBeenCalled()
+    expect(replacement.recognize).toHaveBeenCalledOnce()
+    expect(replacement.terminate).toHaveBeenCalledOnce()
+    expect(vi.getTimerCount()).toBe(0)
+  })
   it('uses site-relative OCR files and preserves alignment after blank and invalid lines', async () => {
     const line = {
       text: ' Tax $4.50 \n \nTotal $18.00 ',

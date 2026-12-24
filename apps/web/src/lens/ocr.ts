@@ -274,6 +274,16 @@ export class VisionSession {
   }
 }
 
+// Encoding a canvas can outlive an abort or the first attempt's deadline.
+// Finish both async steps here so a terminated worker never receives a late job.
+async function encodePng(canvas: HTMLCanvasElement) {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
+  if (!blob) throw Error('Could not encode this screenshot.')
+  // The browser reader accepts Uint8Array. Its declaration names only the
+  // Node subtype Buffer for byte input. No Node polyfill is needed at runtime.
+  return new Uint8Array(await blob.arrayBuffer()) as Buffer
+}
+
 function recognize(
   image: HTMLImageElement,
   signal: AbortSignal,
@@ -333,7 +343,9 @@ function recognize(
       await worker.setParameters({ tessedit_pageseg_mode: PSM.SINGLE_BLOCK })
       if (ended) return
       const canvas = forText(image, locations)
-      const { data } = await worker.recognize(canvas, {}, { text: true, blocks: locations })
+      const bytes = await encodePng(canvas)
+      if (ended) return
+      const { data } = await worker.recognize(bytes, {}, { text: true, blocks: locations })
       if (ended) return
       if (!locations) return finish({ text: data.text.trim().slice(0, 15999), lines: [] })
       // Build the transcript from the same lines used for highlights, so
@@ -414,7 +426,9 @@ function recognize(
         fallback = scan
         progress('Rechecking unclear figures')
         if (ended) return
-        const repeat = await worker.recognize(forText(image, true, canvas), {}, { blocks: true })
+        const next = await encodePng(forText(image, true, canvas))
+        if (ended) return
+        const repeat = await worker.recognize(next, {}, { blocks: true })
         if (ended) return
         const rows = repeat.data.blocks?.flatMap((b) => b.paragraphs.flatMap((p) => p.lines))
         if (
