@@ -12,7 +12,9 @@ import {
 import { keys, labels, cropFor } from './parse'
 import { modes, offline, type Evidence } from './session'
 import { formatMoney } from './money'
+import { redactedRecipient, recipientIssue, destinationEdited } from './beneficiary'
 import { plan } from './routing'
+import { extractReading } from './currency'
 import { promptVersion } from './prompts'
 
 export function statusName(value: string) {
@@ -116,17 +118,63 @@ export function Viewer({
       !r.event.issues.length,
   )
   const approvals = shortlist.filter((r) => r.event.status === 'approved')
+  const approval = approvals.find((r) => r.event.id === decision.groupId)?.event
+  const compared =
+    approval?.destination === 'original'
+      ? rows.filter(
+          (r) =>
+            r.event.status === 'payment' &&
+            ((approval.payment && approval.payment === r.event.payment) ||
+              (approval.order && approval.order === r.event.order)),
+        )
+      : []
+  const reference = compared.length === 1 ? compared[0].event : approval
+  const discrepancy =
+    reference &&
+    decision.disposition === 'review' &&
+    (recipientIssue(reference, e) ||
+      (e.issues.includes(destinationEdited) ? destinationEdited : ''))
   const sourceName = doc.saved ? 'Saved model response' : modes[original.source]
   const checked =
     field === 'amount' && item && original.rupeeLines?.find((c) => c.line === item.line)
   const line = checked ? original.lines?.[item.line]?.text : item?.snippet
-  const ocrValue = checked ? line?.match(/[¥￥]\s*[\d,.]+/)?.[0] : row.ocr[field]
+  const ocrValue = checked
+    ? (checked.omitted ?? line?.match(/[¥￥]\s*[\d,.]+/)?.[0])
+    : row.ocr[field]
   const siblings = rows.filter((r) => r.event.docId === doc.id)
   const planned = plan(siblings, original).find((a) => a.identity === row.identity)
   const checks = original.visual?.filter((a) => a.identity === row.identity) ?? []
   const route = doc.stats?.routes.find((a) => a.identity === row.identity)
   const inquiry = crop ?? planned?.region ?? guided
   const area = checks.at(-1)?.region ?? planned?.region ?? row.box
+  const header = checks.length ? checks.at(-1)?.header : planned?.header
+  const cell = original.cells?.find((c) => c.line === item?.line && c.box.x === item?.box?.x)
+  const originalRows = checks.length
+    ? extractReading(doc.id, {
+        ...original,
+        source: 'ocr',
+        visual: undefined,
+        incomplete: undefined,
+      })
+    : []
+  const baseRow = originalRows.find((r) => r.identity === row.identity)
+  const comparison = (v: (typeof checks)[number]) => {
+    if (v.kind === 'beneficiary')
+      return 'Recipient reading for inspection only. It cannot release a hold.'
+    const k = v.kind === 'posting' ? 'posting' : v.kind === 'currency' ? 'amount' : 'status'
+    const trace = row.trace.find((t) => t.key === k)
+    if (v.raw.trim() === '?' || !row.vision[k])
+      return 'No reliable answer. The original evidence stands.'
+    if (row.disputed.includes(k))
+      return 'Unresolved field. Compare both readings with the original.'
+    if (trace?.state === 'edited') return 'Your edit is in use. Review the original answer below.'
+    if (baseRow?.disputed.includes(k)) {
+      return k === 'status'
+        ? 'Resolved the status for this row. Check its wording below.'
+        : 'Corroborated a weak ' + labels[k].toLowerCase() + ' reading.'
+    }
+    return 'Consistent with the printed ' + labels[k].toLowerCase() + '. No change to this field.'
+  }
   const [ratio, setRatio] = useState(1)
   // Keep a single original image mounted until a close-up is requested.
   const [showCrop, setShowCrop] = useState(false)
@@ -177,11 +225,60 @@ export function Viewer({
         <b>{statusName(decision.disposition)}</b> · {decision.reason}{' '}
         {e.manualGroup && 'You linked this row manually.'}
       </p>
+      {e.needsVerification && (
+        <div className="rf-reading">
+          <strong>Check the original before clearing a match</strong>
+          <p>
+            VisionPsy2 may miss part of the recipient. Check each character in both images. If
+            anything is missing, attach a clearer source.
+          </p>
+          {(['destination', 'amount', 'posting'] as FieldKey[])
+            .filter((k) => k !== 'posting' || e.status === 'posted')
+            .map((k) => (
+              <button className="rf-flat" key={k} type="button" onClick={() => chooseField(k)}>
+                {labels[k]} · {c.confirmed?.includes(k) || c.edits[k] ? 'checked' : 'check'}
+              </button>
+            ))}
+        </div>
+      )}
+      {reference && discrepancy && (
+        <div className="rf-reading" role="group" aria-label="Recipient comparison">
+          <strong>Check the recipient</strong>
+          <p>
+            {reference.status === 'payment' ? 'Original payment' : 'Approval'} · Page{' '}
+            {(reference.page ?? 0) + 1} · {redactedRecipient(reference)}
+          </p>
+          <p>
+            Transaction · Page {(e.page ?? 0) + 1} · {redactedRecipient(e)}
+          </p>
+          <p>
+            {discrepancy} Compare the full originals here. A matching ending alone cannot identify
+            an account.
+          </p>
+          <button className="rf-flat" onClick={() => chooseField('destination')}>
+            Inspect destination
+          </button>
+        </div>
+      )}
       {(doc.error || original.incomplete) && (
         <p className="rf-warn">{doc.error ?? original.incomplete}</p>
       )}
       <details className="rf-why" onToggle={(ev) => setShowCrop(ev.currentTarget.open)}>
         <summary>Why this row?</summary>
+        {showCrop && header && (
+          <div
+            role="img"
+            aria-label={'Separate column heading · ' + row.layout?.header}
+            style={{
+              width: '100%',
+              aspectRatio: String((ratio * header.width) / header.height),
+              backgroundImage: 'url("' + doc.url + '")',
+              backgroundSize: '100% auto',
+              backgroundPosition: '0 ' + percent(header.y / (1 - header.height)),
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
+        )}
         {showCrop && area && (
           <div
             className="rf-cut"
@@ -238,7 +335,14 @@ export function Viewer({
             <small>
               {doc.saved ? 'Recorded' : doc.ocrCached ? 'Cached' : 'Local'} OCR · selected row
             </small>
-            <samp>{row.lines.join('\n') || original.raw}</samp>
+            <samp>
+              {row.layout?.sourceLines
+                .map((n) => original.lines?.[n]?.text)
+                .filter(Boolean)
+                .join('\n') ||
+                row.lines.join('\n') ||
+                original.raw}
+            </samp>
           </>
         )}
         {route && (
@@ -252,6 +356,13 @@ export function Viewer({
             <small>
               VisionPsy2 · {v.cached ? 'Cached' : 'Fresh'} · {v.kind}
             </small>
+            <p>{comparison(v)}</p>
+            {v.header && (
+              <p>
+                The column header and selected line were read together. Other transactions were
+                omitted.
+              </p>
+            )}
             <p>{v.prompt}</p>
             <samp>{v.raw}</samp>
             <small>{v.version}</small>
@@ -295,6 +406,11 @@ export function Viewer({
         {original.source !== 'vision' && original.source !== 'manual' && (
           <div>
             OCR saw <b>{ocrValue || 'no clear value'}</b>
+          </div>
+        )}
+        {cell && (
+          <div>
+            Confirmed on the original cell · <b>{cell.repeat.text}</b>
           </div>
         )}
         {checked && (

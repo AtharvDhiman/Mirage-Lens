@@ -170,6 +170,8 @@ test.describe('fault injection and explicit disagreement at the visual worker bo
     })
     await page.getByLabel('Reader mode').selectOption('assisted')
     await page.getByLabel('Allow local VisionPsy2').check()
+    // A deliberate reading now replaces the former automatic spot check.
+    await page.getByLabel('Also check the first clear transfer').check()
     return () => workers
   }
   test('failure on page two preserves the third original, its counted subtotal and a safe retry', async ({

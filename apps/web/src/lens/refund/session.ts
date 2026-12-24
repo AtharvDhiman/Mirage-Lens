@@ -2,7 +2,7 @@ import { validateScreenshot } from '../file'
 import { scanText, VisionSession, type Region } from '../ocr'
 import { compatibility } from '../ReaderBar'
 import { engines, promptVersion, targeted, transcript, inspect } from './prompts'
-import { checkMasks, checkCurrency, extractReading, type Reading } from './currency'
+import { checkMasks, checkCurrency, checkCells, extractReading, type Reading } from './currency'
 import { bound, plan, questions, rowVersion, emptyStats, type Stats, type Route } from './routing'
 import type { Source } from './types'
 export type Evidence = {
@@ -50,8 +50,63 @@ type Options = {
   routes?: Route[]
 }
 type Progress = (message: string) => void
-type Scan = Awaited<ReturnType<typeof scanText>> & Pick<Reading, 'rupeeLines' | 'maskedLines'>
+type Scan = Awaited<ReturnType<typeof scanText>> &
+  Pick<Reading, 'rupeeLines' | 'maskedLines' | 'cells'>
 type Response = Scan | string
+
+// Keep both original boxes on the answer. A model receives an aligned
+// heading and the selected row, never the intervening payments. Compound
+// crops are scoped to one call and release their object URLs on all paths.
+async function compound(
+  image: HTMLImageElement,
+  header: Region,
+  region: Region,
+  signal: AbortSignal,
+) {
+  const { naturalWidth: w, naturalHeight: h } = image
+  const top = Math.floor(header.y * h),
+    bottom = Math.ceil((header.y + header.height) * h)
+  const y = Math.floor(region.y * h),
+    end = Math.ceil((region.y + region.height) * h)
+  if (
+    header.x !== 0 ||
+    region.x !== 0 ||
+    header.width !== 1 ||
+    region.width !== 1 ||
+    top < 0 ||
+    top >= bottom ||
+    bottom > y + 1 ||
+    end > h ||
+    end <= y ||
+    w * (bottom - top + end - y) > 8_000_000
+  )
+    throw Error('crop')
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = bottom - top + end - y
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw Error('crop')
+  try {
+    ctx.drawImage(image, 0, top, w, bottom - top, 0, 0, w, bottom - top)
+    ctx.drawImage(image, 0, y, w, end - y, 0, bottom - top, w, end - y)
+    const png = await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('crop')))),
+    )
+    signal.throwIfAborted()
+    const url = URL.createObjectURL(png)
+    try {
+      const joined = new Image()
+      joined.src = url
+      await joined.decode()
+      signal.throwIfAborted()
+      return joined
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+  } finally {
+    canvas.width = canvas.height = 0
+  }
+}
 
 export class LocalCase {
   private jobs = new AbortController()
@@ -141,10 +196,17 @@ export class LocalCase {
     signal.throwIfAborted()
     const { mode, force, focusOnly } = options
     if (offline || mode === 'manual') return { ...doc, read: manual, ready: true }
-    const image = new Image()
-    image.src = doc.url
-    await image.decode()
-    signal.throwIfAborted()
+    // A settled page needs neither another decode nor a model worker.
+    let original: HTMLImageElement | undefined
+    const pixels = async () => {
+      if (!original) {
+        original = new Image()
+        original.src = doc.url
+        await original.decode()
+      }
+      signal.throwIfAborted()
+      return original
+    }
     const version = this.mobile ? engines.mobile : engines.desktop
     const stats =
       mode === 'assisted' || focusOnly ? structuredClone(doc.stats ?? emptyStats()) : emptyStats()
@@ -158,10 +220,11 @@ export class LocalCase {
       fullCached: undefined,
       ocrCached: mode === 'assisted' ? doc.ocrCached : undefined,
     }
-    const full = async (prompt: string, region?: Region) => {
+    const full = async (prompt: string, region?: Region, header?: Region) => {
       const key = JSON.stringify([
         doc.digest,
         region,
+        header,
         region ? rowVersion : promptVersion,
         prompt,
         version,
@@ -182,7 +245,21 @@ export class LocalCase {
         const raw = await this.cached(
           key,
           signal,
-          () => this.model.run(image, prompt, signal, progress, region),
+          async () => {
+            const image = await pixels()
+            if (!header || !region) return this.model.run(image, prompt, signal, progress, region)
+            const joined = await compound(image, header, region, signal)
+            try {
+              return await this.model.run(joined, prompt, signal, progress, {
+                x: 0,
+                y: 0,
+                width: 1,
+                height: 1,
+              })
+            } finally {
+              joined.removeAttribute('src')
+            }
+          },
           progress,
           force,
         )
@@ -199,17 +276,19 @@ export class LocalCase {
     }
     if (!focusOnly && mode === 'ocr') {
       const start = performance.now()
-      const key = doc.digest + '-tesseract7-words-masks-1'
+      const key = doc.digest + '-tesseract7-words-masks-cells-2'
       const cached = !force && this.cache.has(key)
       const scan = await this.cached(
         key,
         signal,
         async () => {
+          const image = await pixels()
           const result = await scanText(image, signal, progress)
           signal.throwIfAborted()
           return {
             ...result,
             maskedLines: checkMasks(image, result.lines),
+            cells: await checkCells(image, result.lines, signal, progress),
             rupeeLines: await checkCurrency(image, result, signal, progress),
           }
         },
@@ -223,6 +302,7 @@ export class LocalCase {
         raw: scan.text,
         lines: scan.lines,
         rupeeLines: scan.rupeeLines,
+        cells: scan.cells,
         maskedLines: scan.maskedLines,
         source: 'ocr',
         version: 'Tesseract 7',
@@ -254,7 +334,15 @@ export class LocalCase {
           area && selected && read.raw && bound(selected, rows, area)
             ? plan(rows, read).find((a) => a.identity === selected.identity)
             : undefined
-        const answer = await full(direct ? questions[direct.kind] : area ? targeted : inspect, area)
+        const header =
+          direct && JSON.stringify(area) === JSON.stringify(direct.region)
+            ? direct.header
+            : undefined
+        const answer = await full(
+          direct ? questions[direct.kind] : area ? targeted : inspect,
+          area,
+          header,
+        )
         if (direct && area) {
           read = {
             ...read,
@@ -262,7 +350,7 @@ export class LocalCase {
             version,
             visual: [
               ...(read.visual ?? []),
-              { ...answer, region: area, identity: direct.identity, kind: direct.kind },
+              { ...answer, region: area, header, identity: direct.identity, kind: direct.kind },
             ],
           }
         }
@@ -279,18 +367,18 @@ export class LocalCase {
         ...route,
         state: route.priority ? 'queued' : 'skipped',
       }))
-      for (const route of stats.routes) {
+      for (const route of [...stats.routes].sort((a, b) => b.priority - a.priority)) {
         if (!route.priority || !route.region) continue
-        const { region, identity, kind } = route
+        const { region, header, identity, kind } = route
         progress('Checking ' + kind + ' on the original row')
-        const answer = await full(questions[kind], region)
+        const answer = await full(questions[kind], region, header)
         signal.throwIfAborted()
         route.state = answer.cached ? 'cached' : 'fresh'
         read = {
           ...read,
           source: 'assisted',
           version,
-          visual: [...(read.visual ?? []), { ...answer, region, identity, kind }],
+          visual: [...(read.visual ?? []), { ...answer, region, header, identity, kind }],
         }
         partial({ ...fresh, stats: structuredClone(stats), read })
       }

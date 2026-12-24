@@ -1,0 +1,189 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+
+const root = 'tools/vision/investigate/refunds/round3/'
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const add = (page: Page) => page.getByLabel('Add screenshots', { exact: true })
+const fresh = (buffer: Buffer, i: number) => ({
+  name: 'upload-' + i + '.png',
+  mimeType: 'image/png',
+  buffer,
+})
+const traffic = new WeakMap<Page, string[]>()
+test.beforeEach(async ({ page, baseURL }) => {
+  const site =
+    process.env.LENS_V4_LIVE === '1'
+      ? 'https://atharvdhiman.github.io/Mirage-Lens/'
+      : new URL('/', baseURL).href
+  const errors: string[] = []
+  traffic.set(page, errors)
+  page.on('pageerror', (e) => errors.push(e.name))
+  page.on('response', (r) => {
+    if (r.status() >= 400) errors.push(String(r.status()))
+  })
+  await page.route('**/*', (route) => {
+    const req = route.request(),
+      url = new URL(req.url())
+    if (!/^https?:$/.test(url.protocol)) return route.continue()
+    if (
+      req.method() === 'GET' &&
+      url.href.startsWith(site) &&
+      !url.search &&
+      !url.pathname.includes('vision-worker')
+    )
+      return route.continue()
+    errors.push('Unexpected request')
+    return route.abort()
+  })
+  await page.goto(site + '#/refund')
+  await button(page, 'Use my screenshots').click()
+})
+test.afterEach(async ({ page }) => {
+  expect(traffic.get(page)).toEqual([])
+})
+async function result(page: Page, count = 2) {
+  await expect(page.locator('.rf-pages button')).toHaveCount(count)
+  await expect(button(page, 'Cancel reading')).toHaveCount(0, { timeout: 90000 })
+  await expect(page.locator('.rf-result h2')).toHaveCount(1)
+  const file = page.waitForEvent('download')
+  await button(page, 'Download JSON').click()
+  const report = readFileSync(await (await file).path(), 'utf8')
+  expect(report).not.toMatch(
+    /HZ-357|TZ-083|GH-614|MN-7048|DV-5806|RE-004|upload-\d|RX-482|QS-647|data:image|blob:/,
+  )
+  return JSON.parse(report)
+}
+for (const [id, state, approved, credited, gap] of [
+  ['11', 'exact', 58000, 58000, 0],
+  ['15', 'exact', 90000, 90000, 0],
+  ['16', 'excess', 90000, 90100, -100],
+  ['17', 'gap', 90000, 0, 90000],
+  ['03', 'review', 90000, 0, null],
+  ['18', 'review', 90000, 0, null],
+] as const) {
+  test('real OCR on renamed originals · ' + id + ' · ' + state, async ({ page }) => {
+    test.setTimeout(120000)
+    const { files } = JSON.parse(readFileSync(root + 'groups.json', 'utf8')).find(
+      (p: { id: string }) => p.id === id,
+    )
+    await add(page).setInputFiles(
+      files.map((f: string, i: number) => fresh(readFileSync(root + f), i)),
+    )
+    const r = await result(page)
+    expect(r.groups).toMatchObject([{ state, approved, credited, gap }])
+    for (const row of r.rows)
+      expect(row).toMatchObject({ reader: 'ocr', edited: false, saved: false })
+    if (id === '11') {
+      const chain = page.locator('.rf-chain button')
+      await expect(chain).toHaveCount(4)
+      for (const [ref, disposition] of [
+        ['HZ-357', 'Counted'],
+        ['GH-614', 'Excluded'],
+        ['TZ-083', 'Counted'],
+      ]) {
+        const entry = chain.filter({ hasText: ref })
+        await expect(entry).toContainText(disposition)
+        await expect(entry).toContainText('₹290')
+      }
+      await chain.last().focus()
+      await page.keyboard.press('Enter')
+      await expect(page.locator('#rf-detail')).toBeFocused()
+      const why = page.locator('.rf-why')
+      await why.locator('summary').focus()
+      await page.keyboard.press('Enter')
+      await expect(why.getByRole('img', { name: /Separate column heading/ })).toBeVisible()
+      await expect(why.locator('img')).toBeVisible()
+      await expect(why).toContainText('TZ-083')
+      await expect(why).toContainText(/Debit\s+Credit\s+Balance/)
+      await expect(why).not.toContainText(/HZ-357|GH-614/)
+    }
+    if (id === '17')
+      expect(r.rows).toContainEqual(
+        expect.objectContaining({ status: 'pending', disposition: 'pending' }),
+      )
+  })
+}
+test('new pixels · changed amounts, swapped statement order, missing currency and clipped digits', async ({
+  page,
+}) => {
+  test.setTimeout(150000)
+  const font = (subset: string) =>
+    readFileSync(
+      'node_modules/@fontsource-variable/inter/files/inter-' + subset + '-wght-normal.woff2',
+    ).toString('base64')
+  const pngs = await page.evaluate(
+    async (fonts) => {
+      for (const [name, body] of Object.entries(fonts)) {
+        const font = new FontFace(name, 'url(data:font/woff2;base64,' + body + ')', {
+          weight: '100 900',
+        })
+        document.fonts.add(await font.load())
+      }
+      const canvas = document.createElement('canvas')
+      canvas.width = 1160
+      canvas.height = 640
+      const ctx = canvas.getContext('2d')!
+      const pixels = () => canvas.toDataURL().split(',')[1]
+      const title = () => {
+        ctx.fillStyle = '#fff'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.fillStyle = '#182d36'
+        ctx.font = '540 30px latin, ext'
+        ;['Order ID: RX-482', 'Refund ID: QS-647', 'Destination: Bank'].forEach((s, i) =>
+          ctx.fillText(s, 45, 73 + 60 * i),
+        )
+      }
+      const approval = (amount: string) => {
+        title()
+        ctx.fillText('Status: Approved', 45, 315)
+        ctx.font = '520 34px latin, ext'
+        ctx.fillText('Amount: ' + amount, 45, 422)
+        return pixels()
+      }
+      const table = (swap: boolean) => {
+        title()
+        const cells = (text: string[], y: number) =>
+          text.forEach((s, i) => ctx.fillText(s, [45, 345, 615, 890][i], y))
+        ctx.font = '650 28px latin, ext'
+        cells(['Posting ID', 'Debit', 'Credit', 'Balance'], 278)
+        ctx.font = '500 28px latin, ext'
+        const entries = [
+          ['CX-624', 'INR 318.50', '—', 'INR 318.50'],
+          ['CX-782', '—', 'INR 318.50', 'INR 637.00'],
+          ['CX-327', '—', 'INR 318.50', 'INR 955.50'],
+        ]
+        if (swap) entries.reverse()
+        entries.forEach((line, i) => cells(line, 360 + i * 88))
+        return pixels()
+      }
+      return [
+        approval('₹637.00'),
+        table(false),
+        table(true),
+        approval('637.00'),
+        approval('₹637.0'),
+      ]
+    },
+    { latin: font('latin'), ext: font('latin-ext') },
+  )
+  const file = (i: number) => fresh(Buffer.from(pngs[i], 'base64'), i)
+  for (const i of [1, 2]) {
+    await add(page).setInputFiles([file(0), file(i)])
+    const data = await result(page)
+    expect(data.groups).toMatchObject([
+      { state: 'exact', approved: 63700, credited: 63700, gap: 0 },
+    ])
+    await expect(page.locator('.rf-chain button').filter({ hasText: 'CX-624' })).toContainText(
+      'Excluded',
+    )
+    await button(page, 'Clear case').click()
+    await expect(page.locator('.rf-view')).toHaveCount(0)
+  }
+  for (const i of [3, 4]) {
+    await add(page).setInputFiles([file(i), file(1)])
+    const data = await result(page)
+    expect(data.groups).toMatchObject([{ state: 'review', approved: null, gap: null }])
+    await button(page, 'Clear case').click()
+    await expect(page.locator('.rf-view')).toHaveCount(0)
+  }
+})

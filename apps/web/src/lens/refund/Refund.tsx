@@ -48,6 +48,7 @@ export function Refund() {
   const [field, chooseField] = useState<FieldKey>('amount')
   const [mode, selectMode] = useState<Source>(offline ? 'manual' : 'ocr')
   const [consent, agree] = useState(false)
+  const [extraCheck, requestExtra] = useState(false)
   const [notice, tell] = useState('')
   const [busy, reading] = useState('')
   const [study, trial] = useState<Study>()
@@ -115,6 +116,7 @@ export function Refund() {
     trial(volunteer ? { started: performance.now(), corrections: 0 } : undefined)
     rate('skip')
     selectMode(offline ? 'manual' : 'ocr')
+    requestExtra(false)
     agree(false)
     setChosen((items.at(-1)?.id ?? '') + '-0')
     chooseField('amount')
@@ -284,7 +286,10 @@ export function Refund() {
       }
     }
     if (assisted && !signal.aborted) {
-      const pages = scans.map((d) => ({ d, routes: plan(extractReading(d.id, d.read), d.read) }))
+      const pages = scans.map((d) => ({
+        d,
+        routes: plan(extractReading(d.id, d.read), d.read, extraCheck),
+      }))
       const checks = pages.flatMap((p) => p.routes).sort((a, b) => b.priority - a.priority)
       const prior = now.current.docs.filter((d) => !items.some((i) => i.id === d.id))
       let remaining = callLimit - prior.reduce((n, d) => n + (d.stats?.calls ?? 0), 0)
@@ -295,7 +300,7 @@ export function Refund() {
           remaining <= 0
             ? 'Case limit reached. Use a manual close-up.'
             : r.priority === 1 && sampled
-              ? 'Another clear posting was sampled.'
+              ? 'Your extra check is on another transfer.'
               : ''
         if (skip) {
           r.reason = skip
@@ -413,6 +418,7 @@ export function Refund() {
   function setMode(m: Source) {
     work.release()
     selectMode(m)
+    requestExtra(false)
     agree(false)
     reading('')
     tell('')
@@ -836,7 +842,7 @@ export function Refund() {
                       </p>
                       <p>
                         {mode === 'assisted'
-                          ? 'All pages get OCR first. VisionPsy2 checks selected rows against the original pixels. Up to four automatic close-ups per case. You can request another check.'
+                          ? 'OCR reads all pages first. VisionPsy2 checks unclear fields only, up to four close-ups per case. If the model is unavailable, retry or switch to OCR only.'
                           : 'Evaluation mode. Reads the whole image without OCR or automatic crops.'}
                       </p>
                       {!work.mobile && <DeviceAdvice />}
@@ -849,12 +855,24 @@ export function Refund() {
                             agree(e.target.checked)
                             if (!e.target.checked) {
                               work.release()
+                              requestExtra(false)
                               reading('')
                             }
                           }}
                         />
                         Allow local VisionPsy2 for this case
                       </label>
+                      {mode === 'assisted' && consent && (
+                        <label className="rf-check">
+                          <input
+                            type="checkbox"
+                            checked={extraCheck}
+                            disabled={!!busy}
+                            onChange={(e) => requestExtra(e.target.checked)}
+                          />
+                          Also check the first clear transfer
+                        </label>
+                      )}
                     </>
                   )}
                   {!!docs.length && mode !== 'manual' && (

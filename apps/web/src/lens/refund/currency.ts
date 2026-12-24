@@ -1,15 +1,24 @@
 import { scanText, type TextLine } from '../ocr'
 import { parseMoney } from './money'
+import { header, rowCells, type Header } from './layout'
 import { extract } from './parse'
 import type { Changes, Input } from './types'
 
 // This evidence belongs to a particular decoded image and OCR pass. Keep the
 // original transcript and the historical, text-only parser unchanged.
-type Check = { line: number; repeat?: Pick<TextLine, 'text' | 'confidence'> }
-export type Reading = Input & { rupeeLines?: Check[] }
+type Recheck = Pick<TextLine, 'text' | 'confidence'>
+type Check = { line: number; repeat?: Recheck; omitted?: string }
+type CellCheck = {
+  line: number
+  word: number
+  count: number
+  box: TextLine['box']
+  repeat: Recheck
+}
+export type Reading = Input & { rupeeLines?: Check[]; cells?: CellCheck[] }
 
 const candidate =
-  /^(?:(?:(?:approved refund|approved|refund|transaction|posted|credit|payment|debit) )?(?:amount|value|total)\s*[:=]?\s*)?([¥￥])\s*(\d[\d,.]*)$/i
+  /^(?:(?:(?:approved refund|approved|refund|transaction|posted|credit|payment|debit) )?(?:amount|value|total)\s*[:=]?\s*)?([¥￥]?)\s*(\d[\d,.]*)$/i
 const otherCurrency = /\b(?:JPY|CNY|CNH|RMB|USD|EUR|GBP|AUD|CAD|AED|yen|yuan|renminbi)\b|[$£€]/i
 
 type Ink = (x: number, y: number) => boolean
@@ -84,19 +93,84 @@ function runs(ink: Ink, w: number, h: number) {
   return spans
 }
 
-function matches(ink: Ink, w: number, h: number, digits: string, labelled: boolean) {
+// A decimal point can sit directly under the end of a slanted digit. The
+// horizontal projection then looks continuous despite two isolated shapes.
+// Only split a short, lower-right punctuation mark at a clear ink boundary.
+// Never split a centered dot (e.g. '?' mistaken for '7') from a digit.
+function splitPoint(ink: Ink, span: Span): Span[] {
+  const { left, right, top, bottom } = span
+  const height = bottom - top
+  if (height < 12 || right - left > height * 1.6) return [span]
+  for (let x = right - 1; x > left && right - x <= height * 0.4; x--) {
+    let first = bottom,
+      last = top
+    for (let y = top; y < bottom; y++) {
+      if (!ink(x, y)) continue
+      first = Math.min(first, y)
+      last = y + 1
+    }
+    if (first < top + height * 0.68) {
+      if (x === right - 1 || first > top + height * 0.25 || last > top + height * 0.6) break
+      const at = x + 1
+      let low = bottom,
+        high = top
+      for (let j = at; j < right; j++)
+        for (let y = top; y < bottom; y++)
+          if (ink(j, y)) {
+            low = Math.min(low, y)
+            high = Math.max(high, y + 1)
+          }
+      if (low - last < 2 || high - low > height * 0.35 || right - at < 2) break
+      return [
+        { ...span, right: at },
+        { left: at, right, top: low, bottom: high },
+      ]
+    }
+  }
+  return [span]
+}
+
+function matches(
+  ink: Ink,
+  w: number,
+  h: number,
+  digits: string,
+  labelled: boolean,
+  digitsArea?: Span[],
+) {
   const spans = runs(ink, w, h)
+  if (digits.includes('.')) {
+    const rightDigits = digits.length - 1 - digits.lastIndexOf('.')
+    const position = spans.length - rightDigits - 1
+    if (position >= 0) spans.splice(position, 1, ...splitPoint(ink, spans[position]))
+  }
   const at = spans.length - digits.length - 1
   if (at < 0 || labelled !== at > 0) return false
   const symbol = spans[at]
   if (!rupee(ink, symbol)) return false
+  const last = spans.at(-1)!
+  if (symbol.left === 0 || last.right === w || symbol.top === 0 || symbol.bottom === h) return false
+  const first = spans[at + 1]
+  if (!first || first.left - symbol.right > symbol.bottom - symbol.top) return false
+  if (digitsArea)
+    digitsArea.push({
+      left: first.left,
+      right: last.right,
+      top: Math.min(...spans.slice(at + 1).map((s) => s.top)),
+      bottom: Math.max(...spans.slice(at + 1).map((s) => s.bottom)),
+    })
   const height = symbol.bottom - symbol.top
   // Refuse detached marks (e.g. a question mark OCR guessed as a 7),
   // missing digits, obscured cents, and punctuation aligned as digits.
   for (let i = 0; i < digits.length; i++) {
     const span = spans[at + 1 + i]
     if (!/\d/.test(digits[i])) {
-      if (span.top < symbol.top + 0.55 * height) return false
+      if (
+        span.top < symbol.top + 0.55 * height ||
+        span.bottom === h ||
+        span.right - span.left > 0.46 * height
+      )
+        return false
       continue
     }
     if (
@@ -227,7 +301,7 @@ export async function checkCurrency(
   signal: AbortSignal,
   progress: (s: string) => void,
 ) {
-  if (!/[¥￥]/.test(scan.text) || otherCurrency.test(scan.text)) return
+  if (!/\d/.test(scan.text) || otherCurrency.test(scan.text)) return
   const { naturalWidth: w, naturalHeight: h } = image
   const lines: Check[] = []
   let repeats = 0
@@ -236,6 +310,9 @@ export async function checkCurrency(
   for (const [i, line] of scan.lines.entries()) {
     const match = candidate.exec(line.text)
     if (!match || raw[i] !== line.text || parseMoney('₹' + match[2]) === null) continue
+    const missing = !match[1]
+    const labelled = !line.text.startsWith(match[1] || match[2])
+    if (missing && (!labelled || !/\.\d{2}$/.test(match[2]))) continue
     const b = line.box
     const x = Math.floor(w * b.x) - 2,
       y = Math.floor(h * b.y) - 2
@@ -251,15 +328,42 @@ export async function checkCurrency(
       ctx.fillStyle = '#121214'
       ctx.fillRect(0, 0, width, height)
       ctx.drawImage(image, x, y, width, height, 0, 0, width, height)
+      const regions: Span[] = []
       if (
-        !confirmsRupee(
-          ctx.getImageData(0, 0, width, height),
-          match[2],
-          !line.text.startsWith(match[1]),
+        !bothThresholds(ctx.getImageData(0, 0, width, height), (ink, w, h) =>
+          matches(ink, w, h, match[2], labelled, regions),
         )
       )
         continue
-      if (line.confidence >= 65) lines.push({ line: i })
+      // A bare number is never currency evidence. Require the complete glyph
+      // at both contrasts and an independent reading of the exact digits.
+      if (missing) {
+        if (++repeats > 3) continue
+        const left = Math.min(...regions.map((r) => r.left))
+        const right = Math.max(...regions.map((r) => r.right))
+        const top = Math.min(...regions.map((r) => r.top))
+        const bottom = Math.max(...regions.map((r) => r.bottom))
+        if (left <= 0 || right >= width || top <= 0 || bottom >= height) continue
+        const cell = document.createElement('canvas')
+        cell.width = right - left + 2
+        cell.height = bottom - top + 2
+        const digits = cell.getContext('2d')
+        if (!digits) continue
+        digits.drawImage(
+          canvas,
+          left - 1,
+          top - 1,
+          cell.width,
+          cell.height,
+          0,
+          0,
+          cell.width,
+          cell.height,
+        )
+        const repeat = await repeatLine(cell, signal, progress)
+        cell.width = cell.height = 0
+        if (repeat && repeat.text === match[2]) lines.push({ line: i, omitted: match[2], repeat })
+      } else if (line.confidence >= 65) lines.push({ line: i })
       else if (++repeats <= 2) {
         const repeat = await repeatLine(canvas, signal, progress)
         if (
@@ -278,13 +382,126 @@ export async function checkCurrency(
   return lines.length ? lines : undefined
 }
 
+// A line average can hide a weak cell. Use independent segmentation on a
+// padded native crop, requiring exact text including punctuation and never
+// editing or carrying confidence to another cell or to the original scan.
+export async function checkCells(
+  image: HTMLImageElement,
+  lines: TextLine[],
+  signal: AbortSignal,
+  progress: (s: string) => void,
+) {
+  const checks: CellCheck[] = []
+  let table: Header | undefined
+  const { naturalWidth: w, naturalHeight: h } = image
+  let budget = 3
+  for (const [line, item] of lines.slice(0, 256).entries()) {
+    const heading = header(item.text, item)
+    if (heading) {
+      table = heading
+      continue
+    }
+    if (!table || !item.words?.length || !item.words.some((word) => word.confidence < 65)) continue
+    if (/\b(?:status|destination|posting id|refund id|order id|amount)\s*:/i.test(item.text)) {
+      table = undefined
+      continue
+    }
+    const { cells, unresolved } = rowCells(table, item.text, item)
+    if (!cells || unresolved || table.weak) continue
+    for (const cell of cells) {
+      const { box, value, name, confidence } = cell
+      if (!box || (confidence ?? 100) >= 65 || !budget) continue
+      const isReference = name === 'posting' || name === 'transaction'
+      if (
+        isReference
+          ? !/^(?!.*xx)(?=.*\d)[a-z\d][a-z\d._/-]+$/i.test(value)
+          : !['credit', 'debit', 'amount'].includes(name) || parseMoney(value) === null
+      )
+        continue
+      const word = item.words.findIndex((w) => Math.abs(w.box.x - box.x) < 0.000001)
+      if (word < 0) continue
+      const count = value.split(' ').length
+      if (
+        item.words
+          .slice(word, word + count)
+          .map((w) => w.text)
+          .join(' ') !== value
+      )
+        continue
+      const x = Math.floor(w * box.x) - 3,
+        y = Math.floor(h * box.y) - 3
+      const width = Math.ceil(w * (box.x + box.width)) + 3 - x,
+        height = Math.ceil(h * (box.y + box.height)) + 3 - y
+      if (
+        x < 1 ||
+        y < 1 ||
+        x + width >= w ||
+        y + height >= h ||
+        width > 2048 ||
+        height > 256 ||
+        width < 12 ||
+        height < 12
+      )
+        continue
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      try {
+        const ctx = canvas.getContext('2d', { alpha: false })
+        if (!ctx) continue
+        ctx.fillStyle = '#121214'
+        ctx.fillRect(0, 0, width, height)
+        ctx.drawImage(image, x, y, width, height, 0, 0, width, height)
+        budget--
+        const repeat = await repeatLine(canvas, signal, progress)
+        if (repeat?.text === value) checks.push({ line, word, count, box, repeat })
+      } catch {
+        signal.throwIfAborted()
+      } finally {
+        canvas.width = canvas.height = 0
+      }
+    }
+  }
+  return checks.length ? checks : undefined
+}
+
 export function extractReading(id: string, input: Reading, changes: Changes = {}, page = 0) {
-  if (!input.rupeeLines?.length) return extract(id, input, changes, page)
+  if (!input.rupeeLines?.length && !input.cells?.length) return extract(id, input, changes, page)
   const raw = input.raw.split('\n')
   const lines = input.lines?.slice()
-  for (const { line, repeat } of input.rupeeLines) {
-    raw[line] = raw[line].replace(/[¥￥]/, '₹')
+  for (const { line, repeat, omitted } of input.rupeeLines ?? []) {
+    if (omitted) {
+      if (
+        lines?.[line]?.text !== raw[line] ||
+        !raw[line].endsWith(omitted) ||
+        repeat?.text !== omitted ||
+        repeat.confidence < 65
+      )
+        continue
+      raw[line] = raw[line].slice(0, -omitted.length) + '₹' + omitted
+    } else raw[line] = raw[line].replace(/[¥￥]/, '₹')
     if (repeat && lines?.[line]) lines[line] = { ...lines[line], confidence: repeat.confidence }
+  }
+  for (const { line, word, count, repeat, box } of input.cells ?? []) {
+    const item = lines?.[line],
+      words = item?.words?.slice()
+    if (!lines || !item || !words || repeat.confidence < 65 || item.text !== raw[line]) continue
+    const cell = words.slice(word, word + count)
+    if (
+      cell.length !== count ||
+      cell.map((w) => w.text).join(' ') !== repeat.text ||
+      !cell.every(
+        (w) =>
+          w.box.x >= box.x - 0.000001 &&
+          w.box.x + w.box.width <= box.x + box.width + 0.000001 &&
+          w.box.y >= box.y - 0.000001 &&
+          w.box.y + w.box.height <= box.y + box.height + 0.000001,
+      )
+    )
+      continue
+    for (let j = word; j < word + count; j++)
+      words[j] = { ...words[j], confidence: Math.max(words[j].confidence, repeat.confidence) }
+    lines[line] = { ...item, words }
   }
   return extract(id, { ...input, lines, raw: raw.join('\n') }, changes, page)
 }

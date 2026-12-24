@@ -217,6 +217,7 @@ if (process.env.LENS_REAL === '1') {
       expect(received).toEqual([])
       allowed = true
       await page.getByLabel('Allow local VisionPsy2').check()
+      await page.getByLabel('Also check the first clear transfer').check()
       const start = Date.now()
       await page
         .getByLabel('Add screenshots', { exact: true })
